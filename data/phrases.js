@@ -329,6 +329,54 @@ const PHRASES = {
         "easy": { "t": "うんちが でません", "checked": false }
       }
     },
+    { "id": "c_palpitation", "category": "condition", "icon": "💗",
+      "replies": ["rp_check", "n_bp", "rp_calldoc"],
+      "ja": "胸がドキドキする（動悸）",
+      "text": {
+        "en":   { "t": "My heart is racing (palpitations)", "checked": false },
+        "zh":   { "t": "我心慌，心跳很快", "checked": false },
+        "ko":   { "t": "가슴이 두근거려요", "checked": false },
+        "vi":   { "t": "Tim tôi đập nhanh (hồi hộp)", "checked": false },
+        "pt":   { "t": "Meu coração está acelerado (palpitação)", "checked": false },
+        "easy": { "t": "むねが ドキドキ します", "checked": false }
+      }
+    },
+    { "id": "c_bleeding", "category": "condition", "icon": "🩸",
+      "replies": ["rp_showme", "rp_check", "rp_calldoc"],
+      "ja": "血が出ている",
+      "text": {
+        "en":   { "t": "I am bleeding", "checked": false },
+        "zh":   { "t": "我在出血", "checked": false },
+        "ko":   { "t": "피가 나요", "checked": false },
+        "vi":   { "t": "Tôi đang bị chảy máu", "checked": false },
+        "pt":   { "t": "Estou sangrando", "checked": false },
+        "easy": { "t": "ちが でて います", "checked": false }
+      }
+    },
+    { "id": "c_cantpee", "category": "condition", "icon": "🚽",
+      "replies": ["q_since", "rp_check", "rp_askdoc"],
+      "ja": "おしっこが出にくい",
+      "text": {
+        "en":   { "t": "It is hard to pass urine", "checked": false },
+        "zh":   { "t": "我小便困难", "checked": false },
+        "ko":   { "t": "소변이 잘 안 나와요", "checked": false },
+        "vi":   { "t": "Tôi khó đi tiểu", "checked": false },
+        "pt":   { "t": "Estou com dificuldade para urinar", "checked": false },
+        "easy": { "t": "おしっこが でにくいです", "checked": false }
+      }
+    },
+    { "id": "c_swelling", "category": "condition", "icon": "🦶",
+      "replies": ["rp_showme", "rp_askdoc"],
+      "ja": "むくんでいる・はれている",
+      "text": {
+        "en":   { "t": "It is swollen", "checked": false },
+        "zh":   { "t": "有浮肿、肿起来了", "checked": false },
+        "ko":   { "t": "부었어요", "checked": false },
+        "vi":   { "t": "Bị sưng", "checked": false },
+        "pt":   { "t": "Está inchado", "checked": false },
+        "easy": { "t": "むくんで います・はれて います", "checked": false }
+      }
+    },
     { "id": "c_anxious", "category": "condition", "icon": "😟",
       "replies": ["rp_stay", "rp_docexplain", "n_callinterp"],
       "ja": "不安です",
@@ -570,6 +618,54 @@ const PHRASES = {
         "easy": { "t": "シャワーを あびたいです", "checked": false }
       }
     },
+    { "id": "r_change", "category": "request", "icon": "👕",
+      "replies": ["rp_bring", "rp_help", "n_wait"],
+      "ja": "着替えたい",
+      "text": {
+        "en":   { "t": "I want to change my clothes", "checked": false },
+        "zh":   { "t": "我想换衣服", "checked": false },
+        "ko":   { "t": "옷을 갈아입고 싶어요", "checked": false },
+        "vi":   { "t": "Tôi muốn thay quần áo", "checked": false },
+        "pt":   { "t": "Quero trocar de roupa", "checked": false },
+        "easy": { "t": "ふくを きがえたいです", "checked": false }
+      }
+    },
+    { "id": "r_teeth", "category": "request", "icon": "🪥",
+      "replies": ["rp_bring", "rp_help"],
+      "ja": "歯をみがきたい",
+      "text": {
+        "en":   { "t": "I want to brush my teeth", "checked": false },
+        "zh":   { "t": "我想刷牙", "checked": false },
+        "ko":   { "t": "이를 닦고 싶어요", "checked": false },
+        "vi":   { "t": "Tôi muốn đánh răng", "checked": false },
+        "pt":   { "t": "Quero escovar os dentes", "checked": false },
+        "easy": { "t": "はを みがきたいです", "checked": false }
+      }
+    },
+    { "id": "r_walk", "category": "request", "icon": "🚶",
+      "replies": ["rp_together", "n_nowalk", "rp_askdoc"],
+      "ja": "歩きたい",
+      "text": {
+        "en":   { "t": "I want to walk", "checked": false },
+        "zh":   { "t": "我想走走", "checked": false },
+        "ko":   { "t": "걷고 싶어요", "checked": false },
+        "vi":   { "t": "Tôi muốn đi bộ", "checked": false },
+        "pt":   { "t": "Quero andar", "checked": false },
+        "easy": { "t": "あるきたいです", "checked": false }
+      }
+    },
+    { "id": "r_samesex", "category": "request", "icon": "🧑‍⚕️",
+      "replies": ["rp_samesex", "n_wait"],
+      "ja": "同性の看護師にしてほしい",
+      "text": {
+        "en":   { "t": "I would prefer a nurse of the same sex", "checked": false },
+        "zh":   { "t": "我希望由同性别的护士照顾", "checked": false },
+        "ko":   { "t": "같은 성별의 간호사였으면 좋겠어요", "checked": false },
+        "vi":   { "t": "Tôi muốn được y tá cùng giới tính chăm sóc", "checked": false },
+        "pt":   { "t": "Prefiro ser atendido(a) por alguém do mesmo sexo", "checked": false },
+        "easy": { "t": "おなじ せいべつの かんごしが いいです", "checked": false }
+      }
+    },
 
     { "id": "n_temp", "category": "nurse", "icon": "🌡️",
       "ja": "熱を測ります",
@@ -789,6 +885,50 @@ const PHRASES = {
         "vi":   { "t": "Tôi sẽ kiểm tra vòng đeo tay của bạn", "checked": false },
         "pt":   { "t": "Vou verificar a sua pulseira", "checked": false },
         "easy": { "t": "うでの バンドを みます", "checked": false }
+      }
+    },
+    { "id": "n_drugallergy", "category": "nurse", "icon": "💊",
+      "ja": "薬のアレルギーはありますか？",
+      "text": {
+        "en":   { "t": "Are you allergic to any medicine?", "checked": false },
+        "zh":   { "t": "您对什么药物过敏吗？", "checked": false },
+        "ko":   { "t": "약 알레르기가 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn có bị dị ứng thuốc không?", "checked": false },
+        "pt":   { "t": "Você tem alergia a algum remédio?", "checked": false },
+        "easy": { "t": "くすりの アレルギーは ありますか？", "checked": false }
+      }
+    },
+    { "id": "n_usualmed", "category": "nurse", "icon": "🗒️",
+      "ja": "いつも飲んでいる薬はありますか？",
+      "text": {
+        "en":   { "t": "Do you take any medicine regularly?", "checked": false },
+        "zh":   { "t": "您平时有在吃什么药吗？", "checked": false },
+        "ko":   { "t": "평소에 드시는 약이 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn có đang uống thuốc gì thường xuyên không?", "checked": false },
+        "pt":   { "t": "Você toma algum remédio regularmente?", "checked": false },
+        "easy": { "t": "いつも のんで いる くすりは ありますか？", "checked": false }
+      }
+    },
+    { "id": "n_pregnant", "category": "nurse", "icon": "🤰",
+      "ja": "妊娠している可能性はありますか？",
+      "text": {
+        "en":   { "t": "Is there any chance you could be pregnant?", "checked": false },
+        "zh":   { "t": "您有可能怀孕吗？", "checked": false },
+        "ko":   { "t": "임신했을 가능성이 있나요?", "checked": false },
+        "vi":   { "t": "Bạn có khả năng đang mang thai không?", "checked": false },
+        "pt":   { "t": "Existe a possibilidade de você estar grávida?", "checked": false },
+        "easy": { "t": "おなかに あかちゃんが いる かのうせいは ありますか？", "checked": false }
+      }
+    },
+    { "id": "n_stool", "category": "nurse", "icon": "🧻",
+      "ja": "今日、便は出ましたか？",
+      "text": {
+        "en":   { "t": "Have you had a bowel movement today?", "checked": false },
+        "zh":   { "t": "您今天大便了吗？", "checked": false },
+        "ko":   { "t": "오늘 대변을 보셨어요?", "checked": false },
+        "vi":   { "t": "Hôm nay bạn đã đi đại tiện chưa?", "checked": false },
+        "pt":   { "t": "Você evacuou hoje?", "checked": false },
+        "easy": { "t": "きょう、うんちは でましたか？", "checked": false }
       }
     },
 
@@ -1694,6 +1834,18 @@ const PHRASES = {
         "easy": { "t": "おしっこを しらべます", "checked": false }
       }
     },
+    { "id": "x_surgery", "category": "proc", "icon": "🏥",
+      "steps": ["s_fast_nofood", "s_surg_gown", "s_surg_remove", "s_surg_makeup", "s_surg_go", "s_surg_family"],
+      "ja": "手術の前の準備",
+      "text": {
+        "en":   { "t": "Getting ready for surgery", "checked": false },
+        "zh":   { "t": "手术前的准备", "checked": false },
+        "ko":   { "t": "수술 전 준비", "checked": false },
+        "vi":   { "t": "Chuẩn bị trước phẫu thuật", "checked": false },
+        "pt":   { "t": "Preparação para a cirurgia", "checked": false },
+        "easy": { "t": "しゅじゅつの まえの じゅんび", "checked": false }
+      }
+    },
     { "id": "s_blood_arm", "category": "procstep", "icon": "💪",
       "ja": "腕から血をとります",
       "text": {
@@ -1989,6 +2141,61 @@ const PHRASES = {
         "vi":   { "t": "Lấy xong, hãy đưa cho y tá", "checked": false },
         "pt":   { "t": "Depois, entregue à enfermagem", "checked": false },
         "easy": { "t": "とったら、かんごしに わたして ください", "checked": false }
+      }
+    },
+    { "id": "s_surg_gown", "category": "procstep", "icon": "👘",
+      "ja": "手術用の服に着替えます",
+      "text": {
+        "en":   { "t": "You will change into a surgical gown", "checked": false },
+        "zh":   { "t": "请换上手术服", "checked": false },
+        "ko":   { "t": "수술복으로 갈아입어요", "checked": false },
+        "vi":   { "t": "Bạn sẽ thay áo phẫu thuật", "checked": false },
+        "pt":   { "t": "Você vai vestir a roupa da cirurgia", "checked": false },
+        "easy": { "t": "しゅじゅつの ふくに きがえます", "checked": false }
+      }
+    },
+    { "id": "s_surg_remove", "category": "procstep", "icon": "💍",
+      "ja": "入れ歯・メガネ・コンタクト・アクセサリーを外してください",
+      "text": {
+        "en":   { "t": "Please remove dentures, glasses, contact lenses and jewelry", "checked": false },
+        "zh":   { "t": "请取下假牙、眼镜、隐形眼镜和首饰", "checked": false },
+        "ko":   { "t": "틀니, 안경, 콘택트렌즈, 액세서리를 빼 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng tháo răng giả, kính, kính áp tròng và trang sức", "checked": false },
+        "pt":   { "t": "Tire dentadura, óculos, lentes de contato e joias", "checked": false },
+        "easy": { "t": "いれば・めがね・コンタクト・アクセサリーを はずして ください", "checked": false }
+      }
+    },
+    { "id": "s_surg_makeup", "category": "procstep", "icon": "💅",
+      "ja": "化粧とマニキュアを落としてください",
+      "text": {
+        "en":   { "t": "Please take off makeup and nail polish", "checked": false },
+        "zh":   { "t": "请卸妆，并去掉指甲油", "checked": false },
+        "ko":   { "t": "화장과 매니큐어를 지워 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng tẩy trang và tẩy sơn móng", "checked": false },
+        "pt":   { "t": "Remova a maquiagem e o esmalte", "checked": false },
+        "easy": { "t": "けしょうと マニキュアを おとして ください", "checked": false }
+      }
+    },
+    { "id": "s_surg_go", "category": "procstep", "icon": "➡️",
+      "ja": "ベッドで手術室に行きます",
+      "text": {
+        "en":   { "t": "We will take you to the operating room on a bed", "checked": false },
+        "zh":   { "t": "我们会用床把您送到手术室", "checked": false },
+        "ko":   { "t": "침대로 수술실에 갈 거예요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đưa bạn đến phòng mổ bằng giường", "checked": false },
+        "pt":   { "t": "Vamos levar você até a sala de cirurgia na cama", "checked": false },
+        "easy": { "t": "ベッドで しゅじゅつしつに いきます", "checked": false }
+      }
+    },
+    { "id": "s_surg_family", "category": "procstep", "icon": "👨‍👩‍👧",
+      "ja": "ご家族は、待合室で待っていてください",
+      "text": {
+        "en":   { "t": "Your family can wait in the waiting room", "checked": false },
+        "zh":   { "t": "请您的家人在等候室等候", "checked": false },
+        "ko":   { "t": "가족분은 대기실에서 기다려 주세요", "checked": false },
+        "vi":   { "t": "Gia đình bạn vui lòng đợi ở phòng chờ", "checked": false },
+        "pt":   { "t": "Sua família pode esperar na sala de espera", "checked": false },
+        "easy": { "t": "かぞくは、まちあいしつで まって いて ください", "checked": false }
       }
     },
 
@@ -2397,6 +2604,17 @@ const PHRASES = {
         "vi":   { "t": "Tôi sẽ hỏi xem có thể đổi sang đồ ăn mềm không", "checked": false },
         "pt":   { "t": "Vou verificar se podemos trocar por comida mais macia", "checked": false },
         "easy": { "t": "やわらかい しょくじに かえられるか、きいて みます", "checked": false }
+      }
+    },
+    { "id": "rp_samesex", "category": "reply", "icon": "👥",
+      "ja": "できるだけ同性の看護師が担当します",
+      "text": {
+        "en":   { "t": "We will try to have a nurse of the same sex care for you", "checked": false },
+        "zh":   { "t": "我们会尽量安排同性别的护士", "checked": false },
+        "ko":   { "t": "되도록 같은 성별의 간호사가 담당할게요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ cố gắng để y tá cùng giới tính chăm sóc bạn", "checked": false },
+        "pt":   { "t": "Vamos tentar que alguém do mesmo sexo cuide de você", "checked": false },
+        "easy": { "t": "できるだけ おなじ せいべつの かんごしが たんとう します", "checked": false }
       }
     },
 
