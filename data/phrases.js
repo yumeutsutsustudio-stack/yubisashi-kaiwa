@@ -33,7 +33,7 @@ const PHRASES = {
         "easy": { "t": "よく つかう", "checked": false }
       }
     },
-    { "id": "pain", "icon": "🤕", "tab": true, "view": "pain",
+    { "id": "pain", "icon": "🤕", "tab": true, "view": "pain", "yesno": true,
       "ja": "痛み",
       "text": {
         "en":   { "t": "Pain", "checked": false },
@@ -66,7 +66,7 @@ const PHRASES = {
         "easy": { "t": "して ほしい こと", "checked": false }
       }
     },
-    { "id": "nurse", "icon": "👩‍⚕️", "tab": true, "view": "list",
+    { "id": "nurse", "icon": "👩‍⚕️", "tab": true, "view": "list", "yesno": true,
       "ja": "看護師から",
       "text": {
         "en":   { "t": "From the nurse", "checked": false },
@@ -99,7 +99,7 @@ const PHRASES = {
         "easy": { "t": "かず・じかん", "checked": false }
       }
     },
-    { "id": "explain", "icon": "📋", "tab": true, "view": "explain",
+    { "id": "explain", "icon": "📋", "tab": true, "view": "explain", "yesno": true,
       "ja": "検査・処置の説明",
       "text": {
         "en":   { "t": "Tests & procedures", "checked": false },

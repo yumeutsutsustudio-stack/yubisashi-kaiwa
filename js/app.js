@@ -308,6 +308,9 @@
     c.innerHTML = '';
     c.scrollTop = 0;
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
+    // 「はい／いいえ／わからない」は、看護師が質問する画面だけに出す（phrases.js の "yesno": true）
+    const yn = document.getElementById('bar');
+    if (yn) yn.hidden = !cat.yesno;
     if (cat.view === 'fav') favView(c);
     else if (cat.view === 'pain') painView(c);
     else if (cat.view === 'number') numberView(c);
