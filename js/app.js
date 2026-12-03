@@ -322,9 +322,7 @@
     c.innerHTML = '';
     c.scrollTop = 0;
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
-    // 「はい／いいえ／わからない」は、看護師が質問する画面だけに出す（phrases.js の "yesno": true）
-    const yn = document.getElementById('bar');
-    if (yn) yn.hidden = !cat.yesno;
+    syncBar();
     if (cat.view === 'fav') favView(c);
     else if (cat.view === 'pain') painView(c);
     else if (cat.view === 'number') numberView(c);
@@ -775,6 +773,9 @@
     replies = (replies || []).filter(id => P[id]);
     if (!fromHistory) logHist(lines, icon, kind, replies);
     ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length ? ' hasreplies' : '');
+    // 看護師の返事を見せたら帯を出す。はい／いいえの答えを見せている間も、そのまま出しておく
+    if (kind === 'reply') syncBar(true);
+    else if (!(kind && kind.startsWith('yn-'))) syncBar();
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
       kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩‍⚕️ ➜') : null,
@@ -802,6 +803,15 @@
   function closeOv() {
     const ov = document.getElementById('ov');
     if (ov && ov.className) { ov.className = ''; ov.innerHTML = ''; stopSpeak(); }
+    syncBar();
+  }
+  // 「はい／いいえ／わからない」は、看護師が質問する画面（phrases.js の "yesno": true）と、
+  // 看護師の返事を見せている間（「眠剤を飲みますか？」などに答えられるように）だけ出す
+  function syncBar(showNow) {
+    const yn = document.getElementById('bar');
+    if (!yn) return;
+    const cat = CATS.find(x => x.id === S.cat) || CATS[0];
+    yn.hidden = !(showNow || cat.yesno);
   }
 
   /* ---------- 設定・未確認の一覧（看護師モードのみ。日本語だけ） ---------- */
