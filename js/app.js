@@ -69,6 +69,20 @@
   }
   const phrasesOf = cat => D.phrases.filter(p => p.category === cat);
 
+  // 患者さんの言葉への「看護師の返事」の候補：フレーズの "replies" → カテゴリの "replies" の順（重なりは1つに）
+  function repliesOfCat(catId) {
+    const c = CATS.find(x => x.id === catId);
+    return (c && Array.isArray(c.replies)) ? c.replies : [];
+  }
+  function repliesFor(p) {
+    const own = Array.isArray(p.replies) ? p.replies : [];
+    return Array.from(new Set(own.concat(repliesOfCat(p.category)))).filter(id => {
+      if (P[id]) return true;
+      console.warn('[phrases.js] 返事のIDが見つかりません: ' + id + '（' + p.id + '）');
+      return false;
+    });
+  }
+
   /* ---------- 端末に保存する設定（個人情報は保存しない） ---------- */
   const store = {
     get(k, d) { try { const v = localStorage.getItem('yubisashi.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -324,7 +338,7 @@
     const ln = line(p);
     return el('button', {
       class: 'card' + (extraCls ? ' ' + extraCls : ''),
-      onclick: () => { bump(p.id); showLines([ln], p.icon); }
+      onclick: () => { bump(p.id); showLines([ln], p.icon, null, false, repliesFor(p)); }
     },
     el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
     biEl(ln),
@@ -499,7 +513,7 @@
     s.append(
       el('div', { class: 'lines' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🤕'), el('div', {}, lines.map(l => biEl(l, 'sm')))),
       el('div', { class: 'btnrow' },
-        showBtn(() => showLines(painLines(), '🤕')),
+        showBtn(() => showLines(painLines(), '🤕', null, false, repliesOfCat('pain'))),
         clearBtn(() => { pain.parts = []; pain.level = null; pain.types = []; refreshPain(); })));
   }
 
@@ -658,7 +672,7 @@
     s.append(
       el('div', { class: 'lines' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🍽'), el('div', { class: 'stack' }, lines.map(l => biEl(l, 'sm')))),
       el('div', { class: 'btnrow' },
-        showBtn(() => showLines(dietLines(), '🍽')),
+        showBtn(() => showLines(dietLines(), '🍽', null, false, repliesOfCat('diet'))),
         clearBtn(() => { diet.sel = []; refreshDiet(); })));
   }
 
@@ -710,13 +724,13 @@
   /* ---------- 🕘会話の履歴（保存しない。画面を閉じる・言語を変えると消える） ---------- */
   const hist = [];
   const HIST_MAX = 100;
-  function logHist(lines, icon, kind) {
+  function logHist(lines, icon, kind, replies) {
     if (!lines || !lines.length) return;
     const key = lines.map(l => l.p).join('\n');
     const last = hist[hist.length - 1];
     // 同じものを続けて見せたときは、時刻だけ新しくする
     if (last && last.key === key) { last.at = new Date(); return; }
-    hist.push({ at: new Date(), lines, icon, kind, key });
+    hist.push({ at: new Date(), lines, icon, kind, key, replies: replies || [] });
     if (hist.length > HIST_MAX) hist.shift();
   }
   function historyView(c) {
@@ -728,8 +742,9 @@
       return;
     }
     c.appendChild(el('div', { class: 'histlist' }, hist.slice().reverse().map(h =>
-      el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true) },
+      el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies) },
         el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
+        h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩‍⚕️➜') : null,
         el('span', { class: 'ic', 'aria-hidden': 'true' }, h.icon || ''),
         el('div', { class: 'stack' }, h.lines.map(l => biEl(l, 'sm')))))));
     c.appendChild(el('div', { class: 'btnrow nurse-only' },
@@ -753,19 +768,36 @@
   }
 
   /* ---------- 大きく見せる画面 ---------- */
-  function showLines(lines, icon, kind, fromHistory) {
+  // replies：患者さんの言葉のときに出す「看護師の返事」の候補（フレーズのID）
+  function showLines(lines, icon, kind, fromHistory, replies) {
     const ov = document.getElementById('ov');
     if (!ov || !lines.length) return;
-    if (!fromHistory) logHist(lines, icon, kind);
-    ov.className = 'show' + (kind ? ' ' + kind : '');
+    replies = (replies || []).filter(id => P[id]);
+    if (!fromHistory) logHist(lines, icon, kind, replies);
+    ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length ? ' hasreplies' : '');
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
+      kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩‍⚕️ ➜') : null,
       icon ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon) : null,
       lines.map(l => biEl(l, 'huge')),
       el('div', { class: 'ovbtns' },
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: e => { e.stopPropagation(); speakLines(lines); } }, '🔊'),
-        el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕'))));
+        el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕')),
+      replies.length ? replyBox(replies) : null));
     speakLines(lines);
+  }
+  // 看護師が返事を選ぶところ（日本語を大きく、患者さんの言葉を小さく）
+  function replyBox(replies) {
+    return el('div', { class: 'replies', onclick: e => e.stopPropagation() },
+      el('div', { class: 'rph' }, '↩ 返事を選ぶ（患者さんの言葉で表示します）'),
+      el('div', { class: 'rpgrid' }, replies.map(id => {
+        const r = get(id), ln = line(r);
+        return el('button', { class: 'rp', onclick: () => showLines([ln], r.icon, 'reply') },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, r.icon || ''),
+          el('span', { class: 'rpt' },
+            el('span', { class: 'rj', lang: 'ja' }, r.ja),
+            ln.p !== r.ja ? el('span', { class: 'rpp', lang: curLang().voice }, ln.p) : null));
+      })));
   }
   function closeOv() {
     const ov = document.getElementById('ov');

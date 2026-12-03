@@ -34,6 +34,7 @@ const PHRASES = {
       }
     },
     { "id": "pain", "icon": "🤕", "tab": true, "view": "pain", "yesno": true,
+      "replies": ["rp_check", "rp_askdoc", "rp_calldoc", "n_wait"],
       "ja": "痛み",
       "text": {
         "en":   { "t": "Pain", "checked": false },
@@ -56,6 +57,7 @@ const PHRASES = {
       }
     },
     { "id": "request", "icon": "🙋", "tab": true, "view": "list",
+      "replies": ["rp_ok", "rp_now", "n_wait", "rp_askdoc", "rp_cannot", "rp_later"],
       "ja": "してほしいこと",
       "text": {
         "en":   { "t": "Requests", "checked": false },
@@ -78,6 +80,7 @@ const PHRASES = {
       }
     },
     { "id": "food", "icon": "🍚", "tab": true, "view": "food",
+      "replies": ["rp_ok", "rp_kitchen", "rp_askdoc", "n_nofood"],
       "ja": "食事",
       "text": {
         "en":   { "t": "Meals", "checked": false },
@@ -129,9 +132,10 @@ const PHRASES = {
     { "id": "numq",      "tab": false, "ja": "数字・時間の質問", "text": {} },
     { "id": "unit",      "tab": false, "ja": "単位",             "text": {} },
     { "id": "time",      "tab": false, "ja": "時間のことば",     "text": {} },
-    { "id": "diet",      "tab": false, "ja": "食事の制限",       "text": {} },
+    { "id": "diet",      "tab": false, "ja": "食事の制限",       "replies": ["rp_ok", "rp_kitchen", "rp_thanks"], "text": {} },
     { "id": "proc",      "tab": false, "ja": "検査・処置",       "text": {} },
     { "id": "procstep",  "tab": false, "ja": "説明の手順",       "text": {} },
+    { "id": "reply",     "tab": false, "ja": "看護師の返事",     "text": {} },
     { "id": "ui",        "tab": false, "ja": "画面の文字",       "text": {} }
   ],
 
@@ -172,6 +176,7 @@ const PHRASES = {
     },
 
     { "id": "c_nausea", "category": "condition", "icon": "🤢",
+      "replies": ["rp_bag", "rp_check", "rp_askdoc"],
       "ja": "気持ちが悪い（吐き気がする）",
       "text": {
         "en":   { "t": "I feel sick (nauseous)", "checked": false },
@@ -183,6 +188,7 @@ const PHRASES = {
       }
     },
     { "id": "c_vomited", "category": "condition", "icon": "🤮",
+      "replies": ["rp_clean", "rp_check", "rp_askdoc"],
       "ja": "吐きました",
       "text": {
         "en":   { "t": "I threw up", "checked": false },
@@ -194,6 +200,7 @@ const PHRASES = {
       }
     },
     { "id": "c_breath", "category": "condition", "icon": "💨",
+      "replies": ["rp_check", "n_spo2", "rp_raisebed", "rp_calldoc"],
       "ja": "息が苦しい",
       "text": {
         "en":   { "t": "It is hard to breathe", "checked": false },
@@ -205,6 +212,7 @@ const PHRASES = {
       }
     },
     { "id": "c_cold", "category": "condition", "icon": "🥶",
+      "replies": ["rp_blanket", "rp_warmroom", "n_temp"],
       "ja": "寒い",
       "text": {
         "en":   { "t": "I feel cold", "checked": false },
@@ -216,6 +224,7 @@ const PHRASES = {
       }
     },
     { "id": "c_hot", "category": "condition", "icon": "🥵",
+      "replies": ["rp_coolroom", "rp_icepack", "n_temp"],
       "ja": "暑い",
       "text": {
         "en":   { "t": "I feel hot", "checked": false },
@@ -227,6 +236,7 @@ const PHRASES = {
       }
     },
     { "id": "c_itchy", "category": "condition", "icon": "🦟",
+      "replies": ["rp_showme", "rp_askdoc"],
       "ja": "かゆい",
       "text": {
         "en":   { "t": "I feel itchy", "checked": false },
@@ -238,6 +248,7 @@ const PHRASES = {
       }
     },
     { "id": "c_nosleep", "category": "condition", "icon": "🛏️",
+      "replies": ["rp_dark", "rp_askdoc", "rp_stay"],
       "ja": "眠れない",
       "text": {
         "en":   { "t": "I can't sleep", "checked": false },
@@ -249,6 +260,7 @@ const PHRASES = {
       }
     },
     { "id": "c_dizzy", "category": "condition", "icon": "😵",
+      "replies": ["n_liedown", "n_nowalk", "n_bp", "rp_check"],
       "ja": "めまいがする",
       "text": {
         "en":   { "t": "I feel dizzy", "checked": false },
@@ -260,6 +272,7 @@ const PHRASES = {
       }
     },
     { "id": "c_tired", "category": "condition", "icon": "😩",
+      "replies": ["rp_rest", "n_temp", "rp_askdoc"],
       "ja": "体がだるい",
       "text": {
         "en":   { "t": "I feel weak and tired", "checked": false },
@@ -271,6 +284,7 @@ const PHRASES = {
       }
     },
     { "id": "c_fever", "category": "condition", "icon": "🤒",
+      "replies": ["n_temp", "rp_icepack", "rp_askdoc"],
       "ja": "熱っぽい",
       "text": {
         "en":   { "t": "I think I have a fever", "checked": false },
@@ -282,6 +296,7 @@ const PHRASES = {
       }
     },
     { "id": "c_cough", "category": "condition", "icon": "😷",
+      "replies": ["rp_water", "n_temp", "rp_askdoc"],
       "ja": "せきが出る",
       "text": {
         "en":   { "t": "I have a cough", "checked": false },
@@ -293,6 +308,7 @@ const PHRASES = {
       }
     },
     { "id": "c_diarrhea", "category": "condition", "icon": "🚽",
+      "replies": ["q_howmany", "q_since", "rp_askdoc"],
       "ja": "下痢をしている",
       "text": {
         "en":   { "t": "I have diarrhea", "checked": false },
@@ -304,6 +320,7 @@ const PHRASES = {
       }
     },
     { "id": "c_constipation", "category": "condition", "icon": "🧻",
+      "replies": ["q_since", "rp_askdoc"],
       "ja": "便が出ない（便秘）",
       "text": {
         "en":   { "t": "I am constipated", "checked": false },
@@ -315,6 +332,7 @@ const PHRASES = {
       }
     },
     { "id": "c_anxious", "category": "condition", "icon": "😟",
+      "replies": ["rp_stay", "rp_docexplain", "n_callinterp"],
       "ja": "不安です",
       "text": {
         "en":   { "t": "I feel anxious", "checked": false },
@@ -326,6 +344,7 @@ const PHRASES = {
       }
     },
     { "id": "c_ok", "category": "condition", "icon": "🙂",
+      "replies": ["rp_good", "n_callbutton"],
       "ja": "大丈夫です",
       "text": {
         "en":   { "t": "I'm OK", "checked": false },
@@ -337,6 +356,7 @@ const PHRASES = {
       }
     },
     { "id": "c_better", "category": "condition", "icon": "👍",
+      "replies": ["rp_good", "rp_rest", "n_callbutton"],
       "ja": "少し良くなった",
       "text": {
         "en":   { "t": "I feel a little better", "checked": false },
@@ -348,6 +368,7 @@ const PHRASES = {
       }
     },
     { "id": "c_worse", "category": "condition", "icon": "👎",
+      "replies": ["rp_check", "rp_calldoc", "q_since"],
       "ja": "悪くなった",
       "text": {
         "en":   { "t": "I feel worse", "checked": false },
@@ -360,6 +381,7 @@ const PHRASES = {
     },
 
     { "id": "r_toilet", "category": "request", "icon": "🚻",
+      "replies": ["rp_together", "rp_help"],
       "ja": "トイレに行きたい",
       "text": {
         "en":   { "t": "I need to use the toilet", "checked": false },
@@ -371,6 +393,7 @@ const PHRASES = {
       }
     },
     { "id": "r_water", "category": "request", "icon": "🚰",
+      "replies": ["rp_bring", "n_nofood"],
       "ja": "水が飲みたい",
       "text": {
         "en":   { "t": "I want some water", "checked": false },
@@ -393,6 +416,7 @@ const PHRASES = {
       }
     },
     { "id": "r_doctor", "category": "request", "icon": "👨‍⚕️",
+      "replies": ["rp_calldoc"],
       "ja": "医師と話したい",
       "text": {
         "en":   { "t": "I want to talk to a doctor", "checked": false },
@@ -415,6 +439,7 @@ const PHRASES = {
       }
     },
     { "id": "r_interpreter", "category": "request", "icon": "🗣️",
+      "replies": ["n_callinterp"],
       "ja": "通訳がほしい",
       "text": {
         "en":   { "t": "I need an interpreter", "checked": false },
@@ -426,6 +451,7 @@ const PHRASES = {
       }
     },
     { "id": "r_painkiller", "category": "request", "icon": "💊",
+      "replies": ["rp_askdoc", "rp_bring"],
       "ja": "痛み止めがほしい",
       "text": {
         "en":   { "t": "I want pain medicine", "checked": false },
@@ -437,6 +463,7 @@ const PHRASES = {
       }
     },
     { "id": "r_position", "category": "request", "icon": "🔄",
+      "replies": ["rp_help"],
       "ja": "体の向きを変えたい",
       "text": {
         "en":   { "t": "I want to change my position", "checked": false },
@@ -448,6 +475,7 @@ const PHRASES = {
       }
     },
     { "id": "r_situp", "category": "request", "icon": "🪑",
+      "replies": ["rp_help"],
       "ja": "起き上がりたい",
       "text": {
         "en":   { "t": "I want to sit up", "checked": false },
@@ -459,6 +487,7 @@ const PHRASES = {
       }
     },
     { "id": "r_blanket", "category": "request", "icon": "🧣",
+      "replies": ["rp_bring"],
       "ja": "毛布がほしい",
       "text": {
         "en":   { "t": "I want a blanket", "checked": false },
@@ -525,6 +554,7 @@ const PHRASES = {
       }
     },
     { "id": "r_shower", "category": "request", "icon": "🚿",
+      "replies": ["rp_askdoc"],
       "ja": "シャワーを浴びたい",
       "text": {
         "en":   { "t": "I want to take a shower", "checked": false },
@@ -945,6 +975,7 @@ const PHRASES = {
       }
     },
     { "id": "f_spoon", "category": "food", "icon": "🍴",
+      "replies": ["rp_bring"],
       "ja": "スプーンとフォークがほしい",
       "text": {
         "en":   { "t": "I would like a spoon and fork", "checked": false },
@@ -1936,6 +1967,293 @@ const PHRASES = {
         "vi":   { "t": "Lấy xong, hãy đưa cho y tá", "checked": false },
         "pt":   { "t": "Depois, entregue à enfermagem", "checked": false },
         "easy": { "t": "とったら、かんごしに わたして ください", "checked": false }
+      }
+    },
+
+    { "id": "rp_ok", "category": "reply", "icon": "✅",
+      "ja": "わかりました",
+      "text": {
+        "en":   { "t": "I understand", "checked": false },
+        "zh":   { "t": "我明白了", "checked": false },
+        "ko":   { "t": "알겠습니다", "checked": false },
+        "vi":   { "t": "Tôi hiểu rồi", "checked": false },
+        "pt":   { "t": "Entendi", "checked": false },
+        "easy": { "t": "わかりました", "checked": false }
+      }
+    },
+    { "id": "rp_now", "category": "reply", "icon": "🏃",
+      "ja": "すぐにします",
+      "text": {
+        "en":   { "t": "I will do it right away", "checked": false },
+        "zh":   { "t": "我马上去办", "checked": false },
+        "ko":   { "t": "바로 해 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ làm ngay", "checked": false },
+        "pt":   { "t": "Vou fazer agora mesmo", "checked": false },
+        "easy": { "t": "すぐに します", "checked": false }
+      }
+    },
+    { "id": "rp_check", "category": "reply", "icon": "🩺",
+      "ja": "すぐに様子を見ます",
+      "text": {
+        "en":   { "t": "I will check on you now", "checked": false },
+        "zh":   { "t": "我马上来看看", "checked": false },
+        "ko":   { "t": "바로 상태를 볼게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra cho bạn ngay", "checked": false },
+        "pt":   { "t": "Vou ver como você está agora", "checked": false },
+        "easy": { "t": "すぐに ようすを みます", "checked": false }
+      }
+    },
+    { "id": "rp_askdoc", "category": "reply", "icon": "👨‍⚕️",
+      "ja": "医師に確認します",
+      "text": {
+        "en":   { "t": "I will check with the doctor", "checked": false },
+        "zh":   { "t": "我去问一下医生", "checked": false },
+        "ko":   { "t": "의사에게 확인해 볼게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ hỏi lại bác sĩ", "checked": false },
+        "pt":   { "t": "Vou confirmar com o médico", "checked": false },
+        "easy": { "t": "いしゃに きいて みます", "checked": false }
+      }
+    },
+    { "id": "rp_calldoc", "category": "reply", "icon": "📞",
+      "ja": "医師を呼びます",
+      "text": {
+        "en":   { "t": "I will call the doctor", "checked": false },
+        "zh":   { "t": "我去叫医生", "checked": false },
+        "ko":   { "t": "의사를 불러 올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ gọi bác sĩ", "checked": false },
+        "pt":   { "t": "Vou chamar o médico", "checked": false },
+        "easy": { "t": "いしゃを よびます", "checked": false }
+      }
+    },
+    { "id": "rp_bring", "category": "reply", "icon": "📦",
+      "ja": "持ってきます",
+      "text": {
+        "en":   { "t": "I will bring it", "checked": false },
+        "zh":   { "t": "我去拿来", "checked": false },
+        "ko":   { "t": "가져올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang đến", "checked": false },
+        "pt":   { "t": "Vou trazer", "checked": false },
+        "easy": { "t": "もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_help", "category": "reply", "icon": "🤝",
+      "ja": "手伝います",
+      "text": {
+        "en":   { "t": "I will help you", "checked": false },
+        "zh":   { "t": "我来帮您", "checked": false },
+        "ko":   { "t": "도와 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ giúp bạn", "checked": false },
+        "pt":   { "t": "Vou ajudar você", "checked": false },
+        "easy": { "t": "てつだいます", "checked": false }
+      }
+    },
+    { "id": "rp_together", "category": "reply", "icon": "🚶",
+      "ja": "一緒に行きます",
+      "text": {
+        "en":   { "t": "I will go with you", "checked": false },
+        "zh":   { "t": "我陪您去", "checked": false },
+        "ko":   { "t": "같이 갈게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ đi cùng bạn", "checked": false },
+        "pt":   { "t": "Vou com você", "checked": false },
+        "easy": { "t": "いっしょに いきます", "checked": false }
+      }
+    },
+    { "id": "rp_stay", "category": "reply", "icon": "🫂",
+      "ja": "そばにいます",
+      "text": {
+        "en":   { "t": "I am here with you", "checked": false },
+        "zh":   { "t": "我在您身边", "checked": false },
+        "ko":   { "t": "옆에 있을게요", "checked": false },
+        "vi":   { "t": "Tôi ở đây với bạn", "checked": false },
+        "pt":   { "t": "Estou aqui com você", "checked": false },
+        "easy": { "t": "そばに います", "checked": false }
+      }
+    },
+    { "id": "rp_kitchen", "category": "reply", "icon": "🍽️",
+      "ja": "食事の係に伝えます",
+      "text": {
+        "en":   { "t": "I will tell the meal staff", "checked": false },
+        "zh":   { "t": "我会告诉负责餐食的人员", "checked": false },
+        "ko":   { "t": "식사 담당자에게 전할게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ báo cho bộ phận phụ trách bữa ăn", "checked": false },
+        "pt":   { "t": "Vou avisar a equipe de refeições", "checked": false },
+        "easy": { "t": "しょくじの かかりに つたえます", "checked": false }
+      }
+    },
+    { "id": "rp_later", "category": "reply", "icon": "🕐",
+      "ja": "あとで、また来ます",
+      "text": {
+        "en":   { "t": "I will come back later", "checked": false },
+        "zh":   { "t": "我等一下再来", "checked": false },
+        "ko":   { "t": "이따가 다시 올게요", "checked": false },
+        "vi":   { "t": "Lát nữa tôi sẽ quay lại", "checked": false },
+        "pt":   { "t": "Volto daqui a pouco", "checked": false },
+        "easy": { "t": "あとで また きます", "checked": false }
+      }
+    },
+    { "id": "rp_cannot", "category": "reply", "icon": "🙏",
+      "ja": "ごめんなさい、今はできません",
+      "text": {
+        "en":   { "t": "Sorry, we cannot do that now", "checked": false },
+        "zh":   { "t": "对不起，现在不行", "checked": false },
+        "ko":   { "t": "죄송해요, 지금은 안 돼요", "checked": false },
+        "vi":   { "t": "Xin lỗi, bây giờ chưa được", "checked": false },
+        "pt":   { "t": "Desculpe, agora não é possível", "checked": false },
+        "easy": { "t": "ごめんなさい、いまは できません", "checked": false }
+      }
+    },
+    { "id": "rp_thanks", "category": "reply", "icon": "😊",
+      "ja": "教えてくれてありがとう",
+      "text": {
+        "en":   { "t": "Thank you for telling me", "checked": false },
+        "zh":   { "t": "谢谢您告诉我", "checked": false },
+        "ko":   { "t": "말해 줘서 고마워요", "checked": false },
+        "vi":   { "t": "Cảm ơn bạn đã cho tôi biết", "checked": false },
+        "pt":   { "t": "Obrigado(a) por me avisar", "checked": false },
+        "easy": { "t": "おしえて くれて ありがとう", "checked": false }
+      }
+    },
+    { "id": "rp_bag", "category": "reply", "icon": "🛍️",
+      "ja": "吐いてもいい袋を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring a bag in case you vomit", "checked": false },
+        "zh":   { "t": "我拿个呕吐袋来", "checked": false },
+        "ko":   { "t": "토할 때 쓸 봉투를 가져올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang túi nôn đến", "checked": false },
+        "pt":   { "t": "Vou trazer um saquinho caso precise vomitar", "checked": false },
+        "easy": { "t": "はいても いい ふくろを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_clean", "category": "reply", "icon": "🧻",
+      "ja": "きれいにします。着替えも手伝います",
+      "text": {
+        "en":   { "t": "I will clean up. I will also help you change clothes", "checked": false },
+        "zh":   { "t": "我来清理，也帮您换衣服", "checked": false },
+        "ko":   { "t": "깨끗하게 치울게요. 옷 갈아입는 것도 도와 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ dọn sạch. Tôi cũng sẽ giúp bạn thay đồ", "checked": false },
+        "pt":   { "t": "Vou limpar. Também ajudo você a trocar de roupa", "checked": false },
+        "easy": { "t": "きれいに します。きがえも てつだいます", "checked": false }
+      }
+    },
+    { "id": "rp_raisebed", "category": "reply", "icon": "🛏️",
+      "ja": "ベッドを起こします",
+      "text": {
+        "en":   { "t": "I will raise the head of your bed", "checked": false },
+        "zh":   { "t": "我把床头摇高一点", "checked": false },
+        "ko":   { "t": "침대 등받이를 올려 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ nâng đầu giường lên", "checked": false },
+        "pt":   { "t": "Vou levantar a cabeceira da cama", "checked": false },
+        "easy": { "t": "ベッドを おこします", "checked": false }
+      }
+    },
+    { "id": "rp_blanket", "category": "reply", "icon": "🛌",
+      "ja": "毛布を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring a blanket", "checked": false },
+        "zh":   { "t": "我去拿毛毯", "checked": false },
+        "ko":   { "t": "담요를 가져올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang chăn đến", "checked": false },
+        "pt":   { "t": "Vou trazer um cobertor", "checked": false },
+        "easy": { "t": "もうふを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_warmroom", "category": "reply", "icon": "♨️",
+      "ja": "部屋を暖かくします",
+      "text": {
+        "en":   { "t": "I will make the room warmer", "checked": false },
+        "zh":   { "t": "我把房间调暖一些", "checked": false },
+        "ko":   { "t": "방을 따뜻하게 할게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ làm phòng ấm hơn", "checked": false },
+        "pt":   { "t": "Vou deixar o quarto mais quente", "checked": false },
+        "easy": { "t": "へやを あたたかく します", "checked": false }
+      }
+    },
+    { "id": "rp_coolroom", "category": "reply", "icon": "❄️",
+      "ja": "部屋を涼しくします",
+      "text": {
+        "en":   { "t": "I will make the room cooler", "checked": false },
+        "zh":   { "t": "我把房间调凉一些", "checked": false },
+        "ko":   { "t": "방을 시원하게 할게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ làm phòng mát hơn", "checked": false },
+        "pt":   { "t": "Vou deixar o quarto mais fresco", "checked": false },
+        "easy": { "t": "へやを すずしく します", "checked": false }
+      }
+    },
+    { "id": "rp_icepack", "category": "reply", "icon": "🧊",
+      "ja": "冷やすもの（氷まくら）を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring an ice pack", "checked": false },
+        "zh":   { "t": "我去拿冰袋（冰枕）", "checked": false },
+        "ko":   { "t": "얼음베개를 가져올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang túi chườm lạnh đến", "checked": false },
+        "pt":   { "t": "Vou trazer uma bolsa de gelo", "checked": false },
+        "easy": { "t": "ひやす もの（こおりまくら）を もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_showme", "category": "reply", "icon": "👀",
+      "ja": "その場所を見せてください",
+      "text": {
+        "en":   { "t": "Please show me the area", "checked": false },
+        "zh":   { "t": "请让我看看那个地方", "checked": false },
+        "ko":   { "t": "그 부분을 보여 주세요", "checked": false },
+        "vi":   { "t": "Cho tôi xem chỗ đó", "checked": false },
+        "pt":   { "t": "Mostre-me o local, por favor", "checked": false },
+        "easy": { "t": "そこを みせて ください", "checked": false }
+      }
+    },
+    { "id": "rp_dark", "category": "reply", "icon": "🌙",
+      "ja": "部屋を暗く、静かにします",
+      "text": {
+        "en":   { "t": "I will make the room dark and quiet", "checked": false },
+        "zh":   { "t": "我把房间调暗，保持安静", "checked": false },
+        "ko":   { "t": "방을 어둡고 조용하게 할게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ làm phòng tối và yên tĩnh", "checked": false },
+        "pt":   { "t": "Vou deixar o quarto escuro e silencioso", "checked": false },
+        "easy": { "t": "へやを くらく、しずかに します", "checked": false }
+      }
+    },
+    { "id": "rp_rest", "category": "reply", "icon": "😴",
+      "ja": "ゆっくり休んでください",
+      "text": {
+        "en":   { "t": "Please get some rest", "checked": false },
+        "zh":   { "t": "请好好休息", "checked": false },
+        "ko":   { "t": "푹 쉬세요", "checked": false },
+        "vi":   { "t": "Bạn hãy nghỉ ngơi", "checked": false },
+        "pt":   { "t": "Descanse bem", "checked": false },
+        "easy": { "t": "ゆっくり やすんで ください", "checked": false }
+      }
+    },
+    { "id": "rp_water", "category": "reply", "icon": "🥤",
+      "ja": "飲み物を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you something to drink", "checked": false },
+        "zh":   { "t": "我去拿点喝的", "checked": false },
+        "ko":   { "t": "마실 것을 가져올게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang đồ uống đến", "checked": false },
+        "pt":   { "t": "Vou trazer algo para beber", "checked": false },
+        "easy": { "t": "のみものを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_good", "category": "reply", "icon": "🌼",
+      "ja": "よかったです",
+      "text": {
+        "en":   { "t": "I am glad to hear that", "checked": false },
+        "zh":   { "t": "太好了", "checked": false },
+        "ko":   { "t": "다행이에요", "checked": false },
+        "vi":   { "t": "Thật tốt quá", "checked": false },
+        "pt":   { "t": "Que bom", "checked": false },
+        "easy": { "t": "よかったです", "checked": false }
+      }
+    },
+    { "id": "rp_docexplain", "category": "reply", "icon": "🗣️",
+      "ja": "医師から説明してもらいます",
+      "text": {
+        "en":   { "t": "I will ask the doctor to explain to you", "checked": false },
+        "zh":   { "t": "我请医生来给您说明", "checked": false },
+        "ko":   { "t": "의사에게 설명해 달라고 할게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ nhờ bác sĩ giải thích cho bạn", "checked": false },
+        "pt":   { "t": "Vou pedir ao médico para explicar a você", "checked": false },
+        "easy": { "t": "いしゃから せつめいして もらいます", "checked": false }
       }
     },
 

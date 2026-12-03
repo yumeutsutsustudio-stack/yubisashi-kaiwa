@@ -257,6 +257,47 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
   font-size: 38px;
 }
 
+/* 返事の候補があるときは、上の文字を少し小さくして全部が1画面に入るようにする */
+#ov.hasreplies .ovic { font-size: calc(64px * var(--k)); }
+#ov.hasreplies .bi.huge { margin: 4px 0 8px; }
+#ov.hasreplies .bi.huge .p { font-size: calc(min(48px, 6vw) * var(--k)); }
+#ov.hasreplies .bi.huge .j { font-size: calc(min(26px, 3.4vw) * var(--k)); }
+#ov.hasreplies .ovbtns { margin-top: 0; }
+#ov.hasreplies .ovbtns button { width: 68px; height: 68px; font-size: 30px; }
+
+/* 看護師の返事を見せているとき */
+#ov.reply { background: #e8f1fc; }
+.ovwho { font-size: calc(30px * var(--k)); font-weight: 800; color: var(--pri); }
+
+.replies {
+  margin-top: 18px;
+  padding: 12px;
+  text-align: left;
+  background: #f4f7fb;
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  cursor: default;
+}
+.rph { margin: 0 4px 8px; font-size: 16px; font-weight: 700; color: var(--sub); }
+.rpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(230px * var(--k)), 1fr)); gap: 8px; }
+.rp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 12px;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--pri);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.rp:active { background: var(--pri-l); }
+.rp .ic { flex: none; font-size: calc(28px * var(--k)); }
+.rpt { display: flex; flex-direction: column; min-width: 0; }
+.rp .rj { font-size: calc(19px * var(--k)); font-weight: 800; line-height: 1.25; }
+.rp .rpp { font-size: calc(14px * var(--k)); color: var(--sub); line-height: 1.3; overflow-wrap: anywhere; }
+
 /* ---------- 大きなボタン・小さな選択ボタン ---------- */
 .bigbtn {
   display: inline-flex;
@@ -543,6 +584,8 @@ body.patient .picker .note { display: none; }
 .hist.yn-yes { border-left-color: var(--yes); }
 .hist.yn-no { border-left-color: var(--no); }
 .hist.yn-dk { border-left-color: var(--dk); }
+.hist.reply { background: #e8f1fc; border-left-color: #0d3366; margin-left: 40px; }
+.hist .who { flex: none; font-size: 22px; }
 
 /* ---------- 設定・未確認の一覧 ---------- */
 #modal {
