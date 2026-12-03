@@ -803,7 +803,8 @@
     if (!fromHistory) logHist(lines, icon, kind, replies, answers);
     ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length || answers.length ? ' hasreplies' : '');
     // 看護師の返事を見せたら帯を出す。はい／いいえの答えを見せている間も、そのまま出しておく
-    if (kind === 'reply') syncBar(true);
+    // ただし、選択肢から答えてもらう返事（「食べられないものを、下から選んでください」など）では帯を出さず、選択肢を広く見せる
+    if (kind === 'reply') { if (answers.length) hideBar(); else syncBar(true); }
     else if (!(kind && kind.startsWith('yn-'))) syncBar();
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
@@ -815,6 +816,7 @@
         el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕')),
       answers.length ? answerBox(answers) : null,
       replies.length ? replyBox(replies) : null));
+    fitOv();
     speakLines(lines);
   }
   // 患者さんが答えを選ぶところ（患者さんの言葉を大きく、日本語を小さく）。選んだ答えには、看護師が返事を選べる
@@ -837,25 +839,42 @@
       el('div', { class: 'rph' }, '↩ 返事を選ぶ（患者さんの言葉で表示します）'),
       el('div', { class: 'rpgrid' }, replies.map(id => {
         const r = get(id), ln = line(r);
-        return el('button', { class: 'rp', onclick: () => showLines([ln], r.icon, 'reply') },
+        return el('button', { class: 'rp', onclick: () => showLines([ln], r.icon, 'reply', false, [], answersFor(r)) },
           el('span', { class: 'ic', 'aria-hidden': 'true' }, r.icon || ''),
           el('span', { class: 'rpt' },
             el('span', { class: 'rj', lang: 'ja' }, r.ja),
             ln.p !== r.ja ? el('span', { class: 'rpp', lang: curLang().voice }, ln.p) : null));
       })));
   }
+  // 大きく見せる画面が1画面に入らないときは、入るまで文字や選択肢を小さくする（スクロールしなくてよいように）
+  function fitOv() {
+    const ov = document.getElementById('ov');
+    if (!ov || !ov.className) return;
+    let f = 1;
+    ov.style.setProperty('--f', f);
+    // 上の大きな文字・絵から小さくなる（選択肢の文字は、読めるように 85% より小さくしない）。それでも入らないときだけスクロールする
+    while (ov.scrollHeight > ov.clientHeight + 1 && f > 0.4) {
+      f = Math.round((f - 0.05) * 100) / 100;
+      ov.style.setProperty('--f', f);
+    }
+  }
+  window.addEventListener('resize', fitOv);
   function closeOv() {
     const ov = document.getElementById('ov');
     if (ov && ov.className) { ov.className = ''; ov.innerHTML = ''; stopSpeak(); }
     syncBar();
   }
-  // 「はい／いいえ／わからない」は、看護師が質問する画面（phrases.js の "yesno": true）と、
+  // 「はい／いいえ／わからない」は、最初から出さない（一覧が見にくくなるので）。
+  // 看護師が質問する画面（phrases.js の "yesno": true）で、質問を大きく見せている間と、
   // 看護師の返事を見せている間（「眠剤を飲みますか？」などに答えられるように）だけ出す
+  function hideBar() { const yn = document.getElementById('bar'); if (yn) yn.hidden = true; }
   function syncBar(showNow) {
     const yn = document.getElementById('bar');
     if (!yn) return;
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
-    yn.hidden = !(showNow || cat.yesno);
+    const ov = document.getElementById('ov');
+    const showing = !!(ov && ov.className);
+    yn.hidden = !(showNow || (cat.yesno && showing));
   }
 
   /* ---------- ✍ 入力して訳す（看護師モードのみ） ----------

@@ -2917,14 +2917,15 @@ const PHRASES = {
       }
     },
     { "id": "rp_whatfood", "category": "reply", "icon": "👆",
-      "ja": "食べられないものを、上の一覧から選んでください",
+      "answers": ["f_pork", "f_beef", "f_alcohol", "f_vegetarian", "f_vegan", "f_halal", "f_fasting", "f_seafood", "f_egg", "f_milk", "f_wheat", "f_nuts", "a_write"],
+      "ja": "食べられないものを、下から選んでください",
       "text": {
-        "en":   { "t": "Please choose the foods you cannot eat from the list above", "checked": false },
-        "zh":   { "t": "请从上面的列表中选择您不能吃的东西", "checked": false },
-        "ko":   { "t": "못 먹는 음식을 위 목록에서 골라 주세요", "checked": false },
-        "vi":   { "t": "Hãy chọn những món bạn không ăn được trong danh sách ở trên", "checked": false },
-        "pt":   { "t": "Escolha na lista acima os alimentos que não pode comer", "checked": false },
-        "easy": { "t": "たべられない ものを、うえの リストから えらんで ください", "checked": false }
+        "en":   { "t": "Please choose the foods you cannot eat from below", "checked": false },
+        "zh":   { "t": "请从下面选择您不能吃的东西", "checked": false },
+        "ko":   { "t": "못 먹는 음식을 아래에서 골라 주세요", "checked": false },
+        "vi":   { "t": "Hãy chọn những món bạn không ăn được ở bên dưới", "checked": false },
+        "pt":   { "t": "Escolha abaixo os alimentos que não pode comer", "checked": false },
+        "easy": { "t": "たべられない ものを、したから えらんで ください", "checked": false }
       }
     },
     { "id": "rp_mealsoon", "category": "reply", "icon": "🍱",
