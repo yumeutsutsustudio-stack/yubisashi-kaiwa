@@ -74,6 +74,14 @@
     const c = CATS.find(x => x.id === catId);
     return (c && Array.isArray(c.replies)) ? c.replies : [];
   }
+  // 看護師の質問への「患者さんの答え」の候補（はい／いいえ だけでは答えられない質問につける。phrases.js の "answers"）
+  function answersFor(p) {
+    return (Array.isArray(p.answers) ? p.answers : []).filter(id => {
+      if (P[id]) return true;
+      console.warn('[phrases.js] 答えのIDが見つかりません: ' + id + '（' + p.id + '）');
+      return false;
+    });
+  }
   function repliesFor(p) {
     const own = Array.isArray(p.replies) ? p.replies : [];
     return Array.from(new Set(own.concat(repliesOfCat(p.category)))).filter(id => {
@@ -101,7 +109,7 @@
   if (typeof S.counts !== 'object' || !S.counts) S.counts = {};
 
   const curLang = () => LANGS.find(l => l.code === S.lang) || LANGS[0];
-  const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food')).map(c => c.id).concat(['numq']);
+  const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food' || c.view === 'ask')).map(c => c.id).concat(['numq']);
 
   /* ---------- 文章の取り出し ---------- */
   function tx(item, code) {
@@ -248,6 +256,8 @@
     S.lang = code;
     S.picking = false;
     store.set('lang', code);
+    // パソコンの Chrome / Edge では、「入力して訳す」の準備（言語データのダウンロード）を今のうちに始めておく
+    prepareLang(curLang());
     render();
   }
 
@@ -330,6 +340,7 @@
     else if (cat.view === 'food') foodView(c);
     else if (cat.view === 'explain') explainView(c);
     else if (cat.view === 'history') historyView(c);
+    else if (cat.view === 'ask') askView(c, cat);
     else c.appendChild(el('div', { class: 'grid' }, phrasesOf(cat.id).map(p => card(p))));
   }
 
@@ -337,7 +348,7 @@
     const ln = line(p);
     return el('button', {
       class: 'card' + (extraCls ? ' ' + extraCls : ''),
-      onclick: () => { bump(p.id); showLines([ln], p.icon, null, false, repliesFor(p)); }
+      onclick: () => { bump(p.id); showLines([ln], p.icon, null, false, repliesFor(p), answersFor(p)); }
     },
     el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
     biEl(ln),
@@ -646,6 +657,20 @@
   /* ---------- 🍚食事（食べられないもの・食事の決まり） ---------- */
   const diet = { sel: [] };   // 選んだ内容は保存しない（画面を閉じる・言語を変えると消える）
 
+  // 看護師からの質問：グループ（体調・入院のとき・確認）ごとに見出しをつけて並べる
+  function askView(c, cat) {
+    const all = phrasesOf(cat.id);
+    (cat.groups || []).forEach(g => {
+      const ps = all.filter(p => p.group === g.id);
+      if (!ps.length) return;
+      c.append(
+        el('div', { class: 'subh big' }, biEl(line(get(g.label)), 'sm')),
+        el('div', { class: 'grid' }, ps.map(p => card(p))));
+    });
+    const rest = all.filter(p => !(cat.groups || []).some(g => g.id === p.group));
+    if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(p => card(p))));
+  }
+
   function foodView(c) {
     c.append(
       el('section', { class: 'panel' },
@@ -724,13 +749,13 @@
   /* ---------- 🕘会話の履歴（保存しない。画面を閉じる・言語を変えると消える） ---------- */
   const hist = [];
   const HIST_MAX = 100;
-  function logHist(lines, icon, kind, replies) {
+  function logHist(lines, icon, kind, replies, answers) {
     if (!lines || !lines.length) return;
     const key = lines.map(l => l.p).join('\n');
     const last = hist[hist.length - 1];
     // 同じものを続けて見せたときは、時刻だけ新しくする
     if (last && last.key === key) { last.at = new Date(); return; }
-    hist.push({ at: new Date(), lines, icon, kind, key, replies: replies || [] });
+    hist.push({ at: new Date(), lines, icon, kind, key, replies: replies || [], answers: answers || [] });
     if (hist.length > HIST_MAX) hist.shift();
   }
   function historyView(c) {
@@ -742,7 +767,7 @@
       return;
     }
     c.appendChild(el('div', { class: 'histlist' }, hist.slice().reverse().map(h =>
-      el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies) },
+      el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies, h.answers) },
         el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
         h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩‍⚕️➜') : null,
         el('span', { class: 'ic', 'aria-hidden': 'true' }, h.icon || ''),
@@ -769,12 +794,14 @@
 
   /* ---------- 大きく見せる画面 ---------- */
   // replies：患者さんの言葉のときに出す「看護師の返事」の候補（フレーズのID）
-  function showLines(lines, icon, kind, fromHistory, replies) {
+  // answers：看護師の質問のときに出す「患者さんの答え」の候補（フレーズのID）
+  function showLines(lines, icon, kind, fromHistory, replies, answers) {
     const ov = document.getElementById('ov');
     if (!ov || !lines.length) return;
     replies = (replies || []).filter(id => P[id]);
-    if (!fromHistory) logHist(lines, icon, kind, replies);
-    ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length ? ' hasreplies' : '');
+    answers = (answers || []).filter(id => P[id]);
+    if (!fromHistory) logHist(lines, icon, kind, replies, answers);
+    ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length || answers.length ? ' hasreplies' : '');
     // 看護師の返事を見せたら帯を出す。はい／いいえの答えを見せている間も、そのまま出しておく
     if (kind === 'reply') syncBar(true);
     else if (!(kind && kind.startsWith('yn-'))) syncBar();
@@ -786,8 +813,23 @@
       el('div', { class: 'ovbtns' },
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: e => { e.stopPropagation(); speakLines(lines); } }, '🔊'),
         el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕')),
+      answers.length ? answerBox(answers) : null,
       replies.length ? replyBox(replies) : null));
     speakLines(lines);
+  }
+  // 患者さんが答えを選ぶところ（患者さんの言葉を大きく、日本語を小さく）。選んだ答えには、看護師が返事を選べる
+  function answerBox(answers) {
+    const head = line(get('ui_pickAnswer'));
+    return el('div', { class: 'replies answers', onclick: e => e.stopPropagation() },
+      el('div', { class: 'rph' }, '👉 ', biEl(head, 'sm')),
+      el('div', { class: 'rpgrid' }, answers.map(id => {
+        const a = get(id), ln = line(a);
+        return el('button', { class: 'rp ans', onclick: () => { showLines([ln], a.icon, 'answer', false, repliesFor(a)); } },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, a.icon || ''),
+          el('span', { class: 'rpt' },
+            el('span', { class: 'rj', lang: curLang().voice }, ln.p),
+            ln.p !== a.ja ? el('span', { class: 'rpp', lang: 'ja' }, a.ja) : null));
+      })));
   }
   // 看護師が返事を選ぶところ（日本語を大きく、患者さんの言葉を小さく）
   function replyBox(replies) {
@@ -824,18 +866,83 @@
   const mt = { dir: 'toP', text: '', out: null };
   const MT_MAX = 500;
   const hasMT = typeof self !== 'undefined' && !!(self.Translator && typeof self.Translator.create === 'function');
-  const translators = new Map();
   const langTag = l => String(l.voice || l.code).split('-')[0].toLowerCase();
 
-  async function getTranslator(src, dst, onProgress) {
+  // 翻訳の準備（言語データのダウンロード）。はじめての言語は 20 秒ほどかかるので、前もって始めておく。
+  // 一度ダウンロードした言語データはパソコンに残るので、2回目からはすぐ訳せる。
+  // ※ ダウンロードを始めるには「タップ（クリック）の直後」である必要があるので、クリックの処理の中で呼ぶ。
+  //   1回のクリックで始められるダウンロードは1つだけ。日本語→その言語 と その言語→日本語 は同じ言語データを使うので、
+  //   クリックでは「日本語→その言語」だけを始め、終わってから反対向きを用意する（そのときはクリックがなくても用意できる）。
+  const preps = new Map();      // 'ja>en' → { p: Promise<翻訳機>, state: 'loading'|'ready'|'error', progress: 0〜1 }
+  const availCache = {};        // 'ja>en' → Translator.availability の結果（'available' ならクリックなしで用意できる）
+  const prepWatch = new Set();  // 準備の進み具合を表示する関数
+  const notifyPrep = () => prepWatch.forEach(f => f());
+  function prepare(src, dst) {
     const key = src + '>' + dst;
-    if (translators.has(key)) return translators.get(key);
-    const t = await self.Translator.create({
+    const old = preps.get(key);
+    if (old && old.state !== 'error') return old.p;
+    const x = { state: 'loading', progress: 0 };
+    x.p = self.Translator.create({
       sourceLanguage: src, targetLanguage: dst,
-      monitor(m) { m.addEventListener('downloadprogress', e => onProgress(e.loaded)); }
-    });
-    translators.set(key, t);
-    return t;
+      monitor(m) { m.addEventListener('downloadprogress', e => { x.progress = e.loaded || 0; notifyPrep(); }); }
+    }).then(t => { x.state = 'ready'; x.progress = 1; availCache[key] = 'available'; notifyPrep(); return t; },
+      e => {
+        if (e && e.name === 'NotAllowedError') {
+          // クリックの直後でなかったので始められなかった（まちがいではない）。次のクリックで始める
+          if (preps.get(key) === x) preps.delete(key);
+        } else {
+          x.state = 'error'; x.error = e;
+          console.warn('[入力して訳す] 翻訳の準備ができませんでした（' + key + '）', e);
+        }
+        notifyPrep();
+        throw e;
+      });
+    x.p.catch(() => {});      // 前もって始めただけで待っていないときに、エラーの警告を出さない
+    preps.set(key, x);
+    notifyPrep();
+    return x.p;
+  }
+  // 日本語⇔その言語を準備する。first の向き（ふつうは日本語→その言語）をこのクリックで始め、
+  // 反対向きは、まだ準備していなければ「次のクリック」で始める（訳す・準備する ボタンなど）。
+  function prepareLang(l, firstToJa) {
+    if (!hasMT || !l) return;
+    const tag = langTag(l);
+    if (tag === 'ja') return;
+    const a = firstToJa ? [tag, 'ja'] : ['ja', tag];
+    const b = [a[1], a[0]];
+    const first = dirState(a[0], a[1]);
+    if (first.state !== 'ready' && first.state !== 'loading') { prepare(a[0], a[1]); return; }
+    const second = dirState(b[0], b[1]);
+    if (second.state !== 'ready' && second.state !== 'loading') prepare(b[0], b[1]);
+  }
+  // ひとつの向きの状態：ready（すぐ訳せる）／loading（準備中）／error／none（まだ）
+  function dirState(src, dst) {
+    const key = src + '>' + dst, x = preps.get(key);
+    if (x) return { state: x.state, progress: x.progress };
+    if (availCache[key] === 'available') return { state: 'ready', progress: 1 };
+    if (availCache[key] === 'unavailable') return { state: 'unavailable' };
+    return { state: 'none' };
+  }
+  function dirLabel(st) {
+    return st.state === 'ready' ? '✅ すぐに訳せます'
+      : st.state === 'loading' ? '⬇ 準備中… ' + Math.round((st.progress || 0) * 100) + '%'
+      : st.state === 'error' ? '⚠ 準備できませんでした'
+      : st.state === 'unavailable' ? '❌ この端末では訳せません'
+      : '— まだ準備していません';
+  }
+  // この端末にもう入っているかを調べておく（入っていれば、クリックがなくても用意できる）
+  function checkAvail(tag) {
+    if (!hasMT || tag === 'ja') return Promise.resolve();
+    return Promise.all([['ja', tag], [tag, 'ja']].map(([a, b]) =>
+      self.Translator.availability({ sourceLanguage: a, targetLanguage: b })
+        .then(r => { availCache[a + '>' + b] = r; }).catch(() => {})))
+      .then(notifyPrep);
+  }
+  // 画面から消えたら、進み具合の表示をやめる
+  function watchPrep(node, fn) {
+    const f = () => { if (!document.body.contains(node)) { prepWatch.delete(f); return; } fn(); };
+    prepWatch.add(f);
+    fn();
   }
 
   function openTranslate() {
@@ -867,6 +974,7 @@
     }
 
     const dirBtn = (d, label) => el('button', { class: mt.dir === d ? 'on' : '', onclick: () => { if (mt.dir !== d) { mt.dir = d; mt.text = ''; mt.out = null; openTranslate(); } } }, label);
+    const prepLine = el('p', { class: 'mtprep', role: 'status' });
     const status = el('p', { class: 'mtstatus', role: 'status' });
     const setStatus = s => { status.textContent = s || ''; };
     const ta = el('textarea', {
@@ -916,10 +1024,9 @@
       out.back = null;
       renderOut();
       try {
-        const bt = await getTranslator(dst, src, p => setStatus('確認用の言語データをダウンロードしています… ' + Math.round((p || 0) * 100) + '%'));
+        const bt = await prepare(dst, src);
         out.back = await bt.translate(out.res);
       } catch (e) { out.back = false; }
-      setStatus('');
       if (mt.out === out) renderOut();
     }
 
@@ -929,10 +1036,16 @@
       goBtn.disabled = true;
       setStatus('翻訳しています…');
       try {
-        const a = await self.Translator.availability({ sourceLanguage: src, targetLanguage: dst });
-        if (a === 'unavailable') { setStatus('この言語の組み合わせは、この端末では翻訳できません。'); return; }
-        if (a !== 'available') setStatus('はじめて使う言語なので、言語データをダウンロードしています（入力した文は送りません）…');
-        const t = await getTranslator(src, dst, p => setStatus('言語データをダウンロードしています… ' + Math.round((p || 0) * 100) + '%（入力した文は送りません）'));
+        let t;
+        const pMain = prepare(src, dst);
+        // 「訳す」のクリックで反対向きも準備を始める（使う向きがもう準備できているときだけ。1回のクリックで始められるのは1つ）
+        if (dirState(src, dst).state === 'ready') prepareLang(Lg, toP);
+        try { t = await pMain; } catch (e) {
+          const a = await self.Translator.availability({ sourceLanguage: src, targetLanguage: dst }).catch(() => '');
+          setStatus(a === 'unavailable' ? 'この言語の組み合わせは、この端末では翻訳できません。'
+            : '翻訳の準備ができませんでした。（' + ((e && e.message) || e) + '）パソコンの空き容量や、インターネットへの接続（はじめての言語のときだけ必要）を確認して、もう一度「訳す」を押してください。');
+          return;
+        }
         const res = await t.translate(text);
         // 閉じたり、言語・向きを変えたりしていたら結果を捨てる
         if (mt.text.trim() !== text || !modal.contains(outBox)) return;
@@ -954,9 +1067,48 @@
         dirBtn('toJ', Lg.jaName + ' → 日本語')),
       ta,
       el('div', { class: 'mtbar' }, goBtn, el('span', { class: 'note' }, 'Ctrl + Enter でも訳せます（' + MT_MAX + '文字まで）')),
-      status, outBox, caution));
+      prepLine, status, outBox, caution));
     renderOut();
+    // 開いた時点で準備（言語データのダウンロード）を始めて、入力している間に終わらせる
+    prepareLang(Lg, !toP);
+    checkAvail(tag);
+    watchPrep(prepLine, () => {
+      const main = dirState(src, dst), rev = dirState(dst, src);
+      prepLine.className = 'mtprep ' + main.state;
+      prepLine.innerHTML = '';
+      prepLine.append(
+        el('span', {}, (toP ? '日本語 → ' + Lg.jaName : Lg.jaName + ' → 日本語') + '：' + dirLabel(main)
+          + (main.state === 'loading' ? '（はじめての言語だけ。入力しながら待てます）' : '')),
+        el('br'),
+        el('span', { class: 'sub' }, (toP ? '訳し戻し（' + Lg.jaName + ' → 日本語）' : '返事（日本語 → ' + Lg.jaName + '）') + '：' + dirLabel(rev)
+          + (rev.state === 'none' ? '（「訳す」を押すと準備します）' : '')));
+    });
     setTimeout(() => ta.focus(), 50);
+  }
+
+  // 設定画面：「入力して訳す」の言語データを、全部の言語ぶん前もってダウンロードする
+  function mtPrepPanel() {
+    const targets = LANGS.filter(l => langTag(l) !== 'ja');
+    const list = el('ul', { class: 'voices mtpreplist' });
+    const wrap = el('div', {},
+      el('p', { class: 'note' }, '「✍ 入力して訳す」は、はじめての言語だけ準備（言語データのダウンロード）に 20〜40 秒ほどかかります。Wi-Fi のあるところで、使いそうな言語の「準備する」を前もって押しておくと、すぐに訳せます（ブラウザのきまりで、1回押すと1言語ずつ準備します）。患者さんの文章は送りません。'),
+      list);
+    const checked = new Set();
+    const draw = () => {
+      list.innerHTML = '';
+      targets.forEach(l => {
+        const tag = langTag(l);
+        if (!checked.has(tag)) { list.appendChild(el('li', {}, l.jaName + '：確認中…')); return; }
+        const a = dirState('ja', tag), b = dirState(tag, 'ja');
+        const todo = [a, b].filter(x => x.state === 'none' || x.state === 'error').length;
+        list.appendChild(el('li', {},
+          el('b', {}, l.jaName), '　日本語→：' + dirLabel(a) + '　→日本語：' + dirLabel(b),
+          todo ? el('button', { class: 'mini', onclick: () => prepareLang(l) }, '⬇ 準備する' + (todo === 2 ? '（2回押してください）' : '')) : null));
+      });
+    };
+    watchPrep(list, draw);
+    targets.forEach(l => { const tag = langTag(l); checkAvail(tag).then(() => { checked.add(tag); notifyPrep(); }); });
+    return wrap;
   }
 
   /* ---------- 設定・未確認の一覧（看護師モードのみ。日本語だけ） ---------- */
@@ -1038,6 +1190,7 @@
         el('li', {}, el('b', {}, '名前・ID・生年月日・病名は入力しない'), 'でください。使ったあとは翻訳の履歴を消してください。'),
         el('li', {}, '翻訳された文は、日本語に訳し戻して意味が合っているか確かめてください。'),
         el('li', {}, el('b', {}, '病状の説明・同意・退院指導など大事な話は、医療通訳'), 'に頼んでください。'))),
+      hasMT ? row('翻訳の準備', mtPrepPanel()) : null,
       row('読み上げの速さ', seg([[0.6, 'ゆっくり'], [0.85, 'ふつう'], [1, 'はやい']], S.rate, v => { S.rate = v; store.set('rate', v); })),
       row('文字の大きさ', seg([['l', '大'], ['xl', '特大']], S.size, v => { S.size = v; store.set('size', v); applyBody(); })),
       row('言語', el('button', { class: 'bigbtn ghost', onclick: () => { closeModal(); S.picking = true; render(); } }, '🌐 言語を選びなおす')),

@@ -78,6 +78,18 @@ const PHRASES = {
         "easy": { "t": "かんごしから", "checked": false }
       }
     },
+    { "id": "ask", "icon": "❓", "tab": true, "view": "ask", "yesno": true,
+      "groups": [{ "id": "cond", "label": "ui_qg_cond" }, { "id": "hist", "label": "ui_qg_hist" }, { "id": "daily", "label": "ui_qg_daily" }],
+      "ja": "看護師からの質問",
+      "text": {
+        "en":   { "t": "Questions from the nurse", "checked": false },
+        "zh":   { "t": "护士的提问", "checked": false },
+        "ko":   { "t": "간호사의 질문", "checked": false },
+        "vi":   { "t": "Câu hỏi của y tá", "checked": false },
+        "pt":   { "t": "Perguntas da enfermagem", "checked": false },
+        "easy": { "t": "かんごしからの しつもん", "checked": false }
+      }
+    },
     { "id": "food", "icon": "🍚", "tab": true, "view": "food",
       "ja": "食事",
       "text": {
@@ -134,6 +146,7 @@ const PHRASES = {
     { "id": "proc",      "tab": false, "ja": "検査・処置",       "text": {} },
     { "id": "procstep",  "tab": false, "ja": "説明の手順",       "text": {} },
     { "id": "reply",     "tab": false, "ja": "看護師の返事",     "text": {} },
+    { "id": "answer",    "tab": false, "ja": "患者さんの答え",   "text": {} },
     { "id": "ui",        "tab": false, "ja": "画面の文字",       "text": {} }
   ],
 
@@ -777,7 +790,8 @@ const PHRASES = {
         "easy": { "t": "すこし まって ください", "checked": false }
       }
     },
-    { "id": "n_inpain", "category": "nurse", "icon": "🤕",
+    { "id": "n_inpain", "category": "ask", "icon": "🤕",
+      "group": "cond",
       "ja": "痛いですか？",
       "text": {
         "en":   { "t": "Are you in pain?", "checked": false },
@@ -788,7 +802,9 @@ const PHRASES = {
         "easy": { "t": "いたいですか？", "checked": false }
       }
     },
-    { "id": "n_feeling", "category": "nurse", "icon": "💬",
+    { "id": "n_feeling", "category": "ask", "icon": "💬",
+      "answers": ["a_good", "a_soso", "a_bad"],
+      "group": "cond",
       "ja": "気分はどうですか？",
       "text": {
         "en":   { "t": "How are you feeling?", "checked": false },
@@ -887,7 +903,9 @@ const PHRASES = {
         "easy": { "t": "うでの バンドを みます", "checked": false }
       }
     },
-    { "id": "n_drugallergy", "category": "nurse", "icon": "💊",
+    { "id": "n_drugallergy", "category": "ask", "icon": "💊",
+      "answers": ["a_write"],
+      "group": "hist",
       "ja": "薬のアレルギーはありますか？",
       "text": {
         "en":   { "t": "Are you allergic to any medicine?", "checked": false },
@@ -898,7 +916,9 @@ const PHRASES = {
         "easy": { "t": "くすりの アレルギーは ありますか？", "checked": false }
       }
     },
-    { "id": "n_usualmed", "category": "nurse", "icon": "🗒️",
+    { "id": "n_usualmed", "category": "ask", "icon": "🗒️",
+      "answers": ["a_showmed", "a_write"],
+      "group": "hist",
       "ja": "いつも飲んでいる薬はありますか？",
       "text": {
         "en":   { "t": "Do you take any medicine regularly?", "checked": false },
@@ -909,7 +929,8 @@ const PHRASES = {
         "easy": { "t": "いつも のんで いる くすりは ありますか？", "checked": false }
       }
     },
-    { "id": "n_pregnant", "category": "nurse", "icon": "🤰",
+    { "id": "n_pregnant", "category": "ask", "icon": "🤰",
+      "group": "hist",
       "ja": "妊娠している可能性はありますか？",
       "text": {
         "en":   { "t": "Is there any chance you could be pregnant?", "checked": false },
@@ -920,7 +941,8 @@ const PHRASES = {
         "easy": { "t": "おなかに あかちゃんが いる かのうせいは ありますか？", "checked": false }
       }
     },
-    { "id": "n_stool", "category": "nurse", "icon": "🧻",
+    { "id": "n_stool", "category": "ask", "icon": "🧻",
+      "group": "cond",
       "ja": "今日、便は出ましたか？",
       "text": {
         "en":   { "t": "Have you had a bowel movement today?", "checked": false },
@@ -929,6 +951,349 @@ const PHRASES = {
         "vi":   { "t": "Hôm nay bạn đã đi đại tiện chưa?", "checked": false },
         "pt":   { "t": "Você evacuou hoje?", "checked": false },
         "easy": { "t": "きょう、うんちは でましたか？", "checked": false }
+      }
+    },
+    { "id": "q_nausea", "category": "ask", "icon": "🤢",
+      "group": "cond",
+      "ja": "気持ちが悪いですか？",
+      "text": {
+        "en":   { "t": "Do you feel sick (nauseous)?", "checked": false },
+        "zh":   { "t": "您恶心吗？", "checked": false },
+        "ko":   { "t": "속이 메스꺼우세요?", "checked": false },
+        "vi":   { "t": "Bạn có buồn nôn không?", "checked": false },
+        "pt":   { "t": "Você está enjoado(a)?", "checked": false },
+        "easy": { "t": "きもちが わるいですか？", "checked": false }
+      }
+    },
+    { "id": "q_breath", "category": "ask", "icon": "💨",
+      "group": "cond",
+      "ja": "息が苦しいですか？",
+      "text": {
+        "en":   { "t": "Is it hard to breathe?", "checked": false },
+        "zh":   { "t": "您呼吸困难吗？", "checked": false },
+        "ko":   { "t": "숨쉬기 힘드세요?", "checked": false },
+        "vi":   { "t": "Bạn có khó thở không?", "checked": false },
+        "pt":   { "t": "Está com falta de ar?", "checked": false },
+        "easy": { "t": "いきが くるしいですか？", "checked": false }
+      }
+    },
+    { "id": "q_dizzy", "category": "ask", "icon": "😵",
+      "group": "cond",
+      "ja": "めまいがしますか？",
+      "text": {
+        "en":   { "t": "Do you feel dizzy?", "checked": false },
+        "zh":   { "t": "您头晕吗？", "checked": false },
+        "ko":   { "t": "어지러우세요?", "checked": false },
+        "vi":   { "t": "Bạn có chóng mặt không?", "checked": false },
+        "pt":   { "t": "Você está tonto(a)?", "checked": false },
+        "easy": { "t": "めまいが しますか？", "checked": false }
+      }
+    },
+    { "id": "q_cold", "category": "ask", "icon": "🥶",
+      "group": "cond",
+      "ja": "寒いですか？",
+      "text": {
+        "en":   { "t": "Are you cold?", "checked": false },
+        "zh":   { "t": "您冷吗？", "checked": false },
+        "ko":   { "t": "추우세요?", "checked": false },
+        "vi":   { "t": "Bạn có lạnh không?", "checked": false },
+        "pt":   { "t": "Está com frio?", "checked": false },
+        "easy": { "t": "さむいですか？", "checked": false }
+      }
+    },
+    { "id": "q_slept", "category": "ask", "icon": "🛌",
+      "group": "cond",
+      "ja": "よく眠れましたか？",
+      "text": {
+        "en":   { "t": "Did you sleep well?", "checked": false },
+        "zh":   { "t": "您睡得好吗？", "checked": false },
+        "ko":   { "t": "잘 주무셨어요?", "checked": false },
+        "vi":   { "t": "Bạn ngủ có ngon không?", "checked": false },
+        "pt":   { "t": "Você dormiu bem?", "checked": false },
+        "easy": { "t": "よく ねむれましたか？", "checked": false }
+      }
+    },
+    { "id": "q_ate", "category": "ask", "icon": "🍚",
+      "answers": ["a_ateall", "a_atehalf", "a_atelittle", "a_atenone"],
+      "group": "cond",
+      "ja": "食事は食べられましたか？",
+      "text": {
+        "en":   { "t": "Were you able to eat your meal?", "checked": false },
+        "zh":   { "t": "饭吃得下吗？", "checked": false },
+        "ko":   { "t": "식사는 하셨어요?", "checked": false },
+        "vi":   { "t": "Bạn đã ăn được bữa ăn chưa?", "checked": false },
+        "pt":   { "t": "Você conseguiu comer a refeição?", "checked": false },
+        "easy": { "t": "しょくじは たべられましたか？", "checked": false }
+      }
+    },
+    { "id": "q_urine", "category": "ask", "icon": "🚽",
+      "group": "cond",
+      "ja": "おしっこは出ましたか？",
+      "text": {
+        "en":   { "t": "Have you passed urine?", "checked": false },
+        "zh":   { "t": "您小便了吗？", "checked": false },
+        "ko":   { "t": "소변은 보셨어요?", "checked": false },
+        "vi":   { "t": "Bạn đã đi tiểu chưa?", "checked": false },
+        "pt":   { "t": "Você já urinou?", "checked": false },
+        "easy": { "t": "おしっこは でましたか？", "checked": false }
+      }
+    },
+    { "id": "q_better", "category": "ask", "icon": "📈",
+      "answers": ["c_better", "a_same", "c_worse"],
+      "group": "cond",
+      "ja": "昨日より良くなりましたか？",
+      "text": {
+        "en":   { "t": "Do you feel better than yesterday?", "checked": false },
+        "zh":   { "t": "比昨天好一些了吗？", "checked": false },
+        "ko":   { "t": "어제보다 좋아지셨어요?", "checked": false },
+        "vi":   { "t": "Bạn thấy đỡ hơn hôm qua không?", "checked": false },
+        "pt":   { "t": "Está melhor do que ontem?", "checked": false },
+        "easy": { "t": "きのうより よく なりましたか？", "checked": false }
+      }
+    },
+    { "id": "q_foodallergy", "category": "ask", "icon": "🍤",
+      "answers": ["f_seafood", "f_egg", "f_milk", "f_wheat", "f_nuts", "a_write", "a_nothing"],
+      "group": "hist",
+      "ja": "食べ物のアレルギーはありますか？",
+      "text": {
+        "en":   { "t": "Do you have any food allergies?", "checked": false },
+        "zh":   { "t": "您对什么食物过敏吗？", "checked": false },
+        "ko":   { "t": "음식 알레르기가 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn có dị ứng thức ăn không?", "checked": false },
+        "pt":   { "t": "Você tem alergia a algum alimento?", "checked": false },
+        "easy": { "t": "たべものの アレルギーは ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_bloodthin", "category": "ask", "icon": "🩸",
+      "group": "hist",
+      "ja": "血をさらさらにする薬を飲んでいますか？",
+      "text": {
+        "en":   { "t": "Do you take blood-thinning medicine?", "checked": false },
+        "zh":   { "t": "您在吃抗凝血（让血液变稀）的药吗？", "checked": false },
+        "ko":   { "t": "피를 묽게 하는 약을 드세요?", "checked": false },
+        "vi":   { "t": "Bạn có đang uống thuốc chống đông máu không?", "checked": false },
+        "pt":   { "t": "Você toma remédio para afinar o sangue?", "checked": false },
+        "easy": { "t": "ちを さらさらに する くすりを のんで いますか？", "checked": false }
+      }
+    },
+    { "id": "q_illness", "category": "ask", "icon": "🏥",
+      "answers": ["a_write"],
+      "group": "hist",
+      "ja": "今までに大きな病気をしたことがありますか？",
+      "text": {
+        "en":   { "t": "Have you ever had a serious illness?", "checked": false },
+        "zh":   { "t": "您以前得过大病吗？", "checked": false },
+        "ko":   { "t": "지금까지 큰 병을 앓은 적이 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn đã từng mắc bệnh nặng chưa?", "checked": false },
+        "pt":   { "t": "Você já teve alguma doença grave?", "checked": false },
+        "easy": { "t": "いままでに おおきな びょうきを した ことが ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_surgery", "category": "ask", "icon": "🩹",
+      "answers": ["a_write"],
+      "group": "hist",
+      "ja": "手術を受けたことがありますか？",
+      "text": {
+        "en":   { "t": "Have you ever had surgery?", "checked": false },
+        "zh":   { "t": "您做过手术吗？", "checked": false },
+        "ko":   { "t": "수술을 받은 적이 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn đã từng phẫu thuật chưa?", "checked": false },
+        "pt":   { "t": "Você já fez alguma cirurgia?", "checked": false },
+        "easy": { "t": "しゅじゅつを うけた ことが ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_metal", "category": "ask", "icon": "🧲",
+      "group": "hist",
+      "ja": "体の中に金属（ペースメーカーなど）がありますか？",
+      "text": {
+        "en":   { "t": "Do you have any metal inside your body (such as a pacemaker)?", "checked": false },
+        "zh":   { "t": "您体内有金属（如心脏起搏器）吗？", "checked": false },
+        "ko":   { "t": "몸 안에 금속(심장박동기 등)이 있으세요?", "checked": false },
+        "vi":   { "t": "Trong người bạn có kim loại (như máy tạo nhịp tim) không?", "checked": false },
+        "pt":   { "t": "Você tem algum metal no corpo (como marca-passo)?", "checked": false },
+        "easy": { "t": "からだの なかに きんぞく（ペースメーカー など）が ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_breastfeed", "category": "ask", "icon": "🍼",
+      "group": "hist",
+      "ja": "授乳中ですか？",
+      "text": {
+        "en":   { "t": "Are you breastfeeding?", "checked": false },
+        "zh":   { "t": "您在哺乳期吗？", "checked": false },
+        "ko":   { "t": "모유 수유 중이세요?", "checked": false },
+        "vi":   { "t": "Bạn có đang cho con bú không?", "checked": false },
+        "pt":   { "t": "Você está amamentando?", "checked": false },
+        "easy": { "t": "あかちゃんに おっぱいを あげて いますか？", "checked": false }
+      }
+    },
+    { "id": "q_smoke", "category": "ask", "icon": "🚬",
+      "group": "hist",
+      "ja": "たばこを吸いますか？",
+      "text": {
+        "en":   { "t": "Do you smoke?", "checked": false },
+        "zh":   { "t": "您抽烟吗？", "checked": false },
+        "ko":   { "t": "담배를 피우세요?", "checked": false },
+        "vi":   { "t": "Bạn có hút thuốc lá không?", "checked": false },
+        "pt":   { "t": "Você fuma?", "checked": false },
+        "easy": { "t": "たばこを すいますか？", "checked": false }
+      }
+    },
+    { "id": "q_drink", "category": "ask", "icon": "🍺",
+      "group": "hist",
+      "ja": "お酒を飲みますか？",
+      "text": {
+        "en":   { "t": "Do you drink alcohol?", "checked": false },
+        "zh":   { "t": "您喝酒吗？", "checked": false },
+        "ko":   { "t": "술을 드세요?", "checked": false },
+        "vi":   { "t": "Bạn có uống rượu bia không?", "checked": false },
+        "pt":   { "t": "Você bebe álcool?", "checked": false },
+        "easy": { "t": "おさけを のみますか？", "checked": false }
+      }
+    },
+    { "id": "q_religion", "category": "ask", "icon": "🙏",
+      "answers": ["f_pork", "f_alcohol", "f_halal", "f_fasting", "r_pray", "r_samesex", "a_nothing"],
+      "group": "hist",
+      "ja": "宗教のことで、気をつけてほしいことはありますか？",
+      "text": {
+        "en":   { "t": "Is there anything we should be careful about because of your religion?", "checked": false },
+        "zh":   { "t": "因为宗教的原因，有需要我们注意的事情吗？", "checked": false },
+        "ko":   { "t": "종교 때문에 저희가 조심해야 할 것이 있나요?", "checked": false },
+        "vi":   { "t": "Có điều gì chúng tôi cần lưu ý vì tôn giáo của bạn không?", "checked": false },
+        "pt":   { "t": "Há algo que devemos respeitar por causa da sua religião?", "checked": false },
+        "easy": { "t": "しゅうきょうの ことで、きを つけて ほしい ことは ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_touch", "category": "ask", "icon": "✋",
+      "group": "daily",
+      "ja": "体にさわってもいいですか？",
+      "text": {
+        "en":   { "t": "May I touch you?", "checked": false },
+        "zh":   { "t": "我可以碰一下您的身体吗？", "checked": false },
+        "ko":   { "t": "몸을 만져도 될까요?", "checked": false },
+        "vi":   { "t": "Tôi có thể chạm vào người bạn không?", "checked": false },
+        "pt":   { "t": "Posso tocar em você?", "checked": false },
+        "easy": { "t": "からだに さわっても いいですか？", "checked": false }
+      }
+    },
+    { "id": "q_ready", "category": "ask", "icon": "👌",
+      "group": "daily",
+      "ja": "準備はいいですか？",
+      "text": {
+        "en":   { "t": "Are you ready?", "checked": false },
+        "zh":   { "t": "您准备好了吗？", "checked": false },
+        "ko":   { "t": "준비되셨어요?", "checked": false },
+        "vi":   { "t": "Bạn sẵn sàng chưa?", "checked": false },
+        "pt":   { "t": "Você está pronto(a)?", "checked": false },
+        "easy": { "t": "じゅんびは いいですか？", "checked": false }
+      }
+    },
+    { "id": "q_understood", "category": "ask", "icon": "💡",
+      "group": "daily",
+      "ja": "今の説明はわかりましたか？",
+      "text": {
+        "en":   { "t": "Did you understand the explanation?", "checked": false },
+        "zh":   { "t": "刚才的说明您明白了吗？", "checked": false },
+        "ko":   { "t": "방금 설명 이해하셨어요?", "checked": false },
+        "vi":   { "t": "Bạn có hiểu lời giải thích vừa rồi không?", "checked": false },
+        "pt":   { "t": "Você entendeu a explicação?", "checked": false },
+        "easy": { "t": "いまの せつめいは わかりましたか？", "checked": false }
+      }
+    },
+    { "id": "q_toilet", "category": "ask", "icon": "🚻",
+      "group": "daily",
+      "ja": "トイレに行きますか？",
+      "text": {
+        "en":   { "t": "Do you want to go to the toilet?", "checked": false },
+        "zh":   { "t": "您要去厕所吗？", "checked": false },
+        "ko":   { "t": "화장실에 가시겠어요?", "checked": false },
+        "vi":   { "t": "Bạn có muốn đi vệ sinh không?", "checked": false },
+        "pt":   { "t": "Quer ir ao banheiro?", "checked": false },
+        "easy": { "t": "トイレに いきますか？", "checked": false }
+      }
+    },
+    { "id": "q_painmed", "category": "ask", "icon": "💊",
+      "group": "daily",
+      "ja": "痛み止めを使いますか？",
+      "text": {
+        "en":   { "t": "Would you like some pain medicine?", "checked": false },
+        "zh":   { "t": "您要用止痛药吗？", "checked": false },
+        "ko":   { "t": "진통제를 쓰시겠어요?", "checked": false },
+        "vi":   { "t": "Bạn có muốn dùng thuốc giảm đau không?", "checked": false },
+        "pt":   { "t": "Quer um remédio para dor?", "checked": false },
+        "easy": { "t": "いたみどめを つかいますか？", "checked": false }
+      }
+    },
+    { "id": "q_help", "category": "ask", "icon": "🤝",
+      "answers": ["r_toilet", "r_water", "r_position", "r_situp", "r_blanket", "r_change", "a_nothing"],
+      "group": "daily",
+      "ja": "何か手伝うことはありますか？",
+      "text": {
+        "en":   { "t": "Is there anything I can help you with?", "checked": false },
+        "zh":   { "t": "有什么需要我帮忙的吗？", "checked": false },
+        "ko":   { "t": "도와드릴 일이 있나요?", "checked": false },
+        "vi":   { "t": "Tôi có thể giúp gì cho bạn không?", "checked": false },
+        "pt":   { "t": "Posso ajudar em alguma coisa?", "checked": false },
+        "easy": { "t": "なにか てつだう ことは ありますか？", "checked": false }
+      }
+    },
+    { "id": "q_interp", "category": "ask", "icon": "🗣️",
+      "group": "daily",
+      "ja": "通訳が必要ですか？",
+      "text": {
+        "en":   { "t": "Do you need an interpreter?", "checked": false },
+        "zh":   { "t": "您需要翻译吗？", "checked": false },
+        "ko":   { "t": "통역이 필요하세요?", "checked": false },
+        "vi":   { "t": "Bạn có cần phiên dịch không?", "checked": false },
+        "pt":   { "t": "Você precisa de intérprete?", "checked": false },
+        "easy": { "t": "つうやくが ひつようですか？", "checked": false }
+      }
+    },
+    { "id": "q_callfamily", "category": "ask", "icon": "📱",
+      "group": "daily",
+      "ja": "ご家族に連絡してもいいですか？",
+      "text": {
+        "en":   { "t": "May we contact your family?", "checked": false },
+        "zh":   { "t": "我们可以联系您的家人吗？", "checked": false },
+        "ko":   { "t": "가족에게 연락해도 될까요?", "checked": false },
+        "vi":   { "t": "Chúng tôi có thể liên lạc với gia đình bạn không?", "checked": false },
+        "pt":   { "t": "Podemos entrar em contato com a sua família?", "checked": false },
+        "easy": { "t": "かぞくに れんらく しても いいですか？", "checked": false }
+      }
+    },
+    { "id": "q_japanfamily", "category": "ask", "icon": "👨‍👩‍👧",
+      "group": "daily",
+      "ja": "日本に家族や知り合いはいますか？",
+      "text": {
+        "en":   { "t": "Do you have family or friends in Japan?", "checked": false },
+        "zh":   { "t": "您在日本有家人或熟人吗？", "checked": false },
+        "ko":   { "t": "일본에 가족이나 아는 사람이 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn có gia đình hoặc người quen ở Nhật không?", "checked": false },
+        "pt":   { "t": "Você tem família ou conhecidos no Japão?", "checked": false },
+        "easy": { "t": "にほんに かぞくや しりあいは いますか？", "checked": false }
+      }
+    },
+    { "id": "q_insurance", "category": "ask", "icon": "💳",
+      "group": "daily",
+      "ja": "健康保険証を持っていますか？",
+      "text": {
+        "en":   { "t": "Do you have a health insurance card?", "checked": false },
+        "zh":   { "t": "您有健康保险证吗？", "checked": false },
+        "ko":   { "t": "건강보험증을 가지고 계세요?", "checked": false },
+        "vi":   { "t": "Bạn có thẻ bảo hiểm y tế không?", "checked": false },
+        "pt":   { "t": "Você tem cartão do seguro de saúde?", "checked": false },
+        "easy": { "t": "けんこうほけんしょうを もって いますか？", "checked": false }
+      }
+    },
+    { "id": "q_valuables", "category": "ask", "icon": "👛",
+      "group": "daily",
+      "ja": "貴重品（お金・パスポートなど）を持っていますか？",
+      "text": {
+        "en":   { "t": "Do you have any valuables with you (money, passport, etc.)?", "checked": false },
+        "zh":   { "t": "您身上有贵重物品（钱、护照等）吗？", "checked": false },
+        "ko":   { "t": "귀중품(돈, 여권 등)을 가지고 계세요?", "checked": false },
+        "vi":   { "t": "Bạn có mang theo đồ có giá trị (tiền, hộ chiếu…) không?", "checked": false },
+        "pt":   { "t": "Você tem objetos de valor com você (dinheiro, passaporte etc.)?", "checked": false },
+        "easy": { "t": "だいじな もの（おかね・パスポート など）を もって いますか？", "checked": false }
       }
     },
 
@@ -2617,6 +2982,138 @@ const PHRASES = {
         "easy": { "t": "できるだけ おなじ せいべつの かんごしが たんとう します", "checked": false }
       }
     },
+    { "id": "a_good", "category": "answer", "icon": "😊",
+      "replies": ["rp_good"],
+      "ja": "いいです",
+      "text": {
+        "en":   { "t": "I feel good", "checked": false },
+        "zh":   { "t": "很好", "checked": false },
+        "ko":   { "t": "좋아요", "checked": false },
+        "vi":   { "t": "Tôi thấy khỏe", "checked": false },
+        "pt":   { "t": "Estou bem", "checked": false },
+        "easy": { "t": "いいです", "checked": false }
+      }
+    },
+    { "id": "a_soso", "category": "answer", "icon": "😐",
+      "replies": ["rp_ok", "rp_rest"],
+      "ja": "ふつうです",
+      "text": {
+        "en":   { "t": "So-so", "checked": false },
+        "zh":   { "t": "一般", "checked": false },
+        "ko":   { "t": "그저 그래요", "checked": false },
+        "vi":   { "t": "Bình thường", "checked": false },
+        "pt":   { "t": "Mais ou menos", "checked": false },
+        "easy": { "t": "ふつうです", "checked": false }
+      }
+    },
+    { "id": "a_bad", "category": "answer", "icon": "😣",
+      "replies": ["rp_check", "rp_askdoc"],
+      "ja": "よくないです",
+      "text": {
+        "en":   { "t": "Not good", "checked": false },
+        "zh":   { "t": "不太好", "checked": false },
+        "ko":   { "t": "안 좋아요", "checked": false },
+        "vi":   { "t": "Không khỏe", "checked": false },
+        "pt":   { "t": "Não estou bem", "checked": false },
+        "easy": { "t": "よくないです", "checked": false }
+      }
+    },
+    { "id": "a_ateall", "category": "answer", "icon": "🍽️",
+      "replies": ["rp_good", "rp_cleartray"],
+      "ja": "全部食べました",
+      "text": {
+        "en":   { "t": "I ate all of it", "checked": false },
+        "zh":   { "t": "全吃完了", "checked": false },
+        "ko":   { "t": "다 먹었어요", "checked": false },
+        "vi":   { "t": "Tôi đã ăn hết", "checked": false },
+        "pt":   { "t": "Comi tudo", "checked": false },
+        "easy": { "t": "ぜんぶ たべました", "checked": false }
+      }
+    },
+    { "id": "a_atehalf", "category": "answer", "icon": "🌓",
+      "replies": ["rp_ok", "rp_cleartray"],
+      "ja": "半分くらい食べました",
+      "text": {
+        "en":   { "t": "I ate about half", "checked": false },
+        "zh":   { "t": "吃了一半左右", "checked": false },
+        "ko":   { "t": "반 정도 먹었어요", "checked": false },
+        "vi":   { "t": "Tôi ăn được khoảng một nửa", "checked": false },
+        "pt":   { "t": "Comi mais ou menos a metade", "checked": false },
+        "easy": { "t": "はんぶんくらい たべました", "checked": false }
+      }
+    },
+    { "id": "a_atelittle", "category": "answer", "icon": "🥄",
+      "replies": ["rp_eatsome", "rp_softfood"],
+      "ja": "少しだけ食べました",
+      "text": {
+        "en":   { "t": "I ate only a little", "checked": false },
+        "zh":   { "t": "只吃了一点", "checked": false },
+        "ko":   { "t": "조금만 먹었어요", "checked": false },
+        "vi":   { "t": "Tôi chỉ ăn được một ít", "checked": false },
+        "pt":   { "t": "Comi só um pouco", "checked": false },
+        "easy": { "t": "すこしだけ たべました", "checked": false }
+      }
+    },
+    { "id": "a_atenone", "category": "answer", "icon": "🙅",
+      "replies": ["rp_check", "rp_softfood", "rp_askdoc"],
+      "ja": "食べられませんでした",
+      "text": {
+        "en":   { "t": "I could not eat", "checked": false },
+        "zh":   { "t": "没能吃", "checked": false },
+        "ko":   { "t": "못 먹었어요", "checked": false },
+        "vi":   { "t": "Tôi không ăn được", "checked": false },
+        "pt":   { "t": "Não consegui comer", "checked": false },
+        "easy": { "t": "たべられませんでした", "checked": false }
+      }
+    },
+    { "id": "a_same", "category": "answer", "icon": "➡️",
+      "replies": ["rp_ok", "rp_askdoc"],
+      "ja": "変わりません",
+      "text": {
+        "en":   { "t": "About the same", "checked": false },
+        "zh":   { "t": "没有变化", "checked": false },
+        "ko":   { "t": "비슷해요", "checked": false },
+        "vi":   { "t": "Vẫn như cũ", "checked": false },
+        "pt":   { "t": "Está igual", "checked": false },
+        "easy": { "t": "かわりません", "checked": false }
+      }
+    },
+    { "id": "a_nothing", "category": "answer", "icon": "👌",
+      "replies": ["rp_ok"],
+      "ja": "特にありません",
+      "text": {
+        "en":   { "t": "Nothing in particular", "checked": false },
+        "zh":   { "t": "没有特别的", "checked": false },
+        "ko":   { "t": "특별히 없어요", "checked": false },
+        "vi":   { "t": "Không có gì đặc biệt", "checked": false },
+        "pt":   { "t": "Nada em especial", "checked": false },
+        "easy": { "t": "とくに ありません", "checked": false }
+      }
+    },
+    { "id": "a_write", "category": "answer", "icon": "✏️",
+      "replies": ["rp_bring", "rp_thanks"],
+      "ja": "紙に書いて見せます",
+      "text": {
+        "en":   { "t": "I will write it down and show you", "checked": false },
+        "zh":   { "t": "我写在纸上给您看", "checked": false },
+        "ko":   { "t": "종이에 써서 보여 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ viết ra giấy cho bạn xem", "checked": false },
+        "pt":   { "t": "Vou escrever num papel e mostrar", "checked": false },
+        "easy": { "t": "かみに かいて みせます", "checked": false }
+      }
+    },
+    { "id": "a_showmed", "category": "answer", "icon": "💊",
+      "replies": ["rp_ok", "rp_thanks"],
+      "ja": "薬を持っています。見せます",
+      "text": {
+        "en":   { "t": "I have my medicine with me. I will show you", "checked": false },
+        "zh":   { "t": "我带着药，给您看", "checked": false },
+        "ko":   { "t": "약을 가지고 있어요. 보여 드릴게요", "checked": false },
+        "vi":   { "t": "Tôi có mang thuốc theo. Tôi sẽ cho bạn xem", "checked": false },
+        "pt":   { "t": "Estou com o remédio. Vou mostrar", "checked": false },
+        "easy": { "t": "くすりを もって います。みせます", "checked": false }
+      }
+    },
 
     { "id": "ui_chooseLang", "category": "ui", "icon": "",
       "ja": "言語を選んでください",
@@ -2759,6 +3256,50 @@ const PHRASES = {
         "vi":   { "t": "Chưa có gì.", "checked": false },
         "pt":   { "t": "Ainda não há nada.", "checked": false },
         "easy": { "t": "まだ ありません。", "checked": false }
+      }
+    },
+    { "id": "ui_pickAnswer", "category": "ui", "icon": "",
+      "ja": "答えを選んでください",
+      "text": {
+        "en":   { "t": "Please choose your answer", "checked": false },
+        "zh":   { "t": "请选择您的回答", "checked": false },
+        "ko":   { "t": "대답을 골라 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng chọn câu trả lời", "checked": false },
+        "pt":   { "t": "Escolha a sua resposta", "checked": false },
+        "easy": { "t": "こたえを えらんで ください", "checked": false }
+      }
+    },
+    { "id": "ui_qg_cond", "category": "ui", "icon": "",
+      "ja": "体調について",
+      "text": {
+        "en":   { "t": "About how you feel", "checked": false },
+        "zh":   { "t": "关于身体状况", "checked": false },
+        "ko":   { "t": "몸 상태에 대해", "checked": false },
+        "vi":   { "t": "Về tình trạng sức khỏe", "checked": false },
+        "pt":   { "t": "Sobre como você está", "checked": false },
+        "easy": { "t": "からだの ちょうしに ついて", "checked": false }
+      }
+    },
+    { "id": "ui_qg_hist", "category": "ui", "icon": "",
+      "ja": "入院のときに聞くこと",
+      "text": {
+        "en":   { "t": "Questions at admission", "checked": false },
+        "zh":   { "t": "住院时的询问", "checked": false },
+        "ko":   { "t": "입원할 때 묻는 것", "checked": false },
+        "vi":   { "t": "Câu hỏi khi nhập viện", "checked": false },
+        "pt":   { "t": "Perguntas na internação", "checked": false },
+        "easy": { "t": "にゅういんの ときに きく こと", "checked": false }
+      }
+    },
+    { "id": "ui_qg_daily", "category": "ui", "icon": "",
+      "ja": "確認・お願い",
+      "text": {
+        "en":   { "t": "Checking with you", "checked": false },
+        "zh":   { "t": "确认事项", "checked": false },
+        "ko":   { "t": "확인할게요", "checked": false },
+        "vi":   { "t": "Xác nhận với bạn", "checked": false },
+        "pt":   { "t": "Confirmações", "checked": false },
+        "easy": { "t": "かくにん", "checked": false }
       }
     },
     { "id": "ui_isThisYourLang", "category": "ui", "icon": "",

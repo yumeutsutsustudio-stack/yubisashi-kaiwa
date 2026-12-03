@@ -607,6 +607,11 @@ body.patient .picker .note { display: none; }
 .mtin:focus { outline: 3px solid #ff9800; border-color: transparent; }
 .mtbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .mtstatus { min-height: 1.4em; margin: 10px 0 0; font-weight: 700; color: #6a1b9a; }
+.mtprep { margin: 8px 0 0; font-size: 16px; font-weight: 700; color: var(--sub); }
+.mtprep.ready { color: var(--yes); }
+.mtprep.loading { color: #8a5a00; }
+.mtprep.error { color: var(--no); }
+.mtprep .sub { font-size: 14px; font-weight: 600; color: var(--sub); }
 .mtout .mtres {
   margin-top: 8px;
   padding: 14px 16px;
@@ -767,3 +772,11 @@ body.patient .picker .note { display: none; }
   .unvt th { position: static; }
   .unvt tr { page-break-inside: avoid; }
 }
+
+/* ---------- 患者さんの答えを選ぶ（看護師の質問の下） ---------- */
+.replies.answers { background: #fff8e1; border-color: #e0b100; }
+.answers .rph { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: calc(18px * var(--k)); }
+.answers .rph .unv { display: none; }
+.rp.ans { border-color: #b8860b; }
+.rp.ans:active { background: #ffefb3; }
+.replies.answers + .replies { margin-top: 10px; }
