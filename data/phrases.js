@@ -13,12 +13,12 @@
 */
 const PHRASES = {
   "languages": [
-    { "code": "en",   "name": "English",          "jaName": "英語",           "voice": "en-US", "sep": ", " },
-    { "code": "zh",   "name": "中文",             "jaName": "中国語（簡体字）", "voice": "zh-CN", "sep": "、" },
-    { "code": "ko",   "name": "한국어",           "jaName": "韓国語",         "voice": "ko-KR", "sep": ", " },
-    { "code": "vi",   "name": "Tiếng Việt",       "jaName": "ベトナム語",     "voice": "vi-VN", "sep": ", " },
-    { "code": "pt",   "name": "Português",        "jaName": "ポルトガル語",   "voice": "pt-BR", "sep": ", " },
-    { "code": "easy", "name": "やさしい にほんご", "jaName": "やさしい日本語", "voice": "ja-JP", "sep": "、" }
+    { "code": "en",   "flags": "🇺🇸🇬🇧", "name": "English",          "jaName": "英語",           "voice": "en-US", "sep": ", " },
+    { "code": "zh",   "flags": "🇨🇳", "name": "中文",             "jaName": "中国語（簡体字）", "voice": "zh-CN", "sep": "、" },
+    { "code": "ko",   "flags": "🇰🇷", "name": "한국어",           "jaName": "韓国語",         "voice": "ko-KR", "sep": ", " },
+    { "code": "vi",   "flags": "🇻🇳", "name": "Tiếng Việt",       "jaName": "ベトナム語",     "voice": "vi-VN", "sep": ", " },
+    { "code": "pt",   "flags": "🇧🇷🇵🇹", "name": "Português",        "jaName": "ポルトガル語",   "voice": "pt-BR", "sep": ", " },
+    { "code": "easy", "flags": "🇯🇵", "name": "やさしい にほんご", "jaName": "やさしい日本語", "voice": "ja-JP", "sep": "、" }
   ],
 
   "categories": [
@@ -77,7 +77,7 @@ const PHRASES = {
         "easy": { "t": "かんごしから", "checked": false }
       }
     },
-    { "id": "food", "icon": "🍚", "tab": true, "view": "list",
+    { "id": "food", "icon": "🍚", "tab": true, "view": "food",
       "ja": "食事",
       "text": {
         "en":   { "t": "Meals", "checked": false },
@@ -99,6 +99,28 @@ const PHRASES = {
         "easy": { "t": "かず・じかん", "checked": false }
       }
     },
+    { "id": "explain", "icon": "📋", "tab": true, "view": "explain",
+      "ja": "検査・処置の説明",
+      "text": {
+        "en":   { "t": "Tests & procedures", "checked": false },
+        "zh":   { "t": "检查・治疗说明", "checked": false },
+        "ko":   { "t": "검사・처치 설명", "checked": false },
+        "vi":   { "t": "Giải thích xét nghiệm, thủ thuật", "checked": false },
+        "pt":   { "t": "Exames e procedimentos", "checked": false },
+        "easy": { "t": "けんさ・しょちの せつめい", "checked": false }
+      }
+    },
+    { "id": "history", "icon": "🕘", "tab": true, "view": "history",
+      "ja": "会話の履歴",
+      "text": {
+        "en":   { "t": "History", "checked": false },
+        "zh":   { "t": "对话记录", "checked": false },
+        "ko":   { "t": "대화 기록", "checked": false },
+        "vi":   { "t": "Lịch sử trò chuyện", "checked": false },
+        "pt":   { "t": "Histórico", "checked": false },
+        "easy": { "t": "これまでの かいわ", "checked": false }
+      }
+    },
 
     { "id": "yesno",     "tab": false, "ja": "はい・いいえ",     "text": {} },
     { "id": "body",      "tab": false, "ja": "体の場所",         "text": {} },
@@ -107,6 +129,9 @@ const PHRASES = {
     { "id": "numq",      "tab": false, "ja": "数字・時間の質問", "text": {} },
     { "id": "unit",      "tab": false, "ja": "単位",             "text": {} },
     { "id": "time",      "tab": false, "ja": "時間のことば",     "text": {} },
+    { "id": "diet",      "tab": false, "ja": "食事の制限",       "text": {} },
+    { "id": "proc",      "tab": false, "ja": "検査・処置",       "text": {} },
+    { "id": "procstep",  "tab": false, "ja": "説明の手順",       "text": {} },
     { "id": "ui",        "tab": false, "ja": "画面の文字",       "text": {} }
   ],
 
@@ -743,7 +768,7 @@ const PHRASES = {
         "easy": { "t": "たべられない ものが あります", "checked": false }
       }
     },
-    { "id": "f_pork", "category": "food", "icon": "🐖",
+    { "id": "f_pork", "category": "diet", "icon": "🐖",
       "ja": "豚肉が食べられません",
       "text": {
         "en":   { "t": "I cannot eat pork", "checked": false },
@@ -754,7 +779,7 @@ const PHRASES = {
         "easy": { "t": "ぶたにくが たべられません", "checked": false }
       }
     },
-    { "id": "f_beef", "category": "food", "icon": "🐄",
+    { "id": "f_beef", "category": "diet", "icon": "🐄",
       "ja": "牛肉が食べられません",
       "text": {
         "en":   { "t": "I cannot eat beef", "checked": false },
@@ -765,7 +790,7 @@ const PHRASES = {
         "easy": { "t": "ぎゅうにくが たべられません", "checked": false }
       }
     },
-    { "id": "f_alcohol", "category": "food", "icon": "🍶",
+    { "id": "f_alcohol", "category": "diet", "icon": "🍶",
       "ja": "お酒がだめです（料理に使うお酒・みりんも）",
       "text": {
         "en":   { "t": "I cannot have alcohol, even in cooking", "checked": false },
@@ -776,7 +801,7 @@ const PHRASES = {
         "easy": { "t": "おさけが だめです（りょうりに つかう おさけも）", "checked": false }
       }
     },
-    { "id": "f_vegetarian", "category": "food", "icon": "🥦",
+    { "id": "f_vegetarian", "category": "diet", "icon": "🥦",
       "ja": "肉を食べません（ベジタリアン）",
       "text": {
         "en":   { "t": "I do not eat meat (vegetarian)", "checked": false },
@@ -787,7 +812,18 @@ const PHRASES = {
         "easy": { "t": "にくを たべません（ベジタリアン）", "checked": false }
       }
     },
-    { "id": "f_halal", "category": "food", "icon": "🍽️",
+    { "id": "f_vegan", "category": "diet", "icon": "🌱",
+      "ja": "肉・魚・卵・乳製品を食べません（ヴィーガン）",
+      "text": {
+        "en":   { "t": "I do not eat meat, fish, eggs or dairy (vegan)", "checked": false },
+        "zh":   { "t": "我不吃肉、鱼、蛋和奶制品（纯素食）", "checked": false },
+        "ko":   { "t": "고기, 생선, 달걀, 유제품을 안 먹어요 (비건)", "checked": false },
+        "vi":   { "t": "Tôi không ăn thịt, cá, trứng và sữa (thuần chay)", "checked": false },
+        "pt":   { "t": "Não como carne, peixe, ovo nem laticínios (vegano/a)", "checked": false },
+        "easy": { "t": "にく・さかな・たまご・ぎゅうにゅうを たべません（ヴィーガン）", "checked": false }
+      }
+    },
+    { "id": "f_halal", "category": "diet", "icon": "🍽️",
       "ja": "ハラールの食事が必要です",
       "text": {
         "en":   { "t": "I need halal food", "checked": false },
@@ -798,7 +834,7 @@ const PHRASES = {
         "easy": { "t": "ハラールの しょくじが ひつようです", "checked": false }
       }
     },
-    { "id": "f_fasting", "category": "food", "icon": "🌙",
+    { "id": "f_fasting", "category": "diet", "icon": "🌙",
       "ja": "今は断食中です（ラマダンなど）",
       "text": {
         "en":   { "t": "I am fasting now (for example, Ramadan)", "checked": false },
@@ -809,7 +845,7 @@ const PHRASES = {
         "easy": { "t": "いまは だんじき（ラマダン など）を しています", "checked": false }
       }
     },
-    { "id": "f_seafood", "category": "food", "icon": "🦐",
+    { "id": "f_seafood", "category": "diet", "icon": "🦐",
       "ja": "魚介類が食べられません",
       "text": {
         "en":   { "t": "I cannot eat seafood", "checked": false },
@@ -820,7 +856,7 @@ const PHRASES = {
         "easy": { "t": "さかなや えびが たべられません", "checked": false }
       }
     },
-    { "id": "f_egg", "category": "food", "icon": "🥚",
+    { "id": "f_egg", "category": "diet", "icon": "🥚",
       "ja": "卵が食べられません",
       "text": {
         "en":   { "t": "I cannot eat eggs", "checked": false },
@@ -831,7 +867,7 @@ const PHRASES = {
         "easy": { "t": "たまごが たべられません", "checked": false }
       }
     },
-    { "id": "f_milk", "category": "food", "icon": "🥛",
+    { "id": "f_milk", "category": "diet", "icon": "🥛",
       "ja": "牛乳・乳製品がだめです",
       "text": {
         "en":   { "t": "I cannot have milk or dairy products", "checked": false },
@@ -842,7 +878,7 @@ const PHRASES = {
         "easy": { "t": "ぎゅうにゅうが だめです", "checked": false }
       }
     },
-    { "id": "f_wheat", "category": "food", "icon": "🌾",
+    { "id": "f_wheat", "category": "diet", "icon": "🌾",
       "ja": "小麦が食べられません",
       "text": {
         "en":   { "t": "I cannot eat wheat", "checked": false },
@@ -851,6 +887,17 @@ const PHRASES = {
         "vi":   { "t": "Tôi không ăn được lúa mì", "checked": false },
         "pt":   { "t": "Não posso comer trigo", "checked": false },
         "easy": { "t": "こむぎが たべられません", "checked": false }
+      }
+    },
+    { "id": "f_nuts", "category": "diet", "icon": "🥜",
+      "ja": "ナッツ・ピーナッツが食べられません",
+      "text": {
+        "en":   { "t": "I cannot eat nuts or peanuts", "checked": false },
+        "zh":   { "t": "我不能吃坚果和花生", "checked": false },
+        "ko":   { "t": "견과류와 땅콩을 못 먹어요", "checked": false },
+        "vi":   { "t": "Tôi không ăn được các loại hạt và đậu phộng", "checked": false },
+        "pt":   { "t": "Não posso comer nozes nem amendoim", "checked": false },
+        "easy": { "t": "ナッツや ピーナッツが たべられません", "checked": false }
       }
     },
     { "id": "f_hungry", "category": "food", "icon": "😋",
@@ -1498,6 +1545,400 @@ const PHRASES = {
       }
     },
 
+    { "id": "x_blood", "category": "proc", "icon": "💉",
+      "steps": ["s_blood_arm", "s_fist", "s_pinch", "s_press"],
+      "ja": "採血（血液の検査）をします",
+      "text": {
+        "en":   { "t": "We will take a blood sample", "checked": false },
+        "zh":   { "t": "我们要给您抽血化验", "checked": false },
+        "ko":   { "t": "피검사를 위해 피를 뽑겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ lấy máu để xét nghiệm", "checked": false },
+        "pt":   { "t": "Vamos colher uma amostra de sangue", "checked": false },
+        "easy": { "t": "ちを とって しらべます", "checked": false }
+      }
+    },
+    { "id": "x_iv", "category": "proc", "icon": "💧",
+      "steps": ["s_iv_needle", "s_pinch", "s_iv_arm", "s_iv_tell"],
+      "ja": "点滴をします",
+      "text": {
+        "en":   { "t": "We will start an IV drip", "checked": false },
+        "zh":   { "t": "我们要给您输液（打点滴）", "checked": false },
+        "ko":   { "t": "수액(링거)을 놓겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ truyền dịch cho bạn", "checked": false },
+        "pt":   { "t": "Vamos colocar soro na veia", "checked": false },
+        "easy": { "t": "てんてきを します", "checked": false }
+      }
+    },
+    { "id": "x_xray", "category": "proc", "icon": "🩻",
+      "steps": ["s_xray_photo", "s_metal", "s_breath", "s_done"],
+      "ja": "レントゲン（X線）写真を撮ります",
+      "text": {
+        "en":   { "t": "We will take an X-ray", "checked": false },
+        "zh":   { "t": "我们要给您拍X光片", "checked": false },
+        "ko":   { "t": "엑스레이를 찍겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp X-quang", "checked": false },
+        "pt":   { "t": "Vamos fazer um raio-X", "checked": false },
+        "easy": { "t": "レントゲンの しゃしんを とります", "checked": false }
+      }
+    },
+    { "id": "x_ct", "category": "proc", "icon": "🌀",
+      "steps": ["s_ct_bed", "s_nopain", "s_nomove", "s_breath", "s_done"],
+      "ja": "CT検査をします",
+      "text": {
+        "en":   { "t": "We will do a CT scan", "checked": false },
+        "zh":   { "t": "我们要给您做CT检查", "checked": false },
+        "ko":   { "t": "CT 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp CT", "checked": false },
+        "pt":   { "t": "Vamos fazer uma tomografia", "checked": false },
+        "easy": { "t": "CTの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_mri", "category": "proc", "icon": "🧲",
+      "steps": ["s_mri_noise", "s_mri_metal", "s_mri_time", "s_nomove", "s_mri_ball", "s_done"],
+      "ja": "MRI検査をします",
+      "text": {
+        "en":   { "t": "We will do an MRI scan", "checked": false },
+        "zh":   { "t": "我们要给您做磁共振（MRI）检查", "checked": false },
+        "ko":   { "t": "MRI 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp MRI", "checked": false },
+        "pt":   { "t": "Vamos fazer uma ressonância magnética", "checked": false },
+        "easy": { "t": "MRIの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_ecg", "category": "proc", "icon": "💓",
+      "steps": ["s_ecg_sticker", "s_nopain", "s_ecg_relax", "s_done"],
+      "ja": "心電図をとります",
+      "text": {
+        "en":   { "t": "We will do an ECG (heart test)", "checked": false },
+        "zh":   { "t": "我们要给您做心电图", "checked": false },
+        "ko":   { "t": "심전도 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo điện tim", "checked": false },
+        "pt":   { "t": "Vamos fazer um eletrocardiograma", "checked": false },
+        "easy": { "t": "しんでんず（しんぞうの けんさ）を します", "checked": false }
+      }
+    },
+    { "id": "x_fast", "category": "proc", "icon": "⛔",
+      "steps": ["s_fast_nofood", "s_fast_drink", "s_fast_medicine", "s_fast_ask"],
+      "ja": "検査・手術の前は絶食です",
+      "text": {
+        "en":   { "t": "No eating before your test or surgery", "checked": false },
+        "zh":   { "t": "检查或手术前需要禁食", "checked": false },
+        "ko":   { "t": "검사나 수술 전에는 금식입니다", "checked": false },
+        "vi":   { "t": "Phải nhịn ăn trước khi xét nghiệm hoặc phẫu thuật", "checked": false },
+        "pt":   { "t": "Jejum antes do exame ou da cirurgia", "checked": false },
+        "easy": { "t": "けんさや しゅじゅつの まえは たべられません", "checked": false }
+      }
+    },
+    { "id": "x_urine", "category": "proc", "icon": "🧪",
+      "steps": ["s_urine_cup", "s_urine_mid", "s_urine_hand"],
+      "ja": "尿の検査をします",
+      "text": {
+        "en":   { "t": "We will test your urine", "checked": false },
+        "zh":   { "t": "我们要给您验尿", "checked": false },
+        "ko":   { "t": "소변 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ xét nghiệm nước tiểu", "checked": false },
+        "pt":   { "t": "Vamos fazer um exame de urina", "checked": false },
+        "easy": { "t": "おしっこを しらべます", "checked": false }
+      }
+    },
+    { "id": "s_blood_arm", "category": "procstep", "icon": "💪",
+      "ja": "腕から血をとります",
+      "text": {
+        "en":   { "t": "We will take blood from your arm", "checked": false },
+        "zh":   { "t": "从手臂抽血", "checked": false },
+        "ko":   { "t": "팔에서 피를 뽑겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ lấy máu ở cánh tay", "checked": false },
+        "pt":   { "t": "Vamos tirar sangue do seu braço", "checked": false },
+        "easy": { "t": "うでから ちを とります", "checked": false }
+      }
+    },
+    { "id": "s_fist", "category": "procstep", "icon": "✊",
+      "ja": "親指を中に入れて、手をにぎってください",
+      "text": {
+        "en":   { "t": "Please make a fist with your thumb inside", "checked": false },
+        "zh":   { "t": "请把大拇指握在里面，握紧拳头", "checked": false },
+        "ko":   { "t": "엄지를 안에 넣고 주먹을 쥐어 주세요", "checked": false },
+        "vi":   { "t": "Hãy nắm tay lại, ngón cái ở bên trong", "checked": false },
+        "pt":   { "t": "Feche a mão com o polegar para dentro", "checked": false },
+        "easy": { "t": "おやゆびを なかに いれて、てを にぎって ください", "checked": false }
+      }
+    },
+    { "id": "s_pinch", "category": "procstep", "icon": "📍",
+      "ja": "針を刺すとき、少しチクッとします",
+      "text": {
+        "en":   { "t": "You will feel a small prick from the needle", "checked": false },
+        "zh":   { "t": "扎针的时候会有一点疼", "checked": false },
+        "ko":   { "t": "바늘을 찌를 때 조금 따끔해요", "checked": false },
+        "vi":   { "t": "Khi kim đâm vào sẽ hơi nhói một chút", "checked": false },
+        "pt":   { "t": "Vai sentir uma picadinha da agulha", "checked": false },
+        "easy": { "t": "はりを さす とき、すこし いたいです", "checked": false }
+      }
+    },
+    { "id": "s_press", "category": "procstep", "icon": "🩹",
+      "ja": "終わったら、5分くらい押さえてください",
+      "text": {
+        "en":   { "t": "Afterwards, please press on the spot for about 5 minutes", "checked": false },
+        "zh":   { "t": "结束后，请按压约5分钟", "checked": false },
+        "ko":   { "t": "끝나면 5분쯤 눌러 주세요", "checked": false },
+        "vi":   { "t": "Xong rồi, hãy ấn giữ khoảng 5 phút", "checked": false },
+        "pt":   { "t": "Depois, aperte o local por uns 5 minutos", "checked": false },
+        "easy": { "t": "おわったら、5ふんぐらい おさえて ください", "checked": false }
+      }
+    },
+    { "id": "s_iv_needle", "category": "procstep", "icon": "💧",
+      "ja": "腕に細い管を入れて、薬（点滴）を入れます",
+      "text": {
+        "en":   { "t": "We will put a thin tube in your arm to give you fluid or medicine", "checked": false },
+        "zh":   { "t": "在手臂上放一根细管，输入药液", "checked": false },
+        "ko":   { "t": "팔에 가는 관을 넣어서 약(수액)을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đặt một ống nhỏ vào tay để truyền thuốc (dịch)", "checked": false },
+        "pt":   { "t": "Vamos colocar um tubinho no seu braço para dar soro ou remédio", "checked": false },
+        "easy": { "t": "うでに ほそい くだを いれて、くすりを いれます", "checked": false }
+      }
+    },
+    { "id": "s_iv_arm", "category": "procstep", "icon": "🙅",
+      "ja": "点滴をしている腕は、あまり曲げないでください",
+      "text": {
+        "en":   { "t": "Please try not to bend the arm with the IV", "checked": false },
+        "zh":   { "t": "输液的手臂请尽量不要弯曲", "checked": false },
+        "ko":   { "t": "수액을 맞는 팔은 되도록 굽히지 마세요", "checked": false },
+        "vi":   { "t": "Hạn chế gập cánh tay đang truyền dịch", "checked": false },
+        "pt":   { "t": "Evite dobrar o braço com o soro", "checked": false },
+        "easy": { "t": "てんてきを している うでは、あまり まげないで ください", "checked": false }
+      }
+    },
+    { "id": "s_iv_tell", "category": "procstep", "icon": "🔔",
+      "ja": "痛い・はれる・ぬれているときは、すぐ教えてください",
+      "text": {
+        "en":   { "t": "Tell us right away if it hurts, swells, or gets wet", "checked": false },
+        "zh":   { "t": "如果疼、肿或者渗湿，请马上告诉我们", "checked": false },
+        "ko":   { "t": "아프거나 붓거나 젖으면 바로 알려 주세요", "checked": false },
+        "vi":   { "t": "Nếu đau, sưng hoặc bị ướt, hãy báo ngay", "checked": false },
+        "pt":   { "t": "Avise logo se doer, inchar ou ficar molhado", "checked": false },
+        "easy": { "t": "いたい・はれる・ぬれる ときは、すぐ おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_xray_photo", "category": "procstep", "icon": "📷",
+      "ja": "体の中の写真を撮ります。痛くありません",
+      "text": {
+        "en":   { "t": "We will take a picture of the inside of your body. It does not hurt", "checked": false },
+        "zh":   { "t": "拍摄身体内部的照片，不会疼", "checked": false },
+        "ko":   { "t": "몸속 사진을 찍어요. 아프지 않아요", "checked": false },
+        "vi":   { "t": "Chụp hình bên trong cơ thể. Không đau", "checked": false },
+        "pt":   { "t": "Vamos tirar uma foto do interior do corpo. Não dói", "checked": false },
+        "easy": { "t": "からだの なかの しゃしんを とります。いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_metal", "category": "procstep", "icon": "📿",
+      "ja": "金属（ネックレス・ヘアピン・時計など）を外してください",
+      "text": {
+        "en":   { "t": "Please take off metal items (necklace, hairpins, watch, etc.)", "checked": false },
+        "zh":   { "t": "请取下金属物品（项链、发夹、手表等）", "checked": false },
+        "ko":   { "t": "금속(목걸이, 머리핀, 시계 등)을 빼 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng tháo đồ kim loại (dây chuyền, kẹp tóc, đồng hồ…)", "checked": false },
+        "pt":   { "t": "Tire objetos de metal (colar, grampos, relógio etc.)", "checked": false },
+        "easy": { "t": "きんぞく（ネックレス・ヘアピン・とけい など）を はずして ください", "checked": false }
+      }
+    },
+    { "id": "s_breath", "category": "procstep", "icon": "😮",
+      "ja": "合図をしたら、息を吸って止めてください",
+      "text": {
+        "en":   { "t": "When we give a signal, breathe in and hold your breath", "checked": false },
+        "zh":   { "t": "我们给信号时，请吸气并屏住呼吸", "checked": false },
+        "ko":   { "t": "신호를 주면 숨을 들이쉬고 참아 주세요", "checked": false },
+        "vi":   { "t": "Khi có tín hiệu, hãy hít vào và nín thở", "checked": false },
+        "pt":   { "t": "Quando dermos o sinal, puxe o ar e prenda a respiração", "checked": false },
+        "easy": { "t": "あいずを したら、いきを すって、とめて ください", "checked": false }
+      }
+    },
+    { "id": "s_done", "category": "procstep", "icon": "👍",
+      "ja": "終わりました。楽にしてください",
+      "text": {
+        "en":   { "t": "All done. Please relax", "checked": false },
+        "zh":   { "t": "结束了，请放松", "checked": false },
+        "ko":   { "t": "끝났어요. 편하게 계세요", "checked": false },
+        "vi":   { "t": "Xong rồi. Bạn cứ thoải mái", "checked": false },
+        "pt":   { "t": "Terminou. Pode relaxar", "checked": false },
+        "easy": { "t": "おわりました。らくに して ください", "checked": false }
+      }
+    },
+    { "id": "s_ct_bed", "category": "procstep", "icon": "🛏️",
+      "ja": "台の上にあおむけに寝ます。台が機械の中に動きます",
+      "text": {
+        "en":   { "t": "You will lie on your back on a table. The table moves into the machine", "checked": false },
+        "zh":   { "t": "请平躺在检查台上，检查台会移动到机器里", "checked": false },
+        "ko":   { "t": "검사대 위에 똑바로 누워요. 검사대가 기계 안으로 움직여요", "checked": false },
+        "vi":   { "t": "Bạn nằm ngửa trên bàn. Bàn sẽ di chuyển vào trong máy", "checked": false },
+        "pt":   { "t": "Você vai deitar de barriga para cima. A mesa entra na máquina", "checked": false },
+        "easy": { "t": "だいの うえに あおむけに ねます。だいが きかいの なかに うごきます", "checked": false }
+      }
+    },
+    { "id": "s_nopain", "category": "procstep", "icon": "😌",
+      "ja": "痛くありません",
+      "text": {
+        "en":   { "t": "It does not hurt", "checked": false },
+        "zh":   { "t": "不会疼", "checked": false },
+        "ko":   { "t": "아프지 않아요", "checked": false },
+        "vi":   { "t": "Không đau", "checked": false },
+        "pt":   { "t": "Não dói", "checked": false },
+        "easy": { "t": "いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_nomove", "category": "procstep", "icon": "🧍",
+      "ja": "検査の間は、体を動かさないでください",
+      "text": {
+        "en":   { "t": "Please keep still during the test", "checked": false },
+        "zh":   { "t": "检查时请不要动", "checked": false },
+        "ko":   { "t": "검사하는 동안 움직이지 마세요", "checked": false },
+        "vi":   { "t": "Vui lòng nằm yên trong lúc kiểm tra", "checked": false },
+        "pt":   { "t": "Fique parado(a) durante o exame", "checked": false },
+        "easy": { "t": "けんさの あいだは、うごかないで ください", "checked": false }
+      }
+    },
+    { "id": "s_mri_noise", "category": "procstep", "icon": "🔊",
+      "ja": "強い磁石の機械です。検査中は大きな音がします",
+      "text": {
+        "en":   { "t": "It is a machine with a strong magnet. It makes loud noises during the test", "checked": false },
+        "zh":   { "t": "这是强磁场的机器，检查时会有很大的声音", "checked": false },
+        "ko":   { "t": "강한 자석 기계예요. 검사 중에 큰 소리가 나요", "checked": false },
+        "vi":   { "t": "Đây là máy có nam châm mạnh. Khi chụp máy sẽ kêu to", "checked": false },
+        "pt":   { "t": "É uma máquina com um ímã forte. Faz muito barulho durante o exame", "checked": false },
+        "easy": { "t": "つよい じしゃくの きかいです。けんさの とき、おおきな おとが します", "checked": false }
+      }
+    },
+    { "id": "s_mri_metal", "category": "procstep", "icon": "🧲",
+      "ja": "金属はすべて外してください。体の中に金属（ペースメーカーなど）があれば教えてください",
+      "text": {
+        "en":   { "t": "Remove all metal. Tell us if you have metal inside your body (for example, a pacemaker)", "checked": false },
+        "zh":   { "t": "请取下所有金属物品。如果体内有金属（如心脏起搏器），请告诉我们", "checked": false },
+        "ko":   { "t": "금속은 모두 빼 주세요. 몸속에 금속(심장박동기 등)이 있으면 알려 주세요", "checked": false },
+        "vi":   { "t": "Tháo hết đồ kim loại. Nếu trong người có kim loại (như máy tạo nhịp tim), hãy báo cho chúng tôi", "checked": false },
+        "pt":   { "t": "Tire todo o metal. Avise se tiver metal dentro do corpo (por exemplo, marca-passo)", "checked": false },
+        "easy": { "t": "きんぞくは ぜんぶ はずして ください。からだの なかに きんぞく（ペースメーカー など）が あったら、おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_mri_time", "category": "procstep", "icon": "⏱️",
+      "ja": "30分くらいかかります",
+      "text": {
+        "en":   { "t": "It takes about 30 minutes", "checked": false },
+        "zh":   { "t": "大约需要30分钟", "checked": false },
+        "ko":   { "t": "30분쯤 걸려요", "checked": false },
+        "vi":   { "t": "Mất khoảng 30 phút", "checked": false },
+        "pt":   { "t": "Leva uns 30 minutos", "checked": false },
+        "easy": { "t": "30ぷんぐらい かかります", "checked": false }
+      }
+    },
+    { "id": "s_mri_ball", "category": "procstep", "icon": "🔴",
+      "ja": "気分が悪くなったら、このボールをにぎって知らせてください",
+      "text": {
+        "en":   { "t": "If you feel unwell, squeeze this ball to let us know", "checked": false },
+        "zh":   { "t": "如果不舒服，请握这个球通知我们", "checked": false },
+        "ko":   { "t": "몸이 안 좋으면 이 공을 쥐어서 알려 주세요", "checked": false },
+        "vi":   { "t": "Nếu thấy khó chịu, hãy bóp quả bóng này để báo", "checked": false },
+        "pt":   { "t": "Se passar mal, aperte esta bola para nos avisar", "checked": false },
+        "easy": { "t": "きもちが わるく なったら、この ボールを にぎって おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_ecg_sticker", "category": "procstep", "icon": "🩺",
+      "ja": "胸と手首・足首にシールをつけます",
+      "text": {
+        "en":   { "t": "We will put stickers on your chest, wrists and ankles", "checked": false },
+        "zh":   { "t": "在胸口、手腕和脚踝贴上电极片", "checked": false },
+        "ko":   { "t": "가슴과 손목, 발목에 스티커를 붙여요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ dán miếng dán lên ngực, cổ tay và cổ chân", "checked": false },
+        "pt":   { "t": "Vamos colocar adesivos no peito, nos pulsos e nos tornozelos", "checked": false },
+        "easy": { "t": "むねと てくび・あしくびに シールを つけます", "checked": false }
+      }
+    },
+    { "id": "s_ecg_relax", "category": "procstep", "icon": "😴",
+      "ja": "力を抜いて、じっとしていてください",
+      "text": {
+        "en":   { "t": "Please relax and stay still", "checked": false },
+        "zh":   { "t": "请放松，保持不动", "checked": false },
+        "ko":   { "t": "힘을 빼고 가만히 계세요", "checked": false },
+        "vi":   { "t": "Hãy thả lỏng và nằm yên", "checked": false },
+        "pt":   { "t": "Relaxe e fique parado(a)", "checked": false },
+        "easy": { "t": "ちからを ぬいて、じっと して いて ください", "checked": false }
+      }
+    },
+    { "id": "s_fast_nofood", "category": "procstep", "icon": "🚫",
+      "ja": "検査（手術）の前は、食べてはいけません",
+      "text": {
+        "en":   { "t": "You must not eat before the test (surgery)", "checked": false },
+        "zh":   { "t": "检查（手术）前不能吃东西", "checked": false },
+        "ko":   { "t": "검사(수술) 전에는 먹으면 안 돼요", "checked": false },
+        "vi":   { "t": "Trước khi xét nghiệm (phẫu thuật), bạn không được ăn", "checked": false },
+        "pt":   { "t": "Não pode comer antes do exame (cirurgia)", "checked": false },
+        "easy": { "t": "けんさ（しゅじゅつ）の まえは、たべては いけません", "checked": false }
+      }
+    },
+    { "id": "s_fast_drink", "category": "procstep", "icon": "🥤",
+      "ja": "飲んでいいもの・時間は、看護師が伝えます",
+      "text": {
+        "en":   { "t": "The nurse will tell you what you may drink, and until when", "checked": false },
+        "zh":   { "t": "可以喝什么、喝到几点，护士会告诉您", "checked": false },
+        "ko":   { "t": "무엇을 언제까지 마셔도 되는지 간호사가 알려 드려요", "checked": false },
+        "vi":   { "t": "Y tá sẽ cho bạn biết được uống gì và đến mấy giờ", "checked": false },
+        "pt":   { "t": "A enfermagem vai dizer o que pode beber e até que horas", "checked": false },
+        "easy": { "t": "のんで いい もの・じかんは、かんごしが いいます", "checked": false }
+      }
+    },
+    { "id": "s_fast_medicine", "category": "procstep", "icon": "💊",
+      "ja": "いつもの薬を飲むかどうかは、看護師に聞いてください",
+      "text": {
+        "en":   { "t": "Ask the nurse whether to take your usual medicine", "checked": false },
+        "zh":   { "t": "平时吃的药要不要吃，请问护士", "checked": false },
+        "ko":   { "t": "평소 먹는 약을 먹어도 되는지 간호사에게 물어보세요", "checked": false },
+        "vi":   { "t": "Hãy hỏi y tá xem có uống thuốc thường ngày không", "checked": false },
+        "pt":   { "t": "Pergunte à enfermagem se pode tomar seus remédios de costume", "checked": false },
+        "easy": { "t": "いつもの くすりを のむか、かんごしに きいて ください", "checked": false }
+      }
+    },
+    { "id": "s_fast_ask", "category": "procstep", "icon": "🔔",
+      "ja": "わからないときは、ナースコールで呼んでください",
+      "text": {
+        "en":   { "t": "If you are not sure, please use the nurse call button", "checked": false },
+        "zh":   { "t": "不明白的时候，请按呼叫铃叫我们", "checked": false },
+        "ko":   { "t": "모르는 것이 있으면 호출 버튼을 눌러 주세요", "checked": false },
+        "vi":   { "t": "Nếu không rõ, hãy bấm chuông gọi y tá", "checked": false },
+        "pt":   { "t": "Se tiver dúvida, aperte a campainha para chamar a enfermagem", "checked": false },
+        "easy": { "t": "わからない ときは、ナースコールで よんで ください", "checked": false }
+      }
+    },
+    { "id": "s_urine_cup", "category": "procstep", "icon": "🧪",
+      "ja": "このコップに、おしっこをとってください",
+      "text": {
+        "en":   { "t": "Please collect your urine in this cup", "checked": false },
+        "zh":   { "t": "请把尿液接到这个杯子里", "checked": false },
+        "ko":   { "t": "이 컵에 소변을 받아 주세요", "checked": false },
+        "vi":   { "t": "Hãy lấy nước tiểu vào cốc này", "checked": false },
+        "pt":   { "t": "Coloque a sua urina neste copo", "checked": false },
+        "easy": { "t": "この コップに おしっこを とって ください", "checked": false }
+      }
+    },
+    { "id": "s_urine_mid", "category": "procstep", "icon": "🚽",
+      "ja": "出始めは便器に流し、途中のおしっこをとってください",
+      "text": {
+        "en":   { "t": "Let the first part go into the toilet, then collect the middle part", "checked": false },
+        "zh":   { "t": "先把开始的尿排进便池，再接中间的尿", "checked": false },
+        "ko":   { "t": "처음 나오는 소변은 변기에 보내고, 중간 소변을 받아 주세요", "checked": false },
+        "vi":   { "t": "Bỏ phần nước tiểu đầu tiên vào bồn cầu, rồi lấy phần giữa", "checked": false },
+        "pt":   { "t": "Deixe o primeiro jato no vaso e colete o jato do meio", "checked": false },
+        "easy": { "t": "さいしょの おしっこは トイレに ながして、とちゅうの おしっこを とって ください", "checked": false }
+      }
+    },
+    { "id": "s_urine_hand", "category": "procstep", "icon": "🤲",
+      "ja": "とったら、看護師に渡してください",
+      "text": {
+        "en":   { "t": "When you are done, please give it to the nurse", "checked": false },
+        "zh":   { "t": "接好后，请交给护士", "checked": false },
+        "ko":   { "t": "다 받으면 간호사에게 주세요", "checked": false },
+        "vi":   { "t": "Lấy xong, hãy đưa cho y tá", "checked": false },
+        "pt":   { "t": "Depois, entregue à enfermagem", "checked": false },
+        "easy": { "t": "とったら、かんごしに わたして ください", "checked": false }
+      }
+    },
+
     { "id": "ui_chooseLang", "category": "ui", "icon": "",
       "ja": "言語を選んでください",
       "text": {
@@ -1632,6 +2073,94 @@ const PHRASES = {
     },
     { "id": "ui_favEmpty", "category": "ui", "icon": "",
       "ja": "まだありません。フレーズをタップすると、よく使うものがここに出ます。",
+      "text": {
+        "en":   { "t": "Nothing here yet.", "checked": false },
+        "zh":   { "t": "暂时没有。", "checked": false },
+        "ko":   { "t": "아직 없어요.", "checked": false },
+        "vi":   { "t": "Chưa có gì.", "checked": false },
+        "pt":   { "t": "Ainda não há nada.", "checked": false },
+        "easy": { "t": "まだ ありません。", "checked": false }
+      }
+    },
+    { "id": "ui_isThisYourLang", "category": "ui", "icon": "",
+      "ja": "この言葉でいいですか？",
+      "text": {
+        "en":   { "t": "Is this your language?", "checked": false },
+        "zh":   { "t": "是这个语言吗？", "checked": false },
+        "ko":   { "t": "이 언어가 맞아요?", "checked": false },
+        "vi":   { "t": "Đây có phải ngôn ngữ của bạn không?", "checked": false },
+        "pt":   { "t": "Este é o seu idioma?", "checked": false },
+        "easy": { "t": "この ことばで いいですか？", "checked": false }
+      }
+    },
+    { "id": "ui_dietTitle", "category": "ui", "icon": "",
+      "ja": "食べられないもの・食事の決まり（あてはまるものを全部選んでください）",
+      "text": {
+        "en":   { "t": "Foods you cannot eat / food rules (choose all that apply)", "checked": false },
+        "zh":   { "t": "不能吃的东西・饮食禁忌（请选择所有符合的选项）", "checked": false },
+        "ko":   { "t": "못 먹는 음식・식사 규칙 (해당하는 것을 모두 골라 주세요)", "checked": false },
+        "vi":   { "t": "Món không ăn được / quy định ăn uống (chọn tất cả mục đúng với bạn)", "checked": false },
+        "pt":   { "t": "Alimentos que não pode comer / regras alimentares (escolha todos que se aplicam)", "checked": false },
+        "easy": { "t": "たべられない もの・たべものの きまり（あう ものを ぜんぶ えらんで ください）", "checked": false }
+      }
+    },
+    { "id": "ui_otherFood", "category": "ui", "icon": "",
+      "ja": "そのほか",
+      "text": {
+        "en":   { "t": "Other", "checked": false },
+        "zh":   { "t": "其他", "checked": false },
+        "ko":   { "t": "그 밖에", "checked": false },
+        "vi":   { "t": "Khác", "checked": false },
+        "pt":   { "t": "Outros", "checked": false },
+        "easy": { "t": "そのほか", "checked": false }
+      }
+    },
+    { "id": "ui_next", "category": "ui", "icon": "",
+      "ja": "次へ",
+      "text": {
+        "en":   { "t": "Next", "checked": false },
+        "zh":   { "t": "下一步", "checked": false },
+        "ko":   { "t": "다음", "checked": false },
+        "vi":   { "t": "Tiếp", "checked": false },
+        "pt":   { "t": "Próximo", "checked": false },
+        "easy": { "t": "つぎへ", "checked": false }
+      }
+    },
+    { "id": "ui_prev", "category": "ui", "icon": "",
+      "ja": "前へ",
+      "text": {
+        "en":   { "t": "Back", "checked": false },
+        "zh":   { "t": "上一步", "checked": false },
+        "ko":   { "t": "이전", "checked": false },
+        "vi":   { "t": "Quay lại", "checked": false },
+        "pt":   { "t": "Anterior", "checked": false },
+        "easy": { "t": "まえへ", "checked": false }
+      }
+    },
+    { "id": "ui_toList", "category": "ui", "icon": "",
+      "ja": "一覧にもどる",
+      "text": {
+        "en":   { "t": "Back to the list", "checked": false },
+        "zh":   { "t": "返回列表", "checked": false },
+        "ko":   { "t": "목록으로", "checked": false },
+        "vi":   { "t": "Về danh sách", "checked": false },
+        "pt":   { "t": "Voltar à lista", "checked": false },
+        "easy": { "t": "いちらんに もどる", "checked": false }
+      }
+    },
+    { "id": "ui_understand", "category": "ui", "icon": "",
+      "ja": "わかりましたか？",
+      "text": {
+        "en":   { "t": "Do you understand?", "checked": false },
+        "zh":   { "t": "您明白了吗？", "checked": false },
+        "ko":   { "t": "이해하셨어요?", "checked": false },
+        "vi":   { "t": "Bạn hiểu chưa?", "checked": false },
+        "pt":   { "t": "Você entendeu?", "checked": false },
+        "easy": { "t": "わかりましたか？", "checked": false }
+      }
+    },
+    { "id": "ui_histEmpty", "category": "ui", "icon": "",
+      "ja": "まだありません。フレーズを見せると、ここに順番に残ります。",
       "text": {
         "en":   { "t": "Nothing here yet.", "checked": false },
         "zh":   { "t": "暂时没有。", "checked": false },

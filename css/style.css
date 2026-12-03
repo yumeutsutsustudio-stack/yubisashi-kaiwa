@@ -449,6 +449,101 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
 .langpick .nm { font-size: calc(40px * var(--k)); font-weight: 800; line-height: 1.2; }
 .langpick .ja { font-size: 15px; color: var(--sub); }
 
+.langpick .flags { font-size: calc(34px * var(--k)); line-height: 1.1; letter-spacing: 4px; }
+.picker .note.center { text-align: center; max-width: 900px; margin: 0; }
+body.patient .picker .note { display: none; }
+
+/* 「この言葉でいいですか？」 */
+#pkconfirm {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .45);
+}
+.pkbox {
+  width: min(720px, 100%);
+  padding: 28px 24px;
+  text-align: center;
+  background: #fff;
+  border-radius: 24px;
+}
+.pkbox .flags.big { font-size: calc(64px * var(--k)); line-height: 1.1; letter-spacing: 6px; }
+.pkbox .nm { margin-top: 6px; font-size: calc(48px * var(--k)); font-weight: 800; color: var(--pri); }
+.pkbox .q { margin-top: 14px; font-size: calc(32px * var(--k)); font-weight: 700; }
+.pkbox .qj { margin-top: 6px; color: var(--sub); font-size: 16px; }
+.pkbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.pkbtns .yn { font-size: calc(30px * var(--k)); font-weight: 800; }
+
+/* ---------- 🍚食事 ---------- */
+.subh.big { margin: 20px 0 10px; color: var(--ink); }
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.sumbar .lines > div.stack { flex-direction: column; flex-wrap: nowrap; }
+
+/* ---------- 📋検査・処置の説明 ---------- */
+.stephead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.stephead .bigbtn { min-height: 60px; }
+.stepttl { display: flex; align-items: center; gap: 10px; flex: 1 1 300px; }
+.stepttl .ic { font-size: calc(40px * var(--k)); }
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 0; }
+.dot {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  background: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--sub);
+}
+.dot.done { background: var(--pri-l); border-color: var(--pri-l); color: var(--pri); }
+.dot.on { background: var(--pri); border-color: var(--pri); color: #fff; }
+.stepcard {
+  position: relative;
+  padding: 18px 20px 22px;
+  text-align: center;
+  background: #fff;
+  border: 3px solid var(--pri);
+  border-radius: 22px;
+}
+.stepno { position: absolute; top: 12px; left: 18px; font-size: 20px; font-weight: 800; color: var(--sub); }
+.stepcard { margin-top: 14px; }
+.stepcard .ovic { font-size: calc(80px * var(--k)); }
+.stepcard .ovspk {
+  position: absolute;
+  top: 12px; right: 14px;
+  color: var(--pri);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  background: transparent;
+  font-size: 34px;
+}
+.steprow .bigbtn { flex: 1 1 200px; }
+.bigbtn[disabled] { opacity: .35; cursor: default; filter: none; }
+
+/* ---------- 🕘会話の履歴 ---------- */
+.histlist { display: flex; flex-direction: column; gap: 10px; }
+.hist {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-left: 10px solid var(--pri);
+  border-radius: 14px;
+}
+.hist:active { background: var(--pri-l); }
+.hist .tm { flex: none; font-size: 18px; font-weight: 800; color: var(--sub); font-variant-numeric: tabular-nums; }
+.hist .ic { flex: none; width: 1.3em; text-align: center; font-size: calc(34px * var(--k)); }
+.hist.yn-yes { border-left-color: var(--yes); }
+.hist.yn-no { border-left-color: var(--no); }
+.hist.yn-dk { border-left-color: var(--dk); }
+
 /* ---------- 設定・未確認の一覧 ---------- */
 #modal {
   position: fixed;
@@ -485,6 +580,8 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
 .voices li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 0; }
 .mini { min-height: 40px; padding: 0 12px; background: #fff; border: 2px solid var(--line); border-radius: 10px; font-size: 16px; }
 .note { color: var(--sub); font-size: 15px; line-height: 1.6; }
+.guide { margin: 8px 0 0; padding-left: 1.3em; font-size: 16px; line-height: 1.6; }
+.guide li + li { margin-top: 4px; }
 .count { font-weight: 800; }
 .done { font-size: 22px; font-weight: 800; }
 .unvpage { -webkit-user-select: text; user-select: text; }
@@ -550,7 +647,7 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
   #main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   #nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
     padding: 8px;
     border-right: 0;

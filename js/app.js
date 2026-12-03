@@ -4,6 +4,7 @@
 
   ・患者さんの個人情報は入力も保存もしません（文字を入力する欄はありません）。
   ・この端末（localStorage）に保存するのは、選んだ言語・モード・設定・フレーズごとのタップ回数だけです。
+    （会話の履歴・食事の制限・痛みなど、画面で選んだ内容は保存しません）
   ・外部への通信はしません。
 */
 (() => {
@@ -86,7 +87,7 @@
   if (typeof S.counts !== 'object' || !S.counts) S.counts = {};
 
   const curLang = () => LANGS.find(l => l.code === S.lang) || LANGS[0];
-  const LIST_CATS = CATS.filter(c => c.tab && c.view === 'list').map(c => c.id).concat(['numq']);
+  const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food')).map(c => c.id).concat(['numq']);
 
   /* ---------- 文章の取り出し ---------- */
   function tx(item, code) {
@@ -197,19 +198,42 @@
     const heads = el('div', { class: 'pk-head' },
       LANGS.map(l => el('div', { lang: l.voice }, tx(get('ui_chooseLang'), l.code).t)));
     const grid = el('div', { class: 'langgrid' },
-      LANGS.map(l => el('button', { class: 'langpick', onclick: () => chooseLang(l.code) },
+      LANGS.map(l => el('button', { class: 'langpick', onclick: () => confirmLang(l) },
+        l.flags ? el('span', { class: 'flags', 'aria-hidden': 'true' }, l.flags) : null,
         el('span', { class: 'nm', lang: l.voice }, l.name),
         el('span', { class: 'ja' }, l.jaName))));
     return el('div', { class: 'picker' },
       el('div', { class: 'pk-globe', 'aria-hidden': 'true' }, '🌐'),
       heads, grid,
+      el('p', { class: 'note center' }, '看護師の方へ：何語かわからないときは、タブレットを患者さんに渡して選んでもらってください。'),
       S.lang ? el('button', { class: 'bigbtn ghost', onclick: () => { S.picking = false; render(); } }, 'もどる') : null);
   }
+  // タップした言語で「この言葉でいいですか？」と表示・読み上げて、確かめてから決める
+  function confirmLang(l) {
+    const old = document.getElementById('pkconfirm');
+    if (old) old.remove();
+    const q = tx(get('ui_isThisYourLang'), l.code).t;
+    const yes = get('yes'), no = get('no');
+    const box = el('div', { id: 'pkconfirm', onclick: e => { if (e.target === box) close(); } },
+      el('div', { class: 'pkbox' },
+        l.flags ? el('div', { class: 'flags big', 'aria-hidden': 'true' }, l.flags) : null,
+        el('div', { class: 'nm', lang: l.voice }, l.name),
+        el('div', { class: 'q', lang: l.voice }, q),
+        el('div', { class: 'qj' }, l.jaName + '：' + get('ui_isThisYourLang').ja),
+        el('div', { class: 'pkbtns' },
+          el('button', { class: 'yn yes', onclick: () => { close(); chooseLang(l.code); } },
+            el('span', { class: 'ic', 'aria-hidden': 'true' }, yes.icon), el('span', { lang: l.voice }, tx(yes, l.code).t)),
+          el('button', { class: 'yn no', onclick: close },
+            el('span', { class: 'ic', 'aria-hidden': 'true' }, no.icon), el('span', { lang: l.voice }, tx(no, l.code).t)))));
+    function close() { stopSpeak(); box.remove(); }
+    app.appendChild(box);
+    speakAs(q, l.voice);
+  }
   function chooseLang(code) {
+    if (code !== S.lang) resetInputs();   // 同じ言語を選びなおしたときは、履歴などを残す
     S.lang = code;
     S.picking = false;
     store.set('lang', code);
-    resetInputs();
     render();
   }
 
@@ -287,6 +311,9 @@
     if (cat.view === 'fav') favView(c);
     else if (cat.view === 'pain') painView(c);
     else if (cat.view === 'number') numberView(c);
+    else if (cat.view === 'food') foodView(c);
+    else if (cat.view === 'explain') explainView(c);
+    else if (cat.view === 'history') historyView(c);
     else c.appendChild(el('div', { class: 'grid' }, phrasesOf(cat.id).map(p => card(p))));
   }
 
@@ -478,10 +505,14 @@
   const clk = { day: null, h: null, m: 0, pm: false };
   const strip = { n: '', x: '' };
 
+  // 言語を変えたとき（＝別の患者さんのとき）に、画面で選んだ内容と履歴をすべて消す
   function resetInputs() {
     pain.parts = []; pain.level = null; pain.types = [];
     num.n = ''; num.unit = null; num.rel = null;
     clk.day = null; clk.h = null; clk.m = 0; clk.pm = false;
+    diet.sel = [];
+    expl.proc = null; expl.i = 0;
+    hist.length = 0;
   }
 
   function numberView(c) {
@@ -595,6 +626,118 @@
     document.querySelectorAll('#content .min-chip').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-min')) === clk.m));
   }
 
+  /* ---------- 🍚食事（食べられないもの・食事の決まり） ---------- */
+  const diet = { sel: [] };   // 選んだ内容は保存しない（画面を閉じる・言語を変えると消える）
+
+  function foodView(c) {
+    c.append(
+      el('section', { class: 'panel' },
+        stepHead('🍽', line(get('ui_dietTitle'))),
+        el('div', { class: 'chips' }, phrasesOf('diet').map(p =>
+          chip(p.id, () => { toggleIn(diet.sel, p.id); refreshDiet(); }, 'diet-chip')))),
+      el('div', { class: 'subh big' }, biEl(line(get('ui_otherFood')), 'sm')),
+      el('div', { class: 'grid' }, phrasesOf('food').map(p => card(p))),
+      el('div', { class: 'sumbar', id: 'dietsum' }));
+    refreshDiet();
+  }
+  function dietLines() {
+    // 選んだ順ではなく、一覧の順に並べる
+    return phrasesOf('diet').filter(p => diet.sel.includes(p.id)).map(p => line(p));
+  }
+  function refreshDiet() {
+    document.querySelectorAll('#content .diet-chip').forEach(n => n.classList.toggle('on', diet.sel.includes(n.getAttribute('data-id'))));
+    const s = document.getElementById('dietsum');
+    if (!s) return;
+    s.innerHTML = '';
+    const lines = dietLines();
+    s.hidden = !lines.length;
+    if (!lines.length) return;
+    s.append(
+      el('div', { class: 'lines' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🍽'), el('div', { class: 'stack' }, lines.map(l => biEl(l, 'sm')))),
+      el('div', { class: 'btnrow' },
+        showBtn(() => showLines(dietLines(), '🍽')),
+        clearBtn(() => { diet.sel = []; refreshDiet(); })));
+  }
+
+  /* ---------- 📋検査・処置の説明（1枚ずつ見せる） ---------- */
+  const expl = { proc: null, i: 0 };
+
+  function explainView(c) {
+    if (expl.proc && P[expl.proc]) { stepView(c); return; }
+    c.append(
+      el('p', { class: 'note nurse-only' }, '説明する検査・処置を選んでください。1枚ずつ、患者さんの言葉で表示して読み上げます。内容は data/phrases.js で直せます。'),
+      el('div', { class: 'grid' }, phrasesOf('proc').map(p => {
+        const ln = line(p);
+        return el('button', { class: 'card', onclick: () => { expl.proc = p.id; expl.i = 0; renderContent(); } },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
+          biEl(ln),
+          el('span', { class: 'cnt' }, (p.steps || []).length + ' ▶'));
+      })));
+  }
+  function stepView(c) {
+    const p = P[expl.proc];
+    const steps = (p.steps || []).map(get);
+    const n = steps.length;
+    if (expl.i >= n) expl.i = Math.max(0, n - 1);
+    const st = steps[expl.i];
+    const ln = st ? line(st) : line(p);
+    const go = d => { expl.i = Math.min(n - 1, Math.max(0, expl.i + d)); renderContent(); };
+    const navBtn = (id, d, disabled, cls) => el('button', { class: 'bigbtn ' + cls, disabled, onclick: () => go(d) }, biEl(line(get(id)), 'btn'));
+
+    c.append(
+      el('div', { class: 'stephead' },
+        el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
+        el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''), biEl(line(p), 'sm'))),
+      el('div', { class: 'dots', 'aria-label': (expl.i + 1) + ' / ' + n },
+        range(n).map(i => el('button', { class: 'dot' + (i === expl.i ? ' on' : '') + (i < expl.i ? ' done' : ''), onclick: () => { expl.i = i; renderContent(); } }, String(i + 1)))),
+      // 「前へ・次へ」はスクロールしなくても押せるように、説明の上に置く
+      el('div', { class: 'btnrow steprow' },
+        navBtn('ui_prev', -1, expl.i === 0, 'ghost'),
+        el('button', { class: 'bigbtn ghost', onclick: () => showLines([line(get('ui_understand'))], '❓') }, '❓ ', biEl(line(get('ui_understand')), 'btn')),
+        navBtn('ui_next', 1, expl.i >= n - 1, '')),
+      el('section', { class: 'stepcard' },
+        el('div', { class: 'stepno' }, (expl.i + 1) + ' / ' + n),
+        el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: () => speakLines([ln]) }, '🔊'),
+        el('div', { class: 'ovic', 'aria-hidden': 'true' }, (st && st.icon) || ''),
+        biEl(ln, 'huge')));
+    speakLines([ln]);
+    logHist([ln], (st && st.icon) || p.icon);
+  }
+
+  /* ---------- 🕘会話の履歴（保存しない。画面を閉じる・言語を変えると消える） ---------- */
+  const hist = [];
+  const HIST_MAX = 100;
+  function logHist(lines, icon, kind) {
+    if (!lines || !lines.length) return;
+    const key = lines.map(l => l.p).join('\n');
+    const last = hist[hist.length - 1];
+    // 同じものを続けて見せたときは、時刻だけ新しくする
+    if (last && last.key === key) { last.at = new Date(); return; }
+    hist.push({ at: new Date(), lines, icon, kind, key });
+    if (hist.length > HIST_MAX) hist.shift();
+  }
+  function historyView(c) {
+    c.appendChild(el('p', { class: 'note nurse-only' },
+      '見せたフレーズが新しい順に並びます（最大' + HIST_MAX + '件）。タップすると、もう一度大きく見せます。' +
+      'この履歴は端末に保存しません。アプリを閉じる・言語を変える・「履歴を消す」で消えます。'));
+    if (!hist.length) {
+      c.appendChild(el('div', { class: 'empty' }, el('div', { class: 'ic' }, '🕘'), biEl(line(get('ui_histEmpty')))));
+      return;
+    }
+    c.appendChild(el('div', { class: 'histlist' }, hist.slice().reverse().map(h =>
+      el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true) },
+        el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
+        el('span', { class: 'ic', 'aria-hidden': 'true' }, h.icon || ''),
+        el('div', { class: 'stack' }, h.lines.map(l => biEl(l, 'sm')))))));
+    c.appendChild(el('div', { class: 'btnrow nurse-only' },
+      el('button', {
+        class: 'bigbtn ghost', onclick: () => {
+          if (!confirm('会話の履歴をすべて消します。よろしいですか？')) return;
+          hist.length = 0; renderContent(); toast('履歴を消しました');
+        }
+      }, '🗑 履歴を消す')));
+  }
+
   /* ---------- はい／いいえ／わからない（いつも下に表示） ---------- */
   function bar() {
     return el('div', { id: 'bar' },
@@ -607,9 +750,10 @@
   }
 
   /* ---------- 大きく見せる画面 ---------- */
-  function showLines(lines, icon, kind) {
+  function showLines(lines, icon, kind, fromHistory) {
     const ov = document.getElementById('ov');
     if (!ov || !lines.length) return;
+    if (!fromHistory) logHist(lines, icon, kind);
     ov.className = 'show' + (kind ? ' ' + kind : '');
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
@@ -695,6 +839,12 @@
     openModal(el('div', { class: 'sheet' },
       el('div', { class: 'sheethead' }, el('h2', {}, '⚙ 設定（看護師用）'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
       row('未確認の翻訳', el('button', { class: 'bigbtn', onclick: () => openUnverified() }, '📋 未確認の一覧を見る（' + unverifiedRows('all').length + '件）')),
+      row('自由な質問をしたいとき', el('ul', { class: 'guide' },
+        el('li', {}, 'このシートにない質問は、', el('b', {}, '病院で許可された翻訳アプリ'), 'を使ってください。'),
+        el('li', {}, 'iPad の「翻訳」アプリは ', el('b', {}, 'オンデバイスモード'), '（設定 → アプリ → 翻訳）をオンに。Google 翻訳は言語データをダウンロードして、機内モードで使うと外部に送られません。'),
+        el('li', {}, el('b', {}, '名前・ID・生年月日・病名は入力しない'), 'でください。使ったあとは翻訳の履歴を消してください。'),
+        el('li', {}, '翻訳された文は、日本語に訳し戻して意味が合っているか確かめてください。'),
+        el('li', {}, el('b', {}, '病状の説明・同意・退院指導など大事な話は、医療通訳'), 'に頼んでください。'))),
       row('読み上げの速さ', seg([[0.6, 'ゆっくり'], [0.85, 'ふつう'], [1, 'はやい']], S.rate, v => { S.rate = v; store.set('rate', v); })),
       row('文字の大きさ', seg([['l', '大'], ['xl', '特大']], S.size, v => { S.size = v; store.set('size', v); applyBody(); })),
       row('言語', el('button', { class: 'bigbtn ghost', onclick: () => { closeModal(); S.picking = true; render(); } }, '🌐 言語を選びなおす')),
