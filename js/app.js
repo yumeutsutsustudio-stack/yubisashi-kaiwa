@@ -1,0 +1,818 @@
+/*
+  指差し会話シート　app.js
+  画面の動きをまとめたファイルです。翻訳の文章は data/phrases.js にあります。
+
+  ・患者さんの個人情報は入力も保存もしません（文字を入力する欄はありません）。
+  ・この端末（localStorage）に保存するのは、選んだ言語・モード・設定・フレーズごとのタップ回数だけです。
+  ・外部への通信はしません。
+*/
+(() => {
+  'use strict';
+
+  const app = document.getElementById('app');
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- 小さな道具 ---------- */
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    setAttrs(n, attrs);
+    addKids(n, kids);
+    return n;
+  }
+  function sv(tag, attrs, ...kids) {
+    const n = document.createElementNS(SVGNS, tag);
+    setAttrs(n, attrs);
+    addKids(n, kids);
+    return n;
+  }
+  function setAttrs(n, attrs) {
+    if (!attrs) return;
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k === 'className' ? 'class' : k, v === true ? '' : String(v));
+    }
+  }
+  function addKids(n, kids) {
+    kids.flat(Infinity).forEach(c => {
+      if (c == null || c === false) return;
+      n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+    });
+  }
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  const pad = m => String(m).padStart(2, '0');
+  const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i < 0) arr.push(v); else arr.splice(i, 1); };
+
+  /* ---------- 翻訳データの読み込み ---------- */
+  if (typeof PHRASES === 'undefined' || !PHRASES || !Array.isArray(PHRASES.phrases) || !Array.isArray(PHRASES.languages)) {
+    app.appendChild(el('div', { class: 'data-error' },
+      el('h1', {}, '翻訳データ（data/phrases.js）を読み込めませんでした'),
+      el('p', {}, 'ファイルの書き方に間違いがある可能性があります。最後に直した場所の「,（カンマ）」「\"（ダブルクォート）」「{ }」を確認してください。'),
+      el('p', {}, 'よくある間違い：最後の項目のうしろに「,」が残っている／「,」が足りない／「\"」が閉じていない。'),
+      el('p', {}, 'パソコンのブラウザで F12 キーを押して「Console（コンソール）」を開くと、間違いのある行番号が表示されます。')));
+    return;
+  }
+  const D = PHRASES;
+  const LANGS = D.languages;
+  const CATS = D.categories || [];
+  const P = Object.create(null);
+  D.phrases.forEach(p => {
+    if (P[p.id]) console.warn('[phrases.js] IDが重複しています: ' + p.id);
+    P[p.id] = p;
+  });
+  function get(id) {
+    if (P[id]) return P[id];
+    console.warn('[phrases.js] 見つからないID: ' + id);
+    return { id, ja: id, text: {} };
+  }
+  const phrasesOf = cat => D.phrases.filter(p => p.category === cat);
+
+  /* ---------- 端末に保存する設定（個人情報は保存しない） ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('yubisashi.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('yubisashi.' + k, JSON.stringify(v)); } catch (e) { /* 保存できなくても動く */ } }
+  };
+  const S = {
+    lang: store.get('lang', null),
+    mode: store.get('mode', 'nurse'),
+    counts: store.get('counts', {}),
+    rate: store.get('rate', 0.85),
+    size: store.get('size', 'l'),
+    cat: null,
+    picking: false
+  };
+  if (S.lang && !LANGS.some(l => l.code === S.lang)) S.lang = null;
+  if (typeof S.counts !== 'object' || !S.counts) S.counts = {};
+
+  const curLang = () => LANGS.find(l => l.code === S.lang) || LANGS[0];
+  const LIST_CATS = CATS.filter(c => c.tab && c.view === 'list').map(c => c.id).concat(['numq']);
+
+  /* ---------- 文章の取り出し ---------- */
+  function tx(item, code) {
+    const x = item && item.text && item.text[code];
+    if (x && x.t) return { t: x.t, checked: !!x.checked, missing: false };
+    return { t: item ? item.ja : '', checked: false, missing: true };
+  }
+  function fill(s, vars) {
+    if (!vars || s == null) return s;
+    return String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  }
+  // 1行分：p＝患者さんの言語、j＝日本語、ok＝確認済みかどうか
+  function line(item, varsP, varsJ) {
+    const r = tx(item, S.lang);
+    return { p: fill(r.t, varsP), j: fill(item.ja, varsJ || varsP), ok: r.checked, missing: r.missing };
+  }
+  function joinLines(lines, sepP, sepJ) {
+    return {
+      p: lines.map(l => l.p).join(sepP),
+      j: lines.map(l => l.j).join(sepJ),
+      ok: lines.every(l => l.ok),
+      missing: lines.some(l => l.missing)
+    };
+  }
+  // 患者さんの言語（上）と日本語（下）を並べた表示
+  function biEl(ln, cls) {
+    const w = el('div', { class: 'bi' + (cls ? ' ' + cls : '') },
+      el('div', { class: 'p', lang: curLang().voice }, ln.p));
+    if (ln.j && ln.j.trim() !== String(ln.p).trim()) w.appendChild(el('div', { class: 'j', lang: 'ja' }, ln.j));
+    if (!ln.ok) w.appendChild(el('span', { class: 'unv' }, ln.missing ? '訳なし' : '未確認'));
+    return w;
+  }
+
+  /* ---------- 音声読み上げ（ブラウザの機能。端末の中だけで動く） ---------- */
+  const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  let voices = [];
+  const norm = s => String(s || '').replace('_', '-').toLowerCase();
+  function findVoice(code) {
+    const c = norm(code), base = c.split('-')[0];
+    return voices.find(v => norm(v.lang) === c) || voices.find(v => norm(v.lang).split('-')[0] === base) || null;
+  }
+  function voiceOK(code) {
+    if (!hasTTS) return false;
+    if (!voices.length) return true; // 音声の一覧がまだ読み込まれていない端末では、とりあえず試す
+    return !!findVoice(code || curLang().voice);
+  }
+  function speakAs(text, code) {
+    if (!hasTTS || !text) return;
+    const v = findVoice(code);
+    if (voices.length && !v) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = code;
+      if (v) u.voice = v;
+      u.rate = S.rate;
+      speechSynthesis.speak(u);
+    } catch (e) { /* 読み上げできなくても表示は使える */ }
+  }
+  function speakLines(lines) {
+    const L = curLang();
+    const sep = /^(zh|ja)/.test(L.voice) ? '。 ' : '. ';
+    speakAs(lines.map(l => l.p).join(sep), L.voice);
+  }
+  function stopSpeak() { if (hasTTS) try { speechSynthesis.cancel(); } catch (e) { /* なにもしない */ } }
+  function loadVoices() {
+    if (!hasTTS) return;
+    voices = speechSynthesis.getVoices() || [];
+    applyBody();
+  }
+  if (hasTTS) {
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    else speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  /* ---------- 全体の表示 ---------- */
+  function applyBody() {
+    const b = document.body.classList;
+    b.toggle('nurse', S.mode === 'nurse');
+    b.toggle('patient', S.mode !== 'nurse');
+    b.toggle('xl', S.size === 'xl');
+    b.toggle('novoice', !!S.lang && !voiceOK());
+  }
+
+  function render() {
+    applyBody();
+    closeOv();
+    app.innerHTML = '';
+    if (!S.lang || S.picking) {
+      app.className = 'picking';
+      app.appendChild(picker());
+      return;
+    }
+    app.className = '';
+    if (!S.cat) S.cat = Object.keys(S.counts).length ? 'fav' : 'condition';
+    app.append(
+      header(),
+      el('div', { id: 'main' },
+        nav(),
+        el('div', { id: 'content' }),
+        el('div', { id: 'ov', onclick: closeOv })),
+      bar());
+    renderContent();
+  }
+
+  /* ---------- ① 言語を選ぶ画面 ---------- */
+  function picker() {
+    const heads = el('div', { class: 'pk-head' },
+      LANGS.map(l => el('div', { lang: l.voice }, tx(get('ui_chooseLang'), l.code).t)));
+    const grid = el('div', { class: 'langgrid' },
+      LANGS.map(l => el('button', { class: 'langpick', onclick: () => chooseLang(l.code) },
+        el('span', { class: 'nm', lang: l.voice }, l.name),
+        el('span', { class: 'ja' }, l.jaName))));
+    return el('div', { class: 'picker' },
+      el('div', { class: 'pk-globe', 'aria-hidden': 'true' }, '🌐'),
+      heads, grid,
+      S.lang ? el('button', { class: 'bigbtn ghost', onclick: () => { S.picking = false; render(); } }, 'もどる') : null);
+  }
+  function chooseLang(code) {
+    S.lang = code;
+    S.picking = false;
+    store.set('lang', code);
+    resetInputs();
+    render();
+  }
+
+  /* ---------- 上の帯 ---------- */
+  function header() {
+    const L = curLang();
+    return el('header', { id: 'top' },
+      el('button', { class: 'hbtn nurse-only', onclick: () => { S.picking = true; render(); } }, '🌐 ', el('span', { lang: L.voice }, L.name)),
+      el('div', { class: 'langname patient-only', lang: L.voice }, '🌐 ' + L.name),
+      el('div', { class: 'ttl' }, '指差し会話シート'),
+      el('button', { class: 'hbtn nurse-only', onclick: () => setMode('patient') }, '🔒 患者モードへ'),
+      lockBtn(),
+      el('button', { class: 'hbtn nurse-only', onclick: openSettings }, '⚙ 設定'));
+  }
+
+  // 患者モード → 看護師モード：🔒を3秒長押し
+  function lockBtn() {
+    const b = el('button', { class: 'hbtn lock patient-only', 'aria-label': '看護師モードに戻る（3秒長押し）' },
+      el('span', { class: 'lockfill' }), el('span', { class: 'lockic' }, '🔒'));
+    let timer = null, started = 0;
+    const start = e => {
+      e.preventDefault();
+      started = Date.now();
+      b.classList.add('pressing');
+      timer = setTimeout(() => {
+        timer = null;
+        b.classList.remove('pressing');
+        setMode('nurse');
+        toast('看護師モードにしました');
+      }, 3000);
+    };
+    const stop = () => {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = null;
+      b.classList.remove('pressing');
+      if (Date.now() - started < 3000) toast('看護師の方へ：🔒を3秒長押しすると戻ります');
+    };
+    b.addEventListener('pointerdown', start);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    return b;
+  }
+  function setMode(m) {
+    S.mode = m;
+    store.set('mode', m);
+    closeModal();
+    applyBody();
+    if (m === 'patient') toast('患者モードにしました（戻すときは🔒を3秒長押し）');
+  }
+
+  /* ---------- カテゴリ ---------- */
+  function nav() {
+    return el('nav', { id: 'nav' },
+      CATS.filter(c => c.tab).map(c =>
+        el('button', {
+          class: 'tab' + (S.cat === c.id ? ' on' : ''), 'data-cat': c.id,
+          onclick: () => {
+            S.cat = c.id;
+            document.querySelectorAll('#nav .tab').forEach(t => t.classList.toggle('on', t.getAttribute('data-cat') === c.id));
+            closeOv();
+            renderContent();
+          }
+        },
+        el('span', { class: 'ic', 'aria-hidden': 'true' }, c.icon || ''),
+        biEl(line(c), 'tabtxt'))));
+  }
+
+  function renderContent() {
+    const c = document.getElementById('content');
+    if (!c) return;
+    c.innerHTML = '';
+    c.scrollTop = 0;
+    const cat = CATS.find(x => x.id === S.cat) || CATS[0];
+    if (cat.view === 'fav') favView(c);
+    else if (cat.view === 'pain') painView(c);
+    else if (cat.view === 'number') numberView(c);
+    else c.appendChild(el('div', { class: 'grid' }, phrasesOf(cat.id).map(p => card(p))));
+  }
+
+  function card(p, extraCls, badge) {
+    const ln = line(p);
+    return el('button', {
+      class: 'card' + (extraCls ? ' ' + extraCls : ''),
+      onclick: () => { bump(p.id); showLines([ln], p.icon); }
+    },
+    el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
+    biEl(ln),
+    el('span', { class: 'spk', 'aria-hidden': 'true' }, '🔊'),
+    badge ? el('span', { class: 'cnt nurse-only' }, badge) : null);
+  }
+  function bump(id) {
+    S.counts[id] = (S.counts[id] || 0) + 1;
+    store.set('counts', S.counts);
+  }
+
+  /* ---------- ⭐よく使う ---------- */
+  function favView(c) {
+    const order = new Map(D.phrases.map((p, i) => [p.id, i]));
+    const ids = Object.keys(S.counts)
+      .filter(id => P[id] && S.counts[id] > 0 && LIST_CATS.includes(P[id].category))
+      .sort((a, b) => S.counts[b] - S.counts[a] || order.get(a) - order.get(b))
+      .slice(0, 12);
+    if (!ids.length) {
+      c.appendChild(el('div', { class: 'empty' }, el('div', { class: 'ic' }, '⭐'), biEl(line(get('ui_favEmpty')))));
+      return;
+    }
+    c.appendChild(el('div', { class: 'grid' }, ids.map(id => card(P[id], '', S.counts[id] + '回'))));
+  }
+
+  /* ---------- 痛み ---------- */
+  const pain = { parts: [], level: null, types: [] };
+  const levelGroup = n => (n === 0 ? 0 : Math.min(5, Math.ceil(n / 2)));
+
+  // 体のイラスト（[形, 座標, 場所のID]）
+  const ARM_L = ['path', { d: 'M45 86 L26 93 L13 192 L37 195 L47 124 Z' }, 'b_arm'];
+  const ARM_R = ['path', { d: 'M115 86 L134 93 L147 192 L123 195 L113 124 Z' }, 'b_arm'];
+  const HAND_L = ['ellipse', { cx: 25, cy: 210, rx: 14, ry: 17 }, 'b_hand'];
+  const HAND_R = ['ellipse', { cx: 135, cy: 210, rx: 14, ry: 17 }, 'b_hand'];
+  const LEG_L = ['path', { d: 'M51 226 L79 232 L77 356 L56 356 Z' }, 'b_leg'];
+  const LEG_R = ['path', { d: 'M109 226 L81 232 L83 356 L104 356 Z' }, 'b_leg'];
+  const FOOT_L = ['ellipse', { cx: 63, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
+  const FOOT_R = ['ellipse', { cx: 97, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
+  const BODY = {
+    front: [
+      ['ellipse', { cx: 80, cy: 36, rx: 25, ry: 29 }, 'b_head'],
+      ['rect', { x: 69, y: 64, width: 22, height: 18 }, 'b_neck'],
+      ['path', { d: 'M46 84 Q80 74 114 84 L112 140 L48 140 Z' }, 'b_chest'],
+      ['rect', { x: 48, y: 140, width: 64, height: 40 }, 'b_stomach'],
+      ['path', { d: 'M48 180 H112 L110 220 Q80 232 50 220 Z' }, 'b_lowerabdomen'],
+      ARM_L, ARM_R, HAND_L, HAND_R, LEG_L, LEG_R, FOOT_L, FOOT_R
+    ],
+    back: [
+      ['ellipse', { cx: 80, cy: 36, rx: 25, ry: 29 }, 'b_head'],
+      ['rect', { x: 69, y: 64, width: 22, height: 18 }, 'b_neck'],
+      ['path', { d: 'M46 84 Q80 74 114 84 L112 162 L48 162 Z' }, 'b_back'],
+      ['rect', { x: 48, y: 162, width: 64, height: 30 }, 'b_lowerback'],
+      ['path', { d: 'M48 192 H112 L110 222 Q80 234 50 222 Z' }, 'b_hip'],
+      ARM_L, ARM_R, HAND_L, HAND_R, LEG_L, LEG_R, FOOT_L, FOOT_R
+    ]
+  };
+  const DECO = {
+    front: [
+      ['circle', { cx: 71, cy: 33, r: 3, class: 'deco fill' }],
+      ['circle', { cx: 89, cy: 33, r: 3, class: 'deco fill' }],
+      ['path', { d: 'M71 47 Q80 53 89 47', class: 'deco' }]
+    ],
+    back: [
+      ['path', { d: 'M57 22 Q80 2 103 22', class: 'deco' }],
+      ['path', { d: 'M80 90 V158', class: 'deco dash' }],
+      ['path', { d: 'M80 196 V222', class: 'deco' }]
+    ]
+  };
+
+  function bodyFig(side) {
+    const svg = sv('svg', { viewBox: '0 0 160 390', class: 'bodysvg', role: 'img', 'aria-label': side === 'front' ? '体の前' : '体の後ろ' });
+    BODY[side].forEach(([tag, attrs, part]) => {
+      const n = sv(tag, Object.assign({ class: 'part', 'data-part': part }, attrs), sv('title', {}, get(part).ja));
+      n.addEventListener('click', () => { toggleIn(pain.parts, part); refreshPain(); });
+      svg.appendChild(n);
+    });
+    DECO[side].forEach(([tag, attrs]) => svg.appendChild(sv(tag, attrs)));
+    return el('div', { class: 'fig' }, svg, biEl(line(get(side === 'front' ? 'ui_front' : 'ui_rear')), 'xs center'));
+  }
+
+  // 痛みの顔（オリジナルの簡単な絵）
+  function face(i) {
+    const colors = ['#43a047', '#9ccc65', '#fdd835', '#ffb300', '#fb8c00', '#e53935'];
+    const curve = [16, 9, 0, -7, -13, -18][i];
+    const s = sv('svg', { viewBox: '0 0 100 100', class: 'facesvg', 'aria-hidden': 'true' });
+    s.appendChild(sv('circle', { cx: 50, cy: 50, r: 45, fill: colors[i], stroke: '#333', 'stroke-width': 3 }));
+    if (i <= 1) {
+      s.appendChild(sv('path', { d: 'M27 42 Q34 33 41 42', fill: 'none', stroke: '#222', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      s.appendChild(sv('path', { d: 'M59 42 Q66 33 73 42', fill: 'none', stroke: '#222', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    } else {
+      s.appendChild(sv('circle', { cx: 34, cy: 42, r: 5, fill: '#222' }));
+      s.appendChild(sv('circle', { cx: 66, cy: 42, r: 5, fill: '#222' }));
+    }
+    if (i >= 3) {
+      const t = (i - 2) * 3;
+      s.appendChild(sv('path', { d: `M23 ${30} L41 ${30 - t}`, stroke: '#222', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      s.appendChild(sv('path', { d: `M77 ${30} L59 ${30 - t}`, stroke: '#222', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    }
+    s.appendChild(sv('path', { d: `M30 68 Q50 ${68 + curve * 1.6} 70 68`, fill: 'none', stroke: '#222', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    if (i === 5) s.appendChild(sv('path', { d: 'M72 50 q-5 9 0 13 q5 -4 0 -13 Z', fill: '#4fc3f7', stroke: '#0277bd', 'stroke-width': 1.5 }));
+    return s;
+  }
+
+  function chip(id, onPick, cls, varsP, varsJ) {
+    const item = get(id);
+    return el('button', { class: 'chip' + (cls ? ' ' + cls : ''), 'data-id': id, onclick: onPick },
+      item.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, item.icon) : null,
+      biEl(line(item, varsP, varsJ), 'sm'));
+  }
+  function stepHead(mark, ln) {
+    return el('h2', { class: 'step' }, el('span', { class: 'stepnum' }, String(mark)), biEl(ln));
+  }
+  function showBtn(fn) {
+    return el('button', { class: 'bigbtn', onclick: fn }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🔊'), biEl(line(get('ui_show')), 'btn'));
+  }
+  function clearBtn(fn) {
+    return el('button', { class: 'bigbtn ghost', onclick: fn }, biEl(line(get('ui_clear')), 'btn'));
+  }
+
+  function painView(c) {
+    const q1 = el('section', { class: 'panel' },
+      stepHead(1, line(get('ui_whereHurts'))),
+      el('div', { class: 'figs' }, bodyFig('front'), bodyFig('back')),
+      el('div', { class: 'subh' }, biEl(line(get('ui_otherPlaces')), 'xs')),
+      el('div', { class: 'chips' }, ['b_eyes', 'b_ears', 'b_mouth', 'b_throat'].map(id =>
+        chip(id, () => { toggleIn(pain.parts, id); refreshPain(); }))));
+    const q2 = el('section', { class: 'panel' },
+      stepHead(2, line(get('ui_howMuch'))),
+      el('div', { class: 'levels' }, range(11).map(n =>
+        el('button', { class: 'lv lv' + n, 'data-lv': n, onclick: () => { pain.level = pain.level === n ? null : n; refreshPain(); } }, String(n)))),
+      el('div', { class: 'faces' }, range(6).map(i =>
+        el('button', { class: 'facebtn', 'data-face': i, onclick: () => { pain.level = i * 2; refreshPain(); } },
+          face(i), biEl(line(get('pl' + i)), 'xs center')))));
+    const q3 = el('section', { class: 'panel' },
+      stepHead(3, line(get('ui_whatKind'))),
+      el('div', { class: 'chips' }, phrasesOf('paintype').map(p =>
+        chip(p.id, () => { toggleIn(pain.types, p.id); refreshPain(); }))));
+    c.append(
+      el('div', { class: 'pain' }, el('div', { class: 'col' }, q1), el('div', { class: 'col' }, q2, q3)),
+      el('div', { class: 'sumbar', id: 'painsum' }));
+    refreshPain();
+  }
+
+  function painLines() {
+    const L = curLang();
+    const lines = [];
+    if (pain.parts.length) lines.push(joinLines(pain.parts.map(id => line(get(id))), L.sep, '、'));
+    if (pain.level != null) {
+      const l = line(get('pl' + levelGroup(pain.level)));
+      lines.push({ p: pain.level + ' / 10 — ' + l.p, j: pain.level + ' / 10 — ' + l.j, ok: l.ok, missing: l.missing });
+    }
+    if (pain.types.length) lines.push(joinLines(pain.types.map(id => line(get(id))), L.sep, '、'));
+    return lines;
+  }
+
+  function refreshPain() {
+    const root = document.getElementById('content');
+    if (!root) return;
+    root.querySelectorAll('[data-part]').forEach(n => n.classList.toggle('on', pain.parts.includes(n.getAttribute('data-part'))));
+    root.querySelectorAll('.chip[data-id]').forEach(n => {
+      const id = n.getAttribute('data-id');
+      n.classList.toggle('on', pain.parts.includes(id) || pain.types.includes(id));
+    });
+    root.querySelectorAll('[data-lv]').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-lv')) === pain.level));
+    root.querySelectorAll('[data-face]').forEach(n => n.classList.toggle('on', pain.level != null && levelGroup(pain.level) === Number(n.getAttribute('data-face'))));
+    const s = document.getElementById('painsum');
+    if (!s) return;
+    s.innerHTML = '';
+    const lines = painLines();
+    s.hidden = !lines.length;
+    if (!lines.length) return;
+    s.append(
+      el('div', { class: 'lines' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🤕'), el('div', {}, lines.map(l => biEl(l, 'sm')))),
+      el('div', { class: 'btnrow' },
+        showBtn(() => showLines(painLines(), '🤕')),
+        clearBtn(() => { pain.parts = []; pain.level = null; pain.types = []; refreshPain(); })));
+  }
+
+  /* ---------- 数字・時間 ---------- */
+  const num = { n: '', unit: null, rel: null };
+  const clk = { day: null, h: null, m: 0, pm: false };
+  const strip = { n: '', x: '' };
+
+  function resetInputs() {
+    pain.parts = []; pain.level = null; pain.types = [];
+    num.n = ''; num.unit = null; num.rel = null;
+    clk.day = null; clk.h = null; clk.m = 0; clk.pm = false;
+  }
+
+  function numberView(c) {
+    c.appendChild(el('div', { class: 'grid sm' }, phrasesOf('numq').map(p => card(p, 'sm'))));
+
+    const numSec = el('section', { class: 'panel' },
+      stepHead('#', line(get('ui_number'))),
+      el('div', { class: 'disp', id: 'numdisp' }),
+      el('div', { class: 'keys' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map(k =>
+        el('button', { class: 'key', onclick: () => numKey(k), 'aria-label': k === '⌫' ? '1文字消す' : k }, k))),
+      el('div', { class: 'chips' }, phrasesOf('unit').map(p =>
+        chip(p.id, () => { num.unit = num.unit === p.id ? null : p.id; refreshNum(); }, 'unit-chip', strip))),
+      el('div', { class: 'chips' }, ['t_ago', 't_later'].map(id =>
+        chip(id, () => { num.rel = num.rel === id ? null : id; refreshNum(); }, 'rel-chip', strip))),
+      el('div', { class: 'btnrow' },
+        showBtn(() => { const l = numLine(); if (l) showLines([l], '🔢'); }),
+        clearBtn(() => { num.n = ''; num.unit = null; num.rel = null; refreshNum(); })));
+
+    const clkSec = el('section', { class: 'panel' },
+      stepHead('🕒', line(get('ui_clock'))),
+      el('div', { class: 'disp', id: 'clkdisp' }),
+      el('div', { class: 'chips center' }, ['t_yesterday', 't_today', 't_tomorrow'].map(id =>
+        chip(id, () => { clk.day = clk.day === id ? null : id; refreshClock(); }, 'day-chip'))),
+      el('div', { class: 'chips center' }, ['t_am', 't_pm'].map(id =>
+        chip(id, () => { clk.pm = id === 't_pm'; refreshClock(); }, 'ampm-chip'))),
+      el('div', { class: 'dial', id: 'dial' }),
+      el('div', { class: 'subh' }, biEl(line(get('ui_minutes')), 'xs')),
+      el('div', { class: 'chips center' }, [0, 15, 30, 45].map(m =>
+        el('button', { class: 'chip min-chip', 'data-min': m, onclick: () => { clk.m = m; refreshClock(); } }, ':' + pad(m)))),
+      el('div', { class: 'btnrow' },
+        showBtn(() => { const l = clockLine(); if (l) showLines([l], '🕒'); }),
+        clearBtn(() => { clk.day = null; clk.h = null; clk.m = 0; clk.pm = false; refreshClock(); })));
+
+    c.appendChild(el('div', { class: 'numwrap' }, numSec, clkSec));
+    refreshNum();
+    refreshClock();
+  }
+
+  function numKey(k) {
+    if (k === '⌫') num.n = num.n.slice(0, -1);
+    else if (k === '.') { if (!num.n.includes('.') && num.n.length < 5) num.n = (num.n || '0') + '.'; }
+    else if (num.n.length < 6) num.n = num.n === '0' ? k : num.n + k;
+    refreshNum();
+  }
+  function numLine() {
+    if (!num.n) return null;
+    let p = num.n, j = num.n, ok = true, missing = false;
+    if (num.unit) { const l = line(get(num.unit), { n: num.n }); p = l.p; j = l.j; ok = l.ok; missing = l.missing; }
+    if (num.rel) {
+      const item = get(num.rel), r = tx(item, S.lang);
+      p = fill(r.t, { x: p }); j = fill(item.ja, { x: j });
+      ok = ok && r.checked; missing = missing || r.missing;
+    }
+    return { p, j, ok, missing };
+  }
+  function refreshNum() {
+    const d = document.getElementById('numdisp');
+    if (!d) return;
+    d.innerHTML = '';
+    const l = numLine();
+    d.appendChild(l ? biEl(l, 'big') : el('div', { class: 'placeholder' }, '—'));
+    document.querySelectorAll('#content .unit-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === num.unit));
+    document.querySelectorAll('#content .rel-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === num.rel));
+  }
+
+  function clockLine() {
+    if (clk.h == null) return null;
+    const h12 = clk.h;
+    const h24 = clk.pm ? (h12 % 12) + 12 : h12 % 12;
+    const ap = line(get(clk.pm ? 't_pm' : 't_am'));
+    const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
+    const base = { h12, h24, m: clk.m, mm: pad(clk.m) };
+    let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));
+    if (/\{ampm\}/.test(tx(tmpl, S.lang).t)) { l.ok = l.ok && ap.ok; l.missing = l.missing || ap.missing; }
+    if (clk.day) {
+      const d = line(get(clk.day));
+      l = { p: d.p + ' ' + l.p, j: d.j + ' ' + l.j, ok: l.ok && d.ok, missing: l.missing || d.missing };
+    }
+    return l;
+  }
+  function dialSvg() {
+    const s = sv('svg', { viewBox: '0 0 240 240', class: 'dialsvg', role: 'img', 'aria-label': '時計' });
+    s.appendChild(sv('circle', { cx: 120, cy: 120, r: 116, class: 'dialface' }));
+    if (clk.h != null) {
+      const ha = ((clk.h % 12) + clk.m / 60) * 30 * Math.PI / 180;
+      const ma = clk.m * 6 * Math.PI / 180;
+      s.appendChild(sv('line', { x1: 120, y1: 120, x2: 120 + 48 * Math.sin(ha), y2: 120 - 48 * Math.cos(ha), class: 'hand hh' }));
+      s.appendChild(sv('line', { x1: 120, y1: 120, x2: 120 + 66 * Math.sin(ma), y2: 120 - 66 * Math.cos(ma), class: 'hand mh' }));
+    }
+    s.appendChild(sv('circle', { cx: 120, cy: 120, r: 6, class: 'pin' }));
+    for (let h = 1; h <= 12; h++) {
+      const a = h * 30 * Math.PI / 180;
+      const x = 120 + 92 * Math.sin(a), y = 120 - 92 * Math.cos(a);
+      s.appendChild(sv('g', { class: 'hr' + (clk.h === h ? ' on' : ''), onclick: () => { clk.h = h; refreshClock(); } },
+        sv('circle', { cx: x, cy: y, r: 20 }),
+        sv('text', { x, y }, String(h))));
+    }
+    return s;
+  }
+  function refreshClock() {
+    const d = document.getElementById('clkdisp');
+    if (!d) return;
+    d.innerHTML = '';
+    const l = clockLine();
+    d.appendChild(l ? biEl(l, 'big') : el('div', { class: 'placeholder' }, '— : —'));
+    const dial = document.getElementById('dial');
+    dial.innerHTML = '';
+    dial.appendChild(dialSvg());
+    document.querySelectorAll('#content .day-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === clk.day));
+    document.querySelectorAll('#content .ampm-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === (clk.pm ? 't_pm' : 't_am')));
+    document.querySelectorAll('#content .min-chip').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-min')) === clk.m));
+  }
+
+  /* ---------- はい／いいえ／わからない（いつも下に表示） ---------- */
+  function bar() {
+    return el('div', { id: 'bar' },
+      [['yes', 'yes'], ['no', 'no'], ['dontknow', 'dk']].map(([id, k]) => {
+        const p = get(id);
+        return el('button', { class: 'yn ' + k, onclick: () => showLines([line(p)], p.icon, 'yn-' + k) },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon),
+          biEl(line(p)));
+      }));
+  }
+
+  /* ---------- 大きく見せる画面 ---------- */
+  function showLines(lines, icon, kind) {
+    const ov = document.getElementById('ov');
+    if (!ov || !lines.length) return;
+    ov.className = 'show' + (kind ? ' ' + kind : '');
+    ov.innerHTML = '';
+    ov.appendChild(el('div', { class: 'ovbox' },
+      icon ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon) : null,
+      lines.map(l => biEl(l, 'huge')),
+      el('div', { class: 'ovbtns' },
+        el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: e => { e.stopPropagation(); speakLines(lines); } }, '🔊'),
+        el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕'))));
+    speakLines(lines);
+  }
+  function closeOv() {
+    const ov = document.getElementById('ov');
+    if (ov && ov.className) { ov.className = ''; ov.innerHTML = ''; stopSpeak(); }
+  }
+
+  /* ---------- 設定・未確認の一覧（看護師モードのみ。日本語だけ） ---------- */
+  const modal = el('div', { id: 'modal', onclick: e => { if (e.target === modal) closeModal(); } });
+  const toastEl = el('div', { id: 'toast', role: 'status' });
+  const updEl = el('div', { id: 'update', role: 'alert' });
+  document.body.append(modal, toastEl, updEl);
+
+  function openModal(node, full) {
+    modal.innerHTML = '';
+    modal.className = 'show' + (full ? ' full' : '');
+    modal.appendChild(node);
+  }
+  function closeModal() {
+    modal.className = '';
+    modal.innerHTML = '';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  function allItems() {
+    // 画面に出る文章：カテゴリ名（左のボタン）＋ フレーズ
+    const items = CATS.filter(c => c.tab).map(c => ({ item: c, kind: 'カテゴリ名', isCat: true }));
+    D.phrases.forEach(p => {
+      const c = CATS.find(x => x.id === p.category);
+      items.push({ item: p, kind: c ? c.ja : p.category, isCat: false });
+    });
+    return items;
+  }
+  function unverifiedRows(filter) {
+    const rows = [];
+    allItems().forEach(({ item, kind, isCat }) => LANGS.forEach(l => {
+      if (filter && filter !== 'all' && filter !== l.code) return;
+      const r = item.text && item.text[l.code];
+      if (!r || !r.t) rows.push({ kind, isCat, item, l, t: '', missing: true });
+      else if (!r.checked) rows.push({ kind, isCat, item, l, t: r.t, missing: false });
+    }));
+    return rows;
+  }
+  // 言語ごとの「確認済み／未確認（うち訳なし）」の件数
+  function langStats() {
+    const items = allItems();
+    return LANGS.map(l => {
+      let ok = 0, unv = 0, miss = 0;
+      items.forEach(({ item }) => {
+        const r = item.text && item.text[l.code];
+        if (!r || !r.t) { unv++; miss++; } else if (r.checked) ok++; else unv++;
+      });
+      return { l, ok, unv, miss, total: items.length };
+    });
+  }
+
+  function openSettings() {
+    const seg = (opts, cur, onPick) => el('div', { class: 'seg' }, opts.map(([v, label]) =>
+      el('button', { class: v === cur ? 'on' : '', onclick: () => { onPick(v); openSettings(); } }, label)));
+    const row = (title, ...kids) => el('div', { class: 'row' }, el('h3', {}, title), el('div', { class: 'rowbody' }, kids));
+    const voiceList = hasTTS
+      ? el('ul', { class: 'voices' }, LANGS.map(l => {
+        const ok = voiceOK(l.voice);
+        return el('li', {}, (ok ? '✅ ' : '❌ ') + l.jaName,
+          ok ? el('button', { class: 'mini', onclick: () => speakAs(tx(get('ui_chooseLang'), l.code).t, l.voice) }, '🔊 試す')
+            : el('span', { class: 'note' }, '（この端末に音声がありません。文字の表示は使えます）'));
+      }))
+      : el('p', { class: 'note' }, 'このブラウザは読み上げに対応していません。文字の表示は使えます。');
+
+    openModal(el('div', { class: 'sheet' },
+      el('div', { class: 'sheethead' }, el('h2', {}, '⚙ 設定（看護師用）'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
+      row('未確認の翻訳', el('button', { class: 'bigbtn', onclick: () => openUnverified() }, '📋 未確認の一覧を見る（' + unverifiedRows('all').length + '件）')),
+      row('読み上げの速さ', seg([[0.6, 'ゆっくり'], [0.85, 'ふつう'], [1, 'はやい']], S.rate, v => { S.rate = v; store.set('rate', v); })),
+      row('文字の大きさ', seg([['l', '大'], ['xl', '特大']], S.size, v => { S.size = v; store.set('size', v); applyBody(); })),
+      row('言語', el('button', { class: 'bigbtn ghost', onclick: () => { closeModal(); S.picking = true; render(); } }, '🌐 言語を選びなおす')),
+      row('よく使う', el('button', {
+        class: 'bigbtn ghost', onclick: () => {
+          if (!confirm('「よく使う」の回数をすべて消します。よろしいですか？')) return;
+          S.counts = {}; store.set('counts', {}); renderContent(); toast('「よく使う」をリセットしました');
+        }
+      }, '「よく使う」をリセット')),
+      row('この端末の音声', voiceList),
+      row('版', el('div', { id: 'verinfo' }, versionText())),
+      el('p', { class: 'note' }, 'この端末に保存しているのは「選んだ言語・モード・設定・フレーズごとのタップ回数」だけです。患者さんの情報は入力も保存もしません。外部への送信もしません。')));
+  }
+
+  let unvFilter = 'all';
+  function openUnverified() {
+    const rows = unverifiedRows(unvFilter);
+    const filt = el('div', { class: 'seg noprint' }, [['all', 'すべての言語']].concat(LANGS.map(l => [l.code, l.jaName])).map(([v, lab]) =>
+      el('button', { class: unvFilter === v ? 'on' : '', onclick: () => { unvFilter = v; openUnverified(); } }, lab)));
+    const table = el('table', { class: 'unvt' },
+      el('thead', {}, el('tr', {}, ['確認', '言語', '日本語', '翻訳', '種類', 'ID'].map(h => el('th', {}, h)))),
+      el('tbody', {}, rows.map(r => el('tr', { class: r.missing ? 'miss' : '' },
+        el('td', { class: 'ck' }, '□'),
+        el('td', { class: 'lg' }, r.l.jaName),
+        el('td', { lang: 'ja' }, r.item.ja),
+        el('td', { lang: r.l.voice, class: 'tr' }, r.missing ? '（訳なし）' : r.t),
+        el('td', { class: 'kd' }, r.kind),
+        el('td', { class: 'id' }, r.item.id)))));
+    const langLabel = unvFilter === 'all' ? 'すべての言語' : (LANGS.find(l => l.code === unvFilter) || {}).jaName;
+    openModal(el('div', { class: 'sheet unvpage' },
+      el('div', { class: 'sheethead noprint' },
+        el('h2', {}, '📋 未確認の一覧'),
+        el('div', { class: 'spacer' }),
+        el('button', { class: 'hbtn dark', onclick: () => { document.body.classList.add('printing'); window.print(); } }, '🖨 印刷'),
+        el('button', { class: 'hbtn dark', onclick: openSettings }, '← 設定'),
+        el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
+      el('h2', { class: 'printonly' }, '指差し会話シート　翻訳の確認リスト（' + langLabel + '）'),
+      el('p', { class: 'note' }, '通訳さんに確認してもらい、正しければ「確認」欄に印をつけてもらってください。直す必要があれば、翻訳の欄に書きこんでもらってください。'),
+      el('p', { class: 'note noprint' }, '確認が終わった訳は、data/phrases.js の中で ID を探し、その言語の "checked": false を "checked": true に書きかえると、この一覧から消えます。'),
+      filt,
+      el('table', { class: 'stats' },
+        el('thead', {}, el('tr', {}, ['言語', '確認済み', '未確認', '（うち訳なし）', '合計'].map(h => el('th', {}, h)))),
+        el('tbody', {}, langStats().map(s => el('tr', { class: unvFilter === s.l.code ? 'on' : '' },
+          el('td', {}, s.l.jaName),
+          el('td', { class: 'n ok' }, s.ok + ' 件'),
+          el('td', { class: 'n' + (s.unv ? ' ng' : '') }, s.unv + ' 件'),
+          el('td', { class: 'n' }, s.miss ? s.miss + ' 件' : '—'),
+          el('td', { class: 'n' }, s.total + ' 件'))))),
+      el('p', { class: 'count' }, langLabel + 'の未確認：' + rows.length + ' 件（フレーズ ' +
+        rows.filter(r => !r.isCat).length + ' 件／カテゴリ名 ' + rows.filter(r => r.isCat).length + ' 件）'),
+      rows.length ? table : el('p', { class: 'done' }, '🎉 未確認の翻訳はありません')), true);
+  }
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+  /* ---------- オフライン対応と「新しい版があります」 ---------- */
+  const swSupported = 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
+  let swVersion = null, wantReload = false;
+  function versionText() {
+    if (!swSupported) return 'ファイルを直接開いています（オフライン機能は、GitHub Pages などで公開したときに働きます）';
+    return swVersion ? '版：' + swVersion + '（オフライン対応：有効）' : '版：確認中…';
+  }
+  function askVersion() {
+    const ctl = navigator.serviceWorker.controller;
+    if (!ctl || !window.MessageChannel) return;
+    const ch = new MessageChannel();
+    ch.port1.onmessage = e => {
+      swVersion = e.data;
+      const v = document.getElementById('verinfo');
+      if (v) v.textContent = versionText();
+    };
+    ctl.postMessage({ type: 'GET_VERSION' }, [ch.port2]);
+  }
+  function showUpdate(worker) {
+    updEl.innerHTML = '';
+    updEl.append(
+      el('span', { class: 'msg' }, '🔄 新しい版があります。更新してください'),
+      el('button', {
+        class: 'bigbtn', onclick: () => {
+          wantReload = true;
+          worker.postMessage({ type: 'SKIP_WAITING' });
+          setTimeout(() => location.reload(), 3000); // 念のため
+        }
+      }, '更新する'));
+    updEl.classList.add('show');
+  }
+  if (swSupported) {
+    // ホーム画面に追加するための設定（ファイルを直接開いたときは読み込めないので、公開時だけ）
+    document.head.appendChild(el('link', { rel: 'manifest', href: 'manifest.webmanifest' }));
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          if (!w) return;
+          w.addEventListener('statechange', () => {
+            if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w);
+          });
+        });
+        // タブレットを開いたままにしていても、新しい版を見つけられるようにする
+        setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+        askVersion();
+      }).catch(err => console.warn('オフライン機能を有効にできませんでした', err));
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        askVersion();
+        if (wantReload) { wantReload = false; location.reload(); }
+      });
+    });
+  }
+
+  /* ---------- キーボード（パソコンで確認するとき用） ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeOv(); closeModal(); }
+  });
+
+  /* ---------- 開始 ---------- */
+  render();
+  if (hasTTS) loadVoices();
+})();
