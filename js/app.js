@@ -2,7 +2,7 @@
   指差し会話シート　app.js
   画面の動きをまとめたファイルです。翻訳の文章は data/phrases.js にあります。
 
-  ・患者さんの個人情報は入力も保存もしません（文字を入力する欄はありません）。
+  ・患者さんの個人情報は保存しません（文字を入力できるのは看護師用の「✍ 入力して訳す」だけで、入力した文も保存しません）。
   ・この端末（localStorage）に保存するのは、選んだ言語・モード・設定・フレーズごとのタップ回数だけです。
     （会話の履歴・食事の制限・痛みなど、画面で選んだ内容は保存しません）
   ・外部への通信はしません。
@@ -131,7 +131,7 @@
     const w = el('div', { class: 'bi' + (cls ? ' ' + cls : '') },
       el('div', { class: 'p', lang: curLang().voice }, ln.p));
     if (ln.j && ln.j.trim() !== String(ln.p).trim()) w.appendChild(el('div', { class: 'j', lang: 'ja' }, ln.j));
-    if (!ln.ok) w.appendChild(el('span', { class: 'unv' }, ln.missing ? '訳なし' : '未確認'));
+    if (!ln.ok) w.appendChild(el('span', { class: 'unv' + (ln.mt ? ' mt' : '') }, ln.mt ? '機械翻訳' : ln.missing ? '訳なし' : '未確認'));
     return w;
   }
 
@@ -258,6 +258,7 @@
       el('button', { class: 'hbtn nurse-only', onclick: () => { S.picking = true; render(); } }, '🌐 ', el('span', { lang: L.voice }, L.name)),
       el('div', { class: 'langname patient-only', lang: L.voice }, '🌐 ' + L.name),
       el('div', { class: 'ttl' }, '指差し会話シート'),
+      el('button', { class: 'hbtn nurse-only', onclick: () => openTranslate() }, '✍ 入力して訳す'),
       el('button', { class: 'hbtn nurse-only', onclick: () => setMode('patient') }, '🔒 患者モードへ'),
       lockBtn(),
       el('button', { class: 'hbtn nurse-only', onclick: openSettings }, '⚙ 設定'));
@@ -528,6 +529,7 @@
     diet.sel = [];
     expl.proc = null; expl.i = 0;
     hist.length = 0;
+    mt.text = ''; mt.out = null;
   }
 
   function numberView(c) {
@@ -814,6 +816,149 @@
     yn.hidden = !(showNow || cat.yesno);
   }
 
+  /* ---------- ✍ 入力して訳す（看護師モードのみ） ----------
+     ・パソコンの Chrome / Edge に入っている翻訳機能（Translator API）を使う。
+       翻訳はパソコンの中で行い、入力した文章は外部に送らない（はじめて使う言語だけ、言語データをダウンロードする）。
+     ・iPad・Android・Safari などでは使えない（そのときは案内だけを出す）。
+     ・入力した文と訳は保存しない。履歴にも残さない。閉じると消える。 */
+  const mt = { dir: 'toP', text: '', out: null };
+  const MT_MAX = 500;
+  const hasMT = typeof self !== 'undefined' && !!(self.Translator && typeof self.Translator.create === 'function');
+  const translators = new Map();
+  const langTag = l => String(l.voice || l.code).split('-')[0].toLowerCase();
+
+  async function getTranslator(src, dst, onProgress) {
+    const key = src + '>' + dst;
+    if (translators.has(key)) return translators.get(key);
+    const t = await self.Translator.create({
+      sourceLanguage: src, targetLanguage: dst,
+      monitor(m) { m.addEventListener('downloadprogress', e => onProgress(e.loaded)); }
+    });
+    translators.set(key, t);
+    return t;
+  }
+
+  function openTranslate() {
+    const Lg = curLang();
+    const tag = langTag(Lg);
+    const toP = mt.dir === 'toP';
+    const src = toP ? 'ja' : tag, dst = toP ? tag : 'ja';
+    const head = el('div', { class: 'sheethead' }, el('h2', {}, '✍ 入力して訳す'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる'));
+    const caution = el('ul', { class: 'guide' },
+      el('li', {}, el('b', {}, '名前・ID・生年月日・病名は入力しないでください。')),
+      el('li', {}, '機械翻訳はまちがえることがあります。短く、はっきりした文で入力してください。',
+        el('b', {}, '「だれが」「だれの」を書く'), 'と正しく訳されやすくなります（例：「採血をします」より「あなたの血をとります」）。'),
+      el('li', {}, '日本語から訳したときは、下に「訳し戻し」が出ます。意味が合っているか確かめてから見せてください。', el('b', {}, '大事な説明・同意は医療通訳へ。')),
+      el('li', {}, '翻訳はこのパソコンの中で行い、入力した文は外部に送りません。保存もしません（閉じると消えます）。'));
+
+    if (!hasMT) {
+      openModal(el('div', { class: 'sheet' }, head,
+        el('p', { class: 'mtwarn' }, 'この端末（ブラウザ）では使えません。'),
+        el('p', {}, 'この機能は、パソコンの Chrome または Edge でだけ使えます。iPad・Android のタブレットや Safari では使えません。'),
+        el('p', {}, 'タブレットでは、⚙ 設定の「自由な質問をしたいとき」を見てください。'),
+        el('button', { class: 'bigbtn ghost', onclick: openSettings }, '⚙ 設定を開く')));
+      return;
+    }
+    if (tag === 'ja') {
+      openModal(el('div', { class: 'sheet' }, head,
+        el('p', { class: 'mtwarn' }, Lg.jaName + 'には機械翻訳できません。'),
+        el('p', {}, '短い文で、漢字を少なくして、ひらがなと分かち書き（ことばの間をあける）で伝えてください。')));
+      return;
+    }
+
+    const dirBtn = (d, label) => el('button', { class: mt.dir === d ? 'on' : '', onclick: () => { if (mt.dir !== d) { mt.dir = d; mt.text = ''; mt.out = null; openTranslate(); } } }, label);
+    const status = el('p', { class: 'mtstatus', role: 'status' });
+    const setStatus = s => { status.textContent = s || ''; };
+    const ta = el('textarea', {
+      class: 'mtin', rows: 4, maxlength: MT_MAX, lang: toP ? 'ja' : Lg.voice,
+      // 入力した文が外部に送られないように、スペルチェック・自動補完を止める
+      spellcheck: 'false', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off',
+      placeholder: toP ? '日本語で入力してください（例：あしたの朝、採血をします）' : '患者さんに、自分の言葉で入力してもらってください',
+      oninput: e => { mt.text = e.target.value; },
+      onkeydown: e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } }
+    });
+    ta.value = mt.text;
+    const goBtn = el('button', { class: 'bigbtn', onclick: () => go() }, '🔁 訳す');
+    const outBox = el('div', { class: 'mtout' });
+
+    function renderOut() {
+      outBox.innerHTML = '';
+      const o = mt.out;
+      if (!o) return;
+      // p＝患者さんの言葉、j＝日本語（ほかの画面と同じ並び）
+      const ln = o.toP ? { p: o.res, j: o.text, ok: false, mt: true } : { p: o.text, j: o.res, ok: false, mt: true };
+      if (o.toP) {
+        outBox.append(
+          el('div', { class: 'mtres' }, biEl(ln, 'big'),
+            el('div', { class: 'mtback' }, '訳し戻し（確認用）：',
+              o.back === false
+                ? el('button', { class: 'mini', onclick: () => backTranslate(o) }, '🔁 訳し戻しを確認する')
+                : el('span', { lang: 'ja' }, o.back == null ? '確認中…' : o.back))),
+          el('div', { class: 'btnrow' },
+            el('button', { class: 'bigbtn', onclick: () => { closeModal(); showLines([ln], '✍', null, true); } }, '📣 患者さんに大きく見せる'),
+            el('button', { class: 'bigbtn ghost', onclick: () => speakLines([ln]) }, '🔊 読み上げる'),
+            el('button', { class: 'bigbtn ghost', onclick: () => { mt.dir = 'toJ'; mt.text = ''; mt.out = null; openTranslate(); } }, '↩ 患者さんの返事を訳す')));
+      } else {
+        outBox.append(
+          el('div', { class: 'mtres ja' },
+            el('div', { class: 'mtlabel' }, '日本語の訳'),
+            el('div', { class: 'mtjp', lang: 'ja' }, o.res),
+            el('div', { class: 'mtsrc', lang: Lg.voice }, '元の文：' + o.text),
+            el('span', { class: 'unv mt' }, '機械翻訳')),
+          el('div', { class: 'btnrow' },
+            el('button', { class: 'bigbtn ghost', onclick: () => { mt.dir = 'toP'; mt.text = ''; mt.out = null; openTranslate(); } }, '↩ 日本語で返事を書く')));
+      }
+    }
+
+    // 日本語から訳したときは、訳を日本語に戻して、意味が合っているか看護師が確かめられるようにする。
+    // はじめての言語では言語データのダウンロードにもう一度タップが要ることがあるので、失敗したらボタンを出す。
+    async function backTranslate(out) {
+      out.back = null;
+      renderOut();
+      try {
+        const bt = await getTranslator(dst, src, p => setStatus('確認用の言語データをダウンロードしています… ' + Math.round((p || 0) * 100) + '%'));
+        out.back = await bt.translate(out.res);
+      } catch (e) { out.back = false; }
+      setStatus('');
+      if (mt.out === out) renderOut();
+    }
+
+    async function go() {
+      const text = mt.text.trim();
+      if (!text) { setStatus('文を入力してください。'); ta.focus(); return; }
+      goBtn.disabled = true;
+      setStatus('翻訳しています…');
+      try {
+        const a = await self.Translator.availability({ sourceLanguage: src, targetLanguage: dst });
+        if (a === 'unavailable') { setStatus('この言語の組み合わせは、この端末では翻訳できません。'); return; }
+        if (a !== 'available') setStatus('はじめて使う言語なので、言語データをダウンロードしています（入力した文は送りません）…');
+        const t = await getTranslator(src, dst, p => setStatus('言語データをダウンロードしています… ' + Math.round((p || 0) * 100) + '%（入力した文は送りません）'));
+        const res = await t.translate(text);
+        // 閉じたり、言語・向きを変えたりしていたら結果を捨てる
+        if (mt.text.trim() !== text || !modal.contains(outBox)) return;
+        const out = { toP, text, res, back: null };
+        mt.out = out;
+        setStatus('');
+        renderOut();
+        if (toP) backTranslate(out);
+      } catch (e) {
+        setStatus('翻訳できませんでした。（' + ((e && e.message) || e) + '）パソコンの空き容量や、インターネットへの接続（はじめての言語のときだけ必要）を確認してください。');
+      } finally {
+        goBtn.disabled = false;
+      }
+    }
+
+    openModal(el('div', { class: 'sheet mtsheet' }, head,
+      el('div', { class: 'seg mtdir' },
+        dirBtn('toP', '日本語 → ' + Lg.jaName),
+        dirBtn('toJ', Lg.jaName + ' → 日本語')),
+      ta,
+      el('div', { class: 'mtbar' }, goBtn, el('span', { class: 'note' }, 'Ctrl + Enter でも訳せます（' + MT_MAX + '文字まで）')),
+      status, outBox, caution));
+    renderOut();
+    setTimeout(() => ta.focus(), 50);
+  }
+
   /* ---------- 設定・未確認の一覧（看護師モードのみ。日本語だけ） ---------- */
   const modal = el('div', { id: 'modal', onclick: e => { if (e.target === modal) closeModal(); } });
   const toastEl = el('div', { id: 'toast', role: 'status' });
@@ -828,6 +973,8 @@
   function closeModal() {
     modal.className = '';
     modal.innerHTML = '';
+    // 「入力して訳す」で入力した文は、閉じたら消す（保存しない）
+    mt.text = ''; mt.out = null;
   }
   function toast(msg) {
     toastEl.textContent = msg;
@@ -885,7 +1032,8 @@
       el('div', { class: 'sheethead' }, el('h2', {}, '⚙ 設定（看護師用）'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
       row('未確認の翻訳', el('button', { class: 'bigbtn', onclick: () => openUnverified() }, '📋 未確認の一覧を見る（' + unverifiedRows('all').length + '件）')),
       row('自由な質問をしたいとき', el('ul', { class: 'guide' },
-        el('li', {}, 'このシートにない質問は、', el('b', {}, '病院で許可された翻訳アプリ'), 'を使ってください。'),
+        el('li', {}, el('b', {}, 'パソコンの Chrome / Edge'), ' なら、上の「✍ 入力して訳す」で、外部に送らずに翻訳できます' + (hasMT ? '（この端末で使えます）。' : '（この端末では使えません）。')),
+        el('li', {}, 'タブレットでは、', el('b', {}, '病院で許可された翻訳アプリ'), 'を使ってください。'),
         el('li', {}, 'iPad の「翻訳」アプリは ', el('b', {}, 'オンデバイスモード'), '（設定 → アプリ → 翻訳）をオンに。Google 翻訳は言語データをダウンロードして、機内モードで使うと外部に送られません。'),
         el('li', {}, el('b', {}, '名前・ID・生年月日・病名は入力しない'), 'でください。使ったあとは翻訳の履歴を消してください。'),
         el('li', {}, '翻訳された文は、日本語に訳し戻して意味が合っているか確かめてください。'),

@@ -587,6 +587,42 @@ body.patient .picker .note { display: none; }
 .hist.reply { background: #e8f1fc; border-left-color: #0d3366; margin-left: 40px; }
 .hist .who { flex: none; font-size: 22px; }
 
+/* ---------- ✍ 入力して訳す ---------- */
+.unv.mt { color: #4a148c; background: #f3e5f5; border-color: #ab47bc; }
+.mtsheet { width: min(900px, 100%); }
+.mtdir { margin: 14px 0 10px; }
+.mtin {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1.5;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.mtin:focus { outline: 3px solid #ff9800; border-color: transparent; }
+.mtbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.mtstatus { min-height: 1.4em; margin: 10px 0 0; font-weight: 700; color: #6a1b9a; }
+.mtout .mtres {
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: var(--warn-bg);
+  border: 3px solid var(--warn);
+  border-radius: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.mtlabel { font-size: 15px; font-weight: 700; color: var(--sub); }
+.mtback { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #d4b56a; font-size: 17px; color: var(--sub); }
+.mtback span { color: var(--ink); font-weight: 700; }
+.mtjp { font-size: 30px; font-weight: 800; line-height: 1.4; margin: 4px 0; }
+.mtsrc { color: var(--sub); font-size: 17px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.mtwarn { font-size: 22px; font-weight: 800; color: var(--no); }
+
 /* ---------- 設定・未確認の一覧 ---------- */
 #modal {
   position: fixed;
