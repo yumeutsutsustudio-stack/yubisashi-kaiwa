@@ -1130,20 +1130,12 @@
         el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; expl.only = null; expl.title = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
         el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(head.icon)), biEl(line(head), 'sm'),
           el('button', { class: 'ttlspk', 'aria-label': '説明の名前を読み上げる', onclick: () => speakLines([line(head)]) }, '🔊'))),
-      // 手順のボタン：番号だけでなく、絵と短い名前（"short"）を出す。必要なものだけ選んで見せられる
-      el('div', { class: 'dots', 'aria-label': (expl.i + 1) + ' / ' + n },
-        steps.map((s, i) => el('button', {
-          class: 'dot' + (i === expl.i ? ' on' : '') + (expl.seen.has(i) && i !== expl.i ? ' done' : ''),
-          onclick: () => { expl.i = i; renderContent(); }
-        },
-        el('span', { class: 'no' }, String(i + 1)),
-        s.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(s.icon)) : null,
-        el('span', { class: 'lb', lang: 'ja' }, s.short || s.ja)))),
-      // 「前へ・次へ」はスクロールしなくても押せるように、説明の上に置く
-      el('div', { class: 'btnrow steprow' },
-        navBtn('ui_prev', -1, expl.i === 0, 'ghost'),
-        el('button', { class: 'bigbtn ghost', onclick: () => showLines([line(get('ui_understand'))], '❓') }, '❓ ', biEl(line(get('ui_understand')), 'btn')),
-        navBtn('ui_next', 1, expl.i >= n - 1, '')),
+      // 説明の文をいちばん上に出す（「続けて説明する」で開いたとき、スクロールしなくても読めるように）
+      el('section', { class: 'stepcard' },
+        el('div', { class: 'stepno' }, (expl.i + 1) + ' / ' + n),
+        el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: () => speakLines([ln]) }, '🔊'),
+        el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon((st && st.icon) || '')),
+        biEl(ln, 'huge')),
       // 選べる手順（血糖を測る回数など）：看護師が選ぶと、その文に変わって読み上げる
       choices.length ? el('div', { class: 'chips center choicerow' },
         el('span', { class: 'chlb', lang: 'ja' }, '選ぶ：'),
@@ -1152,11 +1144,21 @@
           onclick: () => { expl.pick[raw.id] = expl.pick[raw.id] === id ? null : id; renderContent(); }
         }, P[id].icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(P[id].icon)) : null,
           el('span', { class: 'lb', lang: 'ja' }, P[id].short || P[id].ja)))) : '',   // 選ぶものが無いときは何も出さない（null だと画面に「null」と出てしまう）
-      el('section', { class: 'stepcard' },
-        el('div', { class: 'stepno' }, (expl.i + 1) + ' / ' + n),
-        el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: () => speakLines([ln]) }, '🔊'),
-        el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon((st && st.icon) || '')),
-        biEl(ln, 'huge')));
+      // 「前へ・わかりましたか・次へ」は、説明の文のすぐ下
+      el('div', { class: 'btnrow steprow' },
+        navBtn('ui_prev', -1, expl.i === 0, 'ghost'),
+        el('button', { class: 'bigbtn ghost', onclick: () => showLines([line(get('ui_understand'))], '❓') }, '❓ ', biEl(line(get('ui_understand')), 'btn')),
+        navBtn('ui_next', 1, expl.i >= n - 1, '')),
+      // 手順のボタン：番号だけでなく、絵と短い名前（"short"）を出す。必要なものだけ選んで見せられる
+      el('div', { class: 'dots', 'aria-label': (expl.i + 1) + ' / ' + n },
+        steps.map((s, i) => el('button', {
+          class: 'dot' + (i === expl.i ? ' on' : '') + (expl.seen.has(i) && i !== expl.i ? ' done' : ''),
+          onclick: () => { expl.i = i; renderContent(); }
+        },
+        el('span', { class: 'no' }, String(i + 1)),
+        s.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(s.icon)) : null,
+        el('span', { class: 'lb', lang: 'ja' }, s.short || s.ja))))
+    );
     fitContent();
     // 開いたばかりのときは、説明の名前（「採血をします」など）を読んでから、1枚目を読む
     if (expl.intro) {

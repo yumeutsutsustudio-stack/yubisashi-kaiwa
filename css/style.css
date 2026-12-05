@@ -1172,3 +1172,10 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
 .deptchip .ic { font-size: 1.4em; }
 .deptchip.on { background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: none; }
 .deptchip.on .bi .j { color: rgba(255, 255, 255, .85); }
+/* 説明の手順：スマホでも「前へ・わかりましたか・次へ」を1列に並べ、説明の文のすぐ下に収める */
+@media (max-width: 600px) {
+  .steprow { flex-wrap: nowrap; gap: 6px; }
+  .steprow .bigbtn { flex: 1 1 0; min-width: 0; min-height: 60px; padding: 6px 4px; }
+  .steprow .bigbtn .bi .p { font-size: 15px; }
+  .steprow .bigbtn .bi .j { font-size: 10px; }
+}
