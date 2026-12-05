@@ -1500,6 +1500,9 @@ const PHRASES = {
       }
     },
     { "id": "n_spo2_ear", "category": "nurse", "icon": "👂",
+      "explain": "x_vitals",
+      "explainSteps": ["s_vt_spo2"],
+      "explainPick": { "s_vt_spo2": "s_vt_spo2ear" },
       "ja": "耳で酸素を測ります",
       "text": {
         "en":   { "t": "I will check your oxygen level with a clip on your ear", "checked": false },
@@ -3914,22 +3917,40 @@ const PHRASES = {
         "easy": { "t": "ねつと けつあつを はかります", "checked": false }
       }
     },
-    { "id": "x_measure", "category": "proc", "icon": "📏",
+    { "id": "x_height", "category": "proc", "icon": "📏",
       "group": "test",
-      "steps": ["s_ms_shoes", "s_ms_heavy", "s_ms_height", "s_ms_chin", "s_ms_weight", "s_ms_done"],
-      "ja": "身長と体重を測ります",
+      "steps": ["s_ms_shoes", "s_ms_height", "s_ms_chin", "s_ms_done"],
+      "ja": "身長を測ります",
       "text": {
-        "en":   { "t": "We will measure your height and weight", "checked": false },
-        "zh":   { "t": "我们要给您量身高和体重", "checked": false },
-        "ko":   { "t": "키와 몸무게를 재겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ đo chiều cao và cân nặng", "checked": false },
-        "pt":   { "t": "Vamos medir sua altura e seu peso", "checked": false },
-        "tl":   { "t": "Susukatin namin ang taas at timbang mo", "checked": false },
-        "id":   { "t": "Kami akan mengukur tinggi dan berat badan Anda", "checked": false },
-        "ne":   { "t": "हामी तपाईंको उचाइ र तौल नाप्छौं", "checked": false },
-        "my":   { "t": "အရပ်နှင့် ကိုယ်အလေးချိန် တိုင်းပါမည်", "checked": false },
-        "es":   { "t": "Vamos a medir su estatura y su peso", "checked": false },
-        "easy": { "t": "せの たかさと からだの おもさを はかります", "checked": false }
+        "en":   { "t": "We will measure your height", "checked": false },
+        "zh":   { "t": "我们要给您量身高", "checked": false },
+        "ko":   { "t": "키를 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo chiều cao", "checked": false },
+        "pt":   { "t": "Vamos medir sua altura", "checked": false },
+        "tl":   { "t": "Susukatin namin ang taas mo", "checked": false },
+        "id":   { "t": "Kami akan mengukur tinggi badan Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको उचाइ नाप्छौं", "checked": false },
+        "my":   { "t": "အရပ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Vamos a medir su estatura", "checked": false },
+        "easy": { "t": "せの たかさを はかります", "checked": false }
+      }
+    },
+    { "id": "x_weight", "category": "proc", "icon": "⚖️",
+      "group": "test",
+      "steps": ["s_ms_heavy", "s_ms_shoes", "s_ms_weight", "s_ms_done"],
+      "ja": "体重を測ります",
+      "text": {
+        "en":   { "t": "We will measure your weight", "checked": false },
+        "zh":   { "t": "我们要给您量体重", "checked": false },
+        "ko":   { "t": "몸무게를 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo cân nặng", "checked": false },
+        "pt":   { "t": "Vamos medir seu peso", "checked": false },
+        "tl":   { "t": "Titimbangin ka namin", "checked": false },
+        "id":   { "t": "Kami akan menimbang berat badan Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको तौल नाप्छौं", "checked": false },
+        "my":   { "t": "ကိုယ်အလေးချိန် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Vamos a pesarle", "checked": false },
+        "easy": { "t": "からだの おもさを はかります", "checked": false }
       }
     },
     { "id": "x_surgery", "category": "proc", "icon": "🏥",
@@ -5694,6 +5715,7 @@ const PHRASES = {
       }
     },
     { "id": "s_vt_spo2", "category": "procstep", "icon": "📎",
+      "choices": ["s_vt_spo2", "s_vt_spo2ear"],
       "ja": "指にクリップをつけます。痛くありません",
       "short": "指のクリップ",
       "text": {
@@ -5708,6 +5730,23 @@ const PHRASES = {
         "my":   { "t": "လက်ချောင်းတွင် ကလစ် ညှပ်ပါမည်။ မနာပါ", "checked": false },
         "es":   { "t": "Le vamos a poner una pinza en el dedo. No duele", "checked": false },
         "easy": { "t": "ゆびに クリップを つけます。いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_vt_spo2ear", "category": "procstep", "icon": "👂",
+      "ja": "耳たぶにクリップをつけます。痛くありません",
+      "short": "耳のクリップ",
+      "text": {
+        "en":   { "t": "We will put a clip on your earlobe. It does not hurt", "checked": false },
+        "zh":   { "t": "我们会在耳垂上夹一个夹子，不疼", "checked": false },
+        "ko":   { "t": "귓불에 집게를 끼우겠습니다. 아프지 않습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ kẹp một cái kẹp vào dái tai. Không đau", "checked": false },
+        "pt":   { "t": "Vamos colocar um clipe no lóbulo da orelha. Não dói", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng clip sa dulo ng tainga mo. Hindi ito masakit", "checked": false },
+        "id":   { "t": "Kami akan memasang penjepit di daun telinga Anda. Tidak sakit", "checked": false },
+        "ne":   { "t": "कानको लोतीमा क्लिप लगाउँछौं। दुख्दैन", "checked": false },
+        "my":   { "t": "နားရွက်ဖျားတွင် ကလစ် ညှပ်ပါမည်။ မနာပါ", "checked": false },
+        "es":   { "t": "Le vamos a poner una pinza en el lóbulo de la oreja. No duele", "checked": false },
+        "easy": { "t": "みみたぶに クリップを つけます。いたく ありません", "checked": false }
       }
     },
     { "id": "s_ms_shoes", "category": "procstep", "icon": "👟",
@@ -9061,22 +9100,40 @@ const PHRASES = {
         "easy": { "t": "さいきん、ほかの くにから きましたか？", "checked": false }
       }
     },
-    { "id": "o_measure", "category": "outpatient", "icon": "⚖️",
+    { "id": "o_height", "category": "outpatient", "icon": "📏",
       "group": "intake",
-      "explain": "x_measure",
-      "ja": "身長と体重を測ります",
+      "explain": "x_height",
+      "ja": "身長を測ります",
       "text": {
-        "en":   { "t": "I will measure your height and weight.", "checked": false },
-        "zh":   { "t": "我来给您量身高和体重。", "checked": false },
-        "ko":   { "t": "키와 몸무게를 재겠습니다.", "checked": false },
-        "vi":   { "t": "Tôi sẽ đo chiều cao và cân nặng của bạn.", "checked": false },
-        "pt":   { "t": "Vou medir a sua altura e o seu peso.", "checked": false },
-        "tl":   { "t": "Susukatin ko ang taas at timbang mo.", "checked": false },
-        "id":   { "t": "Saya akan mengukur tinggi dan berat badan Anda.", "checked": false },
-        "ne":   { "t": "म तपाईंको उचाइ र तौल नाप्छु।", "checked": false },
-        "my":   { "t": "အရပ်နဲ့ ကိုယ်အလေးချိန် တိုင်းပါမယ်။", "checked": false },
-        "es":   { "t": "Voy a medir su estatura y su peso.", "checked": false },
-        "easy": { "t": "せの たかさと からだの おもさを はかります", "checked": false }
+        "en":   { "t": "I will measure your height.", "checked": false },
+        "zh":   { "t": "我来给您量身高。", "checked": false },
+        "ko":   { "t": "키를 재겠습니다.", "checked": false },
+        "vi":   { "t": "Tôi sẽ đo chiều cao của bạn.", "checked": false },
+        "pt":   { "t": "Vou medir a sua altura.", "checked": false },
+        "tl":   { "t": "Susukatin ko ang taas mo.", "checked": false },
+        "id":   { "t": "Saya akan mengukur tinggi badan Anda.", "checked": false },
+        "ne":   { "t": "म तपाईंको उचाइ नाप्छु।", "checked": false },
+        "my":   { "t": "အရပ် တိုင်းပါမယ်။", "checked": false },
+        "es":   { "t": "Voy a medir su estatura.", "checked": false },
+        "easy": { "t": "せの たかさを はかります", "checked": false }
+      }
+    },
+    { "id": "o_weight", "category": "outpatient", "icon": "⚖️",
+      "group": "intake",
+      "explain": "x_weight",
+      "ja": "体重を測ります",
+      "text": {
+        "en":   { "t": "I will measure your weight.", "checked": false },
+        "zh":   { "t": "我来给您量体重。", "checked": false },
+        "ko":   { "t": "몸무게를 재겠습니다.", "checked": false },
+        "vi":   { "t": "Tôi sẽ đo cân nặng của bạn.", "checked": false },
+        "pt":   { "t": "Vou medir o seu peso.", "checked": false },
+        "tl":   { "t": "Titimbangin kita.", "checked": false },
+        "id":   { "t": "Saya akan menimbang berat badan Anda.", "checked": false },
+        "ne":   { "t": "म तपाईंको तौल नाप्छु।", "checked": false },
+        "my":   { "t": "ကိုယ်အလေးချိန် တိုင်းပါမယ်။", "checked": false },
+        "es":   { "t": "Voy a pesarle.", "checked": false },
+        "easy": { "t": "からだの おもさを はかります", "checked": false }
       }
     },
     { "id": "o_vitals", "category": "outpatient", "icon": "🩺",

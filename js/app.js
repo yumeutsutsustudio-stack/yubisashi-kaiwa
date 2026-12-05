@@ -978,18 +978,22 @@
   // seen：見せた手順の番号（ボタンの色を変える）。only：ほかの画面から来たとき、見せる手順をしぼる（"explainSteps"）
   // intro：説明を開いたばかり（はじめに説明の名前〈「採血をします」など〉を読み上げる）
   // pick：選べる手順（"choices"。血糖を測る回数など）で選んだもの { 手順のID: 選んだID }
-  const expl = { proc: null, i: 0, seen: new Set(), only: null, intro: false, pick: {} };
+  const expl = { proc: null, i: 0, seen: new Set(), only: null, intro: false, pick: {}, title: null };   // title：一部の手順だけ見せるときの名前（「熱を測ります」など）
   // フレーズの "explain"（説明の ID）と "explainSteps"（その中の、見せる手順だけ）
   function explainOf(p) {
     if (!p || !p.explain || !P[p.explain]) return null;
     const all = P[p.explain].steps || [];
     const only = Array.isArray(p.explainSteps) ? p.explainSteps.filter(id => all.includes(id)) : [];
-    return { id: p.explain, only: only.length ? only : null };
+    // 一部の手順だけ見せるとき（「熱を測ります」→ 体温計だけ）は、説明の名前もその言葉にする（「熱と血圧を測ります」と出さない）
+    // "explainPick"：選べる手順を最初から選んでおく（「耳で酸素を測ります」→ 耳のクリップ）
+    const pick = {};
+    if (p.explainPick && typeof p.explainPick === 'object') Object.keys(p.explainPick).forEach(k => { if (all.includes(k) && P[p.explainPick[k]]) pick[k] = p.explainPick[k]; });
+    return { id: p.explain, only: only.length ? only : null, title: only.length ? p.id : null, pick };
   }
 
   function explainView(c) {
     if (expl.proc && P[expl.proc]) { stepView(c); return; }
-    const openCard = p => procCard(p, () => { expl.proc = p.id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null; expl.intro = true; renderContent(); });
+    const openCard = p => procCard(p, () => { expl.proc = p.id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null; expl.title = null; expl.intro = true; renderContent(); });
     c.append(el('p', { class: 'note nurse-only' }, '説明する検査・処置・入院・退院を選んでください。1枚ずつ、患者さんの言葉で表示して読み上げます。内容は data/phrases.js で直せます。'));
     // "groups"（検査・処置・手術・入院退院）ごとに見出しをつけて並べる
     const cat = CATS.find(x => x.id === 'explain') || {};
@@ -1004,16 +1008,17 @@
     if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(openCard)));
   }
   // ほかの画面から、説明の1枚目へそのまま移る（「心電図をとります」の返事から心電図の説明へ、など）
-  function goExplain(id, only) {
+  function goExplain(id, only, title, pick) {
     if (!P[id]) return;
     S.cat = 'explain';
     document.querySelectorAll('#nav .tab').forEach(t => t.classList.toggle('on', t.getAttribute('data-cat') === 'explain'));
-    expl.proc = id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = only || null; expl.intro = true;
+    expl.proc = id; expl.i = 0; expl.seen.clear(); expl.pick = Object.assign({}, pick || {}); expl.only = only || null; expl.title = (title && P[title]) ? title : null; expl.intro = true;
     closeOv();
     renderContent();
   }
   function stepView(c) {
     const p = P[expl.proc];
+    const head = (expl.title && P[expl.title]) || p;   // 上に出す説明の名前
     // "choices" がある手順は、看護師が選んだもの（1日2回 など）に置きかえて見せる
     const shown = s => (s && expl.pick[s.id] && P[expl.pick[s.id]]) ? P[expl.pick[s.id]] : s;
     const base = (p.steps || []).filter(id => !expl.only || expl.only.includes(id)).map(get);
@@ -1030,9 +1035,9 @@
 
     c.append(
       el('div', { class: 'stephead' },
-        el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; expl.only = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
-        el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)), biEl(line(p), 'sm'),
-          el('button', { class: 'ttlspk', 'aria-label': '説明の名前を読み上げる', onclick: () => speakLines([line(p)]) }, '🔊'))),
+        el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; expl.only = null; expl.title = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
+        el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(head.icon)), biEl(line(head), 'sm'),
+          el('button', { class: 'ttlspk', 'aria-label': '説明の名前を読み上げる', onclick: () => speakLines([line(head)]) }, '🔊'))),
       // 手順のボタン：番号だけでなく、絵と短い名前（"short"）を出す。必要なものだけ選んで見せられる
       el('div', { class: 'dots', 'aria-label': (expl.i + 1) + ' / ' + n },
         steps.map((s, i) => el('button', {
@@ -1064,8 +1069,8 @@
     // 開いたばかりのときは、説明の名前（「採血をします」など）を読んでから、1枚目を読む
     if (expl.intro) {
       expl.intro = false;
-      speakLines([line(p), ln]);
-      logHist([line(p)], p.icon);
+      speakLines([line(head), ln]);
+      logHist([line(head)], head.icon);
     } else speakLines([ln]);
     logHist([ln], (st && st.icon) || p.icon);
   }
@@ -1141,9 +1146,9 @@
       lines.map(l => biEl(l, 'huge')),
       multi && lines.some(l => !l.ok) ? el('span', { class: 'unv' }, lines.some(l => l.missing) ? '訳なしを含む' : '未確認') : null,
       explain ? el('div', { class: 'ovgo' },
-        el('button', { class: 'bigbtn', onclick: e => { e.stopPropagation(); goExplain(explain.id, explain.only); } },
+        el('button', { class: 'bigbtn', onclick: e => { e.stopPropagation(); goExplain(explain.id, explain.only, explain.title, explain.pick); } },
           el('span', { class: 'ic', 'aria-hidden': 'true' }, '📋'),
-          el('span', { class: 'gotx', lang: 'ja' }, '続けて説明する：' + (explain.only ? explain.only.map(id => P[id].short || P[id].ja).join('・') : P[explain.id].ja)))) : null,
+          el('span', { class: 'gotx', lang: 'ja' }, '続けて説明する：' + (explain.only ? explain.only.map(id => { const x = P[(explain.pick || {})[id]] || P[id]; return x.short || x.ja; }).join('・') : P[explain.id].ja)))) : null,
       el('div', { class: 'ovbtns' },
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: e => { e.stopPropagation(); speakLines(lines); } }, '🔊'),
         el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕')),
