@@ -944,7 +944,7 @@
           class: 'chip' + (expl.pick[raw.id] === id ? ' on' : ''),
           onclick: () => { expl.pick[raw.id] = expl.pick[raw.id] === id ? null : id; renderContent(); }
         }, P[id].icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(P[id].icon)) : null,
-          el('span', { class: 'lb', lang: 'ja' }, P[id].short || P[id].ja)))) : null,
+          el('span', { class: 'lb', lang: 'ja' }, P[id].short || P[id].ja)))) : '',   // 選ぶものが無いときは何も出さない（null だと画面に「null」と出てしまう）
       el('section', { class: 'stepcard' },
         el('div', { class: 'stepno' }, (expl.i + 1) + ' / ' + n),
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: () => speakLines([ln]) }, '🔊'),

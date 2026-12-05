@@ -3882,6 +3882,24 @@ const PHRASES = {
         "easy": { "t": "ねつと けつあつを はかります", "checked": false }
       }
     },
+    { "id": "x_measure", "category": "proc", "icon": "📏",
+      "group": "test",
+      "steps": ["s_ms_shoes", "s_ms_heavy", "s_ms_height", "s_ms_chin", "s_ms_weight", "s_ms_done"],
+      "ja": "身長と体重を測ります",
+      "text": {
+        "en":   { "t": "We will measure your height and weight", "checked": false },
+        "zh":   { "t": "我们要给您量身高和体重", "checked": false },
+        "ko":   { "t": "키와 몸무게를 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo chiều cao và cân nặng", "checked": false },
+        "pt":   { "t": "Vamos medir sua altura e seu peso", "checked": false },
+        "tl":   { "t": "Susukatin namin ang taas at timbang mo", "checked": false },
+        "id":   { "t": "Kami akan mengukur tinggi dan berat badan Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको उचाइ र तौल नाप्छौं", "checked": false },
+        "my":   { "t": "အရပ်နှင့် ကိုယ်အလေးချိန် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Vamos a medir su estatura y su peso", "checked": false },
+        "easy": { "t": "せの たかさと からだの おもさを はかります", "checked": false }
+      }
+    },
     { "id": "x_surgery", "category": "proc", "icon": "🏥",
       "group": "surg",
       "steps": ["s_fast_nofood", "s_surg_gown", "s_surg_remove", "s_surg_makeup", "s_surg_go", "s_surg_family"],
@@ -5658,6 +5676,108 @@ const PHRASES = {
         "my":   { "t": "လက်ချောင်းတွင် ကလစ် ညှပ်ပါမည်။ မနာပါ", "checked": false },
         "es":   { "t": "Le vamos a poner una pinza en el dedo. No duele", "checked": false },
         "easy": { "t": "ゆびに クリップを つけます。いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_ms_shoes", "category": "procstep", "icon": "👟",
+      "ja": "靴（スリッパ）をぬいでください",
+      "short": "靴をぬぐ",
+      "text": {
+        "en":   { "t": "Please take off your shoes (slippers)", "checked": false },
+        "zh":   { "t": "请脱掉鞋子（拖鞋）", "checked": false },
+        "ko":   { "t": "신발(슬리퍼)을 벗어 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng cởi giày (dép)", "checked": false },
+        "pt":   { "t": "Tire os sapatos (chinelos), por favor", "checked": false },
+        "tl":   { "t": "Pakihubad ang sapatos (tsinelas) mo", "checked": false },
+        "id":   { "t": "Tolong lepas sepatu (sandal) Anda", "checked": false },
+        "ne":   { "t": "कृपया जुत्ता (चप्पल) फुकाल्नुहोस्", "checked": false },
+        "my":   { "t": "ဖိနပ် (ညှပ်ဖိနပ်) ကို ချွတ်ပေးပါ", "checked": false },
+        "es":   { "t": "Quítese los zapatos (las zapatillas), por favor", "checked": false },
+        "easy": { "t": "くつ（スリッパ）を ぬいで ください", "checked": false }
+      }
+    },
+    { "id": "s_ms_heavy", "category": "procstep", "icon": "🧥",
+      "ja": "上着をぬいで、重いもの（スマホ・財布）を置いてください",
+      "short": "上着・荷物",
+      "text": {
+        "en":   { "t": "Please take off your jacket and put down heavy things (phone, wallet)", "checked": false },
+        "zh":   { "t": "请脱下外套，放下重的东西（手机、钱包）", "checked": false },
+        "ko":   { "t": "겉옷을 벗고 무거운 물건(휴대폰, 지갑)은 내려놓아 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng cởi áo khoác và bỏ đồ nặng ra (điện thoại, ví)", "checked": false },
+        "pt":   { "t": "Tire o casaco e deixe objetos pesados de lado (celular, carteira)", "checked": false },
+        "tl":   { "t": "Pakihubad ang jacket at ilapag ang mabibigat na gamit (cellphone, pitaka)", "checked": false },
+        "id":   { "t": "Tolong lepas jaket dan letakkan barang berat (HP, dompet)", "checked": false },
+        "ne":   { "t": "कृपया ज्याकेट फुकाल्नुहोस् र गह्रौं सामान (फोन, पर्स) राख्नुहोस्", "checked": false },
+        "my":   { "t": "အပေါ်အင်္ကျီကို ချွတ်ပြီး လေးတဲ့ပစ္စည်း (ဖုန်း၊ ပိုက်ဆံအိတ်) ကို ချထားပါ", "checked": false },
+        "es":   { "t": "Quítese la chaqueta y deje las cosas pesadas (móvil, cartera)", "checked": false },
+        "easy": { "t": "うわぎを ぬいで、おもい もの（スマホ・さいふ）を おいて ください", "checked": false }
+      }
+    },
+    { "id": "s_ms_height", "category": "procstep", "icon": "📏",
+      "ja": "背中とかかとを棒につけて、まっすぐ立ってください",
+      "short": "身長",
+      "text": {
+        "en":   { "t": "Stand up straight with your back and heels against the pole", "checked": false },
+        "zh":   { "t": "请背部和脚跟贴着立柱，站直", "checked": false },
+        "ko":   { "t": "등과 발뒤꿈치를 기둥에 붙이고 똑바로 서 주세요", "checked": false },
+        "vi":   { "t": "Hãy đứng thẳng, lưng và gót chân áp sát vào cột đo", "checked": false },
+        "pt":   { "t": "Fique em pé, reto, com as costas e os calcanhares encostados na haste", "checked": false },
+        "tl":   { "t": "Tumayo nang tuwid, nakadikit ang likod at sakong sa poste", "checked": false },
+        "id":   { "t": "Berdiri tegak, punggung dan tumit menempel ke tiang", "checked": false },
+        "ne":   { "t": "ढाड र कुर्कुच्चा खम्बामा टाँसेर सीधा उभिनुहोस्", "checked": false },
+        "my":   { "t": "ကျောနဲ့ ဖနောင့်ကို တိုင်မှာ ကပ်ပြီး မတ်မတ်ရပ်ပါ", "checked": false },
+        "es":   { "t": "Póngase de pie, recto, con la espalda y los talones contra la barra", "checked": false },
+        "easy": { "t": "せなかと かかとを ぼうに つけて、まっすぐ たって ください", "checked": false }
+      }
+    },
+    { "id": "s_ms_chin", "category": "procstep", "icon": "🙂",
+      "ja": "あごを少し引いて、前を見てください",
+      "short": "あごを引く",
+      "text": {
+        "en":   { "t": "Pull in your chin a little and look straight ahead", "checked": false },
+        "zh":   { "t": "请稍微收下巴，看着前方", "checked": false },
+        "ko":   { "t": "턱을 조금 당기고 앞을 봐 주세요", "checked": false },
+        "vi":   { "t": "Hơi thu cằm lại và nhìn thẳng phía trước", "checked": false },
+        "pt":   { "t": "Abaixe um pouco o queixo e olhe para a frente", "checked": false },
+        "tl":   { "t": "Ibaba nang kaunti ang baba at tumingin nang diretso", "checked": false },
+        "id":   { "t": "Tarik dagu sedikit dan lihat lurus ke depan", "checked": false },
+        "ne":   { "t": "चिउँडो अलिकति भित्र तान्नुहोस् र अगाडि हेर्नुहोस्", "checked": false },
+        "my":   { "t": "မေးစေ့ကို နည်းနည်း ချပြီး ရှေ့ကို ကြည့်ပါ", "checked": false },
+        "es":   { "t": "Baje un poco la barbilla y mire al frente", "checked": false },
+        "easy": { "t": "あごを すこし ひいて、まえを みて ください", "checked": false }
+      }
+    },
+    { "id": "s_ms_weight", "category": "procstep", "icon": "⚖️",
+      "ja": "体重計に乗って、動かないでください",
+      "short": "体重",
+      "text": {
+        "en":   { "t": "Step onto the scale and stay still", "checked": false },
+        "zh":   { "t": "请站到体重秤上，不要动", "checked": false },
+        "ko":   { "t": "체중계 위에 올라가서 움직이지 마세요", "checked": false },
+        "vi":   { "t": "Hãy bước lên cân và đứng yên", "checked": false },
+        "pt":   { "t": "Suba na balança e fique parado", "checked": false },
+        "tl":   { "t": "Tumuntong sa timbangan at huwag gumalaw", "checked": false },
+        "id":   { "t": "Naik ke timbangan dan jangan bergerak", "checked": false },
+        "ne":   { "t": "तौल मेसिनमाथि उभिनुहोस् र नचल्नुहोस्", "checked": false },
+        "my":   { "t": "ကိုယ်အလေးချိန်စက်ပေါ် တက်ပြီး မလှုပ်ပါနဲ့", "checked": false },
+        "es":   { "t": "Súbase a la báscula y quédese quieto", "checked": false },
+        "easy": { "t": "たいじゅうけいに のって、うごかないで ください", "checked": false }
+      }
+    },
+    { "id": "s_ms_done", "category": "procstep", "icon": "✅",
+      "ja": "終わりました。靴をはいてください",
+      "short": "終わり",
+      "text": {
+        "en":   { "t": "All done. Please put your shoes back on", "checked": false },
+        "zh":   { "t": "好了。请穿上鞋子", "checked": false },
+        "ko":   { "t": "끝났습니다. 신발을 신어 주세요", "checked": false },
+        "vi":   { "t": "Xong rồi. Bạn mang giày vào nhé", "checked": false },
+        "pt":   { "t": "Pronto. Pode calçar os sapatos", "checked": false },
+        "tl":   { "t": "Tapos na. Pakisuot muli ang sapatos mo", "checked": false },
+        "id":   { "t": "Sudah selesai. Silakan pakai sepatu lagi", "checked": false },
+        "ne":   { "t": "सकियो। जुत्ता लगाउनुहोस्", "checked": false },
+        "my":   { "t": "ပြီးပါပြီ။ ဖိနပ် ပြန်စီးပါ", "checked": false },
+        "es":   { "t": "Ya está. Póngase los zapatos", "checked": false },
+        "easy": { "t": "おわりました。くつを はいて ください", "checked": false }
       }
     },
     { "id": "s_an_sleep", "category": "procstep", "icon": "😴",
@@ -8911,6 +9031,7 @@ const PHRASES = {
     },
     { "id": "o_measure", "category": "outpatient", "icon": "⚖️",
       "group": "intake",
+      "explain": "x_measure",
       "ja": "身長と体重を測ります",
       "text": {
         "en":   { "t": "I will measure your height and weight.", "checked": false },
