@@ -1510,7 +1510,7 @@
           el('button', { class: 'mini', onclick: () => speakAs(tx(get('ui_chooseLang'), l.code).t, l.voice) }, '🔊 試す'),
           ok ? null : el('span', { class: 'note' }, '（音声が見つかりません。「試す」で声が出なければ、文字の表示だけ使えます）'));
       }).concat([el('li', { class: 'note' }, 'この端末で見つかった声の数：' + voices.length)]))
-      : el('p', { class: 'note' }, 'このブラウザは読み上げに対応していません。文字の表示は使えます。');
+      : noTTSHelp();
 
     openModal(el('div', { class: 'sheet' },
       el('div', { class: 'sheethead' }, el('h2', {}, '⚙ 設定（看護師用）'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
@@ -1642,7 +1642,28 @@
     if (e.key === 'Escape') { closeOv(); closeModal(); }
   });
 
+  /* ---------- 読み上げできないブラウザ（LINE・Gmail などアプリの中で開いたとき）→ Chrome で開くよう案内 ---------- */
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const inLine = /\bLine\//i.test(navigator.userAgent);
+  // LINE の中で開いたときは、LINE の機能で、いつものブラウザに開きなおす
+  if (!hasTTS && inLine && !/[?&]openExternalBrowser=1/.test(location.search)) {
+    location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1' + location.hash);
+    return;
+  }
+  // Android：Chrome でこのページを開くリンク
+  function chromeUrl() {
+    return 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=' + location.protocol.replace(':', '') + ';package=com.android.chrome;end';
+  }
+  function noTTSHelp() {
+    return el('div', { class: 'nottshelp' },
+      el('p', { class: 'note' }, 'このブラウザは読み上げに対応していません（LINE・Gmail などのアプリの中で開くと、こうなります）。文字の表示は使えます。'),
+      isAndroid
+        ? el('a', { class: 'bigbtn', href: chromeUrl() }, '🌐 Chrome で開きなおす')
+        : el('p', { class: 'note' }, 'Safari で開きなおしてください（右上や下の「…」→「ブラウザで開く」）。'));
+  }
+
   /* ---------- 開始 ---------- */
   render();
   if (hasTTS) loadVoices();
+  else setTimeout(() => toast(isAndroid ? '🔇 このブラウザでは読み上げできません。⚙設定から Chrome で開きなおせます' : '🔇 このブラウザでは読み上げできません。Safari で開いてください'), 800);
 })();

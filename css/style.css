@@ -1110,3 +1110,7 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
   .numseg button { gap: 6px; padding-left: 6px; padding-right: 6px; }
   .numseg .ic { font-size: calc(22px * var(--k)); }
 }
+
+/* 読み上げできないブラウザのときの案内（⚙設定の中） */
+.nottshelp { display: grid; gap: 10px; }
+.nottshelp a.bigbtn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; }
