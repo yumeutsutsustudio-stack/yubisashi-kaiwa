@@ -285,3 +285,5 @@ details p { padding: 0 20px 18px; color: var(--sub); }
   .movie .wrap { width: calc(100% - 24px); }
   .movie-v { border-radius: 12px; }
 }
+/* 看護師の絵（アプリと同じオリジナルの絵） */
+.nurse-ic { width: 1.1em; height: 1.1em; vertical-align: middle; display: inline-block; }
