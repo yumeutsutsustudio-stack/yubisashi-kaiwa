@@ -1085,9 +1085,11 @@
   // 大きく見せる画面が1画面に入らないときは、入るまで文字や選択肢を小さくする（スクロールしなくてよいように）
   // box の中身が1画面に入るまで、--f（文字や絵の倍率）を小さくする。それでも入らないときだけスクロールする
   function fitBox(box) {
+    // スマートフォン（幅600px以下）は画面が小さいので、文字を小さくしすぎない（入りきらない分はスクロールで見る）
+    const min = window.innerWidth <= 600 ? 0.75 : 0.4;
     let f = 1;
     box.style.setProperty('--f', f);
-    while (box.scrollHeight > box.clientHeight + 1 && f > 0.4) {
+    while (box.scrollHeight > box.clientHeight + 1 && f > min) {
       f = Math.round((f - 0.05) * 100) / 100;
       box.style.setProperty('--f', f);
     }
