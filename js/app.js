@@ -582,14 +582,17 @@
   const levelGroup = n => (n === 0 ? 0 : Math.min(5, Math.ceil(n / 2)));
 
   // 体のイラスト（[形, 座標, 場所のID]）
-  const ARM_L = ['path', { d: 'M45 86 L26 93 L13 192 L37 195 L47 124 Z' }, 'b_arm'];
-  const ARM_R = ['path', { d: 'M115 86 L134 93 L147 192 L123 195 L113 124 Z' }, 'b_arm'];
-  const HAND_L = ['ellipse', { cx: 25, cy: 210, rx: 14, ry: 17 }, 'b_hand'];
-  const HAND_R = ['ellipse', { cx: 135, cy: 210, rx: 14, ry: 17 }, 'b_hand'];
-  const LEG_L = ['path', { d: 'M51 226 L79 232 L77 356 L56 356 Z' }, 'b_leg'];
-  const LEG_R = ['path', { d: 'M109 226 L81 232 L83 356 L104 356 Z' }, 'b_leg'];
-  const FOOT_L = ['ellipse', { cx: 63, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
-  const FOOT_R = ['ellipse', { cx: 97, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
+  // 腕・手・脚・足は左右を分ける。絵の「見て左側」は、前から見た絵では患者さんの右、後ろから見た絵では患者さんの左
+  const limbs = (viewLeft, viewRight) => [
+    ['path', { d: 'M45 86 L26 93 L13 192 L37 195 L47 124 Z' }, 'b_arm_' + viewLeft],
+    ['path', { d: 'M115 86 L134 93 L147 192 L123 195 L113 124 Z' }, 'b_arm_' + viewRight],
+    ['ellipse', { cx: 25, cy: 210, rx: 14, ry: 17 }, 'b_hand_' + viewLeft],
+    ['ellipse', { cx: 135, cy: 210, rx: 14, ry: 17 }, 'b_hand_' + viewRight],
+    ['path', { d: 'M51 226 L79 232 L77 356 L56 356 Z' }, 'b_leg_' + viewLeft],
+    ['path', { d: 'M109 226 L81 232 L83 356 L104 356 Z' }, 'b_leg_' + viewRight],
+    ['ellipse', { cx: 63, cy: 372, rx: 17, ry: 12 }, 'b_foot_' + viewLeft],
+    ['ellipse', { cx: 97, cy: 372, rx: 17, ry: 12 }, 'b_foot_' + viewRight]
+  ];
   // 顔：頭の上に、目・口・耳を押せる場所を重ねる（顔を押しても「頭」にならないように）
   const EAR_L = ['ellipse', { cx: 54, cy: 38, rx: 6, ry: 10 }, 'b_ears'];
   const EAR_R = ['ellipse', { cx: 106, cy: 38, rx: 6, ry: 10 }, 'b_ears'];
@@ -603,7 +606,7 @@
       ['path', { d: 'M46 84 Q80 74 114 84 L112 140 L48 140 Z' }, 'b_chest'],
       ['rect', { x: 48, y: 140, width: 64, height: 40 }, 'b_stomach'],
       ['path', { d: 'M48 180 H112 L110 220 Q80 232 50 220 Z' }, 'b_lowerabdomen'],
-      ARM_L, ARM_R, HAND_L, HAND_R, LEG_L, LEG_R, FOOT_L, FOOT_R
+      ...limbs('r', 'l')
     ],
     back: [
       ['ellipse', { cx: 80, cy: 36, rx: 25, ry: 29 }, 'b_head'],
@@ -612,7 +615,7 @@
       ['path', { d: 'M46 84 Q80 74 114 84 L112 162 L48 162 Z' }, 'b_back'],
       ['rect', { x: 48, y: 162, width: 64, height: 30 }, 'b_lowerback'],
       ['path', { d: 'M48 192 H112 L110 222 Q80 234 50 222 Z' }, 'b_hip'],
-      ARM_L, ARM_R, HAND_L, HAND_R, LEG_L, LEG_R, FOOT_L, FOOT_R
+      ...limbs('l', 'r')
     ]
   };
   const DECO = {
@@ -636,6 +639,9 @@
       svg.appendChild(n);
     });
     DECO[side].forEach(([tag, attrs]) => svg.appendChild(sv(tag, attrs)));
+    const [lt, rt] = side === 'front' ? ['右(R)', '左(L)'] : ['左(L)', '右(R)'];
+    svg.appendChild(sv('text', { x: 2, y: 76, class: 'lrlabel' }, lt));
+    svg.appendChild(sv('text', { x: 158, y: 76, class: 'lrlabel end' }, rt));
     return el('div', { class: 'fig' }, svg, biEl(line(get(side === 'front' ? 'ui_front' : 'ui_rear')), 'xs center'));
   }
 
