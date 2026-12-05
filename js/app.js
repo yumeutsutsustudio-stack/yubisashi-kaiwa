@@ -298,7 +298,7 @@
     }
     app.className = '';
     // 開いたときは、マイセットに言葉があればマイセット、なければ「よく使う」か「体調」
-    if (!S.cat) S.cat = curSet().ids.some(id => P[id]) ? 'myset' : Object.keys(S.counts).length ? 'fav' : 'condition';
+    if (!S.cat) S.cat = curSet().ids.some(inSetOK) ? 'myset' : Object.keys(S.counts).length ? 'fav' : 'condition';
     app.append(
       header(),
       el('div', { id: 'main' },
@@ -534,13 +534,13 @@
     const set = curSet();
     c.append(el('div', { class: 'settools nurse-only' },
       el('div', { class: 'chips' },
-        S.sets.map((s, i) => el('button', { class: 'chip' + (i === S.setIdx ? ' on' : ''), onclick: () => { S.setIdx = i; saveSets(); renderContent(); } }, '📌 ' + s.name + '（' + s.ids.filter(id => P[id]).length + '）')),
+        S.sets.map((s, i) => el('button', { class: 'chip' + (i === S.setIdx ? ' on' : ''), onclick: () => { S.setIdx = i; saveSets(); renderContent(); } }, '📌 ' + s.name + '（' + s.ids.filter(inSetOK).length + '）')),
         S.sets.length < 8 ? el('button', { class: 'chip', onclick: addSet }, '＋ 新しいセット') : null),
       S.pinning ? null : el('div', { class: 'btnrow' },
         el('button', { class: 'bigbtn', onclick: () => { S.pinning = true; renderContent(); } }, '✏️ 言葉を選ぶ'),
         el('button', { class: 'bigbtn ghost', onclick: renameSet }, '✎ 名前を変える'),
         el('button', { class: 'bigbtn ghost', onclick: deleteSet }, '🗑 このセットを消す'))));
-    const ids = set.ids.filter(id => P[id]);
+    const ids = set.ids.filter(inSetOK);
     if (!ids.length) {
       c.append(el('div', { class: 'empty' }, el('div', { class: 'ic' }, '📌'),
         el('p', { class: 'nurse-only' }, '「✏️ 言葉を選ぶ」を押してから、ほかのタブ（体調・看護師から・外来・説明 など）の言葉をタップすると、ここに集まります。最後に「✔ 完了」を押してください。'),
@@ -550,7 +550,7 @@
     }
     c.append(el('div', { class: 'grid' }, ids.map((id, i) => {
       const p = P[id];
-      const b = p.category === 'proc' ? procCard(p, () => goExplain(id)) : card(p);
+      const b = TOOLS[id] ? toolCard(id) : p.category === 'proc' ? procCard(p, () => goExplain(id)) : card(p);
       if (!S.pinning) return b;
       return el('div', { class: 'setitem' }, b,
         el('div', { class: 'setmove' },
@@ -762,12 +762,33 @@
 
   // 「数」と「時刻」は1つずつ出す（両方を並べると、画面に入りきらないため）。上のボタンで切り替える
   const numUI = { view: 'num' };
+  // 📌マイセットに入れられる「道具」（🔢数字・時間 の中の 数／時刻／薬）。押すと、その画面を開く
+  const TOOLS = {
+    '@tool:num': { mark: '🔢', label: 'ui_number', view: 'num' },
+    '@tool:clk': { mark: '🕒', label: 'ui_clock', view: 'clk' },
+    '@tool:med': { mark: '💊', label: 'ui_med', view: 'med' }
+  };
+  const inSetOK = id => !!(P[id] || TOOLS[id]);
+  function openTool(id) { numUI.view = TOOLS[id].view; setTab('number'); renderContent(); }
+  function toolCard(id) {
+    const t = TOOLS[id];
+    return el('button', { class: 'card' + pinCls(id), onclick: e => { if (S.pinning) { pinTap(id, e.currentTarget); return; } openTool(id); } },
+      el('span', { class: 'ic', 'aria-hidden': 'true' }, t.mark),
+      biEl(line(get(t.label))),
+      S.pinning ? pinMark(id) : el('span', { class: 'cnt' }, '▶'));
+  }
   function numberView(c) {
     const qs = el('div', { class: 'grid sm numqs' }, phrasesOf('numq').map(p => card(p, 'sm')));
-    const segBtn = (v, mark, id) => el('button', {
-      class: numUI.view === v ? 'on' : '',
-      onclick: () => { if (numUI.view !== v) { numUI.view = v; renderContent(); } }
-    }, el('span', { class: 'ic', 'aria-hidden': 'true' }, mark), biEl(line(get(id)), 'sm'));
+    const segBtn = (v, mark, id) => {
+      const tid = '@tool:' + v;
+      return el('button', {
+        class: (numUI.view === v ? 'on' : '') + pinCls(tid),
+        onclick: e => {
+          if (S.pinning) { pinTap(tid, e.currentTarget); return; }
+          if (numUI.view !== v) { numUI.view = v; renderContent(); }
+        }
+      }, el('span', { class: 'ic', 'aria-hidden': 'true' }, mark), biEl(line(get(id)), 'sm'), S.pinning ? pinMark(tid) : null);
+    };
     const seg = el('div', { class: 'numseg' }, segBtn('num', '🔢', 'ui_number'), segBtn('clk', '🕒', 'ui_clock'), segBtn('med', '💊', 'ui_med'));
 
     const numSec = el('section', { class: 'panel npcols' },
