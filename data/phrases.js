@@ -583,7 +583,7 @@ const PHRASES = {
     },
     { "id": "c_breath", "category": "condition", "icon": "💨",
       "group": "breath",
-      "replies": ["rp_check", "n_spo2", "n_spo2_ear", "rp_raisebed", "e_breathe", "e_oxygen", "rp_calldoc"],
+      "replies": ["rp_check", "n_spo2", "n_spo2_ear", "n_suction", "rp_raisebed", "e_breathe", "e_oxygen", "rp_calldoc"],
       "ja": "息が苦しい",
       "text": {
         "en":   { "t": "It is hard to breathe", "checked": false },
@@ -619,7 +619,7 @@ const PHRASES = {
     },
     { "id": "c_cough", "category": "condition", "icon": "😷",
       "group": "breath",
-      "replies": ["rp_water", "rp_raisebed", "rp_mask", "n_temp", "rp_askdoc"],
+      "replies": ["rp_water", "rp_raisebed", "n_suction", "rp_mask", "n_temp", "rp_askdoc"],
       "ja": "せきが出る",
       "text": {
         "en":   { "t": "I have a cough", "checked": false },
@@ -1155,6 +1155,23 @@ const PHRASES = {
         "easy": { "t": "かんごしさんを よんで ください", "checked": false }
       }
     },
+    { "id": "r_phlegm", "category": "request", "icon": "💨",
+      "replies": ["n_suction_mouth", "n_suction_nose", "rp_now", "rp_raisebed"],
+      "ja": "たんを取ってほしい",
+      "text": {
+        "en":   { "t": "Please remove my phlegm (suction)", "checked": false },
+        "zh":   { "t": "请帮我吸痰", "checked": false },
+        "ko":   { "t": "가래를 빼 주세요", "checked": false },
+        "vi":   { "t": "Xin hút đờm giúp tôi", "checked": false },
+        "pt":   { "t": "Por favor, aspire o meu catarro", "checked": false },
+        "tl":   { "t": "Pakihigop ang plema ko", "checked": false },
+        "id":   { "t": "Tolong sedot dahak saya", "checked": false },
+        "ne":   { "t": "कृपया मेरो खकार तानिदिनुहोस्", "checked": false },
+        "my":   { "t": "သလိပ် စုပ်ထုတ်ပေးပါ", "checked": false },
+        "es":   { "t": "Por favor, aspíreme las flemas", "checked": false },
+        "easy": { "t": "たんを とって ほしいです", "checked": false }
+      }
+    },
     { "id": "r_doctor", "category": "request", "icon": "👨‍⚕️",
       "replies": ["rp_calldoc", "n_wait", "n_callinterp"],
       "ja": "医師と話したい",
@@ -1516,6 +1533,59 @@ const PHRASES = {
         "my":   { "t": "နားတွင် ညှပ်၍ အောက်ဆီဂျင် တိုင်းပါမည်", "checked": false },
         "es":   { "t": "Le voy a medir el oxígeno con una pinza en la oreja", "checked": false },
         "easy": { "t": "みみで さんそを はかります", "checked": false }
+      }
+    },
+    { "id": "n_suction", "category": "nurse", "icon": "💨",
+      "explain": "x_suction",
+      "ja": "たんを吸引します",
+      "text": {
+        "en":   { "t": "I will suction out your phlegm", "checked": false },
+        "zh":   { "t": "我来为您吸痰", "checked": false },
+        "ko":   { "t": "가래를 흡인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ hút đờm cho bạn", "checked": false },
+        "pt":   { "t": "Vou aspirar o seu catarro", "checked": false },
+        "tl":   { "t": "Hihigupin ko ang plema mo", "checked": false },
+        "id":   { "t": "Saya akan menyedot dahak Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको खकार तान्छु (सक्सन गर्छु)", "checked": false },
+        "my":   { "t": "သလိပ်ကို စုပ်ထုတ်ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le voy a aspirar las flemas", "checked": false },
+        "easy": { "t": "たんを すいとります", "checked": false }
+      }
+    },
+    { "id": "n_suction_mouth", "category": "nurse", "icon": "👄",
+      "explain": "x_suction",
+      "explainSteps": ["s_sc_mouth"],
+      "ja": "口からたんを吸引します",
+      "text": {
+        "en":   { "t": "I will suction your phlegm through your mouth", "checked": false },
+        "zh":   { "t": "我来从嘴里为您吸痰", "checked": false },
+        "ko":   { "t": "입으로 가래를 흡인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ hút đờm qua đường miệng cho bạn", "checked": false },
+        "pt":   { "t": "Vou aspirar o seu catarro pela boca", "checked": false },
+        "tl":   { "t": "Hihigupin ko ang plema mo sa bibig", "checked": false },
+        "id":   { "t": "Saya akan menyedot dahak Anda lewat mulut", "checked": false },
+        "ne":   { "t": "म मुखबाट तपाईंको खकार तान्छु", "checked": false },
+        "my":   { "t": "ပါးစပ်ကနေ သလိပ်ကို စုပ်ထုတ်ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le voy a aspirar las flemas por la boca", "checked": false },
+        "easy": { "t": "くちから たんを すいとります", "checked": false }
+      }
+    },
+    { "id": "n_suction_nose", "category": "nurse", "icon": "👃",
+      "explain": "x_suction",
+      "explainSteps": ["s_sc_nose"],
+      "ja": "鼻からたんを吸引します",
+      "text": {
+        "en":   { "t": "I will suction your phlegm through your nose", "checked": false },
+        "zh":   { "t": "我来从鼻子为您吸痰", "checked": false },
+        "ko":   { "t": "코로 가래를 흡인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ hút đờm qua đường mũi cho bạn", "checked": false },
+        "pt":   { "t": "Vou aspirar o seu catarro pelo nariz", "checked": false },
+        "tl":   { "t": "Hihigupin ko ang plema mo sa ilong", "checked": false },
+        "id":   { "t": "Saya akan menyedot dahak Anda lewat hidung", "checked": false },
+        "ne":   { "t": "म नाकबाट तपाईंको खकार तान्छु", "checked": false },
+        "my":   { "t": "နှာခေါင်းကနေ သလိပ်ကို စုပ်ထုတ်ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le voy a aspirar las flemas por la nariz", "checked": false },
+        "easy": { "t": "はなから たんを すいとります", "checked": false }
       }
     },
     { "id": "n_iv", "category": "nurse", "icon": "💉",
@@ -1923,6 +1993,24 @@ const PHRASES = {
         "easy": { "t": "いきが くるしいですか？", "checked": false }
       }
     },
+    { "id": "q_phlegm", "category": "ask", "icon": "💨",
+      "group": "cond",
+      "replies": ["n_suction"],
+      "ja": "たんがからんでいますか？",
+      "text": {
+        "en":   { "t": "Do you have phlegm stuck in your throat?", "checked": false },
+        "zh":   { "t": "您喉咙里有痰吗？", "checked": false },
+        "ko":   { "t": "목에 가래가 걸려 있어요?", "checked": false },
+        "vi":   { "t": "Bạn có bị đờm vướng trong cổ họng không?", "checked": false },
+        "pt":   { "t": "Está com catarro preso na garganta?", "checked": false },
+        "tl":   { "t": "May plema bang nakabara sa lalamunan mo?", "checked": false },
+        "id":   { "t": "Apakah ada dahak yang mengganjal di tenggorokan?", "checked": false },
+        "ne":   { "t": "तपाईंको घाँटीमा खकार अड्किएको छ?", "checked": false },
+        "my":   { "t": "လည်ချောင်းထဲမှာ သလိပ် ပိတ်နေသလား။", "checked": false },
+        "es":   { "t": "¿Tiene flemas atascadas en la garganta?", "checked": false },
+        "easy": { "t": "のどに たんが からんで いますか？", "checked": false }
+      }
+    },
     { "id": "q_dizzy", "category": "ask", "icon": "😵",
       "group": "cond",
       "ja": "めまいがしますか？",
@@ -2201,6 +2289,24 @@ const PHRASES = {
         "my":   { "t": "သင့်ကိုယ်ကို ထိခွင့် ရှိပါသလား?", "checked": false },
         "es":   { "t": "¿Puedo tocarlo/la?", "checked": false },
         "easy": { "t": "からだに さわっても いいですか？", "checked": false }
+      }
+    },
+    { "id": "q_suctionok", "category": "ask", "icon": "💨",
+      "group": "daily",
+      "explain": "x_suction",
+      "ja": "たんを吸引してもいいですか？",
+      "text": {
+        "en":   { "t": "May I suction out your phlegm?", "checked": false },
+        "zh":   { "t": "可以为您吸痰吗？", "checked": false },
+        "ko":   { "t": "가래를 흡인해도 될까요?", "checked": false },
+        "vi":   { "t": "Tôi hút đờm cho bạn được không?", "checked": false },
+        "pt":   { "t": "Posso aspirar o seu catarro?", "checked": false },
+        "tl":   { "t": "Puwede ko bang higupin ang plema mo?", "checked": false },
+        "id":   { "t": "Boleh saya sedot dahak Anda?", "checked": false },
+        "ne":   { "t": "म तपाईंको खकार तान्न सक्छु?", "checked": false },
+        "my":   { "t": "သလိပ်ကို စုပ်ထုတ်ပေးလို့ ရမလား။", "checked": false },
+        "es":   { "t": "¿Puedo aspirarle las flemas?", "checked": false },
+        "easy": { "t": "たんを すいとっても いいですか？", "checked": false }
       }
     },
     { "id": "q_ready", "category": "ask", "icon": "👌",
@@ -3861,6 +3967,24 @@ const PHRASES = {
         "my":   { "t": "အောက်ဆီဂျင် ရှူရပါမည်", "checked": false },
         "es":   { "t": "Le vamos a dar oxígeno", "checked": false },
         "easy": { "t": "さんそを すいます", "checked": false }
+      }
+    },
+    { "id": "x_suction", "category": "proc", "icon": "💨",
+      "group": "treat",
+      "steps": ["s_sc_mouth", "s_sc_nose"],
+      "ja": "たんを吸引します",
+      "text": {
+        "en":   { "t": "We will suction out your phlegm", "checked": false },
+        "zh":   { "t": "我们要为您吸痰", "checked": false },
+        "ko":   { "t": "가래를 흡인하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ hút đờm cho bạn", "checked": false },
+        "pt":   { "t": "Vamos aspirar o seu catarro", "checked": false },
+        "tl":   { "t": "Hihigupin namin ang plema mo", "checked": false },
+        "id":   { "t": "Kami akan menyedot dahak Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको खकार तान्छौं (सक्सन गर्छौं)", "checked": false },
+        "my":   { "t": "သလိပ်ကို စုပ်ထုတ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a aspirar las flemas", "checked": false },
+        "easy": { "t": "たんを すいとります", "checked": false }
       }
     },
     { "id": "x_catheter", "category": "proc", "icon": "🚽",
@@ -5849,6 +5973,40 @@ const PHRASES = {
         "my":   { "t": "ပြီးပါပြီ။ ဖိနပ် ပြန်စီးပါ", "checked": false },
         "es":   { "t": "Ya está. Póngase los zapatos", "checked": false },
         "easy": { "t": "おわりました。くつを はいて ください", "checked": false }
+      }
+    },
+    { "id": "s_sc_mouth", "category": "procstep", "icon": "👄",
+      "ja": "口から細い管を入れます",
+      "short": "口から",
+      "text": {
+        "en":   { "t": "We will put a thin tube in through your mouth", "checked": false },
+        "zh":   { "t": "我们会从嘴里放入一根细管", "checked": false },
+        "ko":   { "t": "입으로 가는 관을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đưa một ống nhỏ vào qua miệng", "checked": false },
+        "pt":   { "t": "Vamos introduzir um tubo fino pela boca", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng maliit na tubo sa bibig mo", "checked": false },
+        "id":   { "t": "Kami akan memasukkan selang kecil lewat mulut", "checked": false },
+        "ne":   { "t": "मुखबाट पातलो नली हाल्छौं", "checked": false },
+        "my":   { "t": "ပါးစပ်ကနေ ပိုက်သေးလေး ထည့်ပါမယ်", "checked": false },
+        "es":   { "t": "Vamos a introducir un tubo fino por la boca", "checked": false },
+        "easy": { "t": "くちから ほそい くだを いれます", "checked": false }
+      }
+    },
+    { "id": "s_sc_nose", "category": "procstep", "icon": "👃",
+      "ja": "鼻から細い管を入れます",
+      "short": "鼻から",
+      "text": {
+        "en":   { "t": "We will put a thin tube in through your nose", "checked": false },
+        "zh":   { "t": "我们会从鼻子放入一根细管", "checked": false },
+        "ko":   { "t": "코로 가는 관을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đưa một ống nhỏ vào qua mũi", "checked": false },
+        "pt":   { "t": "Vamos introduzir um tubo fino pelo nariz", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng maliit na tubo sa ilong mo", "checked": false },
+        "id":   { "t": "Kami akan memasukkan selang kecil lewat hidung", "checked": false },
+        "ne":   { "t": "नाकबाट पातलो नली हाल्छौं", "checked": false },
+        "my":   { "t": "နှာခေါင်းကနေ ပိုက်သေးလေး ထည့်ပါမယ်", "checked": false },
+        "es":   { "t": "Vamos a introducir un tubo fino por la nariz", "checked": false },
+        "easy": { "t": "はなから ほそい くだを いれます", "checked": false }
       }
     },
     { "id": "s_an_sleep", "category": "procstep", "icon": "😴",
