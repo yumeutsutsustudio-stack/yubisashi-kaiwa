@@ -18,6 +18,11 @@ const PHRASES = {
     { "code": "ko",   "flags": "🇰🇷", "name": "한국어",           "jaName": "韓国語",         "voice": "ko-KR", "sep": ", " },
     { "code": "vi",   "flags": "🇻🇳", "name": "Tiếng Việt",       "jaName": "ベトナム語",     "voice": "vi-VN", "sep": ", " },
     { "code": "pt",   "flags": "🇧🇷🇵🇹", "name": "Português",        "jaName": "ポルトガル語",   "voice": "pt-BR", "sep": ", " },
+    { "code": "tl",   "flags": "🇵🇭", "name": "Tagalog",          "jaName": "タガログ語",     "voice": "fil-PH", "sep": ", " },
+    { "code": "id",   "flags": "🇮🇩", "name": "Bahasa Indonesia", "jaName": "インドネシア語", "voice": "id-ID", "sep": ", " },
+    { "code": "ne",   "flags": "🇳🇵", "name": "नेपाली",           "jaName": "ネパール語",     "voice": "ne-NP", "sep": ", " },
+    { "code": "my",   "flags": "🇲🇲", "name": "မြန်မာ",          "jaName": "ミャンマー語",   "voice": "my-MM", "sep": "၊ " },
+    { "code": "es",   "flags": "🇪🇸🌎", "name": "Español",          "jaName": "スペイン語",     "voice": "es-MX", "sep": ", " },
     { "code": "easy", "flags": "🇯🇵", "name": "やさしい にほんご", "jaName": "やさしい日本語", "voice": "ja-JP", "sep": "、" }
   ],
 
@@ -30,11 +35,16 @@ const PHRASES = {
         "ko":   { "t": "자주 쓰는 말", "checked": false },
         "vi":   { "t": "Hay dùng", "checked": false },
         "pt":   { "t": "Mais usadas", "checked": false },
+        "tl":   { "t": "Madalas gamitin", "checked": false },
+        "id":   { "t": "Sering dipakai", "checked": false },
+        "ne":   { "t": "धेरै प्रयोग हुने", "checked": false },
+        "my":   { "t": "မကြာခဏ သုံးသော", "checked": false },
+        "es":   { "t": "Más usadas", "checked": false },
         "easy": { "t": "よく つかう", "checked": false }
       }
     },
     { "id": "pain", "icon": "🤕", "tab": true, "view": "pain", "yesno": true,
-      "replies": ["rp_check", "rp_askdoc", "rp_calldoc", "n_wait"],
+      "replies": ["rp_check", "rp_painmed", "rp_askdoc", "rp_calldoc", "n_wait"],
       "ja": "痛み",
       "text": {
         "en":   { "t": "Pain", "checked": false },
@@ -42,10 +52,16 @@ const PHRASES = {
         "ko":   { "t": "통증", "checked": false },
         "vi":   { "t": "Đau", "checked": false },
         "pt":   { "t": "Dor", "checked": false },
+        "tl":   { "t": "Sakit", "checked": false },
+        "id":   { "t": "Nyeri", "checked": false },
+        "ne":   { "t": "दुखाइ", "checked": false },
+        "my":   { "t": "နာကျင်မှု", "checked": false },
+        "es":   { "t": "Dolor", "checked": false },
         "easy": { "t": "いたみ", "checked": false }
       }
     },
     { "id": "condition", "icon": "🌡️", "tab": true, "view": "list",
+      "groups": [{ "id": "pain", "label": "ui_cg_pain" }, { "id": "body", "label": "ui_cg_body" }, { "id": "breath", "label": "ui_cg_breath" }, { "id": "stomach", "label": "ui_cg_stomach" }, { "id": "toilet", "label": "ui_cg_toilet" }, { "id": "other", "label": "ui_cg_other" }, { "id": "mind", "label": "ui_cg_mind" }, { "id": "now", "label": "ui_cg_now" }],
       "ja": "体調",
       "text": {
         "en":   { "t": "How I feel", "checked": false },
@@ -53,6 +69,11 @@ const PHRASES = {
         "ko":   { "t": "몸 상태", "checked": false },
         "vi":   { "t": "Tình trạng sức khỏe", "checked": false },
         "pt":   { "t": "Como me sinto", "checked": false },
+        "tl":   { "t": "Ang pakiramdam ko", "checked": false },
+        "id":   { "t": "Kondisi saya", "checked": false },
+        "ne":   { "t": "मेरो अवस्था", "checked": false },
+        "my":   { "t": "ကျွန်ုပ်၏ ကျန်းမာရေး အခြေအနေ", "checked": false },
+        "es":   { "t": "Cómo me siento", "checked": false },
         "easy": { "t": "からだの ちょうし", "checked": false }
       }
     },
@@ -64,6 +85,11 @@ const PHRASES = {
         "ko":   { "t": "부탁", "checked": false },
         "vi":   { "t": "Yêu cầu", "checked": false },
         "pt":   { "t": "Pedidos", "checked": false },
+        "tl":   { "t": "Mga kailangan ko", "checked": false },
+        "id":   { "t": "Permintaan", "checked": false },
+        "ne":   { "t": "मलाई चाहिएको कुरा", "checked": false },
+        "my":   { "t": "လိုချင်သည်များ", "checked": false },
+        "es":   { "t": "Lo que necesito", "checked": false },
         "easy": { "t": "して ほしい こと", "checked": false }
       }
     },
@@ -75,6 +101,11 @@ const PHRASES = {
         "ko":   { "t": "간호사가 하는 말", "checked": false },
         "vi":   { "t": "Lời của y tá", "checked": false },
         "pt":   { "t": "Da enfermagem", "checked": false },
+        "tl":   { "t": "Mula sa nars", "checked": false },
+        "id":   { "t": "Dari perawat", "checked": false },
+        "ne":   { "t": "नर्सबाट", "checked": false },
+        "my":   { "t": "သူနာပြုထံမှ", "checked": false },
+        "es":   { "t": "De la enfermera", "checked": false },
         "easy": { "t": "かんごしから", "checked": false }
       }
     },
@@ -87,6 +118,11 @@ const PHRASES = {
         "ko":   { "t": "간호사의 질문", "checked": false },
         "vi":   { "t": "Câu hỏi của y tá", "checked": false },
         "pt":   { "t": "Perguntas da enfermagem", "checked": false },
+        "tl":   { "t": "Mga tanong ng nars", "checked": false },
+        "id":   { "t": "Pertanyaan perawat", "checked": false },
+        "ne":   { "t": "नर्सका प्रश्नहरू", "checked": false },
+        "my":   { "t": "သူနာပြု၏ မေးခွန်းများ", "checked": false },
+        "es":   { "t": "Preguntas de la enfermera", "checked": false },
         "easy": { "t": "かんごしからの しつもん", "checked": false }
       }
     },
@@ -98,6 +134,11 @@ const PHRASES = {
         "ko":   { "t": "식사", "checked": false },
         "vi":   { "t": "Bữa ăn", "checked": false },
         "pt":   { "t": "Refeições", "checked": false },
+        "tl":   { "t": "Pagkain", "checked": false },
+        "id":   { "t": "Makanan", "checked": false },
+        "ne":   { "t": "खाना", "checked": false },
+        "my":   { "t": "အစားအစာ", "checked": false },
+        "es":   { "t": "Comidas", "checked": false },
         "easy": { "t": "しょくじ", "checked": false }
       }
     },
@@ -109,18 +150,29 @@ const PHRASES = {
         "ko":   { "t": "숫자・시간", "checked": false },
         "vi":   { "t": "Số và giờ", "checked": false },
         "pt":   { "t": "Números e horas", "checked": false },
+        "tl":   { "t": "Numero at oras", "checked": false },
+        "id":   { "t": "Angka & waktu", "checked": false },
+        "ne":   { "t": "अंक र समय", "checked": false },
+        "my":   { "t": "ဂဏန်းနှင့် အချိန်", "checked": false },
+        "es":   { "t": "Números y hora", "checked": false },
         "easy": { "t": "かず・じかん", "checked": false }
       }
     },
     { "id": "explain", "icon": "📋", "tab": true, "view": "explain", "yesno": true,
-      "ja": "検査・処置の説明",
+      "groups": [{ "id": "test", "label": "ui_xg_test" }, { "id": "treat", "label": "ui_xg_treat" }, { "id": "surg", "label": "ui_xg_surg" }, { "id": "stay", "label": "ui_xg_stay" }],
+      "ja": "検査・処置・入退院の説明",
       "text": {
-        "en":   { "t": "Tests & procedures", "checked": false },
-        "zh":   { "t": "检查・治疗说明", "checked": false },
-        "ko":   { "t": "검사・처치 설명", "checked": false },
-        "vi":   { "t": "Giải thích xét nghiệm, thủ thuật", "checked": false },
-        "pt":   { "t": "Exames e procedimentos", "checked": false },
-        "easy": { "t": "けんさ・しょちの せつめい", "checked": false }
+        "en":   { "t": "Tests, procedures & hospital stay", "checked": false },
+        "zh":   { "t": "检查・治疗・住院出院说明", "checked": false },
+        "ko":   { "t": "검사・처치・입퇴원 설명", "checked": false },
+        "vi":   { "t": "Xét nghiệm, thủ thuật, nhập viện, xuất viện", "checked": false },
+        "pt":   { "t": "Exames, procedimentos, internação e alta", "checked": false },
+        "tl":   { "t": "Test, proseso, pagpasok at paglabas sa ospital", "checked": false },
+        "id":   { "t": "Pemeriksaan, tindakan, rawat inap & pulang", "checked": false },
+        "ne":   { "t": "जाँच, उपचार, भर्ना र डिस्चार्जको व्याख्या", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု၊ ကုသမှု၊ ဆေးရုံတက်ခြင်းနှင့် ဆင်းခြင်း ရှင်းလင်းချက်", "checked": false },
+        "es":   { "t": "Exámenes, procedimientos, ingreso y alta", "checked": false },
+        "easy": { "t": "けんさ・しょち・にゅういん・たいいんの せつめい", "checked": false }
       }
     },
     { "id": "history", "icon": "🕘", "tab": true, "view": "history",
@@ -131,6 +183,11 @@ const PHRASES = {
         "ko":   { "t": "대화 기록", "checked": false },
         "vi":   { "t": "Lịch sử trò chuyện", "checked": false },
         "pt":   { "t": "Histórico", "checked": false },
+        "tl":   { "t": "Kasaysayan", "checked": false },
+        "id":   { "t": "Riwayat", "checked": false },
+        "ne":   { "t": "कुराकानीको इतिहास", "checked": false },
+        "my":   { "t": "စကားပြော မှတ်တမ်း", "checked": false },
+        "es":   { "t": "Historial", "checked": false },
         "easy": { "t": "これまでの かいわ", "checked": false }
       }
     },
@@ -146,6 +203,8 @@ const PHRASES = {
     { "id": "proc",      "tab": false, "ja": "検査・処置",       "text": {} },
     { "id": "procstep",  "tab": false, "ja": "説明の手順",       "text": {} },
     { "id": "reply",     "tab": false, "ja": "看護師の返事",     "text": {} },
+    { "id": "med",       "tab": false, "ja": "薬の飲み方",       "text": {} },
+    { "id": "urgent",    "tab": false, "ja": "急ぎのとき",       "items": ["rp_callfamily", "n_nofood"], "text": {} },
     { "id": "answer",    "tab": false, "ja": "患者さんの答え",   "text": {} },
     { "id": "ui",        "tab": false, "ja": "画面の文字",       "text": {} }
   ],
@@ -160,6 +219,11 @@ const PHRASES = {
         "ko":   { "t": "네", "checked": false },
         "vi":   { "t": "Có", "checked": false },
         "pt":   { "t": "Sim", "checked": false },
+        "tl":   { "t": "Oo", "checked": false },
+        "id":   { "t": "Ya", "checked": false },
+        "ne":   { "t": "हो", "checked": false },
+        "my":   { "t": "ဟုတ်ကဲ့", "checked": false },
+        "es":   { "t": "Sí", "checked": false },
         "easy": { "t": "はい", "checked": false }
       }
     },
@@ -171,6 +235,11 @@ const PHRASES = {
         "ko":   { "t": "아니요", "checked": false },
         "vi":   { "t": "Không", "checked": false },
         "pt":   { "t": "Não", "checked": false },
+        "tl":   { "t": "Hindi", "checked": false },
+        "id":   { "t": "Tidak", "checked": false },
+        "ne":   { "t": "होइन", "checked": false },
+        "my":   { "t": "မဟုတ်ပါ", "checked": false },
+        "es":   { "t": "No", "checked": false },
         "easy": { "t": "いいえ", "checked": false }
       }
     },
@@ -182,120 +251,126 @@ const PHRASES = {
         "ko":   { "t": "모르겠어요", "checked": false },
         "vi":   { "t": "Tôi không biết", "checked": false },
         "pt":   { "t": "Não sei", "checked": false },
+        "tl":   { "t": "Hindi ko alam", "checked": false },
+        "id":   { "t": "Saya tidak tahu", "checked": false },
+        "ne":   { "t": "थाहा छैन", "checked": false },
+        "my":   { "t": "မသိပါ", "checked": false },
+        "es":   { "t": "No sé", "checked": false },
         "easy": { "t": "わかりません", "checked": false }
       }
     },
 
-    { "id": "c_nausea", "category": "condition", "icon": "🤢",
-      "replies": ["rp_bag", "rp_check", "rp_askdoc"],
-      "ja": "気持ちが悪い（吐き気がする）",
+    { "id": "c_headache", "category": "condition", "icon": "🤕",
+      "group": "pain",
+      "replies": ["rp_check", "n_temp", "n_bp", "rp_painmed", "rp_dark", "rp_icepack", "rp_askdoc"],
+      "ja": "頭が痛い",
       "text": {
-        "en":   { "t": "I feel sick (nauseous)", "checked": false },
-        "zh":   { "t": "我恶心，想吐", "checked": false },
-        "ko":   { "t": "속이 메스꺼워요", "checked": false },
-        "vi":   { "t": "Tôi buồn nôn", "checked": false },
-        "pt":   { "t": "Estou enjoado(a)", "checked": false },
-        "easy": { "t": "きもちが わるいです（はきそうです）", "checked": false }
+        "en":   { "t": "I have a headache", "checked": false },
+        "zh":   { "t": "我头痛", "checked": false },
+        "ko":   { "t": "머리가 아파요", "checked": false },
+        "vi":   { "t": "Tôi bị đau đầu", "checked": false },
+        "pt":   { "t": "Estou com dor de cabeça", "checked": false },
+        "tl":   { "t": "Masakit ang ulo ko", "checked": false },
+        "id":   { "t": "Kepala saya sakit", "checked": false },
+        "ne":   { "t": "मेरो टाउको दुखेको छ", "checked": false },
+        "my":   { "t": "ခေါင်းကိုက်သည်", "checked": false },
+        "es":   { "t": "Me duele la cabeza", "checked": false },
+        "easy": { "t": "あたまが いたいです", "checked": false }
       }
     },
-    { "id": "c_vomited", "category": "condition", "icon": "🤮",
-      "replies": ["rp_clean", "rp_check", "rp_askdoc"],
-      "ja": "吐きました",
+    { "id": "c_stomachache", "category": "condition", "icon": "😖",
+      "group": "pain",
+      "replies": ["e_wherepain", "rp_howpain", "q_since", "rp_bowelsound", "rp_painmed", "rp_askdoc"],
+      "ja": "おなかが痛い",
       "text": {
-        "en":   { "t": "I threw up", "checked": false },
-        "zh":   { "t": "我吐了", "checked": false },
-        "ko":   { "t": "토했어요", "checked": false },
-        "vi":   { "t": "Tôi đã nôn", "checked": false },
-        "pt":   { "t": "Vomitei", "checked": false },
-        "easy": { "t": "はきました", "checked": false }
+        "en":   { "t": "I have a stomachache", "checked": false },
+        "zh":   { "t": "我肚子痛", "checked": false },
+        "ko":   { "t": "배가 아파요", "checked": false },
+        "vi":   { "t": "Tôi bị đau bụng", "checked": false },
+        "pt":   { "t": "Estou com dor de barriga", "checked": false },
+        "tl":   { "t": "Masakit ang tiyan ko", "checked": false },
+        "id":   { "t": "Perut saya sakit", "checked": false },
+        "ne":   { "t": "मेरो पेट दुखेको छ", "checked": false },
+        "my":   { "t": "ဗိုက်နာသည်", "checked": false },
+        "es":   { "t": "Me duele el estómago", "checked": false },
+        "easy": { "t": "おなかが いたいです", "checked": false }
       }
     },
-    { "id": "c_breath", "category": "condition", "icon": "💨",
-      "replies": ["rp_check", "n_spo2", "n_spo2_ear", "rp_raisebed", "rp_calldoc"],
-      "ja": "息が苦しい",
+    { "id": "c_chestpain", "category": "condition", "icon": "💔",
+      "group": "pain",
+      "replies": ["rp_check", "rp_howpain", "n_bp", "rp_ecg", "e_staylie", "rp_calldoc"],
+      "ja": "胸が痛い",
       "text": {
-        "en":   { "t": "It is hard to breathe", "checked": false },
-        "zh":   { "t": "我呼吸困难", "checked": false },
-        "ko":   { "t": "숨쉬기가 힘들어요", "checked": false },
-        "vi":   { "t": "Tôi khó thở", "checked": false },
-        "pt":   { "t": "Estou com falta de ar", "checked": false },
-        "easy": { "t": "いきが くるしいです", "checked": false }
+        "en":   { "t": "I have chest pain", "checked": false },
+        "zh":   { "t": "我胸口痛", "checked": false },
+        "ko":   { "t": "가슴이 아파요", "checked": false },
+        "vi":   { "t": "Tôi bị đau ngực", "checked": false },
+        "pt":   { "t": "Estou com dor no peito", "checked": false },
+        "tl":   { "t": "Masakit ang dibdib ko", "checked": false },
+        "id":   { "t": "Dada saya sakit", "checked": false },
+        "ne":   { "t": "मेरो छाती दुखेको छ", "checked": false },
+        "my":   { "t": "ရင်ဘတ် နာသည်", "checked": false },
+        "es":   { "t": "Me duele el pecho", "checked": false },
+        "easy": { "t": "むねが いたいです", "checked": false }
       }
     },
-    { "id": "c_cold", "category": "condition", "icon": "🥶",
-      "replies": ["rp_blanket", "rp_warmroom", "n_temp"],
-      "ja": "寒い",
+    { "id": "c_woundpain", "category": "condition", "icon": "🩹",
+      "group": "pain",
+      "replies": ["rp_showme", "rp_howpain", "rp_painmed", "rp_check", "rp_askdoc"],
+      "ja": "傷が痛い",
       "text": {
-        "en":   { "t": "I feel cold", "checked": false },
-        "zh":   { "t": "我觉得冷", "checked": false },
-        "ko":   { "t": "추워요", "checked": false },
-        "vi":   { "t": "Tôi thấy lạnh", "checked": false },
-        "pt":   { "t": "Estou com frio", "checked": false },
-        "easy": { "t": "さむいです", "checked": false }
+        "en":   { "t": "My wound hurts", "checked": false },
+        "zh":   { "t": "我的伤口痛", "checked": false },
+        "ko":   { "t": "상처가 아파요", "checked": false },
+        "vi":   { "t": "Vết thương của tôi bị đau", "checked": false },
+        "pt":   { "t": "Meu ferimento está doendo", "checked": false },
+        "tl":   { "t": "Masakit ang sugat ko", "checked": false },
+        "id":   { "t": "Luka saya sakit", "checked": false },
+        "ne":   { "t": "मेरो घाउ दुखेको छ", "checked": false },
+        "my":   { "t": "အနာ နာသည်", "checked": false },
+        "es":   { "t": "Me duele la herida", "checked": false },
+        "easy": { "t": "きずが いたいです", "checked": false }
       }
     },
-    { "id": "c_hot", "category": "condition", "icon": "🥵",
-      "replies": ["rp_coolroom", "rp_icepack", "n_temp"],
-      "ja": "暑い",
+    { "id": "c_ivpain", "category": "condition", "icon": "💧",
+      "group": "pain",
+      "replies": ["rp_showme", "rp_ivcheck", "rp_ivstop", "rp_ivredo", "rp_check", "rp_askdoc"],
+      "ja": "点滴のところが痛い",
       "text": {
-        "en":   { "t": "I feel hot", "checked": false },
-        "zh":   { "t": "我觉得热", "checked": false },
-        "ko":   { "t": "더워요", "checked": false },
-        "vi":   { "t": "Tôi thấy nóng", "checked": false },
-        "pt":   { "t": "Estou com calor", "checked": false },
-        "easy": { "t": "あついです", "checked": false }
+        "en":   { "t": "It hurts where the IV is", "checked": false },
+        "zh":   { "t": "打点滴的地方痛", "checked": false },
+        "ko":   { "t": "링거 꽂은 곳이 아파요", "checked": false },
+        "vi":   { "t": "Chỗ truyền dịch bị đau", "checked": false },
+        "pt":   { "t": "Dói onde está o soro", "checked": false },
+        "tl":   { "t": "Masakit kung saan nakakabit ang swero", "checked": false },
+        "id":   { "t": "Tempat infus terasa sakit", "checked": false },
+        "ne":   { "t": "सलाइन लगाएको ठाउँ दुखेको छ", "checked": false },
+        "my":   { "t": "ဆေးပိုက် ထိုးထားသော နေရာ နာသည်", "checked": false },
+        "es":   { "t": "Me duele donde está el suero", "checked": false },
+        "easy": { "t": "てんてきの ところが いたいです", "checked": false }
       }
     },
-    { "id": "c_itchy", "category": "condition", "icon": "🦟",
-      "replies": ["rp_showme", "rp_askdoc"],
-      "ja": "かゆい",
+    { "id": "c_sorethroat", "category": "condition", "icon": "🗣️",
+      "group": "pain",
+      "replies": ["rp_water", "rp_gargle", "rp_mask", "n_temp", "rp_askdoc"],
+      "ja": "のどが痛い",
       "text": {
-        "en":   { "t": "I feel itchy", "checked": false },
-        "zh":   { "t": "我觉得痒", "checked": false },
-        "ko":   { "t": "가려워요", "checked": false },
-        "vi":   { "t": "Tôi bị ngứa", "checked": false },
-        "pt":   { "t": "Estou com coceira", "checked": false },
-        "easy": { "t": "かゆいです", "checked": false }
-      }
-    },
-    { "id": "c_nosleep", "category": "condition", "icon": "🛏️",
-      "replies": ["rp_dark", "rp_sleepmed", "rp_askdoc", "rp_stay"],
-      "ja": "眠れない",
-      "text": {
-        "en":   { "t": "I can't sleep", "checked": false },
-        "zh":   { "t": "我睡不着", "checked": false },
-        "ko":   { "t": "잠을 못 자겠어요", "checked": false },
-        "vi":   { "t": "Tôi không ngủ được", "checked": false },
-        "pt":   { "t": "Não consigo dormir", "checked": false },
-        "easy": { "t": "ねむれません", "checked": false }
-      }
-    },
-    { "id": "c_dizzy", "category": "condition", "icon": "😵",
-      "replies": ["n_liedown", "n_nowalk", "n_bp", "rp_check"],
-      "ja": "めまいがする",
-      "text": {
-        "en":   { "t": "I feel dizzy", "checked": false },
-        "zh":   { "t": "我头晕", "checked": false },
-        "ko":   { "t": "어지러워요", "checked": false },
-        "vi":   { "t": "Tôi bị chóng mặt", "checked": false },
-        "pt":   { "t": "Estou tonto(a)", "checked": false },
-        "easy": { "t": "めが まわります（ふらふらします）", "checked": false }
-      }
-    },
-    { "id": "c_tired", "category": "condition", "icon": "😩",
-      "replies": ["rp_rest", "n_temp", "rp_askdoc"],
-      "ja": "体がだるい",
-      "text": {
-        "en":   { "t": "I feel weak and tired", "checked": false },
-        "zh":   { "t": "我浑身无力", "checked": false },
-        "ko":   { "t": "몸이 나른하고 기운이 없어요", "checked": false },
-        "vi":   { "t": "Tôi thấy mệt mỏi, uể oải", "checked": false },
-        "pt":   { "t": "Estou fraco(a) e cansado(a)", "checked": false },
-        "easy": { "t": "からだが だるいです", "checked": false }
+        "en":   { "t": "I have a sore throat", "checked": false },
+        "zh":   { "t": "我喉咙痛", "checked": false },
+        "ko":   { "t": "목이 아파요", "checked": false },
+        "vi":   { "t": "Tôi bị đau họng", "checked": false },
+        "pt":   { "t": "Estou com dor de garganta", "checked": false },
+        "tl":   { "t": "Masakit ang lalamunan ko", "checked": false },
+        "id":   { "t": "Tenggorokan saya sakit", "checked": false },
+        "ne":   { "t": "मेरो घाँटी दुखेको छ", "checked": false },
+        "my":   { "t": "လည်ချောင်း နာသည်", "checked": false },
+        "es":   { "t": "Me duele la garganta", "checked": false },
+        "easy": { "t": "のどが いたいです", "checked": false }
       }
     },
     { "id": "c_fever", "category": "condition", "icon": "🤒",
-      "replies": ["n_temp", "rp_icepack", "rp_askdoc"],
+      "group": "body",
+      "replies": ["n_temp", "rp_icepack", "rp_coldrink", "rp_change", "rp_askdoc"],
       "ja": "熱っぽい",
       "text": {
         "en":   { "t": "I think I have a fever", "checked": false },
@@ -303,47 +378,197 @@ const PHRASES = {
         "ko":   { "t": "열이 나는 것 같아요", "checked": false },
         "vi":   { "t": "Hình như tôi bị sốt", "checked": false },
         "pt":   { "t": "Acho que estou com febre", "checked": false },
+        "tl":   { "t": "Parang may lagnat ako", "checked": false },
+        "id":   { "t": "Sepertinya saya demam", "checked": false },
+        "ne":   { "t": "मलाई ज्वरो आए जस्तो छ", "checked": false },
+        "my":   { "t": "ဖျားနေသလို ခံစားရသည်", "checked": false },
+        "es":   { "t": "Creo que tengo fiebre", "checked": false },
         "easy": { "t": "ねつが あるかも しれません", "checked": false }
       }
     },
-    { "id": "c_cough", "category": "condition", "icon": "😷",
-      "replies": ["rp_water", "n_temp", "rp_askdoc"],
-      "ja": "せきが出る",
+    { "id": "c_cold", "category": "condition", "icon": "🥶",
+      "group": "body",
+      "replies": ["rp_blanket", "rp_hotpack", "rp_warmdrink", "rp_warmroom", "n_temp"],
+      "ja": "寒い",
       "text": {
-        "en":   { "t": "I have a cough", "checked": false },
-        "zh":   { "t": "我咳嗽", "checked": false },
-        "ko":   { "t": "기침이 나요", "checked": false },
-        "vi":   { "t": "Tôi bị ho", "checked": false },
-        "pt":   { "t": "Estou com tosse", "checked": false },
-        "easy": { "t": "せきが でます", "checked": false }
+        "en":   { "t": "I feel cold", "checked": false },
+        "zh":   { "t": "我觉得冷", "checked": false },
+        "ko":   { "t": "추워요", "checked": false },
+        "vi":   { "t": "Tôi thấy lạnh", "checked": false },
+        "pt":   { "t": "Estou com frio", "checked": false },
+        "tl":   { "t": "Nilalamig ako", "checked": false },
+        "id":   { "t": "Saya kedinginan", "checked": false },
+        "ne":   { "t": "मलाई जाडो भएको छ", "checked": false },
+        "my":   { "t": "ချမ်းသည်", "checked": false },
+        "es":   { "t": "Tengo frío", "checked": false },
+        "easy": { "t": "さむいです", "checked": false }
       }
     },
-    { "id": "c_diarrhea", "category": "condition", "icon": "🚽",
-      "replies": ["q_howmany", "q_since", "rp_askdoc"],
-      "ja": "下痢をしている",
+    { "id": "c_hot", "category": "condition", "icon": "🥵",
+      "group": "body",
+      "replies": ["rp_coolroom", "rp_icepack", "rp_coldrink", "rp_water", "n_temp"],
+      "ja": "暑い",
       "text": {
-        "en":   { "t": "I have diarrhea", "checked": false },
-        "zh":   { "t": "我拉肚子", "checked": false },
-        "ko":   { "t": "설사를 해요", "checked": false },
-        "vi":   { "t": "Tôi bị tiêu chảy", "checked": false },
-        "pt":   { "t": "Estou com diarreia", "checked": false },
-        "easy": { "t": "げりです（うんちが みずの ようです）", "checked": false }
+        "en":   { "t": "I feel hot", "checked": false },
+        "zh":   { "t": "我觉得热", "checked": false },
+        "ko":   { "t": "더워요", "checked": false },
+        "vi":   { "t": "Tôi thấy nóng", "checked": false },
+        "pt":   { "t": "Estou com calor", "checked": false },
+        "tl":   { "t": "Naiinitan ako", "checked": false },
+        "id":   { "t": "Saya kepanasan", "checked": false },
+        "ne":   { "t": "मलाई गर्मी भएको छ", "checked": false },
+        "my":   { "t": "ပူသည်", "checked": false },
+        "es":   { "t": "Tengo calor", "checked": false },
+        "easy": { "t": "あついです", "checked": false }
       }
     },
-    { "id": "c_constipation", "category": "condition", "icon": "🧻",
-      "replies": ["q_since", "rp_askdoc"],
-      "ja": "便が出ない（便秘）",
+    { "id": "c_shiver", "category": "condition", "icon": "🥶",
+      "group": "body",
+      "replies": ["rp_blanket", "rp_hotpack", "n_temp", "rp_check", "rp_askdoc"],
+      "ja": "体がふるえる（寒気がする）",
       "text": {
-        "en":   { "t": "I am constipated", "checked": false },
-        "zh":   { "t": "我便秘", "checked": false },
-        "ko":   { "t": "변비가 있어요", "checked": false },
-        "vi":   { "t": "Tôi bị táo bón", "checked": false },
-        "pt":   { "t": "Estou com prisão de ventre", "checked": false },
-        "easy": { "t": "うんちが でません", "checked": false }
+        "en":   { "t": "I am shivering (I have chills)", "checked": false },
+        "zh":   { "t": "我身体发抖（发冷）", "checked": false },
+        "ko":   { "t": "몸이 떨려요 (오한이 나요)", "checked": false },
+        "vi":   { "t": "Tôi bị run (ớn lạnh)", "checked": false },
+        "pt":   { "t": "Estou tremendo (com calafrios)", "checked": false },
+        "tl":   { "t": "Nanginginig ako (giniginaw)", "checked": false },
+        "id":   { "t": "Badan saya menggigil", "checked": false },
+        "ne":   { "t": "मेरो जीउ काँपिरहेको छ (जाडो लागेको छ)", "checked": false },
+        "my":   { "t": "ကိုယ် တုန်နေသည် (ချမ်းသည်)", "checked": false },
+        "es":   { "t": "Estoy temblando (tengo escalofríos)", "checked": false },
+        "easy": { "t": "からだが ふるえます（さむけが します）", "checked": false }
+      }
+    },
+    { "id": "c_sweat", "category": "condition", "icon": "💦",
+      "group": "body",
+      "replies": ["n_wipe", "rp_change", "rp_towel", "rp_sheets", "rp_water", "n_temp"],
+      "ja": "汗をたくさんかいた",
+      "text": {
+        "en":   { "t": "I am sweating a lot", "checked": false },
+        "zh":   { "t": "我出了很多汗", "checked": false },
+        "ko":   { "t": "땀을 많이 흘렸어요", "checked": false },
+        "vi":   { "t": "Tôi ra nhiều mồ hôi", "checked": false },
+        "pt":   { "t": "Estou suando muito", "checked": false },
+        "tl":   { "t": "Pinagpapawisan ako nang husto", "checked": false },
+        "id":   { "t": "Saya banyak berkeringat", "checked": false },
+        "ne":   { "t": "मलाई धेरै पसिना आयो", "checked": false },
+        "my":   { "t": "ချွေး အများကြီး ထွက်သည်", "checked": false },
+        "es":   { "t": "Estoy sudando mucho", "checked": false },
+        "easy": { "t": "あせを たくさん かきました", "checked": false }
+      }
+    },
+    { "id": "c_tired", "category": "condition", "icon": "😩",
+      "group": "body",
+      "replies": ["rp_rest", "n_temp", "n_bp", "rp_dark", "rp_askdoc"],
+      "ja": "体がだるい",
+      "text": {
+        "en":   { "t": "I feel weak and tired", "checked": false },
+        "zh":   { "t": "我浑身无力", "checked": false },
+        "ko":   { "t": "몸이 나른하고 기운이 없어요", "checked": false },
+        "vi":   { "t": "Tôi thấy mệt mỏi, uể oải", "checked": false },
+        "pt":   { "t": "Estou fraco(a) e cansado(a)", "checked": false },
+        "tl":   { "t": "Matamlay at pagod ako", "checked": false },
+        "id":   { "t": "Badan saya lemas dan lelah", "checked": false },
+        "ne":   { "t": "मलाई कमजोरी र थकान लागेको छ", "checked": false },
+        "my":   { "t": "ကိုယ်ခန္ဓာ အားအင်ချည့်နဲ့ ပင်ပန်းသည်", "checked": false },
+        "es":   { "t": "Me siento débil y cansado/a", "checked": false },
+        "easy": { "t": "からだが だるいです", "checked": false }
+      }
+    },
+    { "id": "c_weak", "category": "condition", "icon": "🫠",
+      "group": "body",
+      "replies": ["rp_check", "n_bp", "rp_bloodsugar", "n_nowalk", "rp_help", "rp_askdoc"],
+      "ja": "力が入らない",
+      "text": {
+        "en":   { "t": "I feel weak and have no strength", "checked": false },
+        "zh":   { "t": "我浑身没力气", "checked": false },
+        "ko":   { "t": "힘이 안 들어가요", "checked": false },
+        "vi":   { "t": "Tôi thấy yếu, không có sức", "checked": false },
+        "pt":   { "t": "Estou sem forças", "checked": false },
+        "tl":   { "t": "Nanghihina ako", "checked": false },
+        "id":   { "t": "Badan saya lemas, tidak bertenaga", "checked": false },
+        "ne":   { "t": "मेरो शरीरमा बल छैन", "checked": false },
+        "my":   { "t": "အားမရှိပါ", "checked": false },
+        "es":   { "t": "Me siento débil, sin fuerzas", "checked": false },
+        "easy": { "t": "ちからが はいりません", "checked": false }
+      }
+    },
+    { "id": "c_dizzy", "category": "condition", "icon": "😵",
+      "group": "body",
+      "replies": ["n_liedown", "n_nowalk", "n_bp", "rp_bedrail", "rp_check", "rp_askdoc"],
+      "ja": "めまいがする",
+      "text": {
+        "en":   { "t": "I feel dizzy", "checked": false },
+        "zh":   { "t": "我头晕", "checked": false },
+        "ko":   { "t": "어지러워요", "checked": false },
+        "vi":   { "t": "Tôi bị chóng mặt", "checked": false },
+        "pt":   { "t": "Estou tonto(a)", "checked": false },
+        "tl":   { "t": "Nahihilo ako", "checked": false },
+        "id":   { "t": "Saya pusing", "checked": false },
+        "ne":   { "t": "मलाई रिँगटा लागेको छ", "checked": false },
+        "my":   { "t": "မူးဝေသည်", "checked": false },
+        "es":   { "t": "Estoy mareado/a", "checked": false },
+        "easy": { "t": "めが まわります（ふらふらします）", "checked": false }
+      }
+    },
+    { "id": "c_foggy", "category": "condition", "icon": "😶‍🌫️",
+      "group": "body",
+      "replies": ["rp_check", "n_bp", "n_temp", "rp_bloodsugar", "rp_askdoc"],
+      "ja": "頭がぼーっとする",
+      "text": {
+        "en":   { "t": "My head feels foggy", "checked": false },
+        "zh":   { "t": "我头脑昏沉", "checked": false },
+        "ko":   { "t": "머리가 멍해요", "checked": false },
+        "vi":   { "t": "Đầu óc tôi lơ mơ", "checked": false },
+        "pt":   { "t": "Estou com a cabeça confusa", "checked": false },
+        "tl":   { "t": "Parang lutang ang isip ko", "checked": false },
+        "id":   { "t": "Kepala saya terasa berat dan linglung", "checked": false },
+        "ne":   { "t": "मेरो टाउको धमिलो जस्तो भएको छ", "checked": false },
+        "my":   { "t": "ခေါင်း မှိုင်းနေသည်", "checked": false },
+        "es":   { "t": "Tengo la cabeza embotada", "checked": false },
+        "easy": { "t": "あたまが ぼーっと します", "checked": false }
+      }
+    },
+    { "id": "c_nosleep", "category": "condition", "icon": "🛏️",
+      "group": "body",
+      "replies": ["rp_dark", "rp_earplug", "rp_warmdrink", "rp_talk", "rp_sleepmed", "rp_stay", "rp_askdoc"],
+      "ja": "眠れない",
+      "text": {
+        "en":   { "t": "I can't sleep", "checked": false },
+        "zh":   { "t": "我睡不着", "checked": false },
+        "ko":   { "t": "잠을 못 자겠어요", "checked": false },
+        "vi":   { "t": "Tôi không ngủ được", "checked": false },
+        "pt":   { "t": "Não consigo dormir", "checked": false },
+        "tl":   { "t": "Hindi ako makatulog", "checked": false },
+        "id":   { "t": "Saya tidak bisa tidur", "checked": false },
+        "ne":   { "t": "मलाई निद्रा लागेन", "checked": false },
+        "my":   { "t": "အိပ်မပျော်ပါ", "checked": false },
+        "es":   { "t": "No puedo dormir", "checked": false },
+        "easy": { "t": "ねむれません", "checked": false }
+      }
+    },
+    { "id": "c_breath", "category": "condition", "icon": "💨",
+      "group": "breath",
+      "replies": ["rp_check", "n_spo2", "n_spo2_ear", "rp_raisebed", "e_breathe", "e_oxygen", "rp_calldoc"],
+      "ja": "息が苦しい",
+      "text": {
+        "en":   { "t": "It is hard to breathe", "checked": false },
+        "zh":   { "t": "我呼吸困难", "checked": false },
+        "ko":   { "t": "숨쉬기가 힘들어요", "checked": false },
+        "vi":   { "t": "Tôi khó thở", "checked": false },
+        "pt":   { "t": "Estou com falta de ar", "checked": false },
+        "tl":   { "t": "Hirap akong huminga", "checked": false },
+        "id":   { "t": "Saya sesak napas", "checked": false },
+        "ne":   { "t": "मलाई सास फेर्न गाह्रो भएको छ", "checked": false },
+        "my":   { "t": "အသက်ရှူရ ခက်သည်", "checked": false },
+        "es":   { "t": "Me cuesta respirar", "checked": false },
+        "easy": { "t": "いきが くるしいです", "checked": false }
       }
     },
     { "id": "c_palpitation", "category": "condition", "icon": "💗",
-      "replies": ["rp_check", "n_bp", "rp_calldoc"],
+      "group": "breath",
+      "replies": ["rp_check", "n_bp", "rp_ecg", "e_staylie", "rp_calldoc"],
       "ja": "胸がドキドキする（動悸）",
       "text": {
         "en":   { "t": "My heart is racing (palpitations)", "checked": false },
@@ -351,23 +576,215 @@ const PHRASES = {
         "ko":   { "t": "가슴이 두근거려요", "checked": false },
         "vi":   { "t": "Tim tôi đập nhanh (hồi hộp)", "checked": false },
         "pt":   { "t": "Meu coração está acelerado (palpitação)", "checked": false },
+        "tl":   { "t": "Mabilis ang tibok ng puso ko", "checked": false },
+        "id":   { "t": "Jantung saya berdebar-debar", "checked": false },
+        "ne":   { "t": "मेरो मुटु छिटो धड्किरहेको छ", "checked": false },
+        "my":   { "t": "နှလုံး မြန်မြန် ခုန်နေသည်", "checked": false },
+        "es":   { "t": "El corazón me late muy rápido (palpitaciones)", "checked": false },
         "easy": { "t": "むねが ドキドキ します", "checked": false }
       }
     },
-    { "id": "c_bleeding", "category": "condition", "icon": "🩸",
-      "replies": ["rp_showme", "rp_check", "rp_calldoc"],
-      "ja": "血が出ている",
+    { "id": "c_cough", "category": "condition", "icon": "😷",
+      "group": "breath",
+      "replies": ["rp_water", "rp_raisebed", "rp_mask", "n_temp", "rp_askdoc"],
+      "ja": "せきが出る",
       "text": {
-        "en":   { "t": "I am bleeding", "checked": false },
-        "zh":   { "t": "我在出血", "checked": false },
-        "ko":   { "t": "피가 나요", "checked": false },
-        "vi":   { "t": "Tôi đang bị chảy máu", "checked": false },
-        "pt":   { "t": "Estou sangrando", "checked": false },
-        "easy": { "t": "ちが でて います", "checked": false }
+        "en":   { "t": "I have a cough", "checked": false },
+        "zh":   { "t": "我咳嗽", "checked": false },
+        "ko":   { "t": "기침이 나요", "checked": false },
+        "vi":   { "t": "Tôi bị ho", "checked": false },
+        "pt":   { "t": "Estou com tosse", "checked": false },
+        "tl":   { "t": "Inuubo ako", "checked": false },
+        "id":   { "t": "Saya batuk", "checked": false },
+        "ne":   { "t": "मलाई खोकी लागेको छ", "checked": false },
+        "my":   { "t": "ချောင်းဆိုးသည်", "checked": false },
+        "es":   { "t": "Tengo tos", "checked": false },
+        "easy": { "t": "せきが でます", "checked": false }
+      }
+    },
+    { "id": "c_runnynose", "category": "condition", "icon": "🤧",
+      "group": "breath",
+      "replies": ["rp_tissue", "rp_mask", "n_temp", "rp_askdoc"],
+      "ja": "鼻水が出る",
+      "text": {
+        "en":   { "t": "I have a runny nose", "checked": false },
+        "zh":   { "t": "我流鼻涕", "checked": false },
+        "ko":   { "t": "콧물이 나요", "checked": false },
+        "vi":   { "t": "Tôi bị sổ mũi", "checked": false },
+        "pt":   { "t": "Estou com o nariz escorrendo", "checked": false },
+        "tl":   { "t": "Tumutulo ang sipon ko", "checked": false },
+        "id":   { "t": "Saya pilek (hidung berair)", "checked": false },
+        "ne":   { "t": "मेरो सिँगान बगिरहेको छ", "checked": false },
+        "my":   { "t": "နှာရည် ယိုသည်", "checked": false },
+        "es":   { "t": "Me gotea la nariz", "checked": false },
+        "easy": { "t": "はなみずが でます", "checked": false }
+      }
+    },
+    { "id": "c_nausea", "category": "condition", "icon": "🤢",
+      "group": "stomach",
+      "replies": ["rp_bag", "rp_sidelie", "rp_nausemed", "rp_check", "rp_askdoc"],
+      "ja": "気持ちが悪い（吐き気がする）",
+      "text": {
+        "en":   { "t": "I feel sick (nauseous)", "checked": false },
+        "zh":   { "t": "我恶心，想吐", "checked": false },
+        "ko":   { "t": "속이 메스꺼워요", "checked": false },
+        "vi":   { "t": "Tôi buồn nôn", "checked": false },
+        "pt":   { "t": "Estou enjoado(a)", "checked": false },
+        "tl":   { "t": "Nasusuka ako", "checked": false },
+        "id":   { "t": "Saya mual", "checked": false },
+        "ne":   { "t": "मलाई वाकवाकी लागेको छ", "checked": false },
+        "my":   { "t": "ပျို့အန်ချင်သည်", "checked": false },
+        "es":   { "t": "Tengo náuseas", "checked": false },
+        "easy": { "t": "きもちが わるいです（はきそうです）", "checked": false }
+      }
+    },
+    { "id": "c_vomited", "category": "condition", "icon": "🤮",
+      "group": "stomach",
+      "replies": ["rp_clean", "rp_mouthrinse", "rp_change", "rp_bag", "rp_nausemed", "rp_check", "rp_askdoc"],
+      "ja": "吐きました",
+      "text": {
+        "en":   { "t": "I threw up", "checked": false },
+        "zh":   { "t": "我吐了", "checked": false },
+        "ko":   { "t": "토했어요", "checked": false },
+        "vi":   { "t": "Tôi đã nôn", "checked": false },
+        "pt":   { "t": "Vomitei", "checked": false },
+        "tl":   { "t": "Sumuka ako", "checked": false },
+        "id":   { "t": "Saya muntah", "checked": false },
+        "ne":   { "t": "मैले बान्ता गरें", "checked": false },
+        "my":   { "t": "အန်ခဲ့သည်", "checked": false },
+        "es":   { "t": "Vomité", "checked": false },
+        "easy": { "t": "はきました", "checked": false }
+      }
+    },
+    { "id": "c_noappetite", "category": "condition", "icon": "🍽️",
+      "group": "stomach",
+      "replies": ["rp_eatsome", "rp_softfood", "rp_drinkonly", "rp_askdoc"],
+      "ja": "食欲がない",
+      "text": {
+        "en":   { "t": "I have no appetite", "checked": false },
+        "zh":   { "t": "我没有食欲", "checked": false },
+        "ko":   { "t": "입맛이 없어요", "checked": false },
+        "vi":   { "t": "Tôi không muốn ăn", "checked": false },
+        "pt":   { "t": "Estou sem apetite", "checked": false },
+        "tl":   { "t": "Wala akong ganang kumain", "checked": false },
+        "id":   { "t": "Saya tidak nafsu makan", "checked": false },
+        "ne":   { "t": "मलाई खान मन लागेको छैन", "checked": false },
+        "my":   { "t": "အစားမစားချင်ပါ", "checked": false },
+        "es":   { "t": "No tengo apetito", "checked": false },
+        "easy": { "t": "しょくよくが ありません", "checked": false }
+      }
+    },
+    { "id": "c_thirsty", "category": "condition", "icon": "🥤",
+      "group": "stomach",
+      "replies": ["rp_watercheck", "rp_water", "rp_smallsips", "rp_askdoc"],
+      "ja": "のどがかわいた",
+      "text": {
+        "en":   { "t": "I am thirsty", "checked": false },
+        "zh":   { "t": "我口渴", "checked": false },
+        "ko":   { "t": "목이 말라요", "checked": false },
+        "vi":   { "t": "Tôi khát nước", "checked": false },
+        "pt":   { "t": "Estou com sede", "checked": false },
+        "tl":   { "t": "Nauuhaw ako", "checked": false },
+        "id":   { "t": "Saya haus", "checked": false },
+        "ne":   { "t": "मलाई तिर्खा लाग्यो", "checked": false },
+        "my":   { "t": "ရေငတ်သည်", "checked": false },
+        "es":   { "t": "Tengo sed", "checked": false },
+        "easy": { "t": "のどが かわきました", "checked": false }
+      }
+    },
+    { "id": "c_heartburn", "category": "condition", "icon": "🔥",
+      "group": "stomach",
+      "replies": ["rp_raisebed", "rp_water", "rp_medcheck", "rp_check", "rp_askdoc"],
+      "ja": "胸やけがする",
+      "text": {
+        "en":   { "t": "I have heartburn", "checked": false },
+        "zh":   { "t": "我烧心（胃灼热）", "checked": false },
+        "ko":   { "t": "속이 쓰려요", "checked": false },
+        "vi":   { "t": "Tôi bị ợ nóng", "checked": false },
+        "pt":   { "t": "Estou com azia", "checked": false },
+        "tl":   { "t": "May heartburn ako (mahapdi ang sikmura)", "checked": false },
+        "id":   { "t": "Ulu hati saya terasa panas (maag)", "checked": false },
+        "ne":   { "t": "मेरो छाती पोलेको छ (एसिडिटी)", "checked": false },
+        "my":   { "t": "ရင်ပူသည်", "checked": false },
+        "es":   { "t": "Tengo acidez", "checked": false },
+        "easy": { "t": "むねやけが します", "checked": false }
+      }
+    },
+    { "id": "c_bloated", "category": "condition", "icon": "🎈",
+      "group": "stomach",
+      "replies": ["rp_bowelsound", "n_stool", "q_since", "rp_check", "rp_askdoc"],
+      "ja": "おなかが張る",
+      "text": {
+        "en":   { "t": "My stomach feels bloated", "checked": false },
+        "zh":   { "t": "我肚子胀", "checked": false },
+        "ko":   { "t": "배가 더부룩해요", "checked": false },
+        "vi":   { "t": "Tôi bị đầy bụng", "checked": false },
+        "pt":   { "t": "Minha barriga está inchada", "checked": false },
+        "tl":   { "t": "Kumakabag ang tiyan ko", "checked": false },
+        "id":   { "t": "Perut saya kembung", "checked": false },
+        "ne":   { "t": "मेरो पेट फुलेको छ", "checked": false },
+        "my":   { "t": "ဗိုက် တင်းနေသည်", "checked": false },
+        "es":   { "t": "Tengo el estómago hinchado", "checked": false },
+        "easy": { "t": "おなかが はって います", "checked": false }
+      }
+    },
+    { "id": "c_diarrhea", "category": "condition", "icon": "🚽",
+      "group": "stomach",
+      "replies": ["q_howmany", "q_since", "rp_keepstool", "rp_drinkmore", "rp_portable", "rp_askdoc"],
+      "ja": "下痢をしている",
+      "text": {
+        "en":   { "t": "I have diarrhea", "checked": false },
+        "zh":   { "t": "我拉肚子", "checked": false },
+        "ko":   { "t": "설사를 해요", "checked": false },
+        "vi":   { "t": "Tôi bị tiêu chảy", "checked": false },
+        "pt":   { "t": "Estou com diarreia", "checked": false },
+        "tl":   { "t": "Nagtatae ako", "checked": false },
+        "id":   { "t": "Saya diare", "checked": false },
+        "ne":   { "t": "मलाई पखाला लागेको छ", "checked": false },
+        "my":   { "t": "ဝမ်းလျှောနေသည်", "checked": false },
+        "es":   { "t": "Tengo diarrea", "checked": false },
+        "easy": { "t": "げりです（うんちが みずの ようです）", "checked": false }
+      }
+    },
+    { "id": "c_constipation", "category": "condition", "icon": "🧻",
+      "group": "stomach",
+      "replies": ["q_since", "rp_drinkmore", "rp_walkmore", "rp_laxative", "rp_askdoc"],
+      "ja": "便が出ない（便秘）",
+      "text": {
+        "en":   { "t": "I am constipated", "checked": false },
+        "zh":   { "t": "我便秘", "checked": false },
+        "ko":   { "t": "변비가 있어요", "checked": false },
+        "vi":   { "t": "Tôi bị táo bón", "checked": false },
+        "pt":   { "t": "Estou com prisão de ventre", "checked": false },
+        "tl":   { "t": "Hindi ako makadumi (constipated)", "checked": false },
+        "id":   { "t": "Saya sembelit (susah buang air besar)", "checked": false },
+        "ne":   { "t": "मलाई कब्जियत भएको छ (दिसा आएन)", "checked": false },
+        "my":   { "t": "ဝမ်းချုပ်နေသည်", "checked": false },
+        "es":   { "t": "Estoy estreñido/a", "checked": false },
+        "easy": { "t": "うんちが でません", "checked": false }
+      }
+    },
+    { "id": "c_bloodystool", "category": "condition", "icon": "🩸",
+      "group": "stomach",
+      "replies": ["rp_keepstool", "rp_check", "n_bp", "rp_calldoc"],
+      "ja": "便に血がまじっている",
+      "text": {
+        "en":   { "t": "There is blood in my stool", "checked": false },
+        "zh":   { "t": "我大便里有血", "checked": false },
+        "ko":   { "t": "대변에 피가 섞여 나와요", "checked": false },
+        "vi":   { "t": "Phân của tôi có lẫn máu", "checked": false },
+        "pt":   { "t": "Há sangue nas minhas fezes", "checked": false },
+        "tl":   { "t": "May dugo ang dumi ko", "checked": false },
+        "id":   { "t": "Ada darah di tinja saya", "checked": false },
+        "ne":   { "t": "मेरो दिसामा रगत मिसिएको छ", "checked": false },
+        "my":   { "t": "ဝမ်းထဲတွင် သွေး ပါသည်", "checked": false },
+        "es":   { "t": "Hay sangre en mis heces", "checked": false },
+        "easy": { "t": "うんちに ちが まじって います", "checked": false }
       }
     },
     { "id": "c_cantpee", "category": "condition", "icon": "🚽",
-      "replies": ["q_since", "rp_check", "rp_askdoc"],
+      "group": "toilet",
+      "replies": ["q_since", "rp_check", "rp_urinal", "rp_askdoc"],
       "ja": "おしっこが出にくい",
       "text": {
         "en":   { "t": "It is hard to pass urine", "checked": false },
@@ -375,11 +792,107 @@ const PHRASES = {
         "ko":   { "t": "소변이 잘 안 나와요", "checked": false },
         "vi":   { "t": "Tôi khó đi tiểu", "checked": false },
         "pt":   { "t": "Estou com dificuldade para urinar", "checked": false },
+        "tl":   { "t": "Hirap akong umihi", "checked": false },
+        "id":   { "t": "Saya susah buang air kecil", "checked": false },
+        "ne":   { "t": "मलाई पिसाब गर्न गाह्रो भएको छ", "checked": false },
+        "my":   { "t": "ဆီးသွားရ ခက်သည်", "checked": false },
+        "es":   { "t": "Me cuesta orinar", "checked": false },
         "easy": { "t": "おしっこが でにくいです", "checked": false }
       }
     },
+    { "id": "c_painpee", "category": "condition", "icon": "😣",
+      "group": "toilet",
+      "replies": ["q_since", "rp_keepurine", "rp_drinkmore", "rp_askdoc"],
+      "ja": "おしっこをするときに痛い",
+      "text": {
+        "en":   { "t": "It hurts when I pee", "checked": false },
+        "zh":   { "t": "小便时痛", "checked": false },
+        "ko":   { "t": "소변 볼 때 아파요", "checked": false },
+        "vi":   { "t": "Tôi bị đau khi đi tiểu", "checked": false },
+        "pt":   { "t": "Dói quando faço xixi", "checked": false },
+        "tl":   { "t": "Masakit kapag umiihi ako", "checked": false },
+        "id":   { "t": "Sakit saat buang air kecil", "checked": false },
+        "ne":   { "t": "पिसाब गर्दा दुख्छ", "checked": false },
+        "my":   { "t": "ဆီးသွားသည့်အခါ နာသည်", "checked": false },
+        "es":   { "t": "Me duele al orinar", "checked": false },
+        "easy": { "t": "おしっこを する ときに いたいです", "checked": false }
+      }
+    },
+    { "id": "c_freqpee", "category": "condition", "icon": "🚻",
+      "group": "toilet",
+      "replies": ["q_howmany", "rp_portable", "rp_urinal", "rp_askdoc"],
+      "ja": "おしっこが近い（何度も行きたくなる）",
+      "text": {
+        "en":   { "t": "I need to pee very often", "checked": false },
+        "zh":   { "t": "我总想小便（尿频）", "checked": false },
+        "ko":   { "t": "소변이 자주 마려워요", "checked": false },
+        "vi":   { "t": "Tôi đi tiểu nhiều lần", "checked": false },
+        "pt":   { "t": "Tenho vontade de fazer xixi toda hora", "checked": false },
+        "tl":   { "t": "Madalas akong naiihi", "checked": false },
+        "id":   { "t": "Saya sering ingin buang air kecil", "checked": false },
+        "ne":   { "t": "मलाई धेरै पटक पिसाब लाग्छ", "checked": false },
+        "my":   { "t": "ဆီး ခဏခဏ သွားချင်သည်", "checked": false },
+        "es":   { "t": "Tengo que orinar muy seguido", "checked": false },
+        "easy": { "t": "おしっこが ちかいです（なんども いきたく なります）", "checked": false }
+      }
+    },
+    { "id": "c_itchy", "category": "condition", "icon": "🦟",
+      "group": "other",
+      "replies": ["rp_showme", "rp_noscratch", "rp_icepack", "rp_itchmed", "rp_askdoc"],
+      "ja": "かゆい",
+      "text": {
+        "en":   { "t": "I feel itchy", "checked": false },
+        "zh":   { "t": "我觉得痒", "checked": false },
+        "ko":   { "t": "가려워요", "checked": false },
+        "vi":   { "t": "Tôi bị ngứa", "checked": false },
+        "pt":   { "t": "Estou com coceira", "checked": false },
+        "tl":   { "t": "Nangangati ako", "checked": false },
+        "id":   { "t": "Saya gatal", "checked": false },
+        "ne":   { "t": "मलाई चिलाएको छ", "checked": false },
+        "my":   { "t": "ယားသည်", "checked": false },
+        "es":   { "t": "Tengo picazón", "checked": false },
+        "easy": { "t": "かゆいです", "checked": false }
+      }
+    },
+    { "id": "c_rash", "category": "condition", "icon": "🔴",
+      "group": "other",
+      "replies": ["rp_showme", "q_since", "rp_newthing", "rp_noscratch", "rp_askdoc"],
+      "ja": "ぶつぶつ（発疹）が出た",
+      "text": {
+        "en":   { "t": "I have a rash", "checked": false },
+        "zh":   { "t": "我起了疹子", "checked": false },
+        "ko":   { "t": "두드러기(발진)가 났어요", "checked": false },
+        "vi":   { "t": "Tôi bị nổi mẩn", "checked": false },
+        "pt":   { "t": "Apareceram manchas na pele (alergia)", "checked": false },
+        "tl":   { "t": "May pantal ako", "checked": false },
+        "id":   { "t": "Muncul ruam di kulit saya", "checked": false },
+        "ne":   { "t": "मेरो छालामा बिमिरा आएको छ", "checked": false },
+        "my":   { "t": "အဖုအပိမ့်များ ထွက်လာသည်", "checked": false },
+        "es":   { "t": "Me salió un sarpullido", "checked": false },
+        "easy": { "t": "ぶつぶつ（ほっしん）が でました", "checked": false }
+      }
+    },
+    { "id": "c_bleeding", "category": "condition", "icon": "🩸",
+      "group": "other",
+      "replies": ["rp_showme", "rp_pressure", "e_staylie", "rp_check", "rp_calldoc"],
+      "ja": "血が出ている",
+      "text": {
+        "en":   { "t": "I am bleeding", "checked": false },
+        "zh":   { "t": "我在出血", "checked": false },
+        "ko":   { "t": "피가 나요", "checked": false },
+        "vi":   { "t": "Tôi đang bị chảy máu", "checked": false },
+        "pt":   { "t": "Estou sangrando", "checked": false },
+        "tl":   { "t": "Dinudugo ako", "checked": false },
+        "id":   { "t": "Saya berdarah", "checked": false },
+        "ne":   { "t": "मलाई रगत बगिरहेको छ", "checked": false },
+        "my":   { "t": "သွေးထွက်နေသည်", "checked": false },
+        "es":   { "t": "Estoy sangrando", "checked": false },
+        "easy": { "t": "ちが でて います", "checked": false }
+      }
+    },
     { "id": "c_swelling", "category": "condition", "icon": "🦶",
-      "replies": ["rp_showme", "rp_askdoc"],
+      "group": "other",
+      "replies": ["rp_showme", "rp_raiseleg", "q_since", "rp_askdoc"],
       "ja": "むくんでいる・はれている",
       "text": {
         "en":   { "t": "It is swollen", "checked": false },
@@ -387,11 +900,71 @@ const PHRASES = {
         "ko":   { "t": "부었어요", "checked": false },
         "vi":   { "t": "Bị sưng", "checked": false },
         "pt":   { "t": "Está inchado", "checked": false },
+        "tl":   { "t": "May pamamaga", "checked": false },
+        "id":   { "t": "Ada yang bengkak", "checked": false },
+        "ne":   { "t": "सुन्निएको छ", "checked": false },
+        "my":   { "t": "ရောင်နေသည်", "checked": false },
+        "es":   { "t": "Está hinchado", "checked": false },
         "easy": { "t": "むくんで います・はれて います", "checked": false }
       }
     },
+    { "id": "c_numb", "category": "condition", "icon": "⚡",
+      "group": "other",
+      "replies": ["rp_showme", "rp_neuro", "q_since", "rp_check", "rp_askdoc"],
+      "ja": "しびれる",
+      "text": {
+        "en":   { "t": "I feel numbness", "checked": false },
+        "zh":   { "t": "我感觉发麻", "checked": false },
+        "ko":   { "t": "저려요", "checked": false },
+        "vi":   { "t": "Tôi bị tê", "checked": false },
+        "pt":   { "t": "Estou sentindo dormência", "checked": false },
+        "tl":   { "t": "Namamanhid ako", "checked": false },
+        "id":   { "t": "Saya merasa kesemutan (kebas)", "checked": false },
+        "ne":   { "t": "मलाई झमझम भएको छ", "checked": false },
+        "my":   { "t": "ထုံကျင်သည်", "checked": false },
+        "es":   { "t": "Siento entumecimiento", "checked": false },
+        "easy": { "t": "しびれます", "checked": false }
+      }
+    },
+    { "id": "c_blurry", "category": "condition", "icon": "👁️",
+      "group": "other",
+      "replies": ["rp_check", "rp_eyes", "n_bp", "n_nowalk", "rp_calldoc"],
+      "ja": "目が見えにくい",
+      "text": {
+        "en":   { "t": "I cannot see well", "checked": false },
+        "zh":   { "t": "我看不清楚", "checked": false },
+        "ko":   { "t": "눈이 잘 안 보여요", "checked": false },
+        "vi":   { "t": "Tôi nhìn không rõ", "checked": false },
+        "pt":   { "t": "Não estou enxergando bem", "checked": false },
+        "tl":   { "t": "Hindi ako makakita nang malinaw", "checked": false },
+        "id":   { "t": "Penglihatan saya kabur", "checked": false },
+        "ne":   { "t": "मैले राम्ररी देख्न सकिरहेको छैन", "checked": false },
+        "my":   { "t": "မျက်စိ ကောင်းကောင်း မမြင်ရပါ", "checked": false },
+        "es":   { "t": "No veo bien", "checked": false },
+        "easy": { "t": "めが みえにくいです", "checked": false }
+      }
+    },
+    { "id": "c_fell", "category": "condition", "icon": "⚠️",
+      "group": "other",
+      "replies": ["e_dontmove", "rp_check", "e_wherepain", "rp_showme", "rp_bedrail", "rp_calldoc"],
+      "ja": "転んだ",
+      "text": {
+        "en":   { "t": "I fell down", "checked": false },
+        "zh":   { "t": "我摔倒了", "checked": false },
+        "ko":   { "t": "넘어졌어요", "checked": false },
+        "vi":   { "t": "Tôi bị ngã", "checked": false },
+        "pt":   { "t": "Eu caí", "checked": false },
+        "tl":   { "t": "Natumba ako", "checked": false },
+        "id":   { "t": "Saya jatuh", "checked": false },
+        "ne":   { "t": "म लडें", "checked": false },
+        "my":   { "t": "လဲကျသွားသည်", "checked": false },
+        "es":   { "t": "Me caí", "checked": false },
+        "easy": { "t": "ころびました", "checked": false }
+      }
+    },
     { "id": "c_anxious", "category": "condition", "icon": "😟",
-      "replies": ["rp_stay", "rp_docexplain", "n_callinterp"],
+      "group": "mind",
+      "replies": ["rp_stay", "rp_talk", "rp_docexplain", "n_callinterp", "rp_tellagain"],
       "ja": "不安です",
       "text": {
         "en":   { "t": "I feel anxious", "checked": false },
@@ -399,11 +972,53 @@ const PHRASES = {
         "ko":   { "t": "불안해요", "checked": false },
         "vi":   { "t": "Tôi thấy lo lắng", "checked": false },
         "pt":   { "t": "Estou ansioso(a)", "checked": false },
+        "tl":   { "t": "Nag-aalala ako", "checked": false },
+        "id":   { "t": "Saya cemas", "checked": false },
+        "ne":   { "t": "मलाई चिन्ता लागेको छ", "checked": false },
+        "my":   { "t": "စိုးရိမ်ပူပန်နေသည်", "checked": false },
+        "es":   { "t": "Me siento ansioso/a", "checked": false },
         "easy": { "t": "しんぱいです（こわいです）", "checked": false }
       }
     },
+    { "id": "c_sad", "category": "condition", "icon": "😢",
+      "group": "mind",
+      "replies": ["rp_stay", "rp_talk", "rp_docexplain", "n_callinterp", "rp_callfamily"],
+      "ja": "気持ちが落ちこむ",
+      "text": {
+        "en":   { "t": "I feel down", "checked": false },
+        "zh":   { "t": "我心情低落", "checked": false },
+        "ko":   { "t": "기분이 우울해요", "checked": false },
+        "vi":   { "t": "Tôi thấy buồn chán", "checked": false },
+        "pt":   { "t": "Estou me sentindo para baixo", "checked": false },
+        "tl":   { "t": "Malungkot ako", "checked": false },
+        "id":   { "t": "Saya merasa sedih", "checked": false },
+        "ne":   { "t": "मेरो मन उदास छ", "checked": false },
+        "my":   { "t": "စိတ်ဓာတ် ကျနေသည်", "checked": false },
+        "es":   { "t": "Me siento decaído(a)", "checked": false },
+        "easy": { "t": "きもちが おちこんで います", "checked": false }
+      }
+    },
+    { "id": "c_lonely", "category": "condition", "icon": "🏠",
+      "group": "mind",
+      "replies": ["rp_stay", "rp_talk", "rp_phonefam", "rp_visit", "rp_callfamily"],
+      "ja": "さびしい（家族に会いたい）",
+      "text": {
+        "en":   { "t": "I feel lonely (I miss my family)", "checked": false },
+        "zh":   { "t": "我很寂寞（想见家人）", "checked": false },
+        "ko":   { "t": "외로워요 (가족이 보고 싶어요)", "checked": false },
+        "vi":   { "t": "Tôi thấy cô đơn (nhớ gia đình)", "checked": false },
+        "pt":   { "t": "Estou me sentindo sozinho(a) (sinto falta da família)", "checked": false },
+        "tl":   { "t": "Nalulungkot ako (miss ko ang pamilya ko)", "checked": false },
+        "id":   { "t": "Saya kesepian (rindu keluarga)", "checked": false },
+        "ne":   { "t": "मलाई एक्लो लागेको छ (परिवारको याद आयो)", "checked": false },
+        "my":   { "t": "အထီးကျန်သလို ခံစားရသည် (မိသားစုကို လွမ်းသည်)", "checked": false },
+        "es":   { "t": "Me siento solo(a) (extraño a mi familia)", "checked": false },
+        "easy": { "t": "さびしいです（かぞくに あいたいです）", "checked": false }
+      }
+    },
     { "id": "c_ok", "category": "condition", "icon": "🙂",
-      "replies": ["rp_good", "n_callbutton"],
+      "group": "now",
+      "replies": ["rp_good", "rp_tellagain", "n_callbutton"],
       "ja": "大丈夫です",
       "text": {
         "en":   { "t": "I'm OK", "checked": false },
@@ -411,11 +1026,17 @@ const PHRASES = {
         "ko":   { "t": "괜찮아요", "checked": false },
         "vi":   { "t": "Tôi ổn", "checked": false },
         "pt":   { "t": "Estou bem", "checked": false },
+        "tl":   { "t": "Okay lang ako", "checked": false },
+        "id":   { "t": "Saya baik-baik saja", "checked": false },
+        "ne":   { "t": "म ठीक छु", "checked": false },
+        "my":   { "t": "အဆင်ပြေပါသည်", "checked": false },
+        "es":   { "t": "Estoy bien", "checked": false },
         "easy": { "t": "だいじょうぶです", "checked": false }
       }
     },
     { "id": "c_better", "category": "condition", "icon": "👍",
-      "replies": ["rp_good", "rp_rest", "n_callbutton"],
+      "group": "now",
+      "replies": ["rp_good", "rp_watch", "rp_rest", "rp_tellagain"],
       "ja": "少し良くなった",
       "text": {
         "en":   { "t": "I feel a little better", "checked": false },
@@ -423,11 +1044,17 @@ const PHRASES = {
         "ko":   { "t": "조금 나아졌어요", "checked": false },
         "vi":   { "t": "Tôi thấy đỡ hơn một chút", "checked": false },
         "pt":   { "t": "Estou um pouco melhor", "checked": false },
+        "tl":   { "t": "Medyo gumaan ang pakiramdam ko", "checked": false },
+        "id":   { "t": "Saya merasa sedikit lebih baik", "checked": false },
+        "ne":   { "t": "मलाई अलिक सञ्चो भएको छ", "checked": false },
+        "my":   { "t": "နည်းနည်း သက်သာလာသည်", "checked": false },
+        "es":   { "t": "Me siento un poco mejor", "checked": false },
         "easy": { "t": "すこし よく なりました", "checked": false }
       }
     },
     { "id": "c_worse", "category": "condition", "icon": "👎",
-      "replies": ["rp_check", "rp_calldoc", "q_since"],
+      "group": "now",
+      "replies": ["rp_check", "q_since", "n_temp", "n_bp", "rp_calldoc"],
       "ja": "悪くなった",
       "text": {
         "en":   { "t": "I feel worse", "checked": false },
@@ -435,6 +1062,11 @@ const PHRASES = {
         "ko":   { "t": "더 안 좋아졌어요", "checked": false },
         "vi":   { "t": "Tôi thấy tệ hơn", "checked": false },
         "pt":   { "t": "Estou pior", "checked": false },
+        "tl":   { "t": "Lumala ang pakiramdam ko", "checked": false },
+        "id":   { "t": "Saya merasa lebih buruk", "checked": false },
+        "ne":   { "t": "मलाई झन् बिसञ्चो भएको छ", "checked": false },
+        "my":   { "t": "ပိုဆိုးလာသည်", "checked": false },
+        "es":   { "t": "Me siento peor", "checked": false },
         "easy": { "t": "もっと わるく なりました", "checked": false }
       }
     },
@@ -448,6 +1080,11 @@ const PHRASES = {
         "ko":   { "t": "화장실에 가고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn đi vệ sinh", "checked": false },
         "pt":   { "t": "Quero ir ao banheiro", "checked": false },
+        "tl":   { "t": "Kailangan kong mag-banyo", "checked": false },
+        "id":   { "t": "Saya mau ke toilet", "checked": false },
+        "ne":   { "t": "मलाई शौचालय जानु छ", "checked": false },
+        "my":   { "t": "အိမ်သာ သွားချင်သည်", "checked": false },
+        "es":   { "t": "Necesito ir al baño", "checked": false },
         "easy": { "t": "トイレに いきたいです", "checked": false }
       }
     },
@@ -460,6 +1097,11 @@ const PHRASES = {
         "ko":   { "t": "물을 마시고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn uống nước", "checked": false },
         "pt":   { "t": "Quero beber água", "checked": false },
+        "tl":   { "t": "Gusto ko ng tubig", "checked": false },
+        "id":   { "t": "Saya mau minum air", "checked": false },
+        "ne":   { "t": "मलाई पानी चाहियो", "checked": false },
+        "my":   { "t": "ရေ သောက်ချင်သည်", "checked": false },
+        "es":   { "t": "Quiero agua", "checked": false },
         "easy": { "t": "みずが のみたいです", "checked": false }
       }
     },
@@ -472,6 +1114,11 @@ const PHRASES = {
         "ko":   { "t": "간호사를 불러 주세요", "checked": false },
         "vi":   { "t": "Xin hãy gọi y tá", "checked": false },
         "pt":   { "t": "Por favor, chame a enfermeira", "checked": false },
+        "tl":   { "t": "Pakitawag ang nars", "checked": false },
+        "id":   { "t": "Tolong panggil perawat", "checked": false },
+        "ne":   { "t": "कृपया नर्सलाई बोलाउनुहोस्", "checked": false },
+        "my":   { "t": "သူနာပြုကို ခေါ်ပေးပါ", "checked": false },
+        "es":   { "t": "Por favor, llame a la enfermera", "checked": false },
         "easy": { "t": "かんごしさんを よんで ください", "checked": false }
       }
     },
@@ -484,6 +1131,11 @@ const PHRASES = {
         "ko":   { "t": "의사와 이야기하고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn nói chuyện với bác sĩ", "checked": false },
         "pt":   { "t": "Quero falar com o médico", "checked": false },
+        "tl":   { "t": "Gusto kong kausapin ang doktor", "checked": false },
+        "id":   { "t": "Saya mau bicara dengan dokter", "checked": false },
+        "ne":   { "t": "म डाक्टरसँग कुरा गर्न चाहन्छु", "checked": false },
+        "my":   { "t": "ဆရာဝန်နှင့် စကားပြောချင်သည်", "checked": false },
+        "es":   { "t": "Quiero hablar con el médico", "checked": false },
         "easy": { "t": "いしゃと はなしたいです", "checked": false }
       }
     },
@@ -496,6 +1148,11 @@ const PHRASES = {
         "ko":   { "t": "가족에게 연락하고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn liên lạc với gia đình", "checked": false },
         "pt":   { "t": "Quero falar com minha família", "checked": false },
+        "tl":   { "t": "Gusto kong kontakin ang pamilya ko", "checked": false },
+        "id":   { "t": "Saya mau menghubungi keluarga", "checked": false },
+        "ne":   { "t": "म परिवारलाई सम्पर्क गर्न चाहन्छु", "checked": false },
+        "my":   { "t": "မိသားစုကို ဆက်သွယ်ချင်သည်", "checked": false },
+        "es":   { "t": "Quiero comunicarme con mi familia", "checked": false },
         "easy": { "t": "かぞくに れんらく したいです", "checked": false }
       }
     },
@@ -508,6 +1165,11 @@ const PHRASES = {
         "ko":   { "t": "통역사가 필요해요", "checked": false },
         "vi":   { "t": "Tôi cần phiên dịch", "checked": false },
         "pt":   { "t": "Preciso de um intérprete", "checked": false },
+        "tl":   { "t": "Kailangan ko ng interpreter", "checked": false },
+        "id":   { "t": "Saya perlu penerjemah", "checked": false },
+        "ne":   { "t": "मलाई दोभाषे चाहियो", "checked": false },
+        "my":   { "t": "စကားပြန် လိုအပ်သည်", "checked": false },
+        "es":   { "t": "Necesito un intérprete", "checked": false },
         "easy": { "t": "つうやくの ひとが ほしいです", "checked": false }
       }
     },
@@ -520,6 +1182,11 @@ const PHRASES = {
         "ko":   { "t": "진통제를 주세요", "checked": false },
         "vi":   { "t": "Tôi muốn thuốc giảm đau", "checked": false },
         "pt":   { "t": "Quero remédio para dor", "checked": false },
+        "tl":   { "t": "Gusto ko ng gamot sa sakit", "checked": false },
+        "id":   { "t": "Saya mau obat pereda nyeri", "checked": false },
+        "ne":   { "t": "मलाई दुखाइको औषधि चाहियो", "checked": false },
+        "my":   { "t": "အကိုက်အခဲပျောက်ဆေး လိုချင်သည်", "checked": false },
+        "es":   { "t": "Quiero un medicamento para el dolor", "checked": false },
         "easy": { "t": "いたみどめの くすりが ほしいです", "checked": false }
       }
     },
@@ -532,6 +1199,11 @@ const PHRASES = {
         "ko":   { "t": "자세를 바꾸고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn đổi tư thế", "checked": false },
         "pt":   { "t": "Quero mudar de posição", "checked": false },
+        "tl":   { "t": "Gusto kong ibahin ang posisyon ko", "checked": false },
+        "id":   { "t": "Saya mau ganti posisi", "checked": false },
+        "ne":   { "t": "म शरीरको स्थिति बदल्न चाहन्छु", "checked": false },
+        "my":   { "t": "ကိုယ်ဟန်အနေအထား ပြောင်းချင်သည်", "checked": false },
+        "es":   { "t": "Quiero cambiar de posición", "checked": false },
         "easy": { "t": "からだの むきを かえたいです", "checked": false }
       }
     },
@@ -544,6 +1216,11 @@ const PHRASES = {
         "ko":   { "t": "일어나 앉고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn ngồi dậy", "checked": false },
         "pt":   { "t": "Quero me sentar", "checked": false },
+        "tl":   { "t": "Gusto kong umupo", "checked": false },
+        "id":   { "t": "Saya mau duduk", "checked": false },
+        "ne":   { "t": "म उठेर बस्न चाहन्छु", "checked": false },
+        "my":   { "t": "ထထိုင်ချင်သည်", "checked": false },
+        "es":   { "t": "Quiero sentarme", "checked": false },
         "easy": { "t": "おきあがりたいです", "checked": false }
       }
     },
@@ -556,6 +1233,11 @@ const PHRASES = {
         "ko":   { "t": "담요를 주세요", "checked": false },
         "vi":   { "t": "Tôi muốn có chăn", "checked": false },
         "pt":   { "t": "Quero um cobertor", "checked": false },
+        "tl":   { "t": "Gusto ko ng kumot", "checked": false },
+        "id":   { "t": "Saya mau selimut", "checked": false },
+        "ne":   { "t": "मलाई कम्बल चाहियो", "checked": false },
+        "my":   { "t": "စောင် လိုချင်သည်", "checked": false },
+        "es":   { "t": "Quiero una manta", "checked": false },
         "easy": { "t": "もうふが ほしいです", "checked": false }
       }
     },
@@ -568,6 +1250,11 @@ const PHRASES = {
         "ko":   { "t": "불을 꺼 주세요", "checked": false },
         "vi":   { "t": "Xin hãy tắt đèn", "checked": false },
         "pt":   { "t": "Por favor, apague a luz", "checked": false },
+        "tl":   { "t": "Pakipatay ang ilaw", "checked": false },
+        "id":   { "t": "Tolong matikan lampu", "checked": false },
+        "ne":   { "t": "कृपया बत्ती निभाउनुहोस्", "checked": false },
+        "my":   { "t": "မီး ပိတ်ပေးပါ", "checked": false },
+        "es":   { "t": "Por favor, apague la luz", "checked": false },
         "easy": { "t": "でんきを けして ください", "checked": false }
       }
     },
@@ -580,6 +1267,11 @@ const PHRASES = {
         "ko":   { "t": "쉬고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn nghỉ ngơi", "checked": false },
         "pt":   { "t": "Quero descansar", "checked": false },
+        "tl":   { "t": "Gusto kong magpahinga", "checked": false },
+        "id":   { "t": "Saya mau istirahat", "checked": false },
+        "ne":   { "t": "म आराम गर्न चाहन्छु", "checked": false },
+        "my":   { "t": "အနားယူချင်သည်", "checked": false },
+        "es":   { "t": "Quiero descansar", "checked": false },
         "easy": { "t": "やすみたいです", "checked": false }
       }
     },
@@ -592,6 +1284,11 @@ const PHRASES = {
         "ko":   { "t": "천천히 말해 주세요", "checked": false },
         "vi":   { "t": "Xin hãy nói chậm lại", "checked": false },
         "pt":   { "t": "Por favor, fale devagar", "checked": false },
+        "tl":   { "t": "Pakidahan-dahan ang pagsasalita", "checked": false },
+        "id":   { "t": "Tolong bicara pelan-pelan", "checked": false },
+        "ne":   { "t": "कृपया बिस्तारै बोल्नुहोस्", "checked": false },
+        "my":   { "t": "ဖြည်းဖြည်း ပြောပေးပါ", "checked": false },
+        "es":   { "t": "Por favor, hable despacio", "checked": false },
         "easy": { "t": "ゆっくり はなして ください", "checked": false }
       }
     },
@@ -604,6 +1301,11 @@ const PHRASES = {
         "ko":   { "t": "기도하고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn cầu nguyện", "checked": false },
         "pt":   { "t": "Quero rezar", "checked": false },
+        "tl":   { "t": "Gusto kong magdasal", "checked": false },
+        "id":   { "t": "Saya mau salat / berdoa", "checked": false },
+        "ne":   { "t": "म प्रार्थना गर्न चाहन्छु", "checked": false },
+        "my":   { "t": "ဆုတောင်းချင်သည်", "checked": false },
+        "es":   { "t": "Quiero rezar", "checked": false },
         "easy": { "t": "おいのりを したいです", "checked": false }
       }
     },
@@ -616,6 +1318,11 @@ const PHRASES = {
         "ko":   { "t": "휴대폰을 충전하고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn sạc điện thoại", "checked": false },
         "pt":   { "t": "Quero carregar meu celular", "checked": false },
+        "tl":   { "t": "Gusto kong i-charge ang cellphone ko", "checked": false },
+        "id":   { "t": "Saya mau mengisi daya ponsel", "checked": false },
+        "ne":   { "t": "म मोबाइल चार्ज गर्न चाहन्छु", "checked": false },
+        "my":   { "t": "ဖုန်း အားသွင်းချင်သည်", "checked": false },
+        "es":   { "t": "Quiero cargar mi celular", "checked": false },
         "easy": { "t": "スマホを じゅうでん したいです", "checked": false }
       }
     },
@@ -628,6 +1335,11 @@ const PHRASES = {
         "ko":   { "t": "샤워하고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn tắm", "checked": false },
         "pt":   { "t": "Quero tomar banho", "checked": false },
+        "tl":   { "t": "Gusto kong maligo", "checked": false },
+        "id":   { "t": "Saya mau mandi", "checked": false },
+        "ne":   { "t": "म नुहाउन चाहन्छु", "checked": false },
+        "my":   { "t": "ရေချိုးချင်သည်", "checked": false },
+        "es":   { "t": "Quiero ducharme", "checked": false },
         "easy": { "t": "シャワーを あびたいです", "checked": false }
       }
     },
@@ -640,6 +1352,11 @@ const PHRASES = {
         "ko":   { "t": "옷을 갈아입고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn thay quần áo", "checked": false },
         "pt":   { "t": "Quero trocar de roupa", "checked": false },
+        "tl":   { "t": "Gusto kong magpalit ng damit", "checked": false },
+        "id":   { "t": "Saya mau ganti baju", "checked": false },
+        "ne":   { "t": "म लुगा फेर्न चाहन्छु", "checked": false },
+        "my":   { "t": "အဝတ်လဲချင်သည်", "checked": false },
+        "es":   { "t": "Quiero cambiarme de ropa", "checked": false },
         "easy": { "t": "ふくを きがえたいです", "checked": false }
       }
     },
@@ -652,6 +1369,11 @@ const PHRASES = {
         "ko":   { "t": "이를 닦고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn đánh răng", "checked": false },
         "pt":   { "t": "Quero escovar os dentes", "checked": false },
+        "tl":   { "t": "Gusto kong magsipilyo", "checked": false },
+        "id":   { "t": "Saya mau sikat gigi", "checked": false },
+        "ne":   { "t": "म दाँत माझ्न चाहन्छु", "checked": false },
+        "my":   { "t": "သွားတိုက်ချင်သည်", "checked": false },
+        "es":   { "t": "Quiero cepillarme los dientes", "checked": false },
         "easy": { "t": "はを みがきたいです", "checked": false }
       }
     },
@@ -664,6 +1386,11 @@ const PHRASES = {
         "ko":   { "t": "걷고 싶어요", "checked": false },
         "vi":   { "t": "Tôi muốn đi bộ", "checked": false },
         "pt":   { "t": "Quero andar", "checked": false },
+        "tl":   { "t": "Gusto kong maglakad", "checked": false },
+        "id":   { "t": "Saya mau berjalan", "checked": false },
+        "ne":   { "t": "म हिँड्न चाहन्छु", "checked": false },
+        "my":   { "t": "လမ်းလျှောက်ချင်သည်", "checked": false },
+        "es":   { "t": "Quiero caminar", "checked": false },
         "easy": { "t": "あるきたいです", "checked": false }
       }
     },
@@ -676,11 +1403,18 @@ const PHRASES = {
         "ko":   { "t": "같은 성별의 간호사였으면 좋겠어요", "checked": false },
         "vi":   { "t": "Tôi muốn được y tá cùng giới tính chăm sóc", "checked": false },
         "pt":   { "t": "Prefiro ser atendido(a) por alguém do mesmo sexo", "checked": false },
+        "tl":   { "t": "Mas gusto ko ang nars na kapareho ko ng kasarian", "checked": false },
+        "id":   { "t": "Saya lebih suka dirawat perawat yang sesama jenis kelamin", "checked": false },
+        "ne":   { "t": "मलाई आफ्नै लिङ्गको नर्स चाहियो", "checked": false },
+        "my":   { "t": "လိင်တူ သူနာပြုကို ပိုနှစ်သက်ပါသည်", "checked": false },
+        "es":   { "t": "Prefiero una enfermera de mi mismo sexo", "checked": false },
         "easy": { "t": "おなじ せいべつの かんごしが いいです", "checked": false }
       }
     },
 
     { "id": "n_temp", "category": "nurse", "icon": "🌡️",
+      "explain": "x_vitals",
+      "explainSteps": ["s_vt_temp"],
       "ja": "熱を測ります",
       "text": {
         "en":   { "t": "I will take your temperature", "checked": false },
@@ -688,10 +1422,17 @@ const PHRASES = {
         "ko":   { "t": "체온을 재겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ đo nhiệt độ cho bạn", "checked": false },
         "pt":   { "t": "Vou medir sua temperatura", "checked": false },
+        "tl":   { "t": "Kukunin ko ang temperatura mo", "checked": false },
+        "id":   { "t": "Saya akan mengukur suhu badan Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको शरीरको तापक्रम नाप्छु", "checked": false },
+        "my":   { "t": "ကိုယ်အပူချိန် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le voy a tomar la temperatura", "checked": false },
         "easy": { "t": "ねつを はかります", "checked": false }
       }
     },
     { "id": "n_bp", "category": "nurse", "icon": "🩺",
+      "explain": "x_vitals",
+      "explainSteps": ["s_vt_bp"],
       "ja": "血圧を測ります",
       "text": {
         "en":   { "t": "I will check your blood pressure", "checked": false },
@@ -699,10 +1440,17 @@ const PHRASES = {
         "ko":   { "t": "혈압을 재겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ đo huyết áp cho bạn", "checked": false },
         "pt":   { "t": "Vou medir sua pressão", "checked": false },
+        "tl":   { "t": "Kukunin ko ang blood pressure mo", "checked": false },
+        "id":   { "t": "Saya akan mengukur tekanan darah Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको रक्तचाप नाप्छु", "checked": false },
+        "my":   { "t": "သွေးပေါင်ချိန် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le voy a tomar la presión", "checked": false },
         "easy": { "t": "けつあつを はかります", "checked": false }
       }
     },
     { "id": "n_spo2", "category": "nurse", "icon": "☝️",
+      "explain": "x_vitals",
+      "explainSteps": ["s_vt_spo2"],
       "ja": "指で酸素を測ります",
       "text": {
         "en":   { "t": "I will check your oxygen level with a clip on your finger", "checked": false },
@@ -710,6 +1458,11 @@ const PHRASES = {
         "ko":   { "t": "손가락에 끼워서 산소를 재겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ kẹp ngón tay để đo nồng độ oxy", "checked": false },
         "pt":   { "t": "Vou medir seu oxigênio com um aparelho no dedo", "checked": false },
+        "tl":   { "t": "Susukatin ko ang oxygen mo gamit ang clip sa daliri", "checked": false },
+        "id":   { "t": "Saya akan mengukur oksigen Anda dengan jepitan di jari", "checked": false },
+        "ne":   { "t": "म औंलामा क्लिप लगाएर अक्सिजन नाप्छु", "checked": false },
+        "my":   { "t": "လက်ချောင်းတွင် ညှပ်၍ အောက်ဆီဂျင် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le voy a medir el oxígeno con una pinza en el dedo", "checked": false },
         "easy": { "t": "ゆびで さんそを はかります", "checked": false }
       }
     },
@@ -721,10 +1474,16 @@ const PHRASES = {
         "ko":   { "t": "귀에 끼워서 산소를 재겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ kẹp tai để đo nồng độ oxy", "checked": false },
         "pt":   { "t": "Vou medir seu oxigênio com um aparelho na orelha", "checked": false },
+        "tl":   { "t": "Susukatin ko ang oxygen mo gamit ang clip sa tainga", "checked": false },
+        "id":   { "t": "Saya akan mengukur oksigen Anda dengan jepitan di telinga", "checked": false },
+        "ne":   { "t": "म कानमा क्लिप लगाएर अक्सिजन नाप्छु", "checked": false },
+        "my":   { "t": "နားတွင် ညှပ်၍ အောက်ဆီဂျင် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le voy a medir el oxígeno con una pinza en la oreja", "checked": false },
         "easy": { "t": "みみで さんそを はかります", "checked": false }
       }
     },
     { "id": "n_iv", "category": "nurse", "icon": "💉",
+      "explain": "x_iv",
       "ja": "点滴をします",
       "text": {
         "en":   { "t": "I will start your IV drip", "checked": false },
@@ -732,10 +1491,16 @@ const PHRASES = {
         "ko":   { "t": "수액(링거)을 놓겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ truyền dịch cho bạn", "checked": false },
         "pt":   { "t": "Vou colocar o soro na veia", "checked": false },
+        "tl":   { "t": "Lalagyan kita ng suwero (IV)", "checked": false },
+        "id":   { "t": "Saya akan memasang infus", "checked": false },
+        "ne":   { "t": "म सलाइन (IV) लगाउँछु", "checked": false },
+        "my":   { "t": "ဆေးသွင်း (ဒရစ်) ချိတ်ပါမည်", "checked": false },
+        "es":   { "t": "Le voy a poner el suero (vía intravenosa)", "checked": false },
         "easy": { "t": "てんてきを します", "checked": false }
       }
     },
     { "id": "n_blood", "category": "nurse", "icon": "🩸",
+      "explain": "x_blood",
       "ja": "採血をします",
       "text": {
         "en":   { "t": "I will take a blood sample", "checked": false },
@@ -743,6 +1508,11 @@ const PHRASES = {
         "ko":   { "t": "채혈하겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ lấy máu xét nghiệm", "checked": false },
         "pt":   { "t": "Vou colher seu sangue", "checked": false },
+        "tl":   { "t": "Kukuha ako ng dugo", "checked": false },
+        "id":   { "t": "Saya akan mengambil darah", "checked": false },
+        "ne":   { "t": "म रगत निकाल्छु", "checked": false },
+        "my":   { "t": "သွေးဖောက်ပါမည်", "checked": false },
+        "es":   { "t": "Le voy a sacar sangre", "checked": false },
         "easy": { "t": "ちを とります（けつえきの けんさ）", "checked": false }
       }
     },
@@ -754,6 +1524,11 @@ const PHRASES = {
         "ko":   { "t": "약입니다", "checked": false },
         "vi":   { "t": "Đây là thuốc của bạn", "checked": false },
         "pt":   { "t": "Este é o seu remédio", "checked": false },
+        "tl":   { "t": "Ito ang gamot mo", "checked": false },
+        "id":   { "t": "Ini obat Anda", "checked": false },
+        "ne":   { "t": "यो तपाईंको औषधि हो", "checked": false },
+        "my":   { "t": "ဤသည်မှာ သင့်ဆေး ဖြစ်ပါသည်", "checked": false },
+        "es":   { "t": "Este es su medicamento", "checked": false },
         "easy": { "t": "くすりです", "checked": false }
       }
     },
@@ -765,6 +1540,11 @@ const PHRASES = {
         "ko":   { "t": "식사입니다", "checked": false },
         "vi":   { "t": "Đây là bữa ăn của bạn", "checked": false },
         "pt":   { "t": "Aqui está a sua refeição", "checked": false },
+        "tl":   { "t": "Ito ang pagkain mo", "checked": false },
+        "id":   { "t": "Ini makanan Anda", "checked": false },
+        "ne":   { "t": "यो तपाईंको खाना हो", "checked": false },
+        "my":   { "t": "ဤသည်မှာ သင့်အစားအစာ ဖြစ်ပါသည်", "checked": false },
+        "es":   { "t": "Aquí está su comida", "checked": false },
         "easy": { "t": "ごはんです", "checked": false }
       }
     },
@@ -776,6 +1556,11 @@ const PHRASES = {
         "ko":   { "t": "검사하러 갑니다", "checked": false },
         "vi":   { "t": "Chúng ta đi làm xét nghiệm", "checked": false },
         "pt":   { "t": "Vamos fazer um exame", "checked": false },
+        "tl":   { "t": "Pupunta tayo para sa test", "checked": false },
+        "id":   { "t": "Kita akan pergi untuk pemeriksaan", "checked": false },
+        "ne":   { "t": "हामी जाँचको लागि जाँदैछौं", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှုအတွက် သွားပါမည်", "checked": false },
+        "es":   { "t": "Vamos a ir a hacer un examen", "checked": false },
         "easy": { "t": "けんさに いきます", "checked": false }
       }
     },
@@ -787,6 +1572,11 @@ const PHRASES = {
         "ko":   { "t": "잠시만 기다려 주세요", "checked": false },
         "vi":   { "t": "Xin vui lòng đợi một chút", "checked": false },
         "pt":   { "t": "Por favor, espere um pouco", "checked": false },
+        "tl":   { "t": "Sandali lang po", "checked": false },
+        "id":   { "t": "Mohon tunggu sebentar", "checked": false },
+        "ne":   { "t": "कृपया एकछिन पर्खनुहोस्", "checked": false },
+        "my":   { "t": "ခဏ စောင့်ပေးပါ", "checked": false },
+        "es":   { "t": "Espere un momento, por favor", "checked": false },
         "easy": { "t": "すこし まって ください", "checked": false }
       }
     },
@@ -799,10 +1589,16 @@ const PHRASES = {
         "ko":   { "t": "아프세요?", "checked": false },
         "vi":   { "t": "Bạn có đau không?", "checked": false },
         "pt":   { "t": "Está com dor?", "checked": false },
+        "tl":   { "t": "May masakit ba sa iyo?", "checked": false },
+        "id":   { "t": "Apakah Anda merasa sakit?", "checked": false },
+        "ne":   { "t": "तपाईंलाई दुखेको छ?", "checked": false },
+        "my":   { "t": "နာနေပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene dolor?", "checked": false },
         "easy": { "t": "いたいですか？", "checked": false }
       }
     },
     { "id": "n_feeling", "category": "ask", "icon": "💬",
+      "yesno": false,
       "answers": ["a_good", "a_soso", "a_bad"],
       "group": "cond",
       "ja": "気分はどうですか？",
@@ -812,6 +1608,11 @@ const PHRASES = {
         "ko":   { "t": "몸은 좀 어떠세요?", "checked": false },
         "vi":   { "t": "Bạn thấy trong người thế nào?", "checked": false },
         "pt":   { "t": "Como está se sentindo?", "checked": false },
+        "tl":   { "t": "Kumusta ang pakiramdam mo?", "checked": false },
+        "id":   { "t": "Bagaimana perasaan Anda?", "checked": false },
+        "ne":   { "t": "तपाईंलाई कस्तो छ?", "checked": false },
+        "my":   { "t": "နေရတာ ဘယ်လိုလဲ?", "checked": false },
+        "es":   { "t": "¿Cómo se siente?", "checked": false },
         "easy": { "t": "きぶんは どうですか？", "checked": false }
       }
     },
@@ -823,6 +1624,11 @@ const PHRASES = {
         "ko":   { "t": "누워 주세요", "checked": false },
         "vi":   { "t": "Xin hãy nằm xuống", "checked": false },
         "pt":   { "t": "Por favor, deite-se", "checked": false },
+        "tl":   { "t": "Pakihiga po", "checked": false },
+        "id":   { "t": "Silakan berbaring", "checked": false },
+        "ne":   { "t": "कृपया पल्टिनुहोस्", "checked": false },
+        "my":   { "t": "လှဲလျောင်းပေးပါ", "checked": false },
+        "es":   { "t": "Acuéstese, por favor", "checked": false },
         "easy": { "t": "よこに なって ください", "checked": false }
       }
     },
@@ -834,6 +1640,11 @@ const PHRASES = {
         "ko":   { "t": "숨을 크게 들이쉬세요", "checked": false },
         "vi":   { "t": "Xin hãy hít thở sâu", "checked": false },
         "pt":   { "t": "Respire fundo, por favor", "checked": false },
+        "tl":   { "t": "Huminga nang malalim", "checked": false },
+        "id":   { "t": "Silakan tarik napas dalam-dalam", "checked": false },
+        "ne":   { "t": "कृपया लामो सास लिनुहोस्", "checked": false },
+        "my":   { "t": "အသက်ကို ပြင်းပြင်း ရှူသွင်းပါ", "checked": false },
+        "es":   { "t": "Respire hondo, por favor", "checked": false },
         "easy": { "t": "おおきく いきを すって ください", "checked": false }
       }
     },
@@ -845,6 +1656,11 @@ const PHRASES = {
         "ko":   { "t": "몸을 닦아 드리겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ lau người cho bạn", "checked": false },
         "pt":   { "t": "Vou limpar o seu corpo", "checked": false },
+        "tl":   { "t": "Pupunasan ko ang katawan mo", "checked": false },
+        "id":   { "t": "Saya akan menyeka badan Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको शरीर पुछ्छु", "checked": false },
+        "my":   { "t": "ကိုယ်ခန္ဓာကို သုတ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Le voy a limpiar el cuerpo", "checked": false },
         "easy": { "t": "からだを ふきます", "checked": false }
       }
     },
@@ -856,6 +1672,11 @@ const PHRASES = {
         "ko":   { "t": "아무것도 먹거나 마시지 마세요", "checked": false },
         "vi":   { "t": "Xin đừng ăn uống gì cả", "checked": false },
         "pt":   { "t": "Por favor, não coma nem beba nada", "checked": false },
+        "tl":   { "t": "Huwag munang kumain o uminom ng kahit ano", "checked": false },
+        "id":   { "t": "Jangan makan atau minum apa pun", "checked": false },
+        "ne":   { "t": "कृपया केही पनि नखानुहोस्, नपिउनुहोस्", "checked": false },
+        "my":   { "t": "ဘာမှ မစားပါနှင့်၊ မသောက်ပါနှင့်", "checked": false },
+        "es":   { "t": "Por favor, no coma ni beba nada", "checked": false },
         "easy": { "t": "なにも たべないで、のまないで ください", "checked": false }
       }
     },
@@ -867,17 +1688,28 @@ const PHRASES = {
         "ko":   { "t": "혼자 걷지 마시고 저희를 불러 주세요", "checked": false },
         "vi":   { "t": "Xin đừng tự đi một mình. Hãy gọi chúng tôi", "checked": false },
         "pt":   { "t": "Por favor, não ande sozinho(a). Chame-nos", "checked": false },
+        "tl":   { "t": "Huwag maglakad nang mag-isa. Tawagin mo kami", "checked": false },
+        "id":   { "t": "Jangan berjalan sendirian. Panggil kami", "checked": false },
+        "ne":   { "t": "एक्लै नहिँड्नुहोस्। हामीलाई बोलाउनुहोस्", "checked": false },
+        "my":   { "t": "တစ်ယောက်တည်း လမ်းမလျှောက်ပါနှင့်။ ကျွန်ုပ်တို့ကို ခေါ်ပါ", "checked": false },
+        "es":   { "t": "No camine solo/a, por favor. Llámenos", "checked": false },
         "easy": { "t": "ひとりで あるかないで ください。よんで ください", "checked": false }
       }
     },
     { "id": "n_callbutton", "category": "nurse", "icon": "🔔",
       "ja": "用があるときは、このボタンを押してください",
+      "short": "ナースコール",
       "text": {
         "en":   { "t": "If you need help, press this button", "checked": false },
         "zh":   { "t": "有需要的时候，请按这个按钮", "checked": false },
         "ko":   { "t": "필요할 때 이 버튼을 눌러 주세요", "checked": false },
         "vi":   { "t": "Khi cần giúp, xin hãy bấm nút này", "checked": false },
         "pt":   { "t": "Se precisar de ajuda, aperte este botão", "checked": false },
+        "tl":   { "t": "Kung may kailangan ka, pindutin ang button na ito", "checked": false },
+        "id":   { "t": "Kalau perlu bantuan, tekan tombol ini", "checked": false },
+        "ne":   { "t": "केही चाहिएमा यो बटन थिच्नुहोस्", "checked": false },
+        "my":   { "t": "အကူအညီ လိုလျှင် ဤခလုတ်ကို နှိပ်ပါ", "checked": false },
+        "es":   { "t": "Si necesita ayuda, presione este botón", "checked": false },
         "easy": { "t": "ようが あるときは、この ボタンを おして ください", "checked": false }
       }
     },
@@ -889,6 +1721,11 @@ const PHRASES = {
         "ko":   { "t": "통역사를 부르겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ gọi phiên dịch", "checked": false },
         "pt":   { "t": "Vou chamar um intérprete", "checked": false },
+        "tl":   { "t": "Tatawag ako ng interpreter", "checked": false },
+        "id":   { "t": "Saya akan memanggil penerjemah", "checked": false },
+        "ne":   { "t": "म दोभाषेलाई बोलाउँछु", "checked": false },
+        "my":   { "t": "စကားပြန်ကို ခေါ်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a llamar a un intérprete", "checked": false },
         "easy": { "t": "つうやくの ひとを よびます", "checked": false }
       }
     },
@@ -900,6 +1737,11 @@ const PHRASES = {
         "ko":   { "t": "손목 밴드를 확인하겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ kiểm tra vòng đeo tay của bạn", "checked": false },
         "pt":   { "t": "Vou verificar a sua pulseira", "checked": false },
+        "tl":   { "t": "Titingnan ko ang wristband mo", "checked": false },
+        "id":   { "t": "Saya akan memeriksa gelang pasien Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको हातको ब्यान्ड जाँच्छु", "checked": false },
+        "my":   { "t": "လက်ပတ်ကို စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a revisar su pulsera de identificación", "checked": false },
         "easy": { "t": "うでの バンドを みます", "checked": false }
       }
     },
@@ -913,6 +1755,11 @@ const PHRASES = {
         "ko":   { "t": "약 알레르기가 있으세요?", "checked": false },
         "vi":   { "t": "Bạn có bị dị ứng thuốc không?", "checked": false },
         "pt":   { "t": "Você tem alergia a algum remédio?", "checked": false },
+        "tl":   { "t": "May allergy ka ba sa anumang gamot?", "checked": false },
+        "id":   { "t": "Apakah Anda alergi terhadap obat?", "checked": false },
+        "ne":   { "t": "तपाईंलाई कुनै औषधिको एलर्जी छ?", "checked": false },
+        "my":   { "t": "ဆေးတစ်မျိုးမျိုးနှင့် ဓာတ်မတည့်မှု ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Es alérgico/a a algún medicamento?", "checked": false },
         "easy": { "t": "くすりの アレルギーは ありますか？", "checked": false }
       }
     },
@@ -926,6 +1773,11 @@ const PHRASES = {
         "ko":   { "t": "평소에 드시는 약이 있으세요?", "checked": false },
         "vi":   { "t": "Bạn có đang uống thuốc gì thường xuyên không?", "checked": false },
         "pt":   { "t": "Você toma algum remédio regularmente?", "checked": false },
+        "tl":   { "t": "May gamot ka bang regular na iniinom?", "checked": false },
+        "id":   { "t": "Apakah ada obat yang rutin Anda minum?", "checked": false },
+        "ne":   { "t": "तपाईं नियमित रूपमा कुनै औषधि खानुहुन्छ?", "checked": false },
+        "my":   { "t": "ပုံမှန် သောက်နေသော ဆေး ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Toma algún medicamento de forma habitual?", "checked": false },
         "easy": { "t": "いつも のんで いる くすりは ありますか？", "checked": false }
       }
     },
@@ -938,6 +1790,11 @@ const PHRASES = {
         "ko":   { "t": "임신했을 가능성이 있나요?", "checked": false },
         "vi":   { "t": "Bạn có khả năng đang mang thai không?", "checked": false },
         "pt":   { "t": "Existe a possibilidade de você estar grávida?", "checked": false },
+        "tl":   { "t": "Posible bang buntis ka?", "checked": false },
+        "id":   { "t": "Apakah ada kemungkinan Anda hamil?", "checked": false },
+        "ne":   { "t": "तपाईं गर्भवती हुनसक्ने सम्भावना छ?", "checked": false },
+        "my":   { "t": "ကိုယ်ဝန်ရှိနိုင်ခြေ ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Existe la posibilidad de que esté embarazada?", "checked": false },
         "easy": { "t": "おなかに あかちゃんが いる かのうせいは ありますか？", "checked": false }
       }
     },
@@ -950,7 +1807,50 @@ const PHRASES = {
         "ko":   { "t": "오늘 대변을 보셨어요?", "checked": false },
         "vi":   { "t": "Hôm nay bạn đã đi đại tiện chưa?", "checked": false },
         "pt":   { "t": "Você evacuou hoje?", "checked": false },
+        "tl":   { "t": "Dumumi ka na ba ngayong araw?", "checked": false },
+        "id":   { "t": "Apakah hari ini Anda sudah buang air besar?", "checked": false },
+        "ne":   { "t": "आज तपाईंलाई दिसा भयो?", "checked": false },
+        "my":   { "t": "ဒီနေ့ ဝမ်းသွားပြီးပြီလား?", "checked": false },
+        "es":   { "t": "¿Ha evacuado (hecho caca) hoy?", "checked": false },
         "easy": { "t": "きょう、うんちは でましたか？", "checked": false }
+      }
+    },
+    { "id": "q_stoolform", "category": "ask", "icon": "pic:stool4",
+      "yesno": false,
+      "group": "cond",
+      "answers": ["st_1", "st_2", "st_3", "st_4", "st_5", "st_6", "st_7"],
+      "ja": "便の形は、どれに近いですか？",
+      "text": {
+        "en":   { "t": "Which picture looks most like your stool?", "checked": false },
+        "zh":   { "t": "您的大便形状最像哪一个？", "checked": false },
+        "ko":   { "t": "변 모양은 어느 것과 비슷해요?", "checked": false },
+        "vi":   { "t": "Phân của bạn giống hình nào nhất?", "checked": false },
+        "pt":   { "t": "Suas fezes se parecem mais com qual figura?", "checked": false },
+        "tl":   { "t": "Aling larawan ang pinakakahawig ng dumi mo?", "checked": false },
+        "id":   { "t": "Gambar mana yang paling mirip dengan feses Anda?", "checked": false },
+        "ne":   { "t": "तपाईंको दिसा कुन चित्रसँग सबैभन्दा मिल्छ?", "checked": false },
+        "my":   { "t": "သင့်ဝမ်းသည် မည်သည့်ပုံနှင့် အနီးစပ်ဆုံး တူပါသလဲ?", "checked": false },
+        "es":   { "t": "¿Qué dibujo se parece más a sus heces?", "checked": false },
+        "easy": { "t": "うんちの かたちは、どれに ちかいですか？", "checked": false }
+      }
+    },
+    { "id": "q_urinecolor", "category": "ask", "icon": "pic:urine3",
+      "yesno": false,
+      "group": "cond",
+      "answers": ["uc_1", "uc_2", "uc_3", "uc_4", "uc_5", "uc_6"],
+      "ja": "おしっこの色は、どれに近いですか？",
+      "text": {
+        "en":   { "t": "Which color is your urine closest to?", "checked": false },
+        "zh":   { "t": "您的小便颜色最接近哪一个？", "checked": false },
+        "ko":   { "t": "소변 색은 어느 것과 비슷해요?", "checked": false },
+        "vi":   { "t": "Nước tiểu của bạn giống màu nào nhất?", "checked": false },
+        "pt":   { "t": "A cor da sua urina é mais parecida com qual?", "checked": false },
+        "tl":   { "t": "Aling kulay ang pinakamalapit sa ihi mo?", "checked": false },
+        "id":   { "t": "Warna mana yang paling mirip dengan urine Anda?", "checked": false },
+        "ne":   { "t": "तपाईंको पिसाबको रङ कुनसँग सबैभन्दा मिल्छ?", "checked": false },
+        "my":   { "t": "သင့်ဆီးအရောင်သည် မည်သည့်အရောင်နှင့် အနီးစပ်ဆုံး တူပါသလဲ?", "checked": false },
+        "es":   { "t": "¿A qué color se parece más su orina?", "checked": false },
+        "easy": { "t": "おしっこの いろは、どれに ちかいですか？", "checked": false }
       }
     },
     { "id": "q_nausea", "category": "ask", "icon": "🤢",
@@ -962,6 +1862,11 @@ const PHRASES = {
         "ko":   { "t": "속이 메스꺼우세요?", "checked": false },
         "vi":   { "t": "Bạn có buồn nôn không?", "checked": false },
         "pt":   { "t": "Você está enjoado(a)?", "checked": false },
+        "tl":   { "t": "Nasusuka ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda mual?", "checked": false },
+        "ne":   { "t": "तपाईंलाई वाकवाकी लागेको छ?", "checked": false },
+        "my":   { "t": "ပျို့အန်ချင်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene náuseas?", "checked": false },
         "easy": { "t": "きもちが わるいですか？", "checked": false }
       }
     },
@@ -974,6 +1879,11 @@ const PHRASES = {
         "ko":   { "t": "숨쉬기 힘드세요?", "checked": false },
         "vi":   { "t": "Bạn có khó thở không?", "checked": false },
         "pt":   { "t": "Está com falta de ar?", "checked": false },
+        "tl":   { "t": "Hirap ka bang huminga?", "checked": false },
+        "id":   { "t": "Apakah Anda sesak napas?", "checked": false },
+        "ne":   { "t": "तपाईंलाई सास फेर्न गाह्रो छ?", "checked": false },
+        "my":   { "t": "အသက်ရှူရ ခက်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Le cuesta respirar?", "checked": false },
         "easy": { "t": "いきが くるしいですか？", "checked": false }
       }
     },
@@ -986,6 +1896,11 @@ const PHRASES = {
         "ko":   { "t": "어지러우세요?", "checked": false },
         "vi":   { "t": "Bạn có chóng mặt không?", "checked": false },
         "pt":   { "t": "Você está tonto(a)?", "checked": false },
+        "tl":   { "t": "Nahihilo ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda pusing?", "checked": false },
+        "ne":   { "t": "तपाईंलाई रिँगटा लागेको छ?", "checked": false },
+        "my":   { "t": "မူးဝေပါသလား?", "checked": false },
+        "es":   { "t": "¿Está mareado/a?", "checked": false },
         "easy": { "t": "めまいが しますか？", "checked": false }
       }
     },
@@ -998,6 +1913,11 @@ const PHRASES = {
         "ko":   { "t": "추우세요?", "checked": false },
         "vi":   { "t": "Bạn có lạnh không?", "checked": false },
         "pt":   { "t": "Está com frio?", "checked": false },
+        "tl":   { "t": "Nilalamig ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda kedinginan?", "checked": false },
+        "ne":   { "t": "तपाईंलाई जाडो भएको छ?", "checked": false },
+        "my":   { "t": "ချမ်းပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene frío?", "checked": false },
         "easy": { "t": "さむいですか？", "checked": false }
       }
     },
@@ -1010,10 +1930,16 @@ const PHRASES = {
         "ko":   { "t": "잘 주무셨어요?", "checked": false },
         "vi":   { "t": "Bạn ngủ có ngon không?", "checked": false },
         "pt":   { "t": "Você dormiu bem?", "checked": false },
+        "tl":   { "t": "Nakatulog ka ba nang maayos?", "checked": false },
+        "id":   { "t": "Apakah Anda bisa tidur nyenyak?", "checked": false },
+        "ne":   { "t": "तपाईंलाई राम्रोसँग निद्रा लाग्यो?", "checked": false },
+        "my":   { "t": "ကောင်းကောင်း အိပ်ပျော်ခဲ့ပါသလား?", "checked": false },
+        "es":   { "t": "¿Durmió bien?", "checked": false },
         "easy": { "t": "よく ねむれましたか？", "checked": false }
       }
     },
     { "id": "q_ate", "category": "ask", "icon": "🍚",
+      "yesno": false,
       "answers": ["a_ateall", "a_atehalf", "a_atelittle", "a_atenone"],
       "group": "cond",
       "ja": "食事は食べられましたか？",
@@ -1023,6 +1949,11 @@ const PHRASES = {
         "ko":   { "t": "식사는 하셨어요?", "checked": false },
         "vi":   { "t": "Bạn đã ăn được bữa ăn chưa?", "checked": false },
         "pt":   { "t": "Você conseguiu comer a refeição?", "checked": false },
+        "tl":   { "t": "Nakakain ka ba ng pagkain mo?", "checked": false },
+        "id":   { "t": "Apakah Anda bisa makan makanan Anda?", "checked": false },
+        "ne":   { "t": "तपाईंले खाना खान सक्नुभयो?", "checked": false },
+        "my":   { "t": "အစားအစာ စားနိုင်ခဲ့ပါသလား?", "checked": false },
+        "es":   { "t": "¿Pudo comer su comida?", "checked": false },
         "easy": { "t": "しょくじは たべられましたか？", "checked": false }
       }
     },
@@ -1035,10 +1966,16 @@ const PHRASES = {
         "ko":   { "t": "소변은 보셨어요?", "checked": false },
         "vi":   { "t": "Bạn đã đi tiểu chưa?", "checked": false },
         "pt":   { "t": "Você já urinou?", "checked": false },
+        "tl":   { "t": "Umihi ka na ba?", "checked": false },
+        "id":   { "t": "Apakah Anda sudah buang air kecil?", "checked": false },
+        "ne":   { "t": "तपाईंले पिसाब गर्नुभयो?", "checked": false },
+        "my":   { "t": "ဆီးသွားပြီးပြီလား?", "checked": false },
+        "es":   { "t": "¿Ha orinado?", "checked": false },
         "easy": { "t": "おしっこは でましたか？", "checked": false }
       }
     },
     { "id": "q_better", "category": "ask", "icon": "📈",
+      "yesno": false,
       "answers": ["c_better", "a_same", "c_worse"],
       "group": "cond",
       "ja": "昨日より良くなりましたか？",
@@ -1048,10 +1985,15 @@ const PHRASES = {
         "ko":   { "t": "어제보다 좋아지셨어요?", "checked": false },
         "vi":   { "t": "Bạn thấy đỡ hơn hôm qua không?", "checked": false },
         "pt":   { "t": "Está melhor do que ontem?", "checked": false },
+        "tl":   { "t": "Mas mabuti ba ang pakiramdam mo kaysa kahapon?", "checked": false },
+        "id":   { "t": "Apakah Anda merasa lebih baik daripada kemarin?", "checked": false },
+        "ne":   { "t": "हिजोभन्दा सञ्चो भएको छ?", "checked": false },
+        "my":   { "t": "မနေ့ကထက် ပိုသက်သာပါသလား?", "checked": false },
+        "es":   { "t": "¿Se siente mejor que ayer?", "checked": false },
         "easy": { "t": "きのうより よく なりましたか？", "checked": false }
       }
     },
-    { "id": "q_foodallergy", "category": "ask", "icon": "🍤",
+    { "id": "q_foodallergy", "category": "ask", "icon": "🍤", "yesno": false,
       "answers": ["f_seafood", "f_egg", "f_milk", "f_wheat", "f_nuts", "a_write", "a_nothing"],
       "group": "hist",
       "ja": "食べ物のアレルギーはありますか？",
@@ -1061,6 +2003,11 @@ const PHRASES = {
         "ko":   { "t": "음식 알레르기가 있으세요?", "checked": false },
         "vi":   { "t": "Bạn có dị ứng thức ăn không?", "checked": false },
         "pt":   { "t": "Você tem alergia a algum alimento?", "checked": false },
+        "tl":   { "t": "May allergy ka ba sa pagkain?", "checked": false },
+        "id":   { "t": "Apakah Anda punya alergi makanan?", "checked": false },
+        "ne":   { "t": "तपाईंलाई कुनै खानाको एलर्जी छ?", "checked": false },
+        "my":   { "t": "အစားအစာနှင့် ဓာတ်မတည့်မှု ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene alergia a algún alimento?", "checked": false },
         "easy": { "t": "たべものの アレルギーは ありますか？", "checked": false }
       }
     },
@@ -1073,6 +2020,11 @@ const PHRASES = {
         "ko":   { "t": "피를 묽게 하는 약을 드세요?", "checked": false },
         "vi":   { "t": "Bạn có đang uống thuốc chống đông máu không?", "checked": false },
         "pt":   { "t": "Você toma remédio para afinar o sangue?", "checked": false },
+        "tl":   { "t": "Umiinom ka ba ng gamot na pampalabnaw ng dugo?", "checked": false },
+        "id":   { "t": "Apakah Anda minum obat pengencer darah?", "checked": false },
+        "ne":   { "t": "तपाईं रगत पातलो बनाउने औषधि खानुहुन्छ?", "checked": false },
+        "my":   { "t": "သွေးကျဲဆေး သောက်နေပါသလား?", "checked": false },
+        "es":   { "t": "¿Toma medicamentos anticoagulantes (para hacer la sangre más líquida)?", "checked": false },
         "easy": { "t": "ちを さらさらに する くすりを のんで いますか？", "checked": false }
       }
     },
@@ -1086,6 +2038,11 @@ const PHRASES = {
         "ko":   { "t": "지금까지 큰 병을 앓은 적이 있으세요?", "checked": false },
         "vi":   { "t": "Bạn đã từng mắc bệnh nặng chưa?", "checked": false },
         "pt":   { "t": "Você já teve alguma doença grave?", "checked": false },
+        "tl":   { "t": "Nagkaroon ka na ba ng malubhang sakit?", "checked": false },
+        "id":   { "t": "Apakah Anda pernah sakit berat?", "checked": false },
+        "ne":   { "t": "तपाईंलाई पहिले कुनै ठूलो रोग लागेको थियो?", "checked": false },
+        "my":   { "t": "ယခင်က ပြင်းထန်သော ရောဂါ ဖြစ်ဖူးပါသလား?", "checked": false },
+        "es":   { "t": "¿Ha tenido alguna enfermedad grave?", "checked": false },
         "easy": { "t": "いままでに おおきな びょうきを した ことが ありますか？", "checked": false }
       }
     },
@@ -1099,6 +2056,11 @@ const PHRASES = {
         "ko":   { "t": "수술을 받은 적이 있으세요?", "checked": false },
         "vi":   { "t": "Bạn đã từng phẫu thuật chưa?", "checked": false },
         "pt":   { "t": "Você já fez alguma cirurgia?", "checked": false },
+        "tl":   { "t": "Naoperahan ka na ba?", "checked": false },
+        "id":   { "t": "Apakah Anda pernah dioperasi?", "checked": false },
+        "ne":   { "t": "तपाईंको पहिले कहिल्यै शल्यक्रिया (अपरेसन) भएको छ?", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ကုသမှု ခံယူဖူးပါသလား?", "checked": false },
+        "es":   { "t": "¿Lo/la han operado alguna vez?", "checked": false },
         "easy": { "t": "しゅじゅつを うけた ことが ありますか？", "checked": false }
       }
     },
@@ -1111,6 +2073,11 @@ const PHRASES = {
         "ko":   { "t": "몸 안에 금속(심장박동기 등)이 있으세요?", "checked": false },
         "vi":   { "t": "Trong người bạn có kim loại (như máy tạo nhịp tim) không?", "checked": false },
         "pt":   { "t": "Você tem algum metal no corpo (como marca-passo)?", "checked": false },
+        "tl":   { "t": "May metal ba sa loob ng katawan mo (tulad ng pacemaker)?", "checked": false },
+        "id":   { "t": "Apakah ada logam di dalam tubuh Anda (misalnya alat pacu jantung)?", "checked": false },
+        "ne":   { "t": "तपाईंको शरीरभित्र कुनै धातु (जस्तै पेसमेकर) छ?", "checked": false },
+        "my":   { "t": "ကိုယ်ခန္ဓာအတွင်း သတ္တု (ဥပမာ နှလုံးခုန်စက်) ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene algún metal dentro del cuerpo (como un marcapasos)?", "checked": false },
         "easy": { "t": "からだの なかに きんぞく（ペースメーカー など）が ありますか？", "checked": false }
       }
     },
@@ -1123,6 +2090,11 @@ const PHRASES = {
         "ko":   { "t": "모유 수유 중이세요?", "checked": false },
         "vi":   { "t": "Bạn có đang cho con bú không?", "checked": false },
         "pt":   { "t": "Você está amamentando?", "checked": false },
+        "tl":   { "t": "Nagpapasuso ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda sedang menyusui?", "checked": false },
+        "ne":   { "t": "तपाईं बच्चालाई दूध खुवाउँदै हुनुहुन्छ?", "checked": false },
+        "my":   { "t": "နို့တိုက်နေပါသလား?", "checked": false },
+        "es":   { "t": "¿Está amamantando?", "checked": false },
         "easy": { "t": "あかちゃんに おっぱいを あげて いますか？", "checked": false }
       }
     },
@@ -1135,6 +2107,11 @@ const PHRASES = {
         "ko":   { "t": "담배를 피우세요?", "checked": false },
         "vi":   { "t": "Bạn có hút thuốc lá không?", "checked": false },
         "pt":   { "t": "Você fuma?", "checked": false },
+        "tl":   { "t": "Naninigarilyo ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda merokok?", "checked": false },
+        "ne":   { "t": "तपाईं चुरोट पिउनुहुन्छ?", "checked": false },
+        "my":   { "t": "ဆေးလိပ် သောက်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Fuma?", "checked": false },
         "easy": { "t": "たばこを すいますか？", "checked": false }
       }
     },
@@ -1147,10 +2124,15 @@ const PHRASES = {
         "ko":   { "t": "술을 드세요?", "checked": false },
         "vi":   { "t": "Bạn có uống rượu bia không?", "checked": false },
         "pt":   { "t": "Você bebe álcool?", "checked": false },
+        "tl":   { "t": "Umiinom ka ba ng alak?", "checked": false },
+        "id":   { "t": "Apakah Anda minum minuman beralkohol?", "checked": false },
+        "ne":   { "t": "तपाईं रक्सी पिउनुहुन्छ?", "checked": false },
+        "my":   { "t": "အရက် သောက်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Toma bebidas alcohólicas?", "checked": false },
         "easy": { "t": "おさけを のみますか？", "checked": false }
       }
     },
-    { "id": "q_religion", "category": "ask", "icon": "🙏",
+    { "id": "q_religion", "category": "ask", "icon": "🙏", "yesno": false,
       "answers": ["f_pork", "f_alcohol", "f_halal", "f_fasting", "r_pray", "r_samesex", "a_nothing"],
       "group": "hist",
       "ja": "宗教のことで、気をつけてほしいことはありますか？",
@@ -1160,6 +2142,11 @@ const PHRASES = {
         "ko":   { "t": "종교 때문에 저희가 조심해야 할 것이 있나요?", "checked": false },
         "vi":   { "t": "Có điều gì chúng tôi cần lưu ý vì tôn giáo của bạn không?", "checked": false },
         "pt":   { "t": "Há algo que devemos respeitar por causa da sua religião?", "checked": false },
+        "tl":   { "t": "May dapat ba kaming pag-ingatan dahil sa relihiyon mo?", "checked": false },
+        "id":   { "t": "Apakah ada hal yang perlu kami perhatikan terkait agama Anda?", "checked": false },
+        "ne":   { "t": "तपाईंको धर्मको कारण हामीले ध्यान दिनुपर्ने कुरा छ?", "checked": false },
+        "my":   { "t": "သင့်ဘာသာရေးအရ ကျွန်ုပ်တို့ ဂရုစိုက်ရမည့် အရာ ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Hay algo que debamos tener en cuenta por su religión?", "checked": false },
         "easy": { "t": "しゅうきょうの ことで、きを つけて ほしい ことは ありますか？", "checked": false }
       }
     },
@@ -1172,6 +2159,11 @@ const PHRASES = {
         "ko":   { "t": "몸을 만져도 될까요?", "checked": false },
         "vi":   { "t": "Tôi có thể chạm vào người bạn không?", "checked": false },
         "pt":   { "t": "Posso tocar em você?", "checked": false },
+        "tl":   { "t": "Puwede ba kitang hawakan?", "checked": false },
+        "id":   { "t": "Bolehkah saya menyentuh Anda?", "checked": false },
+        "ne":   { "t": "म तपाईंलाई छुन सक्छु?", "checked": false },
+        "my":   { "t": "သင့်ကိုယ်ကို ထိခွင့် ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Puedo tocarlo/la?", "checked": false },
         "easy": { "t": "からだに さわっても いいですか？", "checked": false }
       }
     },
@@ -1184,6 +2176,11 @@ const PHRASES = {
         "ko":   { "t": "준비되셨어요?", "checked": false },
         "vi":   { "t": "Bạn sẵn sàng chưa?", "checked": false },
         "pt":   { "t": "Você está pronto(a)?", "checked": false },
+        "tl":   { "t": "Handa ka na ba?", "checked": false },
+        "id":   { "t": "Apakah Anda sudah siap?", "checked": false },
+        "ne":   { "t": "तपाईं तयार हुनुहुन्छ?", "checked": false },
+        "my":   { "t": "အဆင်သင့် ဖြစ်ပြီလား?", "checked": false },
+        "es":   { "t": "¿Está listo/a?", "checked": false },
         "easy": { "t": "じゅんびは いいですか？", "checked": false }
       }
     },
@@ -1196,6 +2193,11 @@ const PHRASES = {
         "ko":   { "t": "방금 설명 이해하셨어요?", "checked": false },
         "vi":   { "t": "Bạn có hiểu lời giải thích vừa rồi không?", "checked": false },
         "pt":   { "t": "Você entendeu a explicação?", "checked": false },
+        "tl":   { "t": "Naintindihan mo ba ang paliwanag?", "checked": false },
+        "id":   { "t": "Apakah Anda mengerti penjelasannya?", "checked": false },
+        "ne":   { "t": "तपाईंले व्याख्या बुझ्नुभयो?", "checked": false },
+        "my":   { "t": "ရှင်းပြချက်ကို နားလည်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Entendió la explicación?", "checked": false },
         "easy": { "t": "いまの せつめいは わかりましたか？", "checked": false }
       }
     },
@@ -1208,6 +2210,11 @@ const PHRASES = {
         "ko":   { "t": "화장실에 가시겠어요?", "checked": false },
         "vi":   { "t": "Bạn có muốn đi vệ sinh không?", "checked": false },
         "pt":   { "t": "Quer ir ao banheiro?", "checked": false },
+        "tl":   { "t": "Gusto mo bang pumunta sa banyo?", "checked": false },
+        "id":   { "t": "Apakah Anda mau ke toilet?", "checked": false },
+        "ne":   { "t": "तपाईं शौचालय जान चाहनुहुन्छ?", "checked": false },
+        "my":   { "t": "အိမ်သာ သွားချင်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Quiere ir al baño?", "checked": false },
         "easy": { "t": "トイレに いきますか？", "checked": false }
       }
     },
@@ -1220,10 +2227,15 @@ const PHRASES = {
         "ko":   { "t": "진통제를 쓰시겠어요?", "checked": false },
         "vi":   { "t": "Bạn có muốn dùng thuốc giảm đau không?", "checked": false },
         "pt":   { "t": "Quer um remédio para dor?", "checked": false },
+        "tl":   { "t": "Gusto mo ba ng gamot sa sakit?", "checked": false },
+        "id":   { "t": "Apakah Anda mau obat pereda nyeri?", "checked": false },
+        "ne":   { "t": "तपाईंलाई दुखाइको औषधि चाहिन्छ?", "checked": false },
+        "my":   { "t": "အကိုက်အခဲပျောက်ဆေး လိုချင်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Quiere un medicamento para el dolor?", "checked": false },
         "easy": { "t": "いたみどめを つかいますか？", "checked": false }
       }
     },
-    { "id": "q_help", "category": "ask", "icon": "🤝",
+    { "id": "q_help", "category": "ask", "icon": "🤝", "yesno": false,
       "answers": ["r_toilet", "r_water", "r_position", "r_situp", "r_blanket", "r_change", "a_nothing"],
       "group": "daily",
       "ja": "何か手伝うことはありますか？",
@@ -1233,6 +2245,11 @@ const PHRASES = {
         "ko":   { "t": "도와드릴 일이 있나요?", "checked": false },
         "vi":   { "t": "Tôi có thể giúp gì cho bạn không?", "checked": false },
         "pt":   { "t": "Posso ajudar em alguma coisa?", "checked": false },
+        "tl":   { "t": "May maitutulong ba ako sa iyo?", "checked": false },
+        "id":   { "t": "Ada yang bisa saya bantu?", "checked": false },
+        "ne":   { "t": "मैले केही सहयोग गर्न सक्छु?", "checked": false },
+        "my":   { "t": "ကူညီပေးစရာ တစ်ခုခု ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Hay algo en que pueda ayudarle?", "checked": false },
         "easy": { "t": "なにか てつだう ことは ありますか？", "checked": false }
       }
     },
@@ -1245,6 +2262,11 @@ const PHRASES = {
         "ko":   { "t": "통역이 필요하세요?", "checked": false },
         "vi":   { "t": "Bạn có cần phiên dịch không?", "checked": false },
         "pt":   { "t": "Você precisa de intérprete?", "checked": false },
+        "tl":   { "t": "Kailangan mo ba ng interpreter?", "checked": false },
+        "id":   { "t": "Apakah Anda perlu penerjemah?", "checked": false },
+        "ne":   { "t": "तपाईंलाई दोभाषे चाहिन्छ?", "checked": false },
+        "my":   { "t": "စကားပြန် လိုအပ်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Necesita un intérprete?", "checked": false },
         "easy": { "t": "つうやくが ひつようですか？", "checked": false }
       }
     },
@@ -1257,6 +2279,11 @@ const PHRASES = {
         "ko":   { "t": "가족에게 연락해도 될까요?", "checked": false },
         "vi":   { "t": "Chúng tôi có thể liên lạc với gia đình bạn không?", "checked": false },
         "pt":   { "t": "Podemos entrar em contato com a sua família?", "checked": false },
+        "tl":   { "t": "Puwede ba naming kontakin ang pamilya mo?", "checked": false },
+        "id":   { "t": "Bolehkah kami menghubungi keluarga Anda?", "checked": false },
+        "ne":   { "t": "हामी तपाईंको परिवारलाई सम्पर्क गर्न सक्छौं?", "checked": false },
+        "my":   { "t": "သင့်မိသားစုကို ဆက်သွယ်ခွင့် ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Podemos comunicarnos con su familia?", "checked": false },
         "easy": { "t": "かぞくに れんらく しても いいですか？", "checked": false }
       }
     },
@@ -1269,6 +2296,11 @@ const PHRASES = {
         "ko":   { "t": "일본에 가족이나 아는 사람이 있으세요?", "checked": false },
         "vi":   { "t": "Bạn có gia đình hoặc người quen ở Nhật không?", "checked": false },
         "pt":   { "t": "Você tem família ou conhecidos no Japão?", "checked": false },
+        "tl":   { "t": "May pamilya o kakilala ka ba sa Japan?", "checked": false },
+        "id":   { "t": "Apakah Anda punya keluarga atau kenalan di Jepang?", "checked": false },
+        "ne":   { "t": "जापानमा तपाईंको परिवार वा चिनेको मान्छे छ?", "checked": false },
+        "my":   { "t": "ဂျပန်တွင် မိသားစု သို့မဟုတ် အသိ ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene familia o conocidos en Japón?", "checked": false },
         "easy": { "t": "にほんに かぞくや しりあいは いますか？", "checked": false }
       }
     },
@@ -1281,6 +2313,11 @@ const PHRASES = {
         "ko":   { "t": "건강보험증을 가지고 계세요?", "checked": false },
         "vi":   { "t": "Bạn có thẻ bảo hiểm y tế không?", "checked": false },
         "pt":   { "t": "Você tem cartão do seguro de saúde?", "checked": false },
+        "tl":   { "t": "May health insurance card ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda punya kartu asuransi kesehatan?", "checked": false },
+        "ne":   { "t": "तपाईंसँग स्वास्थ्य बीमा कार्ड छ?", "checked": false },
+        "my":   { "t": "ကျန်းမာရေး အာမခံကတ် ရှိပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene tarjeta del seguro de salud?", "checked": false },
         "easy": { "t": "けんこうほけんしょうを もって いますか？", "checked": false }
       }
     },
@@ -1293,6 +2330,11 @@ const PHRASES = {
         "ko":   { "t": "귀중품(돈, 여권 등)을 가지고 계세요?", "checked": false },
         "vi":   { "t": "Bạn có mang theo đồ có giá trị (tiền, hộ chiếu…) không?", "checked": false },
         "pt":   { "t": "Você tem objetos de valor com você (dinheiro, passaporte etc.)?", "checked": false },
+        "tl":   { "t": "May dala ka bang mahahalagang gamit (pera, pasaporte, atbp.)?", "checked": false },
+        "id":   { "t": "Apakah Anda membawa barang berharga (uang, paspor, dll.)?", "checked": false },
+        "ne":   { "t": "तपाईंसँग बहुमूल्य सामान (पैसा, राहदानी आदि) छ?", "checked": false },
+        "my":   { "t": "တန်ဖိုးရှိ ပစ္စည်းများ (ငွေ၊ ပတ်စပို့ စသည်) ပါလာပါသလား?", "checked": false },
+        "es":   { "t": "¿Tiene objetos de valor con usted (dinero, pasaporte, etc.)?", "checked": false },
         "easy": { "t": "だいじな もの（おかね・パスポート など）を もって いますか？", "checked": false }
       }
     },
@@ -1306,6 +2348,11 @@ const PHRASES = {
         "ko":   { "t": "음식 알레르기가 있어요", "checked": false },
         "vi":   { "t": "Tôi bị dị ứng thực phẩm", "checked": false },
         "pt":   { "t": "Tenho alergia alimentar", "checked": false },
+        "tl":   { "t": "May allergy ako sa pagkain", "checked": false },
+        "id":   { "t": "Saya punya alergi makanan", "checked": false },
+        "ne":   { "t": "मलाई खानाको एलर्जी छ", "checked": false },
+        "my":   { "t": "အစားအစာနှင့် ဓာတ်မတည့်မှု ရှိပါသည်", "checked": false },
+        "es":   { "t": "Tengo alergia a un alimento", "checked": false },
         "easy": { "t": "たべものの アレルギーが あります", "checked": false }
       }
     },
@@ -1318,6 +2365,11 @@ const PHRASES = {
         "ko":   { "t": "못 먹는 음식이 있어요", "checked": false },
         "vi":   { "t": "Có món tôi không ăn được", "checked": false },
         "pt":   { "t": "Há alimentos que não posso comer", "checked": false },
+        "tl":   { "t": "May mga pagkaing hindi ko puwedeng kainin", "checked": false },
+        "id":   { "t": "Ada makanan yang tidak bisa saya makan", "checked": false },
+        "ne":   { "t": "मैले खान नमिल्ने खानेकुरा छन्", "checked": false },
+        "my":   { "t": "မစားနိုင်သော အစားအစာ ရှိပါသည်", "checked": false },
+        "es":   { "t": "Hay alimentos que no puedo comer", "checked": false },
         "easy": { "t": "たべられない ものが あります", "checked": false }
       }
     },
@@ -1329,6 +2381,11 @@ const PHRASES = {
         "ko":   { "t": "돼지고기를 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được thịt lợn", "checked": false },
         "pt":   { "t": "Não posso comer carne de porco", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng baboy", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan daging babi", "checked": false },
+        "ne":   { "t": "म सुँगुरको मासु खान सक्दिनँ", "checked": false },
+        "my":   { "t": "ဝက်သား မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer cerdo", "checked": false },
         "easy": { "t": "ぶたにくが たべられません", "checked": false }
       }
     },
@@ -1340,6 +2397,11 @@ const PHRASES = {
         "ko":   { "t": "소고기를 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được thịt bò", "checked": false },
         "pt":   { "t": "Não posso comer carne de vaca", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng baka", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan daging sapi", "checked": false },
+        "ne":   { "t": "म गाईको मासु खान सक्दिनँ", "checked": false },
+        "my":   { "t": "အမဲသား မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer carne de res", "checked": false },
         "easy": { "t": "ぎゅうにくが たべられません", "checked": false }
       }
     },
@@ -1351,6 +2413,11 @@ const PHRASES = {
         "ko":   { "t": "술을 못 먹어요 (요리에 넣는 술도 안 돼요)", "checked": false },
         "vi":   { "t": "Tôi không dùng được rượu (kể cả rượu nấu ăn)", "checked": false },
         "pt":   { "t": "Não posso consumir álcool, nem na comida", "checked": false },
+        "tl":   { "t": "Bawal sa akin ang alak, kahit sa luto", "checked": false },
+        "id":   { "t": "Saya tidak boleh alkohol, termasuk dalam masakan", "checked": false },
+        "ne":   { "t": "मलाई रक्सी मिल्दैन, खानामा हालेको पनि", "checked": false },
+        "my":   { "t": "အရက် မရပါ (ဟင်းချက်ရာတွင် သုံးသော အရက်ပါ)", "checked": false },
+        "es":   { "t": "No puedo consumir alcohol, ni siquiera en la comida", "checked": false },
         "easy": { "t": "おさけが だめです（りょうりに つかう おさけも）", "checked": false }
       }
     },
@@ -1362,6 +2429,11 @@ const PHRASES = {
         "ko":   { "t": "고기를 안 먹어요 (채식)", "checked": false },
         "vi":   { "t": "Tôi không ăn thịt (ăn chay)", "checked": false },
         "pt":   { "t": "Não como carne (vegetariano/a)", "checked": false },
+        "tl":   { "t": "Hindi ako kumakain ng karne (vegetarian)", "checked": false },
+        "id":   { "t": "Saya tidak makan daging (vegetarian)", "checked": false },
+        "ne":   { "t": "म मासु खान्नँ (शाकाहारी)", "checked": false },
+        "my":   { "t": "အသား မစားပါ (သက်သတ်လွတ်)", "checked": false },
+        "es":   { "t": "No como carne (vegetariano/a)", "checked": false },
         "easy": { "t": "にくを たべません（ベジタリアン）", "checked": false }
       }
     },
@@ -1373,6 +2445,11 @@ const PHRASES = {
         "ko":   { "t": "고기, 생선, 달걀, 유제품을 안 먹어요 (비건)", "checked": false },
         "vi":   { "t": "Tôi không ăn thịt, cá, trứng và sữa (thuần chay)", "checked": false },
         "pt":   { "t": "Não como carne, peixe, ovo nem laticínios (vegano/a)", "checked": false },
+        "tl":   { "t": "Hindi ako kumakain ng karne, isda, itlog o gatas (vegan)", "checked": false },
+        "id":   { "t": "Saya tidak makan daging, ikan, telur, atau susu (vegan)", "checked": false },
+        "ne":   { "t": "म मासु, माछा, अण्डा र दूधजन्य कुरा खान्नँ (भिगन)", "checked": false },
+        "my":   { "t": "အသား၊ ငါး၊ ကြက်ဥ၊ နို့ထွက်ပစ္စည်း မစားပါ (ဗီဂန်)", "checked": false },
+        "es":   { "t": "No como carne, pescado, huevos ni lácteos (vegano/a)", "checked": false },
         "easy": { "t": "にく・さかな・たまご・ぎゅうにゅうを たべません（ヴィーガン）", "checked": false }
       }
     },
@@ -1384,6 +2461,11 @@ const PHRASES = {
         "ko":   { "t": "할랄 음식이 필요해요", "checked": false },
         "vi":   { "t": "Tôi cần đồ ăn halal", "checked": false },
         "pt":   { "t": "Preciso de comida halal", "checked": false },
+        "tl":   { "t": "Kailangan ko ng halal na pagkain", "checked": false },
+        "id":   { "t": "Saya perlu makanan halal", "checked": false },
+        "ne":   { "t": "मलाई हलाल खाना चाहिन्छ", "checked": false },
+        "my":   { "t": "ဟလာလ် အစားအစာ လိုအပ်ပါသည်", "checked": false },
+        "es":   { "t": "Necesito comida halal", "checked": false },
         "easy": { "t": "ハラールの しょくじが ひつようです", "checked": false }
       }
     },
@@ -1395,6 +2477,11 @@ const PHRASES = {
         "ko":   { "t": "지금 금식 중이에요 (라마단 등)", "checked": false },
         "vi":   { "t": "Tôi đang nhịn ăn (ví dụ: tháng Ramadan)", "checked": false },
         "pt":   { "t": "Estou em jejum agora (por exemplo, Ramadã)", "checked": false },
+        "tl":   { "t": "Nag-aayuno ako ngayon (halimbawa, Ramadan)", "checked": false },
+        "id":   { "t": "Saya sedang berpuasa (misalnya Ramadan)", "checked": false },
+        "ne":   { "t": "म अहिले व्रत/उपवास बसेको छु (जस्तै रमजान)", "checked": false },
+        "my":   { "t": "ယခု အစာရှောင်နေပါသည် (ဥပမာ ရမဇာန်)", "checked": false },
+        "es":   { "t": "Estoy en ayuno (por ejemplo, Ramadán)", "checked": false },
         "easy": { "t": "いまは だんじき（ラマダン など）を しています", "checked": false }
       }
     },
@@ -1406,6 +2493,11 @@ const PHRASES = {
         "ko":   { "t": "해산물을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được hải sản", "checked": false },
         "pt":   { "t": "Não posso comer frutos do mar", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng seafood", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan makanan laut", "checked": false },
+        "ne":   { "t": "म माछा र समुद्री खाना खान सक्दिनँ", "checked": false },
+        "my":   { "t": "ပင်လယ်စာ မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer mariscos ni pescado", "checked": false },
         "easy": { "t": "さかなや えびが たべられません", "checked": false }
       }
     },
@@ -1417,6 +2509,11 @@ const PHRASES = {
         "ko":   { "t": "달걀을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được trứng", "checked": false },
         "pt":   { "t": "Não posso comer ovo", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng itlog", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan telur", "checked": false },
+        "ne":   { "t": "म अण्डा खान सक्दिनँ", "checked": false },
+        "my":   { "t": "ကြက်ဥ မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer huevo", "checked": false },
         "easy": { "t": "たまごが たべられません", "checked": false }
       }
     },
@@ -1428,6 +2525,11 @@ const PHRASES = {
         "ko":   { "t": "우유와 유제품을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không dùng được sữa và các món từ sữa", "checked": false },
         "pt":   { "t": "Não posso consumir leite nem derivados", "checked": false },
+        "tl":   { "t": "Bawal sa akin ang gatas at mga produktong gatas", "checked": false },
+        "id":   { "t": "Saya tidak bisa minum susu atau produk susu", "checked": false },
+        "ne":   { "t": "मलाई दूध र दूधजन्य कुरा मिल्दैन", "checked": false },
+        "my":   { "t": "နို့နှင့် နို့ထွက်ပစ္စည်း မရပါ", "checked": false },
+        "es":   { "t": "No puedo tomar leche ni lácteos", "checked": false },
         "easy": { "t": "ぎゅうにゅうが だめです", "checked": false }
       }
     },
@@ -1439,6 +2541,11 @@ const PHRASES = {
         "ko":   { "t": "밀가루를 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được lúa mì", "checked": false },
         "pt":   { "t": "Não posso comer trigo", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng trigo", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan gandum", "checked": false },
+        "ne":   { "t": "म गहुँ खान सक्दिनँ", "checked": false },
+        "my":   { "t": "ဂျုံ မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer trigo", "checked": false },
         "easy": { "t": "こむぎが たべられません", "checked": false }
       }
     },
@@ -1450,6 +2557,11 @@ const PHRASES = {
         "ko":   { "t": "견과류와 땅콩을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được các loại hạt và đậu phộng", "checked": false },
         "pt":   { "t": "Não posso comer nozes nem amendoim", "checked": false },
+        "tl":   { "t": "Hindi ako puwedeng kumain ng mani o nuts", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan kacang-kacangan atau kacang tanah", "checked": false },
+        "ne":   { "t": "म बदाम र नट्स खान सक्दिनँ", "checked": false },
+        "my":   { "t": "အခွံမာသီးနှင့် မြေပဲ မစားနိုင်ပါ", "checked": false },
+        "es":   { "t": "No puedo comer frutos secos ni maní", "checked": false },
         "easy": { "t": "ナッツや ピーナッツが たべられません", "checked": false }
       }
     },
@@ -1462,6 +2574,11 @@ const PHRASES = {
         "ko":   { "t": "배고파요", "checked": false },
         "vi":   { "t": "Tôi đói", "checked": false },
         "pt":   { "t": "Estou com fome", "checked": false },
+        "tl":   { "t": "Gutom ako", "checked": false },
+        "id":   { "t": "Saya lapar", "checked": false },
+        "ne":   { "t": "मलाई भोक लाग्यो", "checked": false },
+        "my":   { "t": "ဗိုက်ဆာသည်", "checked": false },
+        "es":   { "t": "Tengo hambre", "checked": false },
         "easy": { "t": "おなかが すきました", "checked": false }
       }
     },
@@ -1474,6 +2591,11 @@ const PHRASES = {
         "ko":   { "t": "입맛이 없어요", "checked": false },
         "vi":   { "t": "Tôi không muốn ăn", "checked": false },
         "pt":   { "t": "Estou sem apetite", "checked": false },
+        "tl":   { "t": "Wala akong ganang kumain", "checked": false },
+        "id":   { "t": "Saya tidak nafsu makan", "checked": false },
+        "ne":   { "t": "मलाई खान मन लाग्दैन", "checked": false },
+        "my":   { "t": "စားချင်စိတ် မရှိပါ", "checked": false },
+        "es":   { "t": "No tengo apetito", "checked": false },
         "easy": { "t": "たべたく ありません", "checked": false }
       }
     },
@@ -1486,6 +2608,11 @@ const PHRASES = {
         "ko":   { "t": "배불러요", "checked": false },
         "vi":   { "t": "Tôi no rồi", "checked": false },
         "pt":   { "t": "Estou satisfeito(a)", "checked": false },
+        "tl":   { "t": "Busog na ako", "checked": false },
+        "id":   { "t": "Saya sudah kenyang", "checked": false },
+        "ne":   { "t": "मेरो पेट भरियो", "checked": false },
+        "my":   { "t": "ဗိုက်ပြည့်ပြီ", "checked": false },
+        "es":   { "t": "Estoy lleno/a", "checked": false },
         "easy": { "t": "おなかが いっぱいです", "checked": false }
       }
     },
@@ -1498,6 +2625,11 @@ const PHRASES = {
         "ko":   { "t": "삼키기가 힘들어요", "checked": false },
         "vi":   { "t": "Tôi khó nuốt", "checked": false },
         "pt":   { "t": "Tenho dificuldade para engolir", "checked": false },
+        "tl":   { "t": "Hirap akong lumunok", "checked": false },
+        "id":   { "t": "Saya susah menelan", "checked": false },
+        "ne":   { "t": "मलाई निल्न गाह्रो छ", "checked": false },
+        "my":   { "t": "မျိုချရ ခက်သည်", "checked": false },
+        "es":   { "t": "Me cuesta tragar", "checked": false },
         "easy": { "t": "のみこむのが むずかしいです", "checked": false }
       }
     },
@@ -1510,6 +2642,11 @@ const PHRASES = {
         "ko":   { "t": "숟가락과 포크를 주세요", "checked": false },
         "vi":   { "t": "Tôi muốn có thìa và nĩa", "checked": false },
         "pt":   { "t": "Quero colher e garfo", "checked": false },
+        "tl":   { "t": "Gusto ko ng kutsara at tinidor", "checked": false },
+        "id":   { "t": "Saya mau sendok dan garpu", "checked": false },
+        "ne":   { "t": "मलाई चम्चा र काँटा चाहियो", "checked": false },
+        "my":   { "t": "ဇွန်းနှင့် ခက်ရင်း လိုချင်သည်", "checked": false },
+        "es":   { "t": "Quiero una cuchara y un tenedor", "checked": false },
         "easy": { "t": "スプーンと フォークが ほしいです", "checked": false }
       }
     },
@@ -1522,6 +2659,11 @@ const PHRASES = {
         "ko":   { "t": "머리", "checked": false },
         "vi":   { "t": "Đầu", "checked": false },
         "pt":   { "t": "Cabeça", "checked": false },
+        "tl":   { "t": "Ulo", "checked": false },
+        "id":   { "t": "Kepala", "checked": false },
+        "ne":   { "t": "टाउको", "checked": false },
+        "my":   { "t": "ခေါင်း", "checked": false },
+        "es":   { "t": "Cabeza", "checked": false },
         "easy": { "t": "あたま", "checked": false }
       }
     },
@@ -1533,6 +2675,11 @@ const PHRASES = {
         "ko":   { "t": "눈", "checked": false },
         "vi":   { "t": "Mắt", "checked": false },
         "pt":   { "t": "Olhos", "checked": false },
+        "tl":   { "t": "Mata", "checked": false },
+        "id":   { "t": "Mata", "checked": false },
+        "ne":   { "t": "आँखा", "checked": false },
+        "my":   { "t": "မျက်စိ", "checked": false },
+        "es":   { "t": "Ojos", "checked": false },
         "easy": { "t": "め", "checked": false }
       }
     },
@@ -1544,6 +2691,11 @@ const PHRASES = {
         "ko":   { "t": "귀", "checked": false },
         "vi":   { "t": "Tai", "checked": false },
         "pt":   { "t": "Ouvidos", "checked": false },
+        "tl":   { "t": "Tainga", "checked": false },
+        "id":   { "t": "Telinga", "checked": false },
+        "ne":   { "t": "कान", "checked": false },
+        "my":   { "t": "နား", "checked": false },
+        "es":   { "t": "Oídos", "checked": false },
         "easy": { "t": "みみ", "checked": false }
       }
     },
@@ -1555,6 +2707,11 @@ const PHRASES = {
         "ko":   { "t": "입・이", "checked": false },
         "vi":   { "t": "Miệng / răng", "checked": false },
         "pt":   { "t": "Boca / dentes", "checked": false },
+        "tl":   { "t": "Bibig / ngipin", "checked": false },
+        "id":   { "t": "Mulut / gigi", "checked": false },
+        "ne":   { "t": "मुख / दाँत", "checked": false },
+        "my":   { "t": "ပါးစပ် / သွား", "checked": false },
+        "es":   { "t": "Boca / dientes", "checked": false },
         "easy": { "t": "くち・は", "checked": false }
       }
     },
@@ -1566,6 +2723,11 @@ const PHRASES = {
         "ko":   { "t": "목구멍", "checked": false },
         "vi":   { "t": "Cổ họng", "checked": false },
         "pt":   { "t": "Garganta", "checked": false },
+        "tl":   { "t": "Lalamunan", "checked": false },
+        "id":   { "t": "Tenggorokan", "checked": false },
+        "ne":   { "t": "घाँटी (भित्र)", "checked": false },
+        "my":   { "t": "လည်ချောင်း", "checked": false },
+        "es":   { "t": "Garganta", "checked": false },
         "easy": { "t": "のど", "checked": false }
       }
     },
@@ -1577,6 +2739,11 @@ const PHRASES = {
         "ko":   { "t": "목", "checked": false },
         "vi":   { "t": "Cổ", "checked": false },
         "pt":   { "t": "Pescoço", "checked": false },
+        "tl":   { "t": "Leeg", "checked": false },
+        "id":   { "t": "Leher", "checked": false },
+        "ne":   { "t": "गर्दन", "checked": false },
+        "my":   { "t": "လည်ပင်း", "checked": false },
+        "es":   { "t": "Cuello", "checked": false },
         "easy": { "t": "くび", "checked": false }
       }
     },
@@ -1588,6 +2755,11 @@ const PHRASES = {
         "ko":   { "t": "가슴", "checked": false },
         "vi":   { "t": "Ngực", "checked": false },
         "pt":   { "t": "Peito", "checked": false },
+        "tl":   { "t": "Dibdib", "checked": false },
+        "id":   { "t": "Dada", "checked": false },
+        "ne":   { "t": "छाती", "checked": false },
+        "my":   { "t": "ရင်ဘတ်", "checked": false },
+        "es":   { "t": "Pecho", "checked": false },
         "easy": { "t": "むね", "checked": false }
       }
     },
@@ -1599,6 +2771,11 @@ const PHRASES = {
         "ko":   { "t": "윗배", "checked": false },
         "vi":   { "t": "Bụng trên", "checked": false },
         "pt":   { "t": "Parte de cima da barriga", "checked": false },
+        "tl":   { "t": "Itaas na bahagi ng tiyan", "checked": false },
+        "id":   { "t": "Perut bagian atas", "checked": false },
+        "ne":   { "t": "पेटको माथिल्लो भाग", "checked": false },
+        "my":   { "t": "ဗိုက် (အပေါ်ပိုင်း)", "checked": false },
+        "es":   { "t": "Parte alta del estómago", "checked": false },
         "easy": { "t": "おなか（うえの ほう）", "checked": false }
       }
     },
@@ -1610,6 +2787,11 @@ const PHRASES = {
         "ko":   { "t": "아랫배", "checked": false },
         "vi":   { "t": "Bụng dưới", "checked": false },
         "pt":   { "t": "Parte de baixo da barriga", "checked": false },
+        "tl":   { "t": "Ibabang bahagi ng tiyan", "checked": false },
+        "id":   { "t": "Perut bagian bawah", "checked": false },
+        "ne":   { "t": "पेटको तल्लो भाग", "checked": false },
+        "my":   { "t": "ဗိုက် (အောက်ပိုင်း)", "checked": false },
+        "es":   { "t": "Parte baja del vientre", "checked": false },
         "easy": { "t": "おなか（したの ほう）", "checked": false }
       }
     },
@@ -1621,6 +2803,11 @@ const PHRASES = {
         "ko":   { "t": "등", "checked": false },
         "vi":   { "t": "Lưng", "checked": false },
         "pt":   { "t": "Costas", "checked": false },
+        "tl":   { "t": "Likod", "checked": false },
+        "id":   { "t": "Punggung", "checked": false },
+        "ne":   { "t": "ढाड", "checked": false },
+        "my":   { "t": "ကျော", "checked": false },
+        "es":   { "t": "Espalda", "checked": false },
         "easy": { "t": "せなか", "checked": false }
       }
     },
@@ -1632,6 +2819,11 @@ const PHRASES = {
         "ko":   { "t": "허리", "checked": false },
         "vi":   { "t": "Thắt lưng", "checked": false },
         "pt":   { "t": "Região lombar", "checked": false },
+        "tl":   { "t": "Balakang (ibabang likod)", "checked": false },
+        "id":   { "t": "Pinggang", "checked": false },
+        "ne":   { "t": "कम्मर", "checked": false },
+        "my":   { "t": "ခါး", "checked": false },
+        "es":   { "t": "Parte baja de la espalda", "checked": false },
         "easy": { "t": "こし", "checked": false }
       }
     },
@@ -1643,6 +2835,11 @@ const PHRASES = {
         "ko":   { "t": "엉덩이", "checked": false },
         "vi":   { "t": "Mông", "checked": false },
         "pt":   { "t": "Nádegas", "checked": false },
+        "tl":   { "t": "Puwit", "checked": false },
+        "id":   { "t": "Bokong", "checked": false },
+        "ne":   { "t": "चाक", "checked": false },
+        "my":   { "t": "တင်ပါး", "checked": false },
+        "es":   { "t": "Nalgas", "checked": false },
         "easy": { "t": "おしり", "checked": false }
       }
     },
@@ -1654,6 +2851,11 @@ const PHRASES = {
         "ko":   { "t": "팔", "checked": false },
         "vi":   { "t": "Cánh tay", "checked": false },
         "pt":   { "t": "Braço", "checked": false },
+        "tl":   { "t": "Braso", "checked": false },
+        "id":   { "t": "Lengan", "checked": false },
+        "ne":   { "t": "पाखुरा", "checked": false },
+        "my":   { "t": "လက်မောင်း", "checked": false },
+        "es":   { "t": "Brazo", "checked": false },
         "easy": { "t": "うで", "checked": false }
       }
     },
@@ -1665,6 +2867,11 @@ const PHRASES = {
         "ko":   { "t": "손", "checked": false },
         "vi":   { "t": "Bàn tay", "checked": false },
         "pt":   { "t": "Mão", "checked": false },
+        "tl":   { "t": "Kamay", "checked": false },
+        "id":   { "t": "Tangan", "checked": false },
+        "ne":   { "t": "हात", "checked": false },
+        "my":   { "t": "လက်", "checked": false },
+        "es":   { "t": "Mano", "checked": false },
         "easy": { "t": "て", "checked": false }
       }
     },
@@ -1676,6 +2883,11 @@ const PHRASES = {
         "ko":   { "t": "다리", "checked": false },
         "vi":   { "t": "Chân", "checked": false },
         "pt":   { "t": "Perna", "checked": false },
+        "tl":   { "t": "Binti", "checked": false },
+        "id":   { "t": "Kaki (tungkai)", "checked": false },
+        "ne":   { "t": "खुट्टा", "checked": false },
+        "my":   { "t": "ခြေထောက်", "checked": false },
+        "es":   { "t": "Pierna", "checked": false },
         "easy": { "t": "あし", "checked": false }
       }
     },
@@ -1687,6 +2899,11 @@ const PHRASES = {
         "ko":   { "t": "발", "checked": false },
         "vi":   { "t": "Bàn chân", "checked": false },
         "pt":   { "t": "Pé", "checked": false },
+        "tl":   { "t": "Paa", "checked": false },
+        "id":   { "t": "Telapak kaki", "checked": false },
+        "ne":   { "t": "पैताला", "checked": false },
+        "my":   { "t": "ခြေဖဝါး", "checked": false },
+        "es":   { "t": "Pie", "checked": false },
         "easy": { "t": "あしの さき", "checked": false }
       }
     },
@@ -1699,6 +2916,11 @@ const PHRASES = {
         "ko":   { "t": "안 아파요", "checked": false },
         "vi":   { "t": "Không đau", "checked": false },
         "pt":   { "t": "Sem dor", "checked": false },
+        "tl":   { "t": "Walang sakit", "checked": false },
+        "id":   { "t": "Tidak sakit", "checked": false },
+        "ne":   { "t": "दुखेको छैन", "checked": false },
+        "my":   { "t": "မနာပါ", "checked": false },
+        "es":   { "t": "Sin dolor", "checked": false },
         "easy": { "t": "いたくない", "checked": false }
       }
     },
@@ -1710,6 +2932,11 @@ const PHRASES = {
         "ko":   { "t": "조금 아파요", "checked": false },
         "vi":   { "t": "Hơi đau", "checked": false },
         "pt":   { "t": "Dor leve", "checked": false },
+        "tl":   { "t": "Medyo masakit", "checked": false },
+        "id":   { "t": "Sedikit sakit", "checked": false },
+        "ne":   { "t": "अलिकति दुख्छ", "checked": false },
+        "my":   { "t": "နည်းနည်း နာသည်", "checked": false },
+        "es":   { "t": "Un poco de dolor", "checked": false },
         "easy": { "t": "すこし いたい", "checked": false }
       }
     },
@@ -1721,6 +2948,11 @@ const PHRASES = {
         "ko":   { "t": "아파요", "checked": false },
         "vi":   { "t": "Đau vừa", "checked": false },
         "pt":   { "t": "Dor moderada", "checked": false },
+        "tl":   { "t": "Masakit", "checked": false },
+        "id":   { "t": "Sakit", "checked": false },
+        "ne":   { "t": "दुख्छ", "checked": false },
+        "my":   { "t": "နာသည်", "checked": false },
+        "es":   { "t": "Dolor", "checked": false },
         "easy": { "t": "いたい", "checked": false }
       }
     },
@@ -1732,6 +2964,11 @@ const PHRASES = {
         "ko":   { "t": "꽤 아파요", "checked": false },
         "vi":   { "t": "Khá đau", "checked": false },
         "pt":   { "t": "Dor forte", "checked": false },
+        "tl":   { "t": "Sobrang sakit", "checked": false },
+        "id":   { "t": "Cukup sakit", "checked": false },
+        "ne":   { "t": "निकै दुख्छ", "checked": false },
+        "my":   { "t": "တော်တော် နာသည်", "checked": false },
+        "es":   { "t": "Bastante dolor", "checked": false },
         "easy": { "t": "かなり いたい", "checked": false }
       }
     },
@@ -1743,6 +2980,11 @@ const PHRASES = {
         "ko":   { "t": "많이 아파요", "checked": false },
         "vi":   { "t": "Rất đau", "checked": false },
         "pt":   { "t": "Dor muito forte", "checked": false },
+        "tl":   { "t": "Napakasakit", "checked": false },
+        "id":   { "t": "Sangat sakit", "checked": false },
+        "ne":   { "t": "धेरै दुख्छ", "checked": false },
+        "my":   { "t": "အရမ်း နာသည်", "checked": false },
+        "es":   { "t": "Mucho dolor", "checked": false },
         "easy": { "t": "とても いたい", "checked": false }
       }
     },
@@ -1754,6 +2996,11 @@ const PHRASES = {
         "ko":   { "t": "참을 수 없이 아파요", "checked": false },
         "vi":   { "t": "Đau không chịu nổi", "checked": false },
         "pt":   { "t": "Dor insuportável", "checked": false },
+        "tl":   { "t": "Hindi ko na matiis", "checked": false },
+        "id":   { "t": "Sakit sekali, tidak tertahankan", "checked": false },
+        "ne":   { "t": "सहनै नसकिने गरी दुख्छ", "checked": false },
+        "my":   { "t": "မခံနိုင်လောက်အောင် နာသည်", "checked": false },
+        "es":   { "t": "Dolor insoportable", "checked": false },
         "easy": { "t": "がまん できない", "checked": false }
       }
     },
@@ -1766,6 +3013,11 @@ const PHRASES = {
         "ko":   { "t": "욱신거려요", "checked": false },
         "vi":   { "t": "Đau giật từng cơn", "checked": false },
         "pt":   { "t": "Latejante", "checked": false },
+        "tl":   { "t": "Kumikirot (parang pumipintig)", "checked": false },
+        "id":   { "t": "Berdenyut-denyut", "checked": false },
+        "ne":   { "t": "टनटन दुख्छ", "checked": false },
+        "my":   { "t": "တဒုတ်ဒုတ် နာသည်", "checked": false },
+        "es":   { "t": "Palpitante, punzadas rítmicas", "checked": false },
         "easy": { "t": "ずきずき いたい", "checked": false }
       }
     },
@@ -1777,6 +3029,11 @@ const PHRASES = {
         "ko":   { "t": "따끔따끔해요", "checked": false },
         "vi":   { "t": "Đau châm chích", "checked": false },
         "pt":   { "t": "Em agulhadas", "checked": false },
+        "tl":   { "t": "Parang tinutusok-tusok", "checked": false },
+        "id":   { "t": "Seperti ditusuk-tusuk jarum", "checked": false },
+        "ne":   { "t": "घोचे जस्तो", "checked": false },
+        "my":   { "t": "အပ်နှင့်ထိုးသလို စူးစူး နာသည်", "checked": false },
+        "es":   { "t": "Como pinchazos", "checked": false },
         "easy": { "t": "ちくちく いたい", "checked": false }
       }
     },
@@ -1788,6 +3045,11 @@ const PHRASES = {
         "ko":   { "t": "찌르는 듯이 아파요", "checked": false },
         "vi":   { "t": "Đau như dao đâm", "checked": false },
         "pt":   { "t": "Aguda, como uma facada", "checked": false },
+        "tl":   { "t": "Matalas, parang sinasaksak", "checked": false },
+        "id":   { "t": "Tajam, seperti ditikam", "checked": false },
+        "ne":   { "t": "चक्कुले घोचे जस्तो तीव्र", "checked": false },
+        "my":   { "t": "ဓားနှင့်ထိုးသလို ပြင်းပြင်း နာသည်", "checked": false },
+        "es":   { "t": "Agudo, como una puñalada", "checked": false },
         "easy": { "t": "さされる ような いたみ", "checked": false }
       }
     },
@@ -1799,6 +3061,11 @@ const PHRASES = {
         "ko":   { "t": "화끈거리고 쓰려요", "checked": false },
         "vi":   { "t": "Đau rát", "checked": false },
         "pt":   { "t": "Ardência, queimação", "checked": false },
+        "tl":   { "t": "Mahapdi, parang nasusunog", "checked": false },
+        "id":   { "t": "Perih, seperti terbakar", "checked": false },
+        "ne":   { "t": "पोले जस्तो", "checked": false },
+        "my":   { "t": "ပူလောင် စပ်ဖျင်းဖျင်း နာသည်", "checked": false },
+        "es":   { "t": "Ardor, como quemadura", "checked": false },
         "easy": { "t": "ひりひり いたい（やける かんじ）", "checked": false }
       }
     },
@@ -1810,6 +3077,11 @@ const PHRASES = {
         "ko":   { "t": "묵직하게 아파요", "checked": false },
         "vi":   { "t": "Đau âm ỉ, nặng nề", "checked": false },
         "pt":   { "t": "Pesada, surda", "checked": false },
+        "tl":   { "t": "Mabigat, mapurol na sakit", "checked": false },
+        "id":   { "t": "Berat, nyeri tumpul", "checked": false },
+        "ne":   { "t": "भारी, मन्द दुखाइ", "checked": false },
+        "my":   { "t": "လေးလံ အုံ့အုံ့ နာသည်", "checked": false },
+        "es":   { "t": "Pesado, dolor sordo", "checked": false },
         "easy": { "t": "おもい かんじ", "checked": false }
       }
     },
@@ -1821,6 +3093,11 @@ const PHRASES = {
         "ko":   { "t": "조이는 듯이 아파요", "checked": false },
         "vi":   { "t": "Đau thắt, bó chặt", "checked": false },
         "pt":   { "t": "Aperto, pressão", "checked": false },
+        "tl":   { "t": "Parang pinipiga", "checked": false },
+        "id":   { "t": "Seperti diremas", "checked": false },
+        "ne":   { "t": "निचोरे जस्तो", "checked": false },
+        "my":   { "t": "ညှစ်ထားသလို နာသည်", "checked": false },
+        "es":   { "t": "Opresivo, como si apretaran", "checked": false },
         "easy": { "t": "しめつけられる かんじ", "checked": false }
       }
     },
@@ -1832,6 +3109,11 @@ const PHRASES = {
         "ko":   { "t": "저려요", "checked": false },
         "vi":   { "t": "Tê, tê bì", "checked": false },
         "pt":   { "t": "Dormência, formigamento", "checked": false },
+        "tl":   { "t": "Namamanhid", "checked": false },
+        "id":   { "t": "Kesemutan, mati rasa", "checked": false },
+        "ne":   { "t": "झमझमाउँछ, लाटो भएको छ", "checked": false },
+        "my":   { "t": "ထုံကျဉ်သည်", "checked": false },
+        "es":   { "t": "Entumecimiento, hormigueo", "checked": false },
         "easy": { "t": "しびれる", "checked": false }
       }
     },
@@ -1843,6 +3125,11 @@ const PHRASES = {
         "ko":   { "t": "계속 아파요", "checked": false },
         "vi":   { "t": "Đau liên tục", "checked": false },
         "pt":   { "t": "Dói o tempo todo", "checked": false },
+        "tl":   { "t": "Palaging masakit", "checked": false },
+        "id":   { "t": "Sakit terus-menerus", "checked": false },
+        "ne":   { "t": "सधैं दुखिरहन्छ", "checked": false },
+        "my":   { "t": "အမြဲ နာနေသည်", "checked": false },
+        "es":   { "t": "Me duele todo el tiempo", "checked": false },
         "easy": { "t": "ずっと いたい", "checked": false }
       }
     },
@@ -1854,6 +3141,11 @@ const PHRASES = {
         "ko":   { "t": "아팠다 안 아팠다 해요", "checked": false },
         "vi":   { "t": "Lúc đau lúc không", "checked": false },
         "pt":   { "t": "Vai e volta", "checked": false },
+        "tl":   { "t": "Paminsan-minsan ang sakit", "checked": false },
+        "id":   { "t": "Sakitnya datang dan pergi", "checked": false },
+        "ne":   { "t": "कहिलेकाहीँ दुख्छ", "checked": false },
+        "my":   { "t": "တစ်ခါတစ်ရံ နာသည်", "checked": false },
+        "es":   { "t": "El dolor va y viene", "checked": false },
         "easy": { "t": "ときどき いたい", "checked": false }
       }
     },
@@ -1865,6 +3157,11 @@ const PHRASES = {
         "ko":   { "t": "움직이면 아파요", "checked": false },
         "vi":   { "t": "Cử động thì đau", "checked": false },
         "pt":   { "t": "Dói quando me mexo", "checked": false },
+        "tl":   { "t": "Masakit kapag gumagalaw ako", "checked": false },
+        "id":   { "t": "Sakit kalau bergerak", "checked": false },
+        "ne":   { "t": "चल्दा दुख्छ", "checked": false },
+        "my":   { "t": "လှုပ်ရှားလျှင် နာသည်", "checked": false },
+        "es":   { "t": "Me duele al moverme", "checked": false },
         "easy": { "t": "うごくと いたい", "checked": false }
       }
     },
@@ -1877,6 +3174,11 @@ const PHRASES = {
         "ko":   { "t": "지금", "checked": false },
         "vi":   { "t": "Bây giờ", "checked": false },
         "pt":   { "t": "Agora", "checked": false },
+        "tl":   { "t": "Ngayon", "checked": false },
+        "id":   { "t": "Sekarang", "checked": false },
+        "ne":   { "t": "अहिले", "checked": false },
+        "my":   { "t": "အခု", "checked": false },
+        "es":   { "t": "Ahora", "checked": false },
         "easy": { "t": "いま", "checked": false }
       }
     },
@@ -1888,6 +3190,11 @@ const PHRASES = {
         "ko":   { "t": "언제부터요?", "checked": false },
         "vi":   { "t": "Từ khi nào?", "checked": false },
         "pt":   { "t": "Desde quando?", "checked": false },
+        "tl":   { "t": "Kailan pa?", "checked": false },
+        "id":   { "t": "Sejak kapan?", "checked": false },
+        "ne":   { "t": "कहिलेदेखि?", "checked": false },
+        "my":   { "t": "ဘယ်တုန်းကစပြီးလဲ?", "checked": false },
+        "es":   { "t": "¿Desde cuándo?", "checked": false },
         "easy": { "t": "いつからですか？", "checked": false }
       }
     },
@@ -1899,6 +3206,11 @@ const PHRASES = {
         "ko":   { "t": "몇 번이요?", "checked": false },
         "vi":   { "t": "Mấy lần?", "checked": false },
         "pt":   { "t": "Quantas vezes?", "checked": false },
+        "tl":   { "t": "Ilang beses?", "checked": false },
+        "id":   { "t": "Berapa kali?", "checked": false },
+        "ne":   { "t": "कति पटक?", "checked": false },
+        "my":   { "t": "ဘယ်နှစ်ကြိမ်လဲ?", "checked": false },
+        "es":   { "t": "¿Cuántas veces?", "checked": false },
         "easy": { "t": "なんかいですか？", "checked": false }
       }
     },
@@ -1910,6 +3222,11 @@ const PHRASES = {
         "ko":   { "t": "몇 시요?", "checked": false },
         "vi":   { "t": "Mấy giờ?", "checked": false },
         "pt":   { "t": "Que horas?", "checked": false },
+        "tl":   { "t": "Anong oras?", "checked": false },
+        "id":   { "t": "Jam berapa?", "checked": false },
+        "ne":   { "t": "कति बजे?", "checked": false },
+        "my":   { "t": "ဘယ်အချိန်လဲ?", "checked": false },
+        "es":   { "t": "¿A qué hora?", "checked": false },
         "easy": { "t": "なんじですか？", "checked": false }
       }
     },
@@ -1921,6 +3238,11 @@ const PHRASES = {
         "ko":   { "t": "얼마 동안이요?", "checked": false },
         "vi":   { "t": "Bao lâu?", "checked": false },
         "pt":   { "t": "Quanto tempo?", "checked": false },
+        "tl":   { "t": "Gaano katagal?", "checked": false },
+        "id":   { "t": "Berapa lama?", "checked": false },
+        "ne":   { "t": "कति समय?", "checked": false },
+        "my":   { "t": "ဘယ်လောက်ကြာလဲ?", "checked": false },
+        "es":   { "t": "¿Cuánto tiempo?", "checked": false },
         "easy": { "t": "どのくらいの じかんですか？", "checked": false }
       }
     },
@@ -1933,6 +3255,11 @@ const PHRASES = {
         "ko":   { "t": "{n}번", "checked": false },
         "vi":   { "t": "{n} lần", "checked": false },
         "pt":   { "t": "{n} vez(es)", "checked": false },
+        "tl":   { "t": "{n} beses", "checked": false },
+        "id":   { "t": "{n} kali", "checked": false },
+        "ne":   { "t": "{n} पटक", "checked": false },
+        "my":   { "t": "{n} ကြိမ်", "checked": false },
+        "es":   { "t": "{n} vez/veces", "checked": false },
         "easy": { "t": "{n}かい", "checked": false }
       }
     },
@@ -1944,6 +3271,11 @@ const PHRASES = {
         "ko":   { "t": "{n}분", "checked": false },
         "vi":   { "t": "{n} phút", "checked": false },
         "pt":   { "t": "{n} minuto(s)", "checked": false },
+        "tl":   { "t": "{n} minuto", "checked": false },
+        "id":   { "t": "{n} menit", "checked": false },
+        "ne":   { "t": "{n} मिनेट", "checked": false },
+        "my":   { "t": "{n} မိနစ်", "checked": false },
+        "es":   { "t": "{n} minuto(s)", "checked": false },
         "easy": { "t": "{n}ふん", "checked": false }
       }
     },
@@ -1955,6 +3287,11 @@ const PHRASES = {
         "ko":   { "t": "{n}시간", "checked": false },
         "vi":   { "t": "{n} giờ", "checked": false },
         "pt":   { "t": "{n} hora(s)", "checked": false },
+        "tl":   { "t": "{n} oras", "checked": false },
+        "id":   { "t": "{n} jam", "checked": false },
+        "ne":   { "t": "{n} घण्टा", "checked": false },
+        "my":   { "t": "{n} နာရီ", "checked": false },
+        "es":   { "t": "{n} hora(s)", "checked": false },
         "easy": { "t": "{n}じかん", "checked": false }
       }
     },
@@ -1966,6 +3303,11 @@ const PHRASES = {
         "ko":   { "t": "{n}일", "checked": false },
         "vi":   { "t": "{n} ngày", "checked": false },
         "pt":   { "t": "{n} dia(s)", "checked": false },
+        "tl":   { "t": "{n} araw", "checked": false },
+        "id":   { "t": "{n} hari", "checked": false },
+        "ne":   { "t": "{n} दिन", "checked": false },
+        "my":   { "t": "{n} ရက်", "checked": false },
+        "es":   { "t": "{n} día(s)", "checked": false },
         "easy": { "t": "{n}にちかん", "checked": false }
       }
     },
@@ -1977,6 +3319,11 @@ const PHRASES = {
         "ko":   { "t": "{n}주", "checked": false },
         "vi":   { "t": "{n} tuần", "checked": false },
         "pt":   { "t": "{n} semana(s)", "checked": false },
+        "tl":   { "t": "{n} linggo", "checked": false },
+        "id":   { "t": "{n} minggu", "checked": false },
+        "ne":   { "t": "{n} हप्ता", "checked": false },
+        "my":   { "t": "{n} ပတ်", "checked": false },
+        "es":   { "t": "{n} semana(s)", "checked": false },
         "easy": { "t": "{n}しゅうかん", "checked": false }
       }
     },
@@ -1988,6 +3335,11 @@ const PHRASES = {
         "ko":   { "t": "{n}알", "checked": false },
         "vi":   { "t": "{n} viên", "checked": false },
         "pt":   { "t": "{n} comprimido(s)", "checked": false },
+        "tl":   { "t": "{n} tableta", "checked": false },
+        "id":   { "t": "{n} tablet", "checked": false },
+        "ne":   { "t": "{n} चक्की", "checked": false },
+        "my":   { "t": "{n} လုံး", "checked": false },
+        "es":   { "t": "{n} pastilla(s)", "checked": false },
         "easy": { "t": "{n}つぶ", "checked": false }
       }
     },
@@ -1999,6 +3351,11 @@ const PHRASES = {
         "ko":   { "t": "{n}도", "checked": false },
         "vi":   { "t": "{n} độ", "checked": false },
         "pt":   { "t": "{n} °C", "checked": false },
+        "tl":   { "t": "{n} °C", "checked": false },
+        "id":   { "t": "{n} °C", "checked": false },
+        "ne":   { "t": "{n} °C", "checked": false },
+        "my":   { "t": "{n} °C", "checked": false },
+        "es":   { "t": "{n} °C", "checked": false },
         "easy": { "t": "{n}ど", "checked": false }
       }
     },
@@ -2011,6 +3368,11 @@ const PHRASES = {
         "ko":   { "t": "{x} 전", "checked": false },
         "vi":   { "t": "{x} trước", "checked": false },
         "pt":   { "t": "há {x}", "checked": false },
+        "tl":   { "t": "{x} na ang nakalipas", "checked": false },
+        "id":   { "t": "{x} yang lalu", "checked": false },
+        "ne":   { "t": "{x} अघि", "checked": false },
+        "my":   { "t": "လွန်ခဲ့သော {x} က", "checked": false },
+        "es":   { "t": "hace {x}", "checked": false },
         "easy": { "t": "{x} まえ", "checked": false }
       }
     },
@@ -2022,6 +3384,11 @@ const PHRASES = {
         "ko":   { "t": "{x} 후", "checked": false },
         "vi":   { "t": "{x} nữa", "checked": false },
         "pt":   { "t": "daqui a {x}", "checked": false },
+        "tl":   { "t": "pagkalipas ng {x}", "checked": false },
+        "id":   { "t": "{x} lagi", "checked": false },
+        "ne":   { "t": "{x} पछि", "checked": false },
+        "my":   { "t": "နောက် {x} တွင်", "checked": false },
+        "es":   { "t": "dentro de {x}", "checked": false },
         "easy": { "t": "{x} あと", "checked": false }
       }
     },
@@ -2033,6 +3400,11 @@ const PHRASES = {
         "ko":   { "t": "어제", "checked": false },
         "vi":   { "t": "Hôm qua", "checked": false },
         "pt":   { "t": "Ontem", "checked": false },
+        "tl":   { "t": "Kahapon", "checked": false },
+        "id":   { "t": "Kemarin", "checked": false },
+        "ne":   { "t": "हिजो", "checked": false },
+        "my":   { "t": "မနေ့က", "checked": false },
+        "es":   { "t": "Ayer", "checked": false },
         "easy": { "t": "きのう", "checked": false }
       }
     },
@@ -2044,6 +3416,11 @@ const PHRASES = {
         "ko":   { "t": "오늘", "checked": false },
         "vi":   { "t": "Hôm nay", "checked": false },
         "pt":   { "t": "Hoje", "checked": false },
+        "tl":   { "t": "Ngayong araw", "checked": false },
+        "id":   { "t": "Hari ini", "checked": false },
+        "ne":   { "t": "आज", "checked": false },
+        "my":   { "t": "ဒီနေ့", "checked": false },
+        "es":   { "t": "Hoy", "checked": false },
         "easy": { "t": "きょう", "checked": false }
       }
     },
@@ -2055,6 +3432,11 @@ const PHRASES = {
         "ko":   { "t": "내일", "checked": false },
         "vi":   { "t": "Ngày mai", "checked": false },
         "pt":   { "t": "Amanhã", "checked": false },
+        "tl":   { "t": "Bukas", "checked": false },
+        "id":   { "t": "Besok", "checked": false },
+        "ne":   { "t": "भोलि", "checked": false },
+        "my":   { "t": "မနက်ဖြန်", "checked": false },
+        "es":   { "t": "Mañana", "checked": false },
         "easy": { "t": "あした", "checked": false }
       }
     },
@@ -2066,6 +3448,11 @@ const PHRASES = {
         "ko":   { "t": "오전", "checked": false },
         "vi":   { "t": "Sáng", "checked": false },
         "pt":   { "t": "Manhã", "checked": false },
+        "tl":   { "t": "AM", "checked": false },
+        "id":   { "t": "pagi", "checked": false },
+        "ne":   { "t": "बिहान", "checked": false },
+        "my":   { "t": "နံနက်", "checked": false },
+        "es":   { "t": "a. m.", "checked": false },
         "easy": { "t": "ごぜん", "checked": false }
       }
     },
@@ -2077,6 +3464,11 @@ const PHRASES = {
         "ko":   { "t": "오후", "checked": false },
         "vi":   { "t": "Chiều", "checked": false },
         "pt":   { "t": "Tarde", "checked": false },
+        "tl":   { "t": "PM", "checked": false },
+        "id":   { "t": "sore/malam", "checked": false },
+        "ne":   { "t": "दिउँसो/बेलुका", "checked": false },
+        "my":   { "t": "နေ့လယ်/ည", "checked": false },
+        "es":   { "t": "p. m.", "checked": false },
         "easy": { "t": "ごご", "checked": false }
       }
     },
@@ -2088,6 +3480,11 @@ const PHRASES = {
         "ko":   { "t": "{ampm} {h12}시 {m}분", "checked": false },
         "vi":   { "t": "{h24} giờ {mm}", "checked": false },
         "pt":   { "t": "{h24}h{mm}", "checked": false },
+        "tl":   { "t": "{h12}:{mm} {ampm}", "checked": false },
+        "id":   { "t": "pukul {h24}.{mm}", "checked": false },
+        "ne":   { "t": "{h24}:{mm} बजे", "checked": false },
+        "my":   { "t": "{h24}:{mm} နာရီ", "checked": false },
+        "es":   { "t": "{h12}:{mm} {ampm}", "checked": false },
         "easy": { "t": "{ampm} {h12}じ {m}ふん", "checked": false }
       }
     },
@@ -2099,11 +3496,17 @@ const PHRASES = {
         "ko":   { "t": "{ampm} {h12}시", "checked": false },
         "vi":   { "t": "{h24} giờ", "checked": false },
         "pt":   { "t": "{h24}h", "checked": false },
+        "tl":   { "t": "{h12}:00 {ampm}", "checked": false },
+        "id":   { "t": "pukul {h24}.00", "checked": false },
+        "ne":   { "t": "{h24} बजे", "checked": false },
+        "my":   { "t": "{h24} နာရီ", "checked": false },
+        "es":   { "t": "{h12}:00 {ampm}", "checked": false },
         "easy": { "t": "{ampm} {h12}じ", "checked": false }
       }
     },
 
     { "id": "x_blood", "category": "proc", "icon": "💉",
+      "group": "test",
       "steps": ["s_blood_arm", "s_fist", "s_pinch", "s_press"],
       "ja": "採血（血液の検査）をします",
       "text": {
@@ -2112,82 +3515,34 @@ const PHRASES = {
         "ko":   { "t": "피검사를 위해 피를 뽑겠습니다", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ lấy máu để xét nghiệm", "checked": false },
         "pt":   { "t": "Vamos colher uma amostra de sangue", "checked": false },
+        "tl":   { "t": "Kukuha kami ng dugo", "checked": false },
+        "id":   { "t": "Kami akan mengambil darah", "checked": false },
+        "ne":   { "t": "हामी रगत निकाल्छौं", "checked": false },
+        "my":   { "t": "သွေးဖောက် စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a sacar sangre", "checked": false },
         "easy": { "t": "ちを とって しらべます", "checked": false }
       }
     },
-    { "id": "x_iv", "category": "proc", "icon": "💧",
-      "steps": ["s_iv_needle", "s_pinch", "s_iv_arm", "s_iv_tell"],
-      "ja": "点滴をします",
+    { "id": "x_glucose", "category": "proc", "icon": "☝️",
+      "group": "test",
+      "steps": ["s_gl_finger", "s_pinch", "s_press_little", "s_gl_times"],
+      "ja": "血糖（血の中の糖）を測ります",
       "text": {
-        "en":   { "t": "We will start an IV drip", "checked": false },
-        "zh":   { "t": "我们要给您输液（打点滴）", "checked": false },
-        "ko":   { "t": "수액(링거)을 놓겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ truyền dịch cho bạn", "checked": false },
-        "pt":   { "t": "Vamos colocar soro na veia", "checked": false },
-        "easy": { "t": "てんてきを します", "checked": false }
-      }
-    },
-    { "id": "x_xray", "category": "proc", "icon": "🩻",
-      "steps": ["s_xray_photo", "s_metal", "s_breath", "s_done"],
-      "ja": "レントゲン（X線）写真を撮ります",
-      "text": {
-        "en":   { "t": "We will take an X-ray", "checked": false },
-        "zh":   { "t": "我们要给您拍X光片", "checked": false },
-        "ko":   { "t": "엑스레이를 찍겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ chụp X-quang", "checked": false },
-        "pt":   { "t": "Vamos fazer um raio-X", "checked": false },
-        "easy": { "t": "レントゲンの しゃしんを とります", "checked": false }
-      }
-    },
-    { "id": "x_ct", "category": "proc", "icon": "🌀",
-      "steps": ["s_ct_bed", "s_nopain", "s_nomove", "s_breath", "s_done"],
-      "ja": "CT検査をします",
-      "text": {
-        "en":   { "t": "We will do a CT scan", "checked": false },
-        "zh":   { "t": "我们要给您做CT检查", "checked": false },
-        "ko":   { "t": "CT 검사를 하겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ chụp CT", "checked": false },
-        "pt":   { "t": "Vamos fazer uma tomografia", "checked": false },
-        "easy": { "t": "CTの けんさを します", "checked": false }
-      }
-    },
-    { "id": "x_mri", "category": "proc", "icon": "🧲",
-      "steps": ["s_mri_noise", "s_mri_metal", "s_mri_time", "s_nomove", "s_mri_ball", "s_done"],
-      "ja": "MRI検査をします",
-      "text": {
-        "en":   { "t": "We will do an MRI scan", "checked": false },
-        "zh":   { "t": "我们要给您做磁共振（MRI）检查", "checked": false },
-        "ko":   { "t": "MRI 검사를 하겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ chụp MRI", "checked": false },
-        "pt":   { "t": "Vamos fazer uma ressonância magnética", "checked": false },
-        "easy": { "t": "MRIの けんさを します", "checked": false }
-      }
-    },
-    { "id": "x_ecg", "category": "proc", "icon": "💓",
-      "steps": ["s_ecg_sticker", "s_nopain", "s_ecg_relax", "s_done"],
-      "ja": "心電図をとります",
-      "text": {
-        "en":   { "t": "We will do an ECG (heart test)", "checked": false },
-        "zh":   { "t": "我们要给您做心电图", "checked": false },
-        "ko":   { "t": "심전도 검사를 하겠습니다", "checked": false },
-        "vi":   { "t": "Chúng tôi sẽ đo điện tim", "checked": false },
-        "pt":   { "t": "Vamos fazer um eletrocardiograma", "checked": false },
-        "easy": { "t": "しんでんず（しんぞうの けんさ）を します", "checked": false }
-      }
-    },
-    { "id": "x_fast", "category": "proc", "icon": "⛔",
-      "steps": ["s_fast_nofood", "s_fast_drink", "s_fast_medicine", "s_fast_ask"],
-      "ja": "検査・手術の前は絶食です",
-      "text": {
-        "en":   { "t": "No eating before your test or surgery", "checked": false },
-        "zh":   { "t": "检查或手术前需要禁食", "checked": false },
-        "ko":   { "t": "검사나 수술 전에는 금식입니다", "checked": false },
-        "vi":   { "t": "Phải nhịn ăn trước khi xét nghiệm hoặc phẫu thuật", "checked": false },
-        "pt":   { "t": "Jejum antes do exame ou da cirurgia", "checked": false },
-        "easy": { "t": "けんさや しゅじゅつの まえは たべられません", "checked": false }
+        "en":   { "t": "We will check your blood sugar", "checked": false },
+        "zh":   { "t": "我们要给您测血糖", "checked": false },
+        "ko":   { "t": "혈당을 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo đường huyết", "checked": false },
+        "pt":   { "t": "Vamos medir sua glicose no sangue", "checked": false },
+        "tl":   { "t": "Susukatin namin ang asukal sa dugo mo", "checked": false },
+        "id":   { "t": "Kami akan memeriksa gula darah Anda", "checked": false },
+        "ne":   { "t": "हामी रगतमा चिनीको मात्रा जाँच्छौं", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ်ကို တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a medir el azúcar en la sangre", "checked": false },
+        "easy": { "t": "ちの なかの とう（けっとう）を はかります", "checked": false }
       }
     },
     { "id": "x_urine", "category": "proc", "icon": "🧪",
+      "group": "test",
       "steps": ["s_urine_cup", "s_urine_mid", "s_urine_hand"],
       "ja": "尿の検査をします",
       "text": {
@@ -2196,10 +3551,322 @@ const PHRASES = {
         "ko":   { "t": "소변 검사를 하겠습니다", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ xét nghiệm nước tiểu", "checked": false },
         "pt":   { "t": "Vamos fazer um exame de urina", "checked": false },
+        "tl":   { "t": "Susuriin namin ang ihi mo", "checked": false },
+        "id":   { "t": "Kami akan memeriksa urine Anda", "checked": false },
+        "ne":   { "t": "हामी पिसाब जाँच गर्छौं", "checked": false },
+        "my":   { "t": "ဆီး စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Vamos a analizar su orina", "checked": false },
         "easy": { "t": "おしっこを しらべます", "checked": false }
       }
     },
+    { "id": "x_stool", "category": "proc", "icon": "💩",
+      "group": "test",
+      "steps": ["s_stool_kit", "s_stool_stick", "s_urine_hand"],
+      "ja": "便の検査をします",
+      "text": {
+        "en":   { "t": "We will test your stool", "checked": false },
+        "zh":   { "t": "我们要做大便检查", "checked": false },
+        "ko":   { "t": "대변 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ xét nghiệm phân", "checked": false },
+        "pt":   { "t": "Vamos fazer um exame de fezes", "checked": false },
+        "tl":   { "t": "Susuriin namin ang dumi mo", "checked": false },
+        "id":   { "t": "Kami akan memeriksa tinja Anda", "checked": false },
+        "ne":   { "t": "हामी दिसाको जाँच गर्छौं", "checked": false },
+        "my":   { "t": "ဝမ်းစစ်ဆေးမှု ပြုလုပ်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer un análisis de heces", "checked": false },
+        "easy": { "t": "うんちの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_swab", "category": "proc", "icon": "👃",
+      "group": "test",
+      "steps": ["s_swab_stick", "s_swab_quick", "s_nomove", "s_swab_wait"],
+      "ja": "鼻やのどの検査をします",
+      "text": {
+        "en":   { "t": "We will take a swab from your nose or throat", "checked": false },
+        "zh":   { "t": "我们要做鼻子或喉咙的检查", "checked": false },
+        "ko":   { "t": "코나 목 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ lấy mẫu ở mũi hoặc họng", "checked": false },
+        "pt":   { "t": "Vamos colher uma amostra do nariz ou da garganta", "checked": false },
+        "tl":   { "t": "Kukuha kami ng sample sa ilong o lalamunan mo", "checked": false },
+        "id":   { "t": "Kami akan mengambil usap hidung atau tenggorokan", "checked": false },
+        "ne":   { "t": "हामी नाक वा घाँटीबाट नमुना लिन्छौं", "checked": false },
+        "my":   { "t": "နှာခေါင်း သို့မဟုတ် လည်ချောင်းမှ နမူနာ ယူပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a tomar una muestra de la nariz o la garganta", "checked": false },
+        "easy": { "t": "はなや のどの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_xray", "category": "proc", "icon": "🩻",
+      "group": "test",
+      "steps": ["s_xray_photo", "s_metal", "s_breath", "s_cue_in", "s_cue_hold", "s_done"],
+      "ja": "レントゲン（X線）写真を撮ります",
+      "text": {
+        "en":   { "t": "We will take an X-ray", "checked": false },
+        "zh":   { "t": "我们要给您拍X光片", "checked": false },
+        "ko":   { "t": "엑스레이를 찍겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp X-quang", "checked": false },
+        "pt":   { "t": "Vamos fazer um raio-X", "checked": false },
+        "tl":   { "t": "Magpapa-X-ray tayo", "checked": false },
+        "id":   { "t": "Kami akan melakukan rontgen (sinar-X)", "checked": false },
+        "ne":   { "t": "हामी एक्स-रे गर्छौं", "checked": false },
+        "my":   { "t": "ဓာတ်မှန် (X-ray) ရိုက်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a tomar una radiografía (rayos X)", "checked": false },
+        "easy": { "t": "レントゲンの しゃしんを とります", "checked": false }
+      }
+    },
+    { "id": "x_ct", "category": "proc", "icon": "🌀",
+      "group": "test",
+      "steps": ["s_ct_bed", "s_nopain", "s_nomove", "s_breath", "s_cue_in", "s_cue_hold", "s_cue_out", "s_done"],
+      "ja": "CT検査をします",
+      "text": {
+        "en":   { "t": "We will do a CT scan", "checked": false },
+        "zh":   { "t": "我们要给您做CT检查", "checked": false },
+        "ko":   { "t": "CT 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp CT", "checked": false },
+        "pt":   { "t": "Vamos fazer uma tomografia", "checked": false },
+        "tl":   { "t": "Magpapa-CT scan tayo", "checked": false },
+        "id":   { "t": "Kami akan melakukan CT scan", "checked": false },
+        "ne":   { "t": "हामी सिटी स्क्यान गर्छौं", "checked": false },
+        "my":   { "t": "CT ဓာတ်မှန် ရိုက်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer una tomografía (TAC)", "checked": false },
+        "easy": { "t": "CTの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_mri", "category": "proc", "icon": "🧲",
+      "group": "test",
+      "steps": ["s_mri_noise", "s_mri_metal", "s_mri_time", "s_nomove", "s_mri_ball", "s_done"],
+      "ja": "MRI検査をします",
+      "text": {
+        "en":   { "t": "We will do an MRI scan", "checked": false },
+        "zh":   { "t": "我们要给您做磁共振（MRI）检查", "checked": false },
+        "ko":   { "t": "MRI 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chụp MRI", "checked": false },
+        "pt":   { "t": "Vamos fazer uma ressonância magnética", "checked": false },
+        "tl":   { "t": "Magpapa-MRI tayo", "checked": false },
+        "id":   { "t": "Kami akan melakukan MRI", "checked": false },
+        "ne":   { "t": "हामी एमआरआई गर्छौं", "checked": false },
+        "my":   { "t": "MRI စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer una resonancia magnética", "checked": false },
+        "easy": { "t": "MRIの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_ecg", "category": "proc", "icon": "💓",
+      "group": "test",
+      "steps": ["s_ecg_sticker", "s_nopain", "s_ecg_relax", "s_done"],
+      "ja": "心電図をとります",
+      "text": {
+        "en":   { "t": "We will do an ECG (heart test)", "checked": false },
+        "zh":   { "t": "我们要给您做心电图", "checked": false },
+        "ko":   { "t": "심전도 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo điện tim", "checked": false },
+        "pt":   { "t": "Vamos fazer um eletrocardiograma", "checked": false },
+        "tl":   { "t": "Magpapa-ECG tayo (test sa puso)", "checked": false },
+        "id":   { "t": "Kami akan melakukan EKG (rekam jantung)", "checked": false },
+        "ne":   { "t": "हामी ईसीजी (मुटुको जाँच) गर्छौं", "checked": false },
+        "my":   { "t": "နှလုံးလှိုင်း (ECG) စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer un electrocardiograma (examen del corazón)", "checked": false },
+        "easy": { "t": "しんでんず（しんぞうの けんさ）を します", "checked": false }
+      }
+    },
+    { "id": "x_echo", "category": "proc", "icon": "〰️",
+      "group": "test",
+      "steps": ["s_echo_lie", "s_echo_gel", "s_nopain", "s_breath", "s_cue_in", "s_cue_hold", "s_cue_out", "s_done"],
+      "ja": "エコー（超音波）の検査をします",
+      "text": {
+        "en":   { "t": "We will do an ultrasound", "checked": false },
+        "zh":   { "t": "我们要做B超（超声波）检查", "checked": false },
+        "ko":   { "t": "초음파 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ siêu âm", "checked": false },
+        "pt":   { "t": "Vamos fazer um ultrassom", "checked": false },
+        "tl":   { "t": "Magsasagawa kami ng ultrasound", "checked": false },
+        "id":   { "t": "Kami akan melakukan USG", "checked": false },
+        "ne":   { "t": "हामी अल्ट्रासाउन्ड गर्छौं", "checked": false },
+        "my":   { "t": "အာထရာဆောင်း ရိုက်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer una ecografía", "checked": false },
+        "easy": { "t": "エコー（ちょうおんぱ）の けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_endo", "category": "proc", "icon": "🔭",
+      "group": "test",
+      "steps": ["s_fast_nofood", "s_endo_spray", "s_endo_lie", "s_endo_mouth", "s_endo_spit", "s_tell_sick", "s_endo_after"],
+      "ja": "胃カメラ（内視鏡）の検査をします",
+      "text": {
+        "en":   { "t": "We will do an endoscopy (a camera into your stomach)", "checked": false },
+        "zh":   { "t": "我们要做胃镜检查", "checked": false },
+        "ko":   { "t": "위내시경 검사를 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ nội soi dạ dày", "checked": false },
+        "pt":   { "t": "Vamos fazer uma endoscopia", "checked": false },
+        "tl":   { "t": "Magsasagawa kami ng endoscopy (kamera sa tiyan)", "checked": false },
+        "id":   { "t": "Kami akan melakukan endoskopi lambung", "checked": false },
+        "ne":   { "t": "हामी इन्डोस्कोपी (पेटको क्यामेरा जाँच) गर्छौं", "checked": false },
+        "my":   { "t": "အစာအိမ် မှန်ပြောင်း ကြည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer una endoscopia", "checked": false },
+        "easy": { "t": "いカメラの けんさを します", "checked": false }
+      }
+    },
+    { "id": "x_fast", "category": "proc", "icon": "⛔",
+      "group": "test",
+      "steps": ["s_fast_nofood", "s_fast_drink", "s_fast_medicine", "s_fast_ask"],
+      "ja": "検査・手術の前は絶食です",
+      "text": {
+        "en":   { "t": "No eating before your test or surgery", "checked": false },
+        "zh":   { "t": "检查或手术前需要禁食", "checked": false },
+        "ko":   { "t": "검사나 수술 전에는 금식입니다", "checked": false },
+        "vi":   { "t": "Phải nhịn ăn trước khi xét nghiệm hoặc phẫu thuật", "checked": false },
+        "pt":   { "t": "Jejum antes do exame ou da cirurgia", "checked": false },
+        "tl":   { "t": "Bawal kumain bago ang test o operasyon", "checked": false },
+        "id":   { "t": "Puasa sebelum pemeriksaan atau operasi", "checked": false },
+        "ne":   { "t": "जाँच वा शल्यक्रियाअघि खान पाइँदैन", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု သို့မဟုတ် ခွဲစိတ်မှု မတိုင်မီ အစာရှောင်ရပါမည်", "checked": false },
+        "es":   { "t": "Ayuno antes del examen o la cirugía", "checked": false },
+        "easy": { "t": "けんさや しゅじゅつの まえは たべられません", "checked": false }
+      }
+    },
+    { "id": "x_iv", "category": "proc", "icon": "💧",
+      "group": "treat",
+      "steps": ["s_iv_needle", "s_pinch", "s_iv_arm", "s_iv_tell"],
+      "ja": "点滴をします",
+      "text": {
+        "en":   { "t": "We will start an IV drip", "checked": false },
+        "zh":   { "t": "我们要给您输液（打点滴）", "checked": false },
+        "ko":   { "t": "수액(링거)을 놓겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ truyền dịch cho bạn", "checked": false },
+        "pt":   { "t": "Vamos colocar soro na veia", "checked": false },
+        "tl":   { "t": "Lalagyan ka namin ng suwero (IV)", "checked": false },
+        "id":   { "t": "Kami akan memasang infus", "checked": false },
+        "ne":   { "t": "हामी सलाइन (IV) लगाउँछौं", "checked": false },
+        "my":   { "t": "ဆေးသွင်း (ဒရစ်) ချိတ်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner suero (vía intravenosa)", "checked": false },
+        "easy": { "t": "てんてきを します", "checked": false }
+      }
+    },
+    { "id": "x_ivredo", "category": "proc", "icon": "🔄",
+      "group": "treat",
+      "steps": ["s_ivredo_needle", "s_pinch", "s_iv_arm", "s_iv_tell"],
+      "ja": "点滴の針を刺し替えます",
+      "text": {
+        "en":   { "t": "We will put your IV needle in a new place", "checked": false },
+        "zh":   { "t": "我们要给您重新扎点滴针", "checked": false },
+        "ko":   { "t": "링거 바늘을 다시 꽂겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đặt lại kim truyền", "checked": false },
+        "pt":   { "t": "Vamos trocar a agulha do soro de lugar", "checked": false },
+        "tl":   { "t": "Ililipat namin ang karayom ng swero", "checked": false },
+        "id":   { "t": "Kami akan memasang ulang jarum infus", "checked": false },
+        "ne":   { "t": "हामी सलाइनको सुई फेरि लगाउँछौं", "checked": false },
+        "my":   { "t": "ဆေးပိုက်အပ်ကို ပြန်ထိုးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a cambiar la aguja del suero de sitio", "checked": false },
+        "easy": { "t": "てんてきの はりを さしなおします", "checked": false }
+      }
+    },
+    { "id": "x_shot", "category": "proc", "icon": "💉",
+      "group": "treat",
+      "steps": ["s_shot_where", "s_pinch", "s_press_little", "s_tell_sick"],
+      "ja": "注射をします",
+      "text": {
+        "en":   { "t": "We will give you an injection", "checked": false },
+        "zh":   { "t": "我们要给您打针", "checked": false },
+        "ko":   { "t": "주사를 놓겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ tiêm cho bạn", "checked": false },
+        "pt":   { "t": "Vamos aplicar uma injeção", "checked": false },
+        "tl":   { "t": "Tuturukan ka namin ng iniksyon", "checked": false },
+        "id":   { "t": "Kami akan menyuntik Anda", "checked": false },
+        "ne":   { "t": "हामी सुई लगाउँछौं", "checked": false },
+        "my":   { "t": "ဆေးထိုးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner una inyección", "checked": false },
+        "easy": { "t": "ちゅうしゃを します", "checked": false }
+      }
+    },
+    { "id": "x_transfusion", "category": "proc", "icon": "🩸",
+      "group": "treat",
+      "steps": ["s_tf_what", "s_tf_check", "s_tf_watch", "s_tf_tell"],
+      "ja": "輸血をします",
+      "text": {
+        "en":   { "t": "We will give you a blood transfusion", "checked": false },
+        "zh":   { "t": "我们要给您输血", "checked": false },
+        "ko":   { "t": "수혈을 하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ truyền máu cho bạn", "checked": false },
+        "pt":   { "t": "Vamos fazer uma transfusão de sangue", "checked": false },
+        "tl":   { "t": "Bibigyan ka namin ng dugo (blood transfusion)", "checked": false },
+        "id":   { "t": "Kami akan melakukan transfusi darah", "checked": false },
+        "ne":   { "t": "हामी रगत चढाउँछौं", "checked": false },
+        "my":   { "t": "သွေးသွင်းပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a hacer una transfusión de sangre", "checked": false },
+        "easy": { "t": "ゆけつ（ちを いれること）を します", "checked": false }
+      }
+    },
+    { "id": "x_oxygen", "category": "proc", "icon": "😷",
+      "group": "treat",
+      "steps": ["s_o2_mask", "s_o2_keep", "s_o2_fire", "s_o2_tell"],
+      "ja": "酸素を吸います",
+      "text": {
+        "en":   { "t": "You will receive oxygen", "checked": false },
+        "zh":   { "t": "我们要给您吸氧", "checked": false },
+        "ko":   { "t": "산소를 드리겠습니다", "checked": false },
+        "vi":   { "t": "Bạn sẽ được thở oxy", "checked": false },
+        "pt":   { "t": "Você vai receber oxigênio", "checked": false },
+        "tl":   { "t": "Bibigyan ka ng oxygen", "checked": false },
+        "id":   { "t": "Anda akan diberi oksigen", "checked": false },
+        "ne":   { "t": "तपाईंलाई अक्सिजन दिइन्छ", "checked": false },
+        "my":   { "t": "အောက်ဆီဂျင် ရှူရပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a dar oxígeno", "checked": false },
+        "easy": { "t": "さんそを すいます", "checked": false }
+      }
+    },
+    { "id": "x_catheter", "category": "proc", "icon": "🚽",
+      "group": "treat",
+      "steps": ["s_cath_put", "s_ecg_relax", "s_cath_bag", "s_tube_pull", "s_cath_tell"],
+      "ja": "おしっこの管（カテーテル）を入れます",
+      "text": {
+        "en":   { "t": "We will put in a urinary catheter", "checked": false },
+        "zh":   { "t": "我们要给您插导尿管", "checked": false },
+        "ko":   { "t": "소변줄(도뇨관)을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đặt ống thông tiểu", "checked": false },
+        "pt":   { "t": "Vamos colocar uma sonda urinária", "checked": false },
+        "tl":   { "t": "Lalagyan ka namin ng tubo para sa ihi (catheter)", "checked": false },
+        "id":   { "t": "Kami akan memasang kateter urine", "checked": false },
+        "ne":   { "t": "हामी पिसाबको नली (क्याथेटर) राख्छौं", "checked": false },
+        "my":   { "t": "ဆီးပိုက် ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner una sonda urinaria", "checked": false },
+        "easy": { "t": "おしっこの くだを いれます", "checked": false }
+      }
+    },
+    { "id": "x_wound", "category": "proc", "icon": "🩹",
+      "group": "treat",
+      "steps": ["s_wd_look", "s_wd_clean", "s_wd_sting", "s_wd_dry", "s_wd_tell"],
+      "ja": "傷の手当てをします",
+      "text": {
+        "en":   { "t": "We will take care of your wound", "checked": false },
+        "zh":   { "t": "我们要给您处理伤口", "checked": false },
+        "ko":   { "t": "상처를 치료하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chăm sóc vết thương", "checked": false },
+        "pt":   { "t": "Vamos cuidar do seu ferimento", "checked": false },
+        "tl":   { "t": "Gagamutin namin ang sugat mo", "checked": false },
+        "id":   { "t": "Kami akan merawat luka Anda", "checked": false },
+        "ne":   { "t": "हामी घाउको उपचार गर्छौं", "checked": false },
+        "my":   { "t": "အနာကို ပြုစု ဆေးထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a curar la herida", "checked": false },
+        "easy": { "t": "きずの てあてを します", "checked": false }
+      }
+    },
+    { "id": "x_vitals", "category": "proc", "icon": "🌡️",
+      "group": "treat",
+      "steps": ["s_vt_time", "s_vt_temp", "s_vt_bp", "s_vt_spo2"],
+      "ja": "熱と血圧を測ります",
+      "text": {
+        "en":   { "t": "We will check your temperature and blood pressure", "checked": false },
+        "zh":   { "t": "我们要给您量体温和血压", "checked": false },
+        "ko":   { "t": "체온과 혈압을 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo nhiệt độ và huyết áp", "checked": false },
+        "pt":   { "t": "Vamos medir sua temperatura e pressão", "checked": false },
+        "tl":   { "t": "Susukatin namin ang temperatura at presyon mo", "checked": false },
+        "id":   { "t": "Kami akan mengukur suhu dan tekanan darah Anda", "checked": false },
+        "ne":   { "t": "हामी ज्वरो र रक्तचाप नाप्छौं", "checked": false },
+        "my":   { "t": "ကိုယ်အပူချိန်နှင့် သွေးပေါင်ချိန် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a tomar la temperatura y la presión", "checked": false },
+        "easy": { "t": "ねつと けつあつを はかります", "checked": false }
+      }
+    },
     { "id": "x_surgery", "category": "proc", "icon": "🏥",
+      "group": "surg",
       "steps": ["s_fast_nofood", "s_surg_gown", "s_surg_remove", "s_surg_makeup", "s_surg_go", "s_surg_family"],
       "ja": "手術の前の準備",
       "text": {
@@ -2208,359 +3875,2214 @@ const PHRASES = {
         "ko":   { "t": "수술 전 준비", "checked": false },
         "vi":   { "t": "Chuẩn bị trước phẫu thuật", "checked": false },
         "pt":   { "t": "Preparação para a cirurgia", "checked": false },
+        "tl":   { "t": "Paghahanda para sa operasyon", "checked": false },
+        "id":   { "t": "Persiapan operasi", "checked": false },
+        "ne":   { "t": "शल्यक्रियाको तयारी", "checked": false },
+        "my":   { "t": "ခွဲစိတ်မှုအတွက် ပြင်ဆင်ခြင်း", "checked": false },
+        "es":   { "t": "Preparación para la cirugía", "checked": false },
         "easy": { "t": "しゅじゅつの まえの じゅんび", "checked": false }
       }
     },
+    { "id": "x_anesthesia", "category": "proc", "icon": "😴",
+      "group": "surg",
+      "steps": ["s_an_sleep", "s_an_teeth", "s_an_allergy", "s_an_mask", "s_an_wake"],
+      "ja": "麻酔について",
+      "text": {
+        "en":   { "t": "About anesthesia", "checked": false },
+        "zh":   { "t": "关于麻醉", "checked": false },
+        "ko":   { "t": "마취에 대해", "checked": false },
+        "vi":   { "t": "Về gây mê", "checked": false },
+        "pt":   { "t": "Sobre a anestesia", "checked": false },
+        "tl":   { "t": "Tungkol sa anesthesia", "checked": false },
+        "id":   { "t": "Tentang bius (anestesi)", "checked": false },
+        "ne":   { "t": "एनेस्थेसिया (बेहोस पार्ने औषधि) बारे", "checked": false },
+        "my":   { "t": "မေ့ဆေး အကြောင်း", "checked": false },
+        "es":   { "t": "Sobre la anestesia", "checked": false },
+        "easy": { "t": "ますいに ついて", "checked": false }
+      }
+    },
+    { "id": "x_postop", "category": "proc", "icon": "🛌",
+      "group": "surg",
+      "steps": ["s_po_done", "s_po_pain", "s_tube_pull", "s_po_water", "s_po_walk", "n_callbutton"],
+      "ja": "手術のあと",
+      "text": {
+        "en":   { "t": "After surgery", "checked": false },
+        "zh":   { "t": "手术后", "checked": false },
+        "ko":   { "t": "수술 후", "checked": false },
+        "vi":   { "t": "Sau phẫu thuật", "checked": false },
+        "pt":   { "t": "Depois da cirurgia", "checked": false },
+        "tl":   { "t": "Pagkatapos ng operasyon", "checked": false },
+        "id":   { "t": "Setelah operasi", "checked": false },
+        "ne":   { "t": "शल्यक्रियापछि", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ပြီးနောက်", "checked": false },
+        "es":   { "t": "Después de la cirugía", "checked": false },
+        "easy": { "t": "しゅじゅつの あと", "checked": false }
+      }
+    },
+    { "id": "x_admit", "category": "proc", "icon": "🛏️",
+      "group": "stay",
+      "steps": ["n_callbutton", "s_ad_band", "s_ad_outfood", "s_ad_ownmed", "s_ad_fall", "s_ad_valuables", "s_ad_nosmoke", "s_ad_visit", "s_ad_phone"],
+      "ja": "入院生活について",
+      "text": {
+        "en":   { "t": "About your hospital stay", "checked": false },
+        "zh":   { "t": "关于住院生活", "checked": false },
+        "ko":   { "t": "입원 생활에 대해", "checked": false },
+        "vi":   { "t": "Về cuộc sống khi nằm viện", "checked": false },
+        "pt":   { "t": "Sobre a vida no hospital", "checked": false },
+        "tl":   { "t": "Tungkol sa pananatili mo sa ospital", "checked": false },
+        "id":   { "t": "Tentang rawat inap Anda", "checked": false },
+        "ne":   { "t": "अस्पतालमा बस्दाका कुराहरू", "checked": false },
+        "my":   { "t": "ဆေးရုံတက်နေစဉ် အကြောင်း", "checked": false },
+        "es":   { "t": "Sobre su estancia en el hospital", "checked": false },
+        "easy": { "t": "にゅういん せいかつに ついて", "checked": false }
+      }
+    },
+    { "id": "x_ward_day", "category": "proc", "icon": "🕖",
+      "group": "stay",
+      "steps": ["s_ad_wake", "s_ad_meal", "s_ad_round", "s_ad_bath", "s_ad_lights", "s_ad_laundry", "s_ad_shop", "s_ad_tv"],
+      "ja": "病棟での1日",
+      "text": {
+        "en":   { "t": "A day in the ward", "checked": false },
+        "zh":   { "t": "病房的一天", "checked": false },
+        "ko":   { "t": "병동에서의 하루", "checked": false },
+        "vi":   { "t": "Một ngày ở khoa nội trú", "checked": false },
+        "pt":   { "t": "Um dia na enfermaria", "checked": false },
+        "tl":   { "t": "Isang araw sa ward", "checked": false },
+        "id":   { "t": "Sehari di bangsal", "checked": false },
+        "ne":   { "t": "वार्डमा एक दिन", "checked": false },
+        "my":   { "t": "ဆေးရုံ အဆောင်ရှိ တစ်နေ့တာ", "checked": false },
+        "es":   { "t": "Un día en la planta", "checked": false },
+        "easy": { "t": "びょうとうの 1にち", "checked": false }
+      }
+    },
+    { "id": "x_rest", "category": "proc", "icon": "😌",
+      "group": "stay",
+      "steps": ["s_rs_bed", "s_rs_toilet", "s_rs_until", "n_callbutton"],
+      "ja": "安静にしてください",
+      "text": {
+        "en":   { "t": "You need bed rest", "checked": false },
+        "zh":   { "t": "请您静养（卧床休息）", "checked": false },
+        "ko":   { "t": "안정이 필요합니다", "checked": false },
+        "vi":   { "t": "Bạn cần nằm nghỉ tại giường", "checked": false },
+        "pt":   { "t": "Você precisa ficar em repouso", "checked": false },
+        "tl":   { "t": "Kailangan mong magpahinga sa kama", "checked": false },
+        "id":   { "t": "Anda perlu istirahat di tempat tidur", "checked": false },
+        "ne":   { "t": "तपाईंले ओछ्यानमै आराम गर्नुपर्छ", "checked": false },
+        "my":   { "t": "အိပ်ရာပေါ်တွင် အနားယူရန် လိုပါသည်", "checked": false },
+        "es":   { "t": "Necesita guardar reposo", "checked": false },
+        "easy": { "t": "しずかに やすんで ください", "checked": false }
+      }
+    },
+    { "id": "x_rehab", "category": "proc", "icon": "🏋️",
+      "group": "stay",
+      "steps": ["s_rh_what", "s_rh_staff", "s_rh_clothes", "s_rh_tell"],
+      "ja": "リハビリをします",
+      "text": {
+        "en":   { "t": "You will do rehabilitation", "checked": false },
+        "zh":   { "t": "您要做康复训练", "checked": false },
+        "ko":   { "t": "재활 치료를 하겠습니다", "checked": false },
+        "vi":   { "t": "Bạn sẽ tập phục hồi chức năng", "checked": false },
+        "pt":   { "t": "Você vai fazer reabilitação", "checked": false },
+        "tl":   { "t": "Magsasagawa ka ng rehabilitation (therapy)", "checked": false },
+        "id":   { "t": "Anda akan menjalani rehabilitasi", "checked": false },
+        "ne":   { "t": "तपाईंले रिह्याब (पुनर्स्थापना) अभ्यास गर्नुहुन्छ", "checked": false },
+        "my":   { "t": "ပြန်လည်သန်စွမ်းရေး လေ့ကျင့်ခန်း လုပ်ပါမည်", "checked": false },
+        "es":   { "t": "Va a hacer rehabilitación", "checked": false },
+        "easy": { "t": "リハビリ（からだを うごかす れんしゅう）を します", "checked": false }
+      }
+    },
+    { "id": "x_discharge", "category": "proc", "icon": "🏠",
+      "group": "stay",
+      "steps": ["s_dc_day", "s_dc_med", "s_dc_wound", "s_dc_food", "s_dc_next", "s_dc_test", "s_dc_bath", "s_dc_work", "s_dc_emerg", "s_dc_pay", "s_dc_paper", "s_dc_belong"],
+      "ja": "退院について",
+      "text": {
+        "en":   { "t": "About leaving the hospital", "checked": false },
+        "zh":   { "t": "关于出院", "checked": false },
+        "ko":   { "t": "퇴원에 대해", "checked": false },
+        "vi":   { "t": "Về việc xuất viện", "checked": false },
+        "pt":   { "t": "Sobre a alta hospitalar", "checked": false },
+        "tl":   { "t": "Tungkol sa paglabas mo sa ospital", "checked": false },
+        "id":   { "t": "Tentang pulang dari rumah sakit", "checked": false },
+        "ne":   { "t": "अस्पतालबाट डिस्चार्ज हुने बारे", "checked": false },
+        "my":   { "t": "ဆေးရုံဆင်းခြင်း အကြောင်း", "checked": false },
+        "es":   { "t": "Sobre el alta del hospital", "checked": false },
+        "easy": { "t": "たいいんに ついて", "checked": false }
+      }
+    },
+
     { "id": "s_blood_arm", "category": "procstep", "icon": "💪",
       "ja": "腕から血をとります",
+      "short": "採血",
       "text": {
         "en":   { "t": "We will take blood from your arm", "checked": false },
         "zh":   { "t": "从手臂抽血", "checked": false },
         "ko":   { "t": "팔에서 피를 뽑겠습니다", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ lấy máu ở cánh tay", "checked": false },
         "pt":   { "t": "Vamos tirar sangue do seu braço", "checked": false },
+        "tl":   { "t": "Kukuha kami ng dugo sa braso mo", "checked": false },
+        "id":   { "t": "Kami akan mengambil darah dari lengan Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको पाखुराबाट रगत निकाल्छौं", "checked": false },
+        "my":   { "t": "လက်မောင်းမှ သွေးဖောက်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a sacar sangre del brazo", "checked": false },
         "easy": { "t": "うでから ちを とります", "checked": false }
       }
     },
     { "id": "s_fist", "category": "procstep", "icon": "✊",
       "ja": "親指を中に入れて、手をにぎってください",
+      "short": "手をにぎる",
       "text": {
         "en":   { "t": "Please make a fist with your thumb inside", "checked": false },
         "zh":   { "t": "请把大拇指握在里面，握紧拳头", "checked": false },
         "ko":   { "t": "엄지를 안에 넣고 주먹을 쥐어 주세요", "checked": false },
         "vi":   { "t": "Hãy nắm tay lại, ngón cái ở bên trong", "checked": false },
         "pt":   { "t": "Feche a mão com o polegar para dentro", "checked": false },
+        "tl":   { "t": "Pakikuyom ang kamay, nasa loob ang hinlalaki", "checked": false },
+        "id":   { "t": "Silakan kepalkan tangan dengan ibu jari di dalam", "checked": false },
+        "ne":   { "t": "बुढी औंला भित्र राखेर मुठ्ठी कस्नुहोस्", "checked": false },
+        "my":   { "t": "လက်မကို အတွင်းထည့်၍ လက်သီးဆုပ်ပါ", "checked": false },
+        "es":   { "t": "Cierre la mano con el pulgar adentro", "checked": false },
         "easy": { "t": "おやゆびを なかに いれて、てを にぎって ください", "checked": false }
       }
     },
     { "id": "s_pinch", "category": "procstep", "icon": "📍",
       "ja": "針を刺すとき、少しチクッとします",
+      "short": "チクッとする",
       "text": {
         "en":   { "t": "You will feel a small prick from the needle", "checked": false },
         "zh":   { "t": "扎针的时候会有一点疼", "checked": false },
         "ko":   { "t": "바늘을 찌를 때 조금 따끔해요", "checked": false },
         "vi":   { "t": "Khi kim đâm vào sẽ hơi nhói một chút", "checked": false },
         "pt":   { "t": "Vai sentir uma picadinha da agulha", "checked": false },
+        "tl":   { "t": "Medyo kikirot nang kaunti kapag itinusok ang karayom", "checked": false },
+        "id":   { "t": "Akan terasa sedikit sakit saat jarum masuk", "checked": false },
+        "ne":   { "t": "सुई लगाउँदा अलिकति घोच्छ", "checked": false },
+        "my":   { "t": "အပ်ထိုးစဉ် နည်းနည်း စူးပါမည်", "checked": false },
+        "es":   { "t": "Sentirá un pequeño pinchazo con la aguja", "checked": false },
         "easy": { "t": "はりを さす とき、すこし いたいです", "checked": false }
       }
     },
     { "id": "s_press", "category": "procstep", "icon": "🩹",
       "ja": "終わったら、5分くらい押さえてください",
+      "short": "押さえる",
       "text": {
         "en":   { "t": "Afterwards, please press on the spot for about 5 minutes", "checked": false },
         "zh":   { "t": "结束后，请按压约5分钟", "checked": false },
         "ko":   { "t": "끝나면 5분쯤 눌러 주세요", "checked": false },
         "vi":   { "t": "Xong rồi, hãy ấn giữ khoảng 5 phút", "checked": false },
         "pt":   { "t": "Depois, aperte o local por uns 5 minutos", "checked": false },
+        "tl":   { "t": "Pagkatapos, pakidiinan ang lugar nang mga 5 minuto", "checked": false },
+        "id":   { "t": "Setelah selesai, tekan bekasnya sekitar 5 menit", "checked": false },
+        "ne":   { "t": "सकिएपछि त्यो ठाउँ करिब ५ मिनेट थिचिराख्नुहोस्", "checked": false },
+        "my":   { "t": "ပြီးလျှင် ထိုနေရာကို ၅ မိနစ်ခန့် ဖိထားပါ", "checked": false },
+        "es":   { "t": "Después, presione el lugar unos 5 minutos", "checked": false },
         "easy": { "t": "おわったら、5ふんぐらい おさえて ください", "checked": false }
       }
     },
     { "id": "s_iv_needle", "category": "procstep", "icon": "💧",
       "ja": "腕に細い管を入れて、薬（点滴）を入れます",
+      "short": "点滴の管を入れる",
       "text": {
         "en":   { "t": "We will put a thin tube in your arm to give you fluid or medicine", "checked": false },
         "zh":   { "t": "在手臂上放一根细管，输入药液", "checked": false },
         "ko":   { "t": "팔에 가는 관을 넣어서 약(수액)을 넣겠습니다", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ đặt một ống nhỏ vào tay để truyền thuốc (dịch)", "checked": false },
         "pt":   { "t": "Vamos colocar um tubinho no seu braço para dar soro ou remédio", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng maliit na tubo sa braso mo para sa suwero o gamot", "checked": false },
+        "id":   { "t": "Kami akan memasukkan selang kecil ke lengan Anda untuk cairan atau obat", "checked": false },
+        "ne":   { "t": "सलाइन वा औषधि दिन हामी तपाईंको पाखुरामा सानो नली राख्छौं", "checked": false },
+        "my":   { "t": "ဆေးရည် သို့မဟုတ် ဆေးသွင်းရန် လက်မောင်းထဲသို့ ပိုက်သေးသေး ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le pondremos un tubito delgado en el brazo para darle suero o medicamento", "checked": false },
         "easy": { "t": "うでに ほそい くだを いれて、くすりを いれます", "checked": false }
       }
     },
     { "id": "s_iv_arm", "category": "procstep", "icon": "🙅",
       "ja": "点滴をしている腕は、あまり曲げないでください",
+      "short": "腕を曲げない",
       "text": {
         "en":   { "t": "Please try not to bend the arm with the IV", "checked": false },
         "zh":   { "t": "输液的手臂请尽量不要弯曲", "checked": false },
         "ko":   { "t": "수액을 맞는 팔은 되도록 굽히지 마세요", "checked": false },
         "vi":   { "t": "Hạn chế gập cánh tay đang truyền dịch", "checked": false },
         "pt":   { "t": "Evite dobrar o braço com o soro", "checked": false },
+        "tl":   { "t": "Huwag masyadong ibaluktot ang braso na may suwero", "checked": false },
+        "id":   { "t": "Usahakan jangan menekuk lengan yang diinfus", "checked": false },
+        "ne":   { "t": "सलाइन लगाएको हात धेरै नखुम्च्याउनुहोस्", "checked": false },
+        "my":   { "t": "ဆေးသွင်းထားသော လက်ကို သိပ်မကွေးပါနှင့်", "checked": false },
+        "es":   { "t": "Trate de no doblar el brazo que tiene el suero", "checked": false },
         "easy": { "t": "てんてきを している うでは、あまり まげないで ください", "checked": false }
       }
     },
     { "id": "s_iv_tell", "category": "procstep", "icon": "🔔",
       "ja": "痛い・はれる・ぬれているときは、すぐ教えてください",
+      "short": "痛い・はれたら教える",
       "text": {
         "en":   { "t": "Tell us right away if it hurts, swells, or gets wet", "checked": false },
         "zh":   { "t": "如果疼、肿或者渗湿，请马上告诉我们", "checked": false },
         "ko":   { "t": "아프거나 붓거나 젖으면 바로 알려 주세요", "checked": false },
         "vi":   { "t": "Nếu đau, sưng hoặc bị ướt, hãy báo ngay", "checked": false },
         "pt":   { "t": "Avise logo se doer, inchar ou ficar molhado", "checked": false },
+        "tl":   { "t": "Sabihin agad kung masakit, namamaga, o nababasa", "checked": false },
+        "id":   { "t": "Segera beri tahu kami kalau sakit, bengkak, atau basah", "checked": false },
+        "ne":   { "t": "दुख्यो, सुन्नियो वा भिज्यो भने तुरुन्त भन्नुहोस्", "checked": false },
+        "my":   { "t": "နာလျှင်၊ ရောင်လျှင်၊ စိုလျှင် ချက်ချင်း ပြောပါ", "checked": false },
+        "es":   { "t": "Avísenos enseguida si le duele, se hincha o se moja", "checked": false },
         "easy": { "t": "いたい・はれる・ぬれる ときは、すぐ おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_ivredo_needle", "category": "procstep", "icon": "🔄",
+      "ja": "別のところに、細い管を入れなおします",
+      "short": "管を入れなおす",
+      "text": {
+        "en":   { "t": "We will put a thin tube in a different place", "checked": false },
+        "zh":   { "t": "我们会在别的地方重新放入一根细管", "checked": false },
+        "ko":   { "t": "다른 곳에 가는 관을 다시 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đặt lại ống nhỏ ở chỗ khác", "checked": false },
+        "pt":   { "t": "Vamos colocar um tubo fino em outro lugar", "checked": false },
+        "tl":   { "t": "Maglalagay ulit kami ng manipis na tubo sa ibang lugar", "checked": false },
+        "id":   { "t": "Kami akan memasang ulang selang tipis di tempat lain", "checked": false },
+        "ne":   { "t": "अर्को ठाउँमा पातलो नली फेरि छिराउँछौं", "checked": false },
+        "my":   { "t": "နေရာအသစ်တွင် ပိုက်သေး ပြန်ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner un tubo fino en otro sitio", "checked": false },
+        "easy": { "t": "べつの ところに、ほそい くだを いれなおします", "checked": false }
       }
     },
     { "id": "s_xray_photo", "category": "procstep", "icon": "📷",
       "ja": "体の中の写真を撮ります。痛くありません",
+      "short": "写真を撮る",
       "text": {
         "en":   { "t": "We will take a picture of the inside of your body. It does not hurt", "checked": false },
         "zh":   { "t": "拍摄身体内部的照片，不会疼", "checked": false },
         "ko":   { "t": "몸속 사진을 찍어요. 아프지 않아요", "checked": false },
         "vi":   { "t": "Chụp hình bên trong cơ thể. Không đau", "checked": false },
         "pt":   { "t": "Vamos tirar uma foto do interior do corpo. Não dói", "checked": false },
+        "tl":   { "t": "Kukunan namin ng larawan ang loob ng katawan mo. Hindi ito masakit", "checked": false },
+        "id":   { "t": "Kami akan memotret bagian dalam tubuh Anda. Tidak sakit", "checked": false },
+        "ne":   { "t": "हामी शरीरभित्रको फोटो खिच्छौं। दुख्दैन", "checked": false },
+        "my":   { "t": "ကိုယ်ခန္ဓာ အတွင်းပိုင်းကို ဓာတ်ပုံ ရိုက်ပါမည်။ မနာပါ", "checked": false },
+        "es":   { "t": "Vamos a tomar una imagen del interior de su cuerpo. No duele", "checked": false },
         "easy": { "t": "からだの なかの しゃしんを とります。いたく ありません", "checked": false }
       }
     },
     { "id": "s_metal", "category": "procstep", "icon": "📿",
       "ja": "金属（ネックレス・ヘアピン・時計など）を外してください",
+      "short": "金属を外す",
       "text": {
         "en":   { "t": "Please take off metal items (necklace, hairpins, watch, etc.)", "checked": false },
         "zh":   { "t": "请取下金属物品（项链、发夹、手表等）", "checked": false },
         "ko":   { "t": "금속(목걸이, 머리핀, 시계 등)을 빼 주세요", "checked": false },
         "vi":   { "t": "Vui lòng tháo đồ kim loại (dây chuyền, kẹp tóc, đồng hồ…)", "checked": false },
         "pt":   { "t": "Tire objetos de metal (colar, grampos, relógio etc.)", "checked": false },
+        "tl":   { "t": "Pakitanggal ang mga metal (kuwintas, hairpin, relo, atbp.)", "checked": false },
+        "id":   { "t": "Silakan lepaskan benda logam (kalung, jepit rambut, jam tangan, dll.)", "checked": false },
+        "ne":   { "t": "धातुका सामान (माला, हेयरपिन, घडी आदि) फुकाल्नुहोस्", "checked": false },
+        "my":   { "t": "သတ္တုပစ္စည်းများ (ဆွဲကြိုး၊ ဆံညှပ်၊ နာရီ စသည်) ချွတ်ပါ", "checked": false },
+        "es":   { "t": "Quítese los objetos de metal (collar, horquillas, reloj, etc.)", "checked": false },
         "easy": { "t": "きんぞく（ネックレス・ヘアピン・とけい など）を はずして ください", "checked": false }
       }
     },
     { "id": "s_breath", "category": "procstep", "icon": "😮",
       "ja": "合図をしたら、息を吸って止めてください",
+      "short": "合図の説明",
       "text": {
         "en":   { "t": "When we give a signal, breathe in and hold your breath", "checked": false },
         "zh":   { "t": "我们给信号时，请吸气并屏住呼吸", "checked": false },
         "ko":   { "t": "신호를 주면 숨을 들이쉬고 참아 주세요", "checked": false },
         "vi":   { "t": "Khi có tín hiệu, hãy hít vào và nín thở", "checked": false },
         "pt":   { "t": "Quando dermos o sinal, puxe o ar e prenda a respiração", "checked": false },
+        "tl":   { "t": "Kapag sinenyasan ka namin, huminga at pigilan ang hininga", "checked": false },
+        "id":   { "t": "Saat kami beri tanda, tarik napas lalu tahan", "checked": false },
+        "ne":   { "t": "हामीले संकेत गर्दा सास लिएर रोक्नुहोस्", "checked": false },
+        "my":   { "t": "အချက်ပြလျှင် အသက်ရှူသွင်းပြီး အောင့်ထားပါ", "checked": false },
+        "es":   { "t": "Cuando le avisemos, tome aire y aguante la respiración", "checked": false },
         "easy": { "t": "あいずを したら、いきを すって、とめて ください", "checked": false }
+      }
+    },
+    { "id": "s_cue_in", "category": "procstep", "icon": "🌬️",
+      "ja": "息を吸ってください",
+      "short": "吸って",
+      "text": {
+        "en":   { "t": "Breathe in", "checked": false },
+        "zh":   { "t": "请吸气", "checked": false },
+        "ko":   { "t": "숨을 들이쉬세요", "checked": false },
+        "vi":   { "t": "Hít vào", "checked": false },
+        "pt":   { "t": "Puxe o ar", "checked": false },
+        "tl":   { "t": "Huminga nang malalim (langhap)", "checked": false },
+        "id":   { "t": "Tarik napas", "checked": false },
+        "ne":   { "t": "सास भित्र तान्नुहोस्", "checked": false },
+        "my":   { "t": "အသက်ကို ရှူသွင်းပါ", "checked": false },
+        "es":   { "t": "Tome aire", "checked": false },
+        "easy": { "t": "いきを すって ください", "checked": false }
+      }
+    },
+    { "id": "s_cue_hold", "category": "procstep", "icon": "✋",
+      "ja": "息を止めてください",
+      "short": "止めて",
+      "text": {
+        "en":   { "t": "Hold your breath", "checked": false },
+        "zh":   { "t": "请屏住呼吸", "checked": false },
+        "ko":   { "t": "숨을 멈추세요", "checked": false },
+        "vi":   { "t": "Nín thở", "checked": false },
+        "pt":   { "t": "Prenda a respiração", "checked": false },
+        "tl":   { "t": "Pigilan ang hininga", "checked": false },
+        "id":   { "t": "Tahan napas", "checked": false },
+        "ne":   { "t": "सास रोक्नुहोस्", "checked": false },
+        "my":   { "t": "အသက်ကို အောင့်ထားပါ", "checked": false },
+        "es":   { "t": "Aguante la respiración", "checked": false },
+        "easy": { "t": "いきを とめて ください", "checked": false }
+      }
+    },
+    { "id": "s_cue_out", "category": "procstep", "icon": "😮‍💨",
+      "ja": "楽にしてください。息をしていいです",
+      "short": "楽にして",
+      "text": {
+        "en":   { "t": "Relax. You can breathe now", "checked": false },
+        "zh":   { "t": "放松，可以呼吸了", "checked": false },
+        "ko":   { "t": "편하게 숨 쉬세요", "checked": false },
+        "vi":   { "t": "Thả lỏng. Bạn có thể thở bình thường", "checked": false },
+        "pt":   { "t": "Pode relaxar e respirar", "checked": false },
+        "tl":   { "t": "Mag-relax. Puwede ka nang huminga", "checked": false },
+        "id":   { "t": "Santai. Silakan bernapas lagi", "checked": false },
+        "ne":   { "t": "आराम गर्नुहोस्। अब सास फेर्न सक्नुहुन्छ", "checked": false },
+        "my":   { "t": "အေးဆေးနေပါ။ အသက် ရှူလို့ ရပါပြီ", "checked": false },
+        "es":   { "t": "Relájese. Ya puede respirar", "checked": false },
+        "easy": { "t": "らくに して ください。いきを して いいです", "checked": false }
       }
     },
     { "id": "s_done", "category": "procstep", "icon": "👍",
       "ja": "終わりました。楽にしてください",
+      "short": "終わり",
       "text": {
         "en":   { "t": "All done. Please relax", "checked": false },
         "zh":   { "t": "结束了，请放松", "checked": false },
         "ko":   { "t": "끝났어요. 편하게 계세요", "checked": false },
         "vi":   { "t": "Xong rồi. Bạn cứ thoải mái", "checked": false },
         "pt":   { "t": "Terminou. Pode relaxar", "checked": false },
+        "tl":   { "t": "Tapos na. Mag-relax ka na", "checked": false },
+        "id":   { "t": "Sudah selesai. Silakan santai", "checked": false },
+        "ne":   { "t": "सकियो। आराम गर्नुहोस्", "checked": false },
+        "my":   { "t": "ပြီးပါပြီ။ အေးအေးဆေးဆေး နေပါ", "checked": false },
+        "es":   { "t": "Ya terminamos. Relájese", "checked": false },
         "easy": { "t": "おわりました。らくに して ください", "checked": false }
       }
     },
     { "id": "s_ct_bed", "category": "procstep", "icon": "🛏️",
       "ja": "台の上にあおむけに寝ます。台が機械の中に動きます",
+      "short": "台に寝る",
       "text": {
         "en":   { "t": "You will lie on your back on a table. The table moves into the machine", "checked": false },
         "zh":   { "t": "请平躺在检查台上，检查台会移动到机器里", "checked": false },
         "ko":   { "t": "검사대 위에 똑바로 누워요. 검사대가 기계 안으로 움직여요", "checked": false },
         "vi":   { "t": "Bạn nằm ngửa trên bàn. Bàn sẽ di chuyển vào trong máy", "checked": false },
         "pt":   { "t": "Você vai deitar de barriga para cima. A mesa entra na máquina", "checked": false },
+        "tl":   { "t": "Hihiga ka nang patihaya sa mesa. Papasok ang mesa sa makina", "checked": false },
+        "id":   { "t": "Anda akan berbaring telentang di meja. Meja akan masuk ke dalam mesin", "checked": false },
+        "ne":   { "t": "तपाईं टेबलमा उत्तानो पल्टिनुहुन्छ। टेबल मेसिनभित्र जान्छ", "checked": false },
+        "my":   { "t": "ကုတင်ပေါ်တွင် ပက်လက် အိပ်ရပါမည်။ ကုတင်သည် စက်ထဲသို့ ဝင်သွားပါမည်", "checked": false },
+        "es":   { "t": "Se acostará boca arriba en una camilla. La camilla entrará en la máquina", "checked": false },
         "easy": { "t": "だいの うえに あおむけに ねます。だいが きかいの なかに うごきます", "checked": false }
       }
     },
     { "id": "s_nopain", "category": "procstep", "icon": "😌",
       "ja": "痛くありません",
+      "short": "痛くない",
       "text": {
         "en":   { "t": "It does not hurt", "checked": false },
         "zh":   { "t": "不会疼", "checked": false },
         "ko":   { "t": "아프지 않아요", "checked": false },
         "vi":   { "t": "Không đau", "checked": false },
         "pt":   { "t": "Não dói", "checked": false },
+        "tl":   { "t": "Hindi ito masakit", "checked": false },
+        "id":   { "t": "Tidak sakit", "checked": false },
+        "ne":   { "t": "दुख्दैन", "checked": false },
+        "my":   { "t": "မနာပါ", "checked": false },
+        "es":   { "t": "No duele", "checked": false },
         "easy": { "t": "いたく ありません", "checked": false }
       }
     },
     { "id": "s_nomove", "category": "procstep", "icon": "🧍",
       "ja": "検査の間は、体を動かさないでください",
+      "short": "動かない",
       "text": {
         "en":   { "t": "Please keep still during the test", "checked": false },
         "zh":   { "t": "检查时请不要动", "checked": false },
         "ko":   { "t": "검사하는 동안 움직이지 마세요", "checked": false },
         "vi":   { "t": "Vui lòng nằm yên trong lúc kiểm tra", "checked": false },
         "pt":   { "t": "Fique parado(a) durante o exame", "checked": false },
+        "tl":   { "t": "Huwag gumalaw habang ginagawa ang test", "checked": false },
+        "id":   { "t": "Mohon jangan bergerak selama pemeriksaan", "checked": false },
+        "ne":   { "t": "जाँच गर्दा शरीर नचलाउनुहोस्", "checked": false },
+        "my":   { "t": "စစ်ဆေးနေစဉ် မလှုပ်ပါနှင့်", "checked": false },
+        "es":   { "t": "Por favor, no se mueva durante el examen", "checked": false },
         "easy": { "t": "けんさの あいだは、うごかないで ください", "checked": false }
       }
     },
     { "id": "s_mri_noise", "category": "procstep", "icon": "🔊",
       "ja": "強い磁石の機械です。検査中は大きな音がします",
+      "short": "大きな音",
       "text": {
         "en":   { "t": "It is a machine with a strong magnet. It makes loud noises during the test", "checked": false },
         "zh":   { "t": "这是强磁场的机器，检查时会有很大的声音", "checked": false },
         "ko":   { "t": "강한 자석 기계예요. 검사 중에 큰 소리가 나요", "checked": false },
         "vi":   { "t": "Đây là máy có nam châm mạnh. Khi chụp máy sẽ kêu to", "checked": false },
         "pt":   { "t": "É uma máquina com um ímã forte. Faz muito barulho durante o exame", "checked": false },
+        "tl":   { "t": "Makina ito na may malakas na magnet. Maingay ito habang ginagawa ang test", "checked": false },
+        "id":   { "t": "Mesin ini memakai magnet yang kuat. Akan ada suara keras selama pemeriksaan", "checked": false },
+        "ne":   { "t": "यो बलियो चुम्बक भएको मेसिन हो। जाँचको बेला ठूलो आवाज आउँछ", "checked": false },
+        "my":   { "t": "သံလိုက်အားပြင်း စက်ဖြစ်ပါသည်။ စစ်ဆေးနေစဉ် အသံကျယ်ပါမည်", "checked": false },
+        "es":   { "t": "Es una máquina con un imán muy fuerte. Hace ruidos fuertes durante el examen", "checked": false },
         "easy": { "t": "つよい じしゃくの きかいです。けんさの とき、おおきな おとが します", "checked": false }
       }
     },
     { "id": "s_mri_metal", "category": "procstep", "icon": "🧲",
       "ja": "金属はすべて外してください。体の中に金属（ペースメーカーなど）があれば教えてください",
+      "short": "金属・ペースメーカー",
       "text": {
         "en":   { "t": "Remove all metal. Tell us if you have metal inside your body (for example, a pacemaker)", "checked": false },
         "zh":   { "t": "请取下所有金属物品。如果体内有金属（如心脏起搏器），请告诉我们", "checked": false },
         "ko":   { "t": "금속은 모두 빼 주세요. 몸속에 금속(심장박동기 등)이 있으면 알려 주세요", "checked": false },
         "vi":   { "t": "Tháo hết đồ kim loại. Nếu trong người có kim loại (như máy tạo nhịp tim), hãy báo cho chúng tôi", "checked": false },
         "pt":   { "t": "Tire todo o metal. Avise se tiver metal dentro do corpo (por exemplo, marca-passo)", "checked": false },
+        "tl":   { "t": "Tanggalin ang lahat ng metal. Sabihin sa amin kung may metal sa loob ng katawan mo (halimbawa, pacemaker)", "checked": false },
+        "id":   { "t": "Lepaskan semua logam. Beri tahu kami kalau ada logam di dalam tubuh Anda (misalnya alat pacu jantung)", "checked": false },
+        "ne":   { "t": "सबै धातु फुकाल्नुहोस्। शरीरभित्र धातु (जस्तै पेसमेकर) छ भने भन्नुहोस्", "checked": false },
+        "my":   { "t": "သတ္တုအားလုံး ချွတ်ပါ။ ကိုယ်ခန္ဓာအတွင်း သတ္တု (ဥပမာ နှလုံးခုန်စက်) ရှိလျှင် ပြောပါ", "checked": false },
+        "es":   { "t": "Quítese todo el metal. Avísenos si tiene metal dentro del cuerpo (por ejemplo, un marcapasos)", "checked": false },
         "easy": { "t": "きんぞくは ぜんぶ はずして ください。からだの なかに きんぞく（ペースメーカー など）が あったら、おしえて ください", "checked": false }
       }
     },
     { "id": "s_mri_time", "category": "procstep", "icon": "⏱️",
       "ja": "30分くらいかかります",
+      "short": "30分かかる",
       "text": {
         "en":   { "t": "It takes about 30 minutes", "checked": false },
         "zh":   { "t": "大约需要30分钟", "checked": false },
         "ko":   { "t": "30분쯤 걸려요", "checked": false },
         "vi":   { "t": "Mất khoảng 30 phút", "checked": false },
         "pt":   { "t": "Leva uns 30 minutos", "checked": false },
+        "tl":   { "t": "Mga 30 minuto ito", "checked": false },
+        "id":   { "t": "Waktunya sekitar 30 menit", "checked": false },
+        "ne":   { "t": "करिब ३० मिनेट लाग्छ", "checked": false },
+        "my":   { "t": "မိနစ် ၃၀ ခန့် ကြာပါမည်", "checked": false },
+        "es":   { "t": "Dura unos 30 minutos", "checked": false },
         "easy": { "t": "30ぷんぐらい かかります", "checked": false }
       }
     },
     { "id": "s_mri_ball", "category": "procstep", "icon": "🔴",
       "ja": "気分が悪くなったら、このボールをにぎって知らせてください",
+      "short": "気分が悪いときのボール",
       "text": {
         "en":   { "t": "If you feel unwell, squeeze this ball to let us know", "checked": false },
         "zh":   { "t": "如果不舒服，请握这个球通知我们", "checked": false },
         "ko":   { "t": "몸이 안 좋으면 이 공을 쥐어서 알려 주세요", "checked": false },
         "vi":   { "t": "Nếu thấy khó chịu, hãy bóp quả bóng này để báo", "checked": false },
         "pt":   { "t": "Se passar mal, aperte esta bola para nos avisar", "checked": false },
+        "tl":   { "t": "Kung masama ang pakiramdam mo, pisilin ang bolang ito para malaman namin", "checked": false },
+        "id":   { "t": "Kalau merasa tidak enak, remas bola ini untuk memberi tahu kami", "checked": false },
+        "ne":   { "t": "बिसञ्चो भएमा यो बल थिचेर हामीलाई जानकारी दिनुहोस्", "checked": false },
+        "my":   { "t": "နေမကောင်းလျှင် ဤဘောလုံးကို ညှစ်၍ အသိပေးပါ", "checked": false },
+        "es":   { "t": "Si se siente mal, apriete esta pelota para avisarnos", "checked": false },
         "easy": { "t": "きもちが わるく なったら、この ボールを にぎって おしえて ください", "checked": false }
       }
     },
     { "id": "s_ecg_sticker", "category": "procstep", "icon": "🩺",
       "ja": "胸と手首・足首にシールをつけます",
+      "short": "シールをつける",
       "text": {
         "en":   { "t": "We will put stickers on your chest, wrists and ankles", "checked": false },
         "zh":   { "t": "在胸口、手腕和脚踝贴上电极片", "checked": false },
         "ko":   { "t": "가슴과 손목, 발목에 스티커를 붙여요", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ dán miếng dán lên ngực, cổ tay và cổ chân", "checked": false },
         "pt":   { "t": "Vamos colocar adesivos no peito, nos pulsos e nos tornozelos", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng mga sticker sa dibdib, pulso at bukung-bukong mo", "checked": false },
+        "id":   { "t": "Kami akan menempelkan stiker di dada, pergelangan tangan, dan pergelangan kaki Anda", "checked": false },
+        "ne":   { "t": "हामी छाती, नाडी र गोलिगाँठामा स्टिकर टाँस्छौं", "checked": false },
+        "my":   { "t": "ရင်ဘတ်၊ လက်ကောက်ဝတ်နှင့် ခြေချင်းဝတ်တွင် စတစ်ကာ ကပ်ပါမည်", "checked": false },
+        "es":   { "t": "Le pondremos unos parches en el pecho, las muñecas y los tobillos", "checked": false },
         "easy": { "t": "むねと てくび・あしくびに シールを つけます", "checked": false }
       }
     },
     { "id": "s_ecg_relax", "category": "procstep", "icon": "😴",
       "ja": "力を抜いて、じっとしていてください",
+      "short": "力を抜く",
       "text": {
         "en":   { "t": "Please relax and stay still", "checked": false },
         "zh":   { "t": "请放松，保持不动", "checked": false },
         "ko":   { "t": "힘을 빼고 가만히 계세요", "checked": false },
         "vi":   { "t": "Hãy thả lỏng và nằm yên", "checked": false },
         "pt":   { "t": "Relaxe e fique parado(a)", "checked": false },
+        "tl":   { "t": "Mag-relax at huwag gumalaw", "checked": false },
+        "id":   { "t": "Silakan santai dan jangan bergerak", "checked": false },
+        "ne":   { "t": "शरीर खुकुलो पारेर चुपचाप बस्नुहोस्", "checked": false },
+        "my":   { "t": "အားလျှော့ပြီး ငြိမ်ငြိမ် နေပါ", "checked": false },
+        "es":   { "t": "Relájese y quédese quieto/a", "checked": false },
         "easy": { "t": "ちからを ぬいて、じっと して いて ください", "checked": false }
       }
     },
     { "id": "s_fast_nofood", "category": "procstep", "icon": "🚫",
       "ja": "検査（手術）の前は、食べてはいけません",
+      "short": "食べない",
       "text": {
         "en":   { "t": "You must not eat before the test (surgery)", "checked": false },
         "zh":   { "t": "检查（手术）前不能吃东西", "checked": false },
         "ko":   { "t": "검사(수술) 전에는 먹으면 안 돼요", "checked": false },
         "vi":   { "t": "Trước khi xét nghiệm (phẫu thuật), bạn không được ăn", "checked": false },
         "pt":   { "t": "Não pode comer antes do exame (cirurgia)", "checked": false },
+        "tl":   { "t": "Bawal kumain bago ang test (operasyon)", "checked": false },
+        "id":   { "t": "Anda tidak boleh makan sebelum pemeriksaan (operasi)", "checked": false },
+        "ne":   { "t": "जाँच (शल्यक्रिया) अघि खानु हुँदैन", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု (ခွဲစိတ်မှု) မတိုင်မီ မစားရပါ", "checked": false },
+        "es":   { "t": "No debe comer antes del examen (la cirugía)", "checked": false },
         "easy": { "t": "けんさ（しゅじゅつ）の まえは、たべては いけません", "checked": false }
       }
     },
     { "id": "s_fast_drink", "category": "procstep", "icon": "🥤",
       "ja": "飲んでいいもの・時間は、看護師が伝えます",
+      "short": "飲んでいいもの",
       "text": {
         "en":   { "t": "The nurse will tell you what you may drink, and until when", "checked": false },
         "zh":   { "t": "可以喝什么、喝到几点，护士会告诉您", "checked": false },
         "ko":   { "t": "무엇을 언제까지 마셔도 되는지 간호사가 알려 드려요", "checked": false },
         "vi":   { "t": "Y tá sẽ cho bạn biết được uống gì và đến mấy giờ", "checked": false },
         "pt":   { "t": "A enfermagem vai dizer o que pode beber e até que horas", "checked": false },
+        "tl":   { "t": "Sasabihin ng nars kung ano ang puwedeng inumin, at hanggang kailan", "checked": false },
+        "id":   { "t": "Perawat akan memberi tahu apa yang boleh diminum, dan sampai kapan", "checked": false },
+        "ne":   { "t": "के पिउन मिल्छ र कहिलेसम्म भन्ने कुरा नर्सले बताउनुहुन्छ", "checked": false },
+        "my":   { "t": "ဘာသောက်လို့ရလဲ၊ ဘယ်အချိန်အထိလဲ ဆိုတာ သူနာပြုက ပြောပါမည်", "checked": false },
+        "es":   { "t": "La enfermera le dirá qué puede beber y hasta qué hora", "checked": false },
         "easy": { "t": "のんで いい もの・じかんは、かんごしが いいます", "checked": false }
       }
     },
     { "id": "s_fast_medicine", "category": "procstep", "icon": "💊",
       "ja": "いつもの薬を飲むかどうかは、看護師に聞いてください",
+      "short": "いつもの薬",
       "text": {
         "en":   { "t": "Ask the nurse whether to take your usual medicine", "checked": false },
         "zh":   { "t": "平时吃的药要不要吃，请问护士", "checked": false },
         "ko":   { "t": "평소 먹는 약을 먹어도 되는지 간호사에게 물어보세요", "checked": false },
         "vi":   { "t": "Hãy hỏi y tá xem có uống thuốc thường ngày không", "checked": false },
         "pt":   { "t": "Pergunte à enfermagem se pode tomar seus remédios de costume", "checked": false },
+        "tl":   { "t": "Itanong sa nars kung iinumin mo ang karaniwang gamot mo", "checked": false },
+        "id":   { "t": "Tanyakan kepada perawat apakah obat rutin Anda boleh diminum", "checked": false },
+        "ne":   { "t": "सधैं खाने औषधि खाने कि नखाने नर्सलाई सोध्नुहोस्", "checked": false },
+        "my":   { "t": "ပုံမှန်ဆေး သောက်ရမလား သူနာပြုကို မေးပါ", "checked": false },
+        "es":   { "t": "Pregunte a la enfermera si debe tomar sus medicamentos de siempre", "checked": false },
         "easy": { "t": "いつもの くすりを のむか、かんごしに きいて ください", "checked": false }
       }
     },
     { "id": "s_fast_ask", "category": "procstep", "icon": "🔔",
       "ja": "わからないときは、ナースコールで呼んでください",
+      "short": "わからないとき",
       "text": {
         "en":   { "t": "If you are not sure, please use the nurse call button", "checked": false },
         "zh":   { "t": "不明白的时候，请按呼叫铃叫我们", "checked": false },
         "ko":   { "t": "모르는 것이 있으면 호출 버튼을 눌러 주세요", "checked": false },
         "vi":   { "t": "Nếu không rõ, hãy bấm chuông gọi y tá", "checked": false },
         "pt":   { "t": "Se tiver dúvida, aperte a campainha para chamar a enfermagem", "checked": false },
+        "tl":   { "t": "Kung hindi ka sigurado, pindutin ang nurse call button", "checked": false },
+        "id":   { "t": "Kalau ragu, tekan tombol panggil perawat", "checked": false },
+        "ne":   { "t": "थाहा नभए नर्स बोलाउने बटन थिच्नुहोस्", "checked": false },
+        "my":   { "t": "မသေချာလျှင် သူနာပြုခေါ် ခလုတ်ကို နှိပ်ပါ", "checked": false },
+        "es":   { "t": "Si tiene dudas, use el botón para llamar a la enfermera", "checked": false },
         "easy": { "t": "わからない ときは、ナースコールで よんで ください", "checked": false }
       }
     },
     { "id": "s_urine_cup", "category": "procstep", "icon": "🧪",
       "ja": "このコップに、おしっこをとってください",
+      "short": "コップにとる",
       "text": {
         "en":   { "t": "Please collect your urine in this cup", "checked": false },
         "zh":   { "t": "请把尿液接到这个杯子里", "checked": false },
         "ko":   { "t": "이 컵에 소변을 받아 주세요", "checked": false },
         "vi":   { "t": "Hãy lấy nước tiểu vào cốc này", "checked": false },
         "pt":   { "t": "Coloque a sua urina neste copo", "checked": false },
+        "tl":   { "t": "Pakilagay ang ihi mo sa tasang ito", "checked": false },
+        "id":   { "t": "Silakan tampung urine Anda di gelas ini", "checked": false },
+        "ne":   { "t": "कृपया यो कपमा पिसाब जम्मा गर्नुहोस्", "checked": false },
+        "my":   { "t": "ဤခွက်ထဲသို့ ဆီး ထည့်ပေးပါ", "checked": false },
+        "es":   { "t": "Por favor, recoja su orina en este vaso", "checked": false },
         "easy": { "t": "この コップに おしっこを とって ください", "checked": false }
       }
     },
     { "id": "s_urine_mid", "category": "procstep", "icon": "🚽",
       "ja": "出始めは便器に流し、途中のおしっこをとってください",
+      "short": "途中の尿をとる",
       "text": {
         "en":   { "t": "Let the first part go into the toilet, then collect the middle part", "checked": false },
         "zh":   { "t": "先把开始的尿排进便池，再接中间的尿", "checked": false },
         "ko":   { "t": "처음 나오는 소변은 변기에 보내고, 중간 소변을 받아 주세요", "checked": false },
         "vi":   { "t": "Bỏ phần nước tiểu đầu tiên vào bồn cầu, rồi lấy phần giữa", "checked": false },
         "pt":   { "t": "Deixe o primeiro jato no vaso e colete o jato do meio", "checked": false },
+        "tl":   { "t": "Hayaang tumulo sa inidoro ang unang ihi, saka kunin ang gitnang bahagi", "checked": false },
+        "id":   { "t": "Buang urine yang pertama keluar ke kloset, lalu tampung bagian tengahnya", "checked": false },
+        "ne":   { "t": "सुरुको पिसाब शौचालयमा फाल्नुहोस्, अनि बीचको पिसाब जम्मा गर्नुहोस्", "checked": false },
+        "my":   { "t": "အစပိုင်း ဆီးကို အိမ်သာထဲ ချပြီး အလယ်ပိုင်း ဆီးကို ခံပါ", "checked": false },
+        "es":   { "t": "Deje caer al inodoro el primer chorro y recoja la parte del medio", "checked": false },
         "easy": { "t": "さいしょの おしっこは トイレに ながして、とちゅうの おしっこを とって ください", "checked": false }
       }
     },
     { "id": "s_urine_hand", "category": "procstep", "icon": "🤲",
       "ja": "とったら、看護師に渡してください",
+      "short": "看護師に渡す",
       "text": {
         "en":   { "t": "When you are done, please give it to the nurse", "checked": false },
         "zh":   { "t": "接好后，请交给护士", "checked": false },
         "ko":   { "t": "다 받으면 간호사에게 주세요", "checked": false },
         "vi":   { "t": "Lấy xong, hãy đưa cho y tá", "checked": false },
         "pt":   { "t": "Depois, entregue à enfermagem", "checked": false },
+        "tl":   { "t": "Pagkatapos, pakibigay ito sa nars", "checked": false },
+        "id":   { "t": "Setelah selesai, berikan kepada perawat", "checked": false },
+        "ne":   { "t": "सकिएपछि नर्सलाई दिनुहोस्", "checked": false },
+        "my":   { "t": "ပြီးလျှင် သူနာပြုကို ပေးပါ", "checked": false },
+        "es":   { "t": "Cuando termine, entrégueselo a la enfermera", "checked": false },
         "easy": { "t": "とったら、かんごしに わたして ください", "checked": false }
       }
     },
     { "id": "s_surg_gown", "category": "procstep", "icon": "👘",
       "ja": "手術用の服に着替えます",
+      "short": "着替え",
       "text": {
         "en":   { "t": "You will change into a surgical gown", "checked": false },
         "zh":   { "t": "请换上手术服", "checked": false },
         "ko":   { "t": "수술복으로 갈아입어요", "checked": false },
         "vi":   { "t": "Bạn sẽ thay áo phẫu thuật", "checked": false },
         "pt":   { "t": "Você vai vestir a roupa da cirurgia", "checked": false },
+        "tl":   { "t": "Magpapalit ka ng damit pang-operasyon", "checked": false },
+        "id":   { "t": "Anda akan berganti baju operasi", "checked": false },
+        "ne":   { "t": "तपाईं शल्यक्रियाको लुगा फेर्नुहुन्छ", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ခန်းသုံး ဝတ်စုံ လဲဝတ်ရပါမည်", "checked": false },
+        "es":   { "t": "Se cambiará a una bata de cirugía", "checked": false },
         "easy": { "t": "しゅじゅつの ふくに きがえます", "checked": false }
       }
     },
     { "id": "s_surg_remove", "category": "procstep", "icon": "💍",
       "ja": "入れ歯・メガネ・コンタクト・アクセサリーを外してください",
+      "short": "入れ歯・メガネなど",
       "text": {
         "en":   { "t": "Please remove dentures, glasses, contact lenses and jewelry", "checked": false },
         "zh":   { "t": "请取下假牙、眼镜、隐形眼镜和首饰", "checked": false },
         "ko":   { "t": "틀니, 안경, 콘택트렌즈, 액세서리를 빼 주세요", "checked": false },
         "vi":   { "t": "Vui lòng tháo răng giả, kính, kính áp tròng và trang sức", "checked": false },
         "pt":   { "t": "Tire dentadura, óculos, lentes de contato e joias", "checked": false },
+        "tl":   { "t": "Pakitanggal ang pustiso, salamin, contact lens at alahas", "checked": false },
+        "id":   { "t": "Silakan lepaskan gigi palsu, kacamata, lensa kontak, dan perhiasan", "checked": false },
+        "ne":   { "t": "नक्कली दाँत, चस्मा, कन्ट्याक्ट लेन्स र गहना फुकाल्नुहोस्", "checked": false },
+        "my":   { "t": "သွားတု၊ မျက်မှန်၊ မျက်ကပ်မှန်နှင့် လက်ဝတ်ရတနာများ ချွတ်ပါ", "checked": false },
+        "es":   { "t": "Quítese la dentadura postiza, los lentes, los lentes de contacto y las joyas", "checked": false },
         "easy": { "t": "いれば・めがね・コンタクト・アクセサリーを はずして ください", "checked": false }
       }
     },
     { "id": "s_surg_makeup", "category": "procstep", "icon": "💅",
       "ja": "化粧とマニキュアを落としてください",
+      "short": "化粧・マニキュア",
       "text": {
         "en":   { "t": "Please take off makeup and nail polish", "checked": false },
         "zh":   { "t": "请卸妆，并去掉指甲油", "checked": false },
         "ko":   { "t": "화장과 매니큐어를 지워 주세요", "checked": false },
         "vi":   { "t": "Vui lòng tẩy trang và tẩy sơn móng", "checked": false },
         "pt":   { "t": "Remova a maquiagem e o esmalte", "checked": false },
+        "tl":   { "t": "Pakitanggal ang makeup at nail polish", "checked": false },
+        "id":   { "t": "Silakan hapus riasan dan cat kuku", "checked": false },
+        "ne":   { "t": "मेकअप र नङपालिस हटाउनुहोस्", "checked": false },
+        "my":   { "t": "မိတ်ကပ်နှင့် လက်သည်းနီ ဖျက်ပါ", "checked": false },
+        "es":   { "t": "Quítese el maquillaje y el esmalte de uñas", "checked": false },
         "easy": { "t": "けしょうと マニキュアを おとして ください", "checked": false }
       }
     },
     { "id": "s_surg_go", "category": "procstep", "icon": "➡️",
       "ja": "ベッドで手術室に行きます",
+      "short": "手術室へ",
       "text": {
         "en":   { "t": "We will take you to the operating room on a bed", "checked": false },
         "zh":   { "t": "我们会用床把您送到手术室", "checked": false },
         "ko":   { "t": "침대로 수술실에 갈 거예요", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ đưa bạn đến phòng mổ bằng giường", "checked": false },
         "pt":   { "t": "Vamos levar você até a sala de cirurgia na cama", "checked": false },
+        "tl":   { "t": "Dadalhin ka namin sa operating room nang nakahiga sa kama", "checked": false },
+        "id":   { "t": "Kami akan membawa Anda ke ruang operasi dengan tempat tidur", "checked": false },
+        "ne":   { "t": "हामी तपाईंलाई बेडमै शल्यक्रिया कक्षमा लैजान्छौं", "checked": false },
+        "my":   { "t": "ကုတင်ဖြင့် ခွဲစိတ်ခန်းသို့ ခေါ်သွားပါမည်", "checked": false },
+        "es":   { "t": "Lo/la llevaremos al quirófano en la cama", "checked": false },
         "easy": { "t": "ベッドで しゅじゅつしつに いきます", "checked": false }
       }
     },
     { "id": "s_surg_family", "category": "procstep", "icon": "👨‍👩‍👧",
       "ja": "ご家族は、待合室で待っていてください",
+      "short": "家族は待合室",
       "text": {
         "en":   { "t": "Your family can wait in the waiting room", "checked": false },
         "zh":   { "t": "请您的家人在等候室等候", "checked": false },
         "ko":   { "t": "가족분은 대기실에서 기다려 주세요", "checked": false },
         "vi":   { "t": "Gia đình bạn vui lòng đợi ở phòng chờ", "checked": false },
         "pt":   { "t": "Sua família pode esperar na sala de espera", "checked": false },
+        "tl":   { "t": "Puwedeng maghintay ang pamilya mo sa waiting room", "checked": false },
+        "id":   { "t": "Keluarga Anda bisa menunggu di ruang tunggu", "checked": false },
+        "ne":   { "t": "तपाईंको परिवार प्रतीक्षालयमा पर्खन सक्नुहुन्छ", "checked": false },
+        "my":   { "t": "မိသားစုဝင်များ စောင့်ဆိုင်းခန်းတွင် စောင့်နိုင်ပါသည်", "checked": false },
+        "es":   { "t": "Su familia puede esperar en la sala de espera", "checked": false },
         "easy": { "t": "かぞくは、まちあいしつで まって いて ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_band", "category": "procstep", "icon": "🏷️",
+      "ja": "腕のバンドは、退院まではずさないでください",
+      "short": "腕のバンド",
+      "text": {
+        "en":   { "t": "Please keep your wristband on until you leave the hospital", "checked": false },
+        "zh":   { "t": "出院前请不要摘下手腕上的腕带", "checked": false },
+        "ko":   { "t": "손목 밴드는 퇴원할 때까지 빼지 마세요", "checked": false },
+        "vi":   { "t": "Vui lòng không tháo vòng đeo tay cho đến khi xuất viện", "checked": false },
+        "pt":   { "t": "Não tire a pulseira até receber alta", "checked": false },
+        "tl":   { "t": "Huwag tanggalin ang wristband mo hanggang lumabas ka ng ospital", "checked": false },
+        "id":   { "t": "Jangan lepaskan gelang pasien sampai Anda pulang", "checked": false },
+        "ne":   { "t": "अस्पतालबाट नजाउन्जेल हातको ब्यान्ड नफुकाल्नुहोस्", "checked": false },
+        "my":   { "t": "ဆေးရုံမဆင်းမချင်း လက်ပတ်ကို မဖြုတ်ပါနှင့်", "checked": false },
+        "es":   { "t": "No se quite la pulsera de identificación hasta que salga del hospital", "checked": false },
+        "easy": { "t": "うでの バンドは、たいいん するまで はずさないで ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_meal", "category": "procstep", "icon": "🍱",
+      "ja": "食事は1日3回、病室に運びます",
+      "short": "食事",
+      "text": {
+        "en":   { "t": "Meals are brought to your room 3 times a day", "checked": false },
+        "zh":   { "t": "每天3餐会送到病房", "checked": false },
+        "ko":   { "t": "식사는 하루 3번 병실로 가져다 드려요", "checked": false },
+        "vi":   { "t": "Bữa ăn được mang đến phòng 3 lần mỗi ngày", "checked": false },
+        "pt":   { "t": "As refeições são levadas ao quarto 3 vezes por dia", "checked": false },
+        "tl":   { "t": "Dinadala ang pagkain sa kuwarto mo 3 beses sa isang araw", "checked": false },
+        "id":   { "t": "Makanan diantar ke kamar 3 kali sehari", "checked": false },
+        "ne":   { "t": "खाना दिनको ३ पटक कोठामा ल्याइन्छ", "checked": false },
+        "my":   { "t": "အစားအစာကို တစ်နေ့ ၃ ကြိမ် အခန်းသို့ ပို့ပေးပါသည်", "checked": false },
+        "es":   { "t": "Las comidas se llevan a su habitación 3 veces al día", "checked": false },
+        "easy": { "t": "しょくじは 1にち 3かい、へやに もって いきます", "checked": false }
+      }
+    },
+    { "id": "s_ad_outfood", "category": "procstep", "icon": "🥡",
+      "ja": "外からの食べ物や飲み物は、看護師に聞いてから食べてください",
+      "short": "外からの食べ物",
+      "text": {
+        "en":   { "t": "Please ask a nurse before eating or drinking anything brought from outside", "checked": false },
+        "zh":   { "t": "外面带来的食物和饮料，请先问护士再吃", "checked": false },
+        "ko":   { "t": "밖에서 가져온 음식이나 음료는 간호사에게 물어보고 드세요", "checked": false },
+        "vi":   { "t": "Đồ ăn, đồ uống mang từ bên ngoài, hãy hỏi y tá trước khi dùng", "checked": false },
+        "pt":   { "t": "Antes de comer ou beber algo trazido de fora, pergunte à enfermagem", "checked": false },
+        "tl":   { "t": "Magtanong muna sa nars bago kumain o uminom ng anumang dala mula sa labas", "checked": false },
+        "id":   { "t": "Tanyakan dulu kepada perawat sebelum makan atau minum sesuatu dari luar", "checked": false },
+        "ne":   { "t": "बाहिरबाट ल्याएको खाना वा पेय खानुअघि नर्सलाई सोध्नुहोस्", "checked": false },
+        "my":   { "t": "အပြင်မှ ယူလာသော အစားအသောက်ကို မစားမီ သူနာပြုကို မေးပါ", "checked": false },
+        "es":   { "t": "Pregunte a la enfermera antes de comer o beber algo traído de afuera", "checked": false },
+        "easy": { "t": "そとから もってきた たべものや のみものは、かんごしに きいてから たべて ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_fall", "category": "procstep", "icon": "⚠️",
+      "ja": "ベッドから降りるときは、ゆっくり動いてください。転ばないように気をつけてください",
+      "short": "転ばないように",
+      "text": {
+        "en":   { "t": "Move slowly when getting out of bed. Be careful not to fall", "checked": false },
+        "zh":   { "t": "下床时请慢慢动，小心不要摔倒", "checked": false },
+        "ko":   { "t": "침대에서 내려올 때는 천천히 움직이세요. 넘어지지 않게 조심하세요", "checked": false },
+        "vi":   { "t": "Khi xuống giường hãy cử động từ từ. Cẩn thận kẻo ngã", "checked": false },
+        "pt":   { "t": "Ao sair da cama, mova-se devagar. Cuidado para não cair", "checked": false },
+        "tl":   { "t": "Dahan-dahang gumalaw kapag bababa sa kama. Mag-ingat na hindi madulas o matumba", "checked": false },
+        "id":   { "t": "Bergeraklah pelan-pelan saat turun dari tempat tidur. Hati-hati jangan sampai jatuh", "checked": false },
+        "ne":   { "t": "बेडबाट ओर्लँदा बिस्तारै चल्नुहोस्। नलड्नुहोस् भनेर ध्यान दिनुहोस्", "checked": false },
+        "my":   { "t": "ကုတင်ပေါ်မှ ဆင်းသောအခါ ဖြည်းဖြည်း လှုပ်ရှားပါ။ မလဲအောင် သတိထားပါ", "checked": false },
+        "es":   { "t": "Muévase despacio al bajar de la cama. Tenga cuidado de no caerse", "checked": false },
+        "easy": { "t": "ベッドから おりる ときは、ゆっくり うごいて ください。ころばないように きを つけて ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_valuables", "category": "procstep", "icon": "👛",
+      "ja": "お金や貴重品は、たくさん持たないでください。なくなっても、病院は責任をもてません",
+      "short": "貴重品",
+      "text": {
+        "en":   { "t": "Please do not keep much money or valuables with you. The hospital cannot be responsible if they are lost", "checked": false },
+        "zh":   { "t": "请不要携带太多现金和贵重物品，丢失时医院无法负责", "checked": false },
+        "ko":   { "t": "돈이나 귀중품은 많이 가지고 있지 마세요. 잃어버려도 병원에서 책임질 수 없어요", "checked": false },
+        "vi":   { "t": "Đừng mang nhiều tiền và đồ có giá trị. Bệnh viện không chịu trách nhiệm nếu bị mất", "checked": false },
+        "pt":   { "t": "Não guarde muito dinheiro ou objetos de valor. O hospital não se responsabiliza por perdas", "checked": false },
+        "tl":   { "t": "Huwag magtabi ng maraming pera o mahahalagang gamit. Hindi mananagot ang ospital kung mawala ang mga ito", "checked": false },
+        "id":   { "t": "Jangan menyimpan banyak uang atau barang berharga. Rumah sakit tidak bertanggung jawab jika hilang", "checked": false },
+        "ne":   { "t": "धेरै पैसा वा बहुमूल्य सामान नराख्नुहोस्। हराएमा अस्पताल जिम्मेवार हुँदैन", "checked": false },
+        "my":   { "t": "ငွေနှင့် တန်ဖိုးရှိ ပစ္စည်းများ များများ မထားပါနှင့်။ ပျောက်ဆုံးပါက ဆေးရုံက တာဝန်မယူနိုင်ပါ", "checked": false },
+        "es":   { "t": "No guarde mucho dinero ni objetos de valor. El hospital no se hace responsable si se pierden", "checked": false },
+        "easy": { "t": "おかねや だいじな ものは、たくさん もたないで ください。なくなっても、びょういんは せきにんを もてません", "checked": false }
+      }
+    },
+    { "id": "s_ad_nosmoke", "category": "procstep", "icon": "🚭",
+      "ja": "病院の中と敷地では、たばこは吸えません",
+      "short": "禁煙",
+      "text": {
+        "en":   { "t": "Smoking is not allowed in the hospital or on its grounds", "checked": false },
+        "zh":   { "t": "医院内及院区内禁止吸烟", "checked": false },
+        "ko":   { "t": "병원 안과 부지 안에서는 담배를 피울 수 없어요", "checked": false },
+        "vi":   { "t": "Không được hút thuốc trong bệnh viện và khuôn viên", "checked": false },
+        "pt":   { "t": "É proibido fumar no hospital e em toda a área do hospital", "checked": false },
+        "tl":   { "t": "Bawal manigarilyo sa loob ng ospital at sa buong bakuran nito", "checked": false },
+        "id":   { "t": "Dilarang merokok di dalam rumah sakit dan di seluruh area rumah sakit", "checked": false },
+        "ne":   { "t": "अस्पतालभित्र र अस्पतालको परिसरमा चुरोट पिउन पाइँदैन", "checked": false },
+        "my":   { "t": "ဆေးရုံအတွင်းနှင့် ဆေးရုံဝင်း တစ်ခုလုံးတွင် ဆေးလိပ် မသောက်ရပါ", "checked": false },
+        "es":   { "t": "Está prohibido fumar dentro del hospital y en todo su terreno", "checked": false },
+        "easy": { "t": "びょういんの なかと しきちでは、たばこは すえません", "checked": false }
+      }
+    },
+    { "id": "s_ad_visit", "category": "procstep", "icon": "👨‍👩‍👧",
+      "ja": "面会の時間は決まっています。くわしくは看護師に聞いてください",
+      "short": "面会",
+      "text": {
+        "en":   { "t": "Visiting hours are fixed. Please ask a nurse for details", "checked": false },
+        "zh":   { "t": "探视时间是规定好的，详情请问护士", "checked": false },
+        "ko":   { "t": "면회 시간이 정해져 있어요. 자세한 것은 간호사에게 물어보세요", "checked": false },
+        "vi":   { "t": "Giờ thăm bệnh có quy định. Hãy hỏi y tá để biết chi tiết", "checked": false },
+        "pt":   { "t": "O horário de visita é fixo. Pergunte à enfermagem para mais detalhes", "checked": false },
+        "tl":   { "t": "May takdang oras ng pagdalaw. Magtanong sa nars para sa detalye", "checked": false },
+        "id":   { "t": "Jam besuk sudah ditentukan. Tanyakan kepada perawat untuk keterangan lebih lanjut", "checked": false },
+        "ne":   { "t": "भेटघाटको समय तोकिएको छ। विस्तृत कुरा नर्सलाई सोध्नुहोस्", "checked": false },
+        "my":   { "t": "လူနာ ကြည့်ရှုချိန် သတ်မှတ်ထားပါသည်။ အသေးစိတ်ကို သူနာပြုကို မေးပါ", "checked": false },
+        "es":   { "t": "El horario de visitas es fijo. Pregunte los detalles a la enfermera", "checked": false },
+        "easy": { "t": "めんかいの じかんは きまって います。くわしくは かんごしに きいて ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_lights", "category": "procstep", "icon": "🌙",
+      "ja": "夜は消灯の時間があります。静かに過ごしてください",
+      "short": "消灯",
+      "text": {
+        "en":   { "t": "There is a lights-out time at night. Please keep quiet", "checked": false },
+        "zh":   { "t": "晚上有熄灯时间，请保持安静", "checked": false },
+        "ko":   { "t": "밤에는 소등 시간이 있어요. 조용히 지내 주세요", "checked": false },
+        "vi":   { "t": "Buổi tối có giờ tắt đèn. Vui lòng giữ yên lặng", "checked": false },
+        "pt":   { "t": "À noite há horário para apagar as luzes. Por favor, fique em silêncio", "checked": false },
+        "tl":   { "t": "May oras ng pagpatay ng ilaw sa gabi. Pakitahimik po", "checked": false },
+        "id":   { "t": "Ada jam mematikan lampu pada malam hari. Mohon jaga ketenangan", "checked": false },
+        "ne":   { "t": "राति बत्ती निभाउने समय हुन्छ। कृपया शान्त रहनुहोस्", "checked": false },
+        "my":   { "t": "ညတွင် မီးပိတ်ချိန် ရှိပါသည်။ တိတ်တိတ်ဆိတ်ဆိတ် နေပေးပါ", "checked": false },
+        "es":   { "t": "Por la noche hay una hora para apagar las luces. Por favor, guarde silencio", "checked": false },
+        "easy": { "t": "よるは でんきを けす じかんが あります。しずかに すごして ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_phone", "category": "procstep", "icon": "📱",
+      "ja": "電話は、病室では小さな声で話すか、決められた場所で話してください",
+      "short": "電話",
+      "text": {
+        "en":   { "t": "On the phone, please speak quietly in your room or use the designated area", "checked": false },
+        "zh":   { "t": "在病房里打电话请小声，或到指定地点通话", "checked": false },
+        "ko":   { "t": "병실에서는 작은 목소리로 통화하거나, 정해진 곳에서 통화하세요", "checked": false },
+        "vi":   { "t": "Hãy nói chuyện điện thoại nhỏ tiếng trong phòng, hoặc ở khu vực quy định", "checked": false },
+        "pt":   { "t": "No quarto, fale baixo ao telefone ou use o local indicado", "checked": false },
+        "tl":   { "t": "Sa telepono, magsalita nang mahina sa kuwarto o pumunta sa itinakdang lugar", "checked": false },
+        "id":   { "t": "Kalau menelepon, bicaralah pelan di kamar atau gunakan tempat yang disediakan", "checked": false },
+        "ne":   { "t": "फोनमा कुरा गर्दा कोठामा सानो स्वरमा बोल्नुहोस् वा तोकिएको ठाउँमा जानुहोस्", "checked": false },
+        "my":   { "t": "ဖုန်းပြောလျှင် အခန်းထဲတွင် တိုးတိုး ပြောပါ သို့မဟုတ် သတ်မှတ်နေရာတွင် ပြောပါ", "checked": false },
+        "es":   { "t": "Al teléfono, hable en voz baja en la habitación o use el lugar indicado", "checked": false },
+        "easy": { "t": "でんわは、へやでは ちいさい こえで はなすか、きめられた ばしょで はなして ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_day", "category": "procstep", "icon": "📅",
+      "ja": "退院の日が決まりました",
+      "short": "退院の日",
+      "text": {
+        "en":   { "t": "Your discharge date has been decided", "checked": false },
+        "zh":   { "t": "出院日期已经定了", "checked": false },
+        "ko":   { "t": "퇴원 날짜가 정해졌어요", "checked": false },
+        "vi":   { "t": "Ngày xuất viện đã được quyết định", "checked": false },
+        "pt":   { "t": "A data da sua alta foi definida", "checked": false },
+        "tl":   { "t": "Napagpasyahan na ang araw ng paglabas mo", "checked": false },
+        "id":   { "t": "Tanggal pulang Anda sudah ditentukan", "checked": false },
+        "ne":   { "t": "तपाईं डिस्चार्ज हुने दिन तय भयो", "checked": false },
+        "my":   { "t": "ဆေးရုံဆင်းမည့် ရက် သတ်မှတ်ပြီးပါပြီ", "checked": false },
+        "es":   { "t": "Ya se decidió la fecha de su alta", "checked": false },
+        "easy": { "t": "たいいん する ひが きまりました", "checked": false }
+      }
+    },
+    { "id": "s_dc_med", "category": "procstep", "icon": "💊",
+      "ja": "退院のときに薬をお渡しします。飲み方を説明します",
+      "short": "薬",
+      "text": {
+        "en":   { "t": "We will give you your medicine when you leave and explain how to take it", "checked": false },
+        "zh":   { "t": "出院时会给您药，并说明服用方法", "checked": false },
+        "ko":   { "t": "퇴원할 때 약을 드리고, 먹는 방법을 설명해 드릴게요", "checked": false },
+        "vi":   { "t": "Khi xuất viện chúng tôi sẽ đưa thuốc và hướng dẫn cách uống", "checked": false },
+        "pt":   { "t": "Na alta vamos entregar o remédio e explicar como tomar", "checked": false },
+        "tl":   { "t": "Ibibigay namin ang gamot mo paglabas mo at ipapaliwanag kung paano ito inumin", "checked": false },
+        "id":   { "t": "Kami akan memberikan obat saat Anda pulang dan menjelaskan cara meminumnya", "checked": false },
+        "ne":   { "t": "डिस्चार्ज हुँदा हामी औषधि दिन्छौं र खाने तरिका बताउँछौं", "checked": false },
+        "my":   { "t": "ဆေးရုံဆင်းချိန်တွင် ဆေးပေးပြီး သောက်နည်းကို ရှင်းပြပါမည်", "checked": false },
+        "es":   { "t": "Al salir le daremos sus medicamentos y le explicaremos cómo tomarlos", "checked": false },
+        "easy": { "t": "たいいんの ときに くすりを わたします。のみかたを せつめい します", "checked": false }
+      }
+    },
+    { "id": "s_dc_next", "category": "procstep", "icon": "🏥",
+      "ja": "次の外来（診察）の日に、病院に来てください",
+      "short": "次の外来",
+      "text": {
+        "en":   { "t": "Please come to the hospital on the day of your next outpatient appointment", "checked": false },
+        "zh":   { "t": "请在下次门诊（复诊）那天来医院", "checked": false },
+        "ko":   { "t": "다음 외래 진료일에 병원에 오세요", "checked": false },
+        "vi":   { "t": "Hãy đến bệnh viện vào ngày tái khám tiếp theo", "checked": false },
+        "pt":   { "t": "Venha ao hospital no dia da próxima consulta", "checked": false },
+        "tl":   { "t": "Pumunta sa ospital sa araw ng susunod mong check-up", "checked": false },
+        "id":   { "t": "Silakan datang ke rumah sakit pada tanggal kontrol berikutnya", "checked": false },
+        "ne":   { "t": "अर्को जाँच (ओपीडी) को दिन अस्पताल आउनुहोस्", "checked": false },
+        "my":   { "t": "နောက်တစ်ကြိမ် ပြသရမည့် ရက်တွင် ဆေးရုံသို့ လာပါ", "checked": false },
+        "es":   { "t": "Venga al hospital el día de su próxima consulta", "checked": false },
+        "easy": { "t": "つぎの しんさつの ひに、びょういんに きて ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_bath", "category": "procstep", "icon": "🛁",
+      "ja": "お風呂やシャワーは、医師がよいと言ってからにしてください",
+      "short": "お風呂",
+      "text": {
+        "en":   { "t": "Please wait until the doctor says it is OK before taking a bath or shower", "checked": false },
+        "zh":   { "t": "洗澡或淋浴请等医生同意后再进行", "checked": false },
+        "ko":   { "t": "목욕이나 샤워는 의사가 괜찮다고 한 뒤에 하세요", "checked": false },
+        "vi":   { "t": "Chỉ tắm bồn hoặc tắm vòi sen khi bác sĩ cho phép", "checked": false },
+        "pt":   { "t": "Só tome banho depois que o médico liberar", "checked": false },
+        "tl":   { "t": "Hintaying payagan ng doktor bago maligo o mag-shower", "checked": false },
+        "id":   { "t": "Tunggu sampai dokter mengizinkan sebelum berendam atau mandi", "checked": false },
+        "ne":   { "t": "डाक्टरले ठीक छ नभनेसम्म नुहाउने वा स्नान नगर्नुहोस्", "checked": false },
+        "my":   { "t": "ဆရာဝန် ခွင့်ပြုမှ ရေစိမ်ခြင်း သို့မဟုတ် ရေချိုးခြင်း ပြုပါ", "checked": false },
+        "es":   { "t": "Espere a que el médico lo autorice antes de bañarse o ducharse", "checked": false },
+        "easy": { "t": "おふろや シャワーは、いしゃが いいと いってから にして ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_work", "category": "procstep", "icon": "🏃",
+      "ja": "仕事や運動は、医師に相談してから始めてください",
+      "short": "仕事・運動",
+      "text": {
+        "en":   { "t": "Talk to the doctor before going back to work or exercise", "checked": false },
+        "zh":   { "t": "工作或运动请先咨询医生再开始", "checked": false },
+        "ko":   { "t": "일이나 운동은 의사와 상담한 뒤에 시작하세요", "checked": false },
+        "vi":   { "t": "Hãy hỏi ý kiến bác sĩ trước khi đi làm lại hoặc tập thể dục", "checked": false },
+        "pt":   { "t": "Fale com o médico antes de voltar ao trabalho ou aos exercícios", "checked": false },
+        "tl":   { "t": "Kausapin muna ang doktor bago bumalik sa trabaho o mag-ehersisyo", "checked": false },
+        "id":   { "t": "Konsultasikan dengan dokter sebelum kembali bekerja atau berolahraga", "checked": false },
+        "ne":   { "t": "काम वा व्यायाम सुरु गर्नुअघि डाक्टरसँग सल्लाह गर्नुहोस्", "checked": false },
+        "my":   { "t": "အလုပ် သို့မဟုတ် လေ့ကျင့်ခန်း မစမီ ဆရာဝန်နှင့် တိုင်ပင်ပါ", "checked": false },
+        "es":   { "t": "Consulte al médico antes de volver a trabajar o hacer ejercicio", "checked": false },
+        "easy": { "t": "しごとや うんどうは、いしゃに そうだん してから はじめて ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_emerg", "category": "procstep", "icon": "📞",
+      "ja": "熱が出たり、痛みが強くなったり、血が出たりしたら、すぐに病院に電話してください",
+      "short": "具合が悪くなったら",
+      "text": {
+        "en":   { "t": "If you get a fever, the pain gets worse, or you bleed, call the hospital right away", "checked": false },
+        "zh":   { "t": "如果发烧、疼痛加重或出血，请马上给医院打电话", "checked": false },
+        "ko":   { "t": "열이 나거나, 통증이 심해지거나, 피가 나면 바로 병원에 전화하세요", "checked": false },
+        "vi":   { "t": "Nếu bị sốt, đau nhiều hơn hoặc chảy máu, hãy gọi điện cho bệnh viện ngay", "checked": false },
+        "pt":   { "t": "Se tiver febre, piora da dor ou sangramento, ligue imediatamente para o hospital", "checked": false },
+        "tl":   { "t": "Kung lagnatin ka, lumala ang sakit, o dumugo, tawagan agad ang ospital", "checked": false },
+        "id":   { "t": "Jika demam, nyeri bertambah, atau berdarah, segera telepon rumah sakit", "checked": false },
+        "ne":   { "t": "ज्वरो आयो, दुखाइ बढ्यो वा रगत बग्यो भने तुरुन्त अस्पताललाई फोन गर्नुहोस्", "checked": false },
+        "my":   { "t": "အဖျားတက်လျှင်၊ နာကျင်မှု ပိုဆိုးလျှင်၊ သွေးထွက်လျှင် ဆေးရုံသို့ ချက်ချင်း ဖုန်းဆက်ပါ", "checked": false },
+        "es":   { "t": "Si tiene fiebre, más dolor o sangrado, llame al hospital de inmediato", "checked": false },
+        "easy": { "t": "ねつが でたり、いたみが つよく なったり、ちが でたら、すぐに びょういんに でんわ して ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_pay", "category": "procstep", "icon": "💴",
+      "ja": "退院の前に、会計（お金の支払い）をしてください",
+      "short": "会計",
+      "text": {
+        "en":   { "t": "Please pay your hospital bill before you leave", "checked": false },
+        "zh":   { "t": "出院前请先结账（付款）", "checked": false },
+        "ko":   { "t": "퇴원 전에 수납(비용 지불)을 해 주세요", "checked": false },
+        "vi":   { "t": "Vui lòng thanh toán viện phí trước khi xuất viện", "checked": false },
+        "pt":   { "t": "Antes de sair, pague a conta do hospital", "checked": false },
+        "tl":   { "t": "Pakibayaran ang bill sa ospital bago ka umalis", "checked": false },
+        "id":   { "t": "Silakan bayar tagihan rumah sakit sebelum pulang", "checked": false },
+        "ne":   { "t": "जानुअघि अस्पतालको बिल तिर्नुहोस्", "checked": false },
+        "my":   { "t": "မဆင်းမီ ဆေးရုံ ငွေတောင်းခံလွှာကို ပေးချေပါ", "checked": false },
+        "es":   { "t": "Por favor, pague la cuenta del hospital antes de salir", "checked": false },
+        "easy": { "t": "たいいんの まえに、おかねを はらって ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_paper", "category": "procstep", "icon": "📄",
+      "ja": "書類（診断書など）が必要なときは、早めに言ってください",
+      "short": "書類",
+      "text": {
+        "en":   { "t": "If you need documents (such as a medical certificate), please tell us early", "checked": false },
+        "zh":   { "t": "如需诊断书等文件，请尽早告诉我们", "checked": false },
+        "ko":   { "t": "진단서 같은 서류가 필요하면 미리 말씀해 주세요", "checked": false },
+        "vi":   { "t": "Nếu cần giấy tờ (như giấy chẩn đoán), hãy báo sớm cho chúng tôi", "checked": false },
+        "pt":   { "t": "Se precisar de documentos (como atestado médico), avise com antecedência", "checked": false },
+        "tl":   { "t": "Kung kailangan mo ng mga dokumento (tulad ng medical certificate), sabihin agad sa amin", "checked": false },
+        "id":   { "t": "Jika perlu dokumen (misalnya surat keterangan dokter), beri tahu kami lebih awal", "checked": false },
+        "ne":   { "t": "कागजात (जस्तै मेडिकल प्रमाणपत्र) चाहिएमा चाँडै भन्नुहोस्", "checked": false },
+        "my":   { "t": "စာရွက်စာတမ်း (ဥပမာ ဆေးလက်မှတ်) လိုလျှင် စောစော ပြောပါ", "checked": false },
+        "es":   { "t": "Si necesita documentos (como un certificado médico), avísenos con tiempo", "checked": false },
+        "easy": { "t": "しょるい（しんだんしょ など）が ひつようなら、はやめに いって ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_belong", "category": "procstep", "icon": "🎒",
+      "ja": "忘れ物がないか、確かめてください",
+      "short": "忘れ物",
+      "text": {
+        "en":   { "t": "Please check that you have not left anything behind", "checked": false },
+        "zh":   { "t": "请检查有没有忘带的东西", "checked": false },
+        "ko":   { "t": "잊은 물건이 없는지 확인해 주세요", "checked": false },
+        "vi":   { "t": "Hãy kiểm tra xem có quên đồ gì không", "checked": false },
+        "pt":   { "t": "Verifique se não esqueceu nada", "checked": false },
+        "tl":   { "t": "Tiyaking wala kang naiwang gamit", "checked": false },
+        "id":   { "t": "Periksa apakah ada barang yang tertinggal", "checked": false },
+        "ne":   { "t": "केही सामान छुटेको छैन भनेर जाँच्नुहोस्", "checked": false },
+        "my":   { "t": "ပစ္စည်း ကျန်ခဲ့ခြင်း ရှိမရှိ စစ်ဆေးပါ", "checked": false },
+        "es":   { "t": "Revise que no olvide nada", "checked": false },
+        "easy": { "t": "わすれものが ないか、たしかめて ください", "checked": false }
+      }
+    },
+    { "id": "s_gl_finger", "category": "procstep", "icon": "☝️",
+      "ja": "指先に小さな針を刺して、血を1滴とります",
+      "short": "指先から1滴",
+      "text": {
+        "en":   { "t": "We will prick your fingertip and take a drop of blood", "checked": false },
+        "zh":   { "t": "我们会在指尖扎一下，取一滴血", "checked": false },
+        "ko":   { "t": "손가락 끝을 살짝 찔러 피 한 방울을 뽑겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ chích đầu ngón tay để lấy một giọt máu", "checked": false },
+        "pt":   { "t": "Vamos picar a ponta do dedo e tirar uma gota de sangue", "checked": false },
+        "tl":   { "t": "Tutusukin namin ang dulo ng daliri mo para kumuha ng isang patak ng dugo", "checked": false },
+        "id":   { "t": "Kami akan menusuk ujung jari Anda untuk mengambil setetes darah", "checked": false },
+        "ne":   { "t": "हामी औंलाको टुप्पोमा सानो सुई घोचेर एक थोपा रगत लिन्छौं", "checked": false },
+        "my":   { "t": "လက်ချောင်းထိပ်ကို အပ်ဖြင့် ထိုးပြီး သွေးတစ်စက် ယူပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a pinchar la punta del dedo para sacar una gota de sangre", "checked": false },
+        "easy": { "t": "ゆびの さきに ちいさい はりを さして、ちを 1てき とります", "checked": false }
+      }
+    },
+    { "id": "s_press_little", "category": "procstep", "icon": "🩹",
+      "ja": "少し押さえてください",
+      "short": "押さえる",
+      "text": {
+        "en":   { "t": "Please press on it for a little while", "checked": false },
+        "zh":   { "t": "请按压一会儿", "checked": false },
+        "ko":   { "t": "잠시 눌러 주세요", "checked": false },
+        "vi":   { "t": "Hãy ấn giữ một lúc", "checked": false },
+        "pt":   { "t": "Pressione um pouco, por favor", "checked": false },
+        "tl":   { "t": "Pakidiinan muna sandali", "checked": false },
+        "id":   { "t": "Tolong tekan sebentar", "checked": false },
+        "ne":   { "t": "केही बेर थिचिराख्नुहोस्", "checked": false },
+        "my":   { "t": "ခဏလောက် ဖိထားပေးပါ", "checked": false },
+        "es":   { "t": "Presione un momento, por favor", "checked": false },
+        "easy": { "t": "すこし おさえて ください", "checked": false }
+      }
+    },
+    { "id": "s_gl_times", "category": "procstep", "icon": "🕒",
+      "choices": ["s_gl_1x", "s_gl_2x", "s_gl_3x", "s_gl_4x"],
+      "ja": "食事の前など、1日に何回か測ります",
+      "short": "1日に何回か",
+      "text": {
+        "en":   { "t": "We will check it several times a day, such as before meals", "checked": false },
+        "zh":   { "t": "一天要测几次，比如饭前", "checked": false },
+        "ko":   { "t": "식사 전 등 하루에 몇 번 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo vài lần mỗi ngày, ví dụ trước bữa ăn", "checked": false },
+        "pt":   { "t": "Vamos medir algumas vezes por dia, por exemplo antes das refeições", "checked": false },
+        "tl":   { "t": "Susukatin namin ito ilang beses sa isang araw, gaya ng bago kumain", "checked": false },
+        "id":   { "t": "Kami akan mengukurnya beberapa kali sehari, misalnya sebelum makan", "checked": false },
+        "ne":   { "t": "दिनमा केही पटक नाप्छौं, जस्तै खाना अघि", "checked": false },
+        "my":   { "t": "တစ်နေ့ကို အကြိမ်အနည်းငယ် တိုင်းပါမည်၊ ဥပမာ ထမင်းမစားမီ", "checked": false },
+        "es":   { "t": "Lo mediremos varias veces al día, por ejemplo antes de las comidas", "checked": false },
+        "easy": { "t": "ごはんの まえ など、1にちに なんかいか はかります", "checked": false }
+      }
+    },
+    { "id": "s_gl_1x", "category": "procstep", "icon": "1️⃣",
+      "ja": "血糖は1日1回測ります",
+      "short": "1日1回",
+      "text": {
+        "en":   { "t": "We will check your blood sugar once a day", "checked": false },
+        "zh":   { "t": "血糖每天测1次", "checked": false },
+        "ko":   { "t": "혈당은 하루에 1번 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo đường huyết 1 lần mỗi ngày", "checked": false },
+        "pt":   { "t": "Vamos medir sua glicose 1 vez por dia", "checked": false },
+        "tl":   { "t": "Susukatin namin ang asukal sa dugo mo nang isang beses sa isang araw", "checked": false },
+        "id":   { "t": "Kami akan mengukur gula darah Anda 1 kali sehari", "checked": false },
+        "ne":   { "t": "रगतमा चिनी दिनमा १ पटक नाप्छौं", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ်ကို တစ်နေ့ ၁ ကြိမ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le mediremos el azúcar 1 vez al día", "checked": false },
+        "easy": { "t": "けっとうは 1にち 1かい はかります", "checked": false }
+      }
+    },
+    { "id": "s_gl_2x", "category": "procstep", "icon": "2️⃣",
+      "ja": "血糖は1日2回測ります",
+      "short": "1日2回",
+      "text": {
+        "en":   { "t": "We will check your blood sugar twice a day", "checked": false },
+        "zh":   { "t": "血糖每天测2次", "checked": false },
+        "ko":   { "t": "혈당은 하루에 2번 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo đường huyết 2 lần mỗi ngày", "checked": false },
+        "pt":   { "t": "Vamos medir sua glicose 2 vezes por dia", "checked": false },
+        "tl":   { "t": "Susukatin namin ang asukal sa dugo mo nang dalawang beses sa isang araw", "checked": false },
+        "id":   { "t": "Kami akan mengukur gula darah Anda 2 kali sehari", "checked": false },
+        "ne":   { "t": "रगतमा चिनी दिनमा २ पटक नाप्छौं", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ်ကို တစ်နေ့ ၂ ကြိမ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le mediremos el azúcar 2 veces al día", "checked": false },
+        "easy": { "t": "けっとうは 1にち 2かい はかります", "checked": false }
+      }
+    },
+    { "id": "s_gl_3x", "category": "procstep", "icon": "3️⃣",
+      "ja": "血糖は1日3回測ります",
+      "short": "1日3回",
+      "text": {
+        "en":   { "t": "We will check your blood sugar 3 times a day", "checked": false },
+        "zh":   { "t": "血糖每天测3次", "checked": false },
+        "ko":   { "t": "혈당은 하루에 3번 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo đường huyết 3 lần mỗi ngày", "checked": false },
+        "pt":   { "t": "Vamos medir sua glicose 3 vezes por dia", "checked": false },
+        "tl":   { "t": "Susukatin namin ang asukal sa dugo mo nang tatlong beses sa isang araw", "checked": false },
+        "id":   { "t": "Kami akan mengukur gula darah Anda 3 kali sehari", "checked": false },
+        "ne":   { "t": "रगतमा चिनी दिनमा ३ पटक नाप्छौं", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ်ကို တစ်နေ့ ၃ ကြိမ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le mediremos el azúcar 3 veces al día", "checked": false },
+        "easy": { "t": "けっとうは 1にち 3かい はかります", "checked": false }
+      }
+    },
+    { "id": "s_gl_4x", "category": "procstep", "icon": "4️⃣",
+      "ja": "血糖は1日4回測ります",
+      "short": "1日4回",
+      "text": {
+        "en":   { "t": "We will check your blood sugar 4 times a day", "checked": false },
+        "zh":   { "t": "血糖每天测4次", "checked": false },
+        "ko":   { "t": "혈당은 하루에 4번 재겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đo đường huyết 4 lần mỗi ngày", "checked": false },
+        "pt":   { "t": "Vamos medir sua glicose 4 vezes por dia", "checked": false },
+        "tl":   { "t": "Susukatin namin ang asukal sa dugo mo nang apat na beses sa isang araw", "checked": false },
+        "id":   { "t": "Kami akan mengukur gula darah Anda 4 kali sehari", "checked": false },
+        "ne":   { "t": "रगतमा चिनी दिनमा ४ पटक नाप्छौं", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ်ကို တစ်နေ့ ၄ ကြိမ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le mediremos el azúcar 4 veces al día", "checked": false },
+        "easy": { "t": "けっとうは 1にち 4かい はかります", "checked": false }
+      }
+    },
+    { "id": "s_stool_kit", "category": "procstep", "icon": "🧪",
+      "ja": "この容器に、便を少しとってください",
+      "short": "容器にとる",
+      "text": {
+        "en":   { "t": "Please put a small amount of stool in this container", "checked": false },
+        "zh":   { "t": "请把少量大便放进这个容器里", "checked": false },
+        "ko":   { "t": "이 용기에 대변을 조금 담아 주세요", "checked": false },
+        "vi":   { "t": "Hãy lấy một ít phân vào hộp này", "checked": false },
+        "pt":   { "t": "Coloque um pouco de fezes neste recipiente", "checked": false },
+        "tl":   { "t": "Maglagay ng kaunting dumi sa lalagyang ito", "checked": false },
+        "id":   { "t": "Tolong masukkan sedikit tinja ke wadah ini", "checked": false },
+        "ne":   { "t": "यो भाँडामा अलिकति दिसा राख्नुहोस्", "checked": false },
+        "my":   { "t": "ဤဘူးထဲသို့ ဝမ်းအနည်းငယ် ထည့်ပေးပါ", "checked": false },
+        "es":   { "t": "Ponga un poco de heces en este recipiente", "checked": false },
+        "easy": { "t": "この いれものに、うんちを すこし とって ください", "checked": false }
+      }
+    },
+    { "id": "s_stool_stick", "category": "procstep", "icon": "🥢",
+      "ja": "棒で便の表面をこすって、容器に入れてください",
+      "short": "棒でとる",
+      "text": {
+        "en":   { "t": "Rub the stick on the surface of the stool and put it in the container", "checked": false },
+        "zh":   { "t": "请用小棒刮一下大便表面，然后放进容器", "checked": false },
+        "ko":   { "t": "막대로 대변 표면을 문질러 용기에 넣어 주세요", "checked": false },
+        "vi":   { "t": "Dùng que quẹt lên bề mặt phân rồi cho vào hộp", "checked": false },
+        "pt":   { "t": "Passe o palito na superfície das fezes e coloque no recipiente", "checked": false },
+        "tl":   { "t": "Ikiskis ang stick sa ibabaw ng dumi at ilagay sa lalagyan", "checked": false },
+        "id":   { "t": "Usapkan batang pada permukaan tinja, lalu masukkan ke wadah", "checked": false },
+        "ne":   { "t": "काँटीले दिसाको माथिल्लो भाग कोतरेर भाँडामा राख्नुहोस्", "checked": false },
+        "my":   { "t": "တုတ်ချောင်းဖြင့် ဝမ်း၏ မျက်နှာပြင်ကို ခြစ်ပြီး ဘူးထဲ ထည့်ပါ", "checked": false },
+        "es":   { "t": "Pase el palito por la superficie de las heces y póngalo en el recipiente", "checked": false },
+        "easy": { "t": "ぼうで うんちの おもてを こすって、いれものに いれて ください", "checked": false }
+      }
+    },
+    { "id": "s_swab_stick", "category": "procstep", "icon": "👃",
+      "ja": "鼻（のど）に細い綿棒を入れます",
+      "short": "綿棒を入れる",
+      "text": {
+        "en":   { "t": "We will put a thin swab into your nose (throat)", "checked": false },
+        "zh":   { "t": "我们会把细棉签放进鼻子（喉咙）里", "checked": false },
+        "ko":   { "t": "코(목)에 가는 면봉을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đưa một que bông nhỏ vào mũi (họng)", "checked": false },
+        "pt":   { "t": "Vamos colocar um cotonete fino no nariz (garganta)", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng manipis na swab sa ilong (lalamunan) mo", "checked": false },
+        "id":   { "t": "Kami akan memasukkan kapas lidi tipis ke hidung (tenggorokan)", "checked": false },
+        "ne":   { "t": "हामी नाक (घाँटी) मा पातलो कपासको काँटी राख्छौं", "checked": false },
+        "my":   { "t": "နှာခေါင်း (လည်ချောင်း) ထဲသို့ ဂွမ်းတုတ် သေးသေး ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a meter un hisopo fino en la nariz (la garganta)", "checked": false },
+        "easy": { "t": "はな（のど）に ほそい めんぼうを いれます", "checked": false }
+      }
+    },
+    { "id": "s_swab_quick", "category": "procstep", "icon": "⏱️",
+      "ja": "少しムズムズしますが、すぐ終わります",
+      "short": "すぐ終わる",
+      "text": {
+        "en":   { "t": "It may feel a little uncomfortable, but it will be over quickly", "checked": false },
+        "zh":   { "t": "会有点不舒服，但很快就好", "checked": false },
+        "ko":   { "t": "조금 간지럽지만 금방 끝납니다", "checked": false },
+        "vi":   { "t": "Có thể hơi khó chịu một chút nhưng sẽ xong ngay", "checked": false },
+        "pt":   { "t": "Pode incomodar um pouco, mas é rápido", "checked": false },
+        "tl":   { "t": "Medyo hindi komportable, pero mabilis lang ito", "checked": false },
+        "id":   { "t": "Mungkin sedikit tidak nyaman, tapi cepat selesai", "checked": false },
+        "ne":   { "t": "अलिकति असजिलो हुन सक्छ, तर छिट्टै सकिन्छ", "checked": false },
+        "my":   { "t": "အနည်းငယ် မသက်မသာ ဖြစ်နိုင်သော်လည်း မြန်မြန် ပြီးပါမည်", "checked": false },
+        "es":   { "t": "Puede molestar un poco, pero termina enseguida", "checked": false },
+        "easy": { "t": "すこし むずむず しますが、すぐ おわります", "checked": false }
+      }
+    },
+    { "id": "s_swab_wait", "category": "procstep", "icon": "🚪",
+      "ja": "結果が出るまで、部屋で待ってください",
+      "short": "部屋で待つ",
+      "text": {
+        "en":   { "t": "Please wait in your room until the result is ready", "checked": false },
+        "zh":   { "t": "结果出来之前，请在房间里等候", "checked": false },
+        "ko":   { "t": "결과가 나올 때까지 방에서 기다려 주세요", "checked": false },
+        "vi":   { "t": "Hãy đợi trong phòng cho đến khi có kết quả", "checked": false },
+        "pt":   { "t": "Aguarde no quarto até sair o resultado", "checked": false },
+        "tl":   { "t": "Maghintay sa kuwarto mo hanggang lumabas ang resulta", "checked": false },
+        "id":   { "t": "Tunggulah di kamar sampai hasilnya keluar", "checked": false },
+        "ne":   { "t": "नतिजा नआउन्जेल कोठामा पर्खनुहोस्", "checked": false },
+        "my":   { "t": "အဖြေ ထွက်သည်အထိ အခန်းထဲတွင် စောင့်ပါ", "checked": false },
+        "es":   { "t": "Espere en su habitación hasta que salga el resultado", "checked": false },
+        "easy": { "t": "けっかが でるまで、へやで まって ください", "checked": false }
+      }
+    },
+    { "id": "s_echo_lie", "category": "procstep", "icon": "🛏️",
+      "ja": "あおむけに寝て、おなか（胸）を出してください",
+      "short": "あおむけに寝る",
+      "text": {
+        "en":   { "t": "Please lie on your back and uncover your belly (chest)", "checked": false },
+        "zh":   { "t": "请仰卧，露出肚子（胸部）", "checked": false },
+        "ko":   { "t": "똑바로 누워서 배(가슴)를 드러내 주세요", "checked": false },
+        "vi":   { "t": "Hãy nằm ngửa và để lộ bụng (ngực)", "checked": false },
+        "pt":   { "t": "Deite-se de barriga para cima e descubra a barriga (o peito)", "checked": false },
+        "tl":   { "t": "Humiga nang patihaya at ilabas ang tiyan (dibdib) mo", "checked": false },
+        "id":   { "t": "Berbaringlah telentang dan buka bagian perut (dada)", "checked": false },
+        "ne":   { "t": "उत्तानो सुतेर पेट (छाती) खुला गर्नुहोस्", "checked": false },
+        "my":   { "t": "ပက်လက် အိပ်ပြီး ဗိုက် (ရင်ဘတ်) ကို ဖော်ထားပါ", "checked": false },
+        "es":   { "t": "Acuéstese boca arriba y descubra el abdomen (el pecho)", "checked": false },
+        "easy": { "t": "あおむけに ねて、おなか（むね）を だして ください", "checked": false }
+      }
+    },
+    { "id": "s_echo_gel", "category": "procstep", "icon": "🧴",
+      "ja": "ゼリーをぬります。少し冷たいです",
+      "short": "ゼリーをぬる",
+      "text": {
+        "en":   { "t": "We will put gel on your skin. It is a little cold", "checked": false },
+        "zh":   { "t": "我们会涂一些凝胶，有点凉", "checked": false },
+        "ko":   { "t": "젤을 바르겠습니다. 조금 차갑습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ bôi gel. Hơi lạnh một chút", "checked": false },
+        "pt":   { "t": "Vamos passar um gel. É um pouco frio", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng gel. Medyo malamig ito", "checked": false },
+        "id":   { "t": "Kami akan mengoleskan gel. Agak dingin", "checked": false },
+        "ne":   { "t": "हामी जेल लगाउँछौं। अलिकति चिसो हुन्छ", "checked": false },
+        "my":   { "t": "ဂျယ်လ် လိမ်းပါမည်။ နည်းနည်း အေးပါသည်", "checked": false },
+        "es":   { "t": "Le vamos a poner un gel. Está un poco frío", "checked": false },
+        "easy": { "t": "ゼリーを ぬります。すこし つめたいです", "checked": false }
+      }
+    },
+    { "id": "s_endo_spray", "category": "procstep", "icon": "👄",
+      "ja": "のどに麻酔の薬をします。のどがしびれます",
+      "short": "のどの麻酔",
+      "text": {
+        "en":   { "t": "We will numb your throat with medicine. Your throat will feel numb", "checked": false },
+        "zh":   { "t": "我们会给喉咙用麻药，喉咙会发麻", "checked": false },
+        "ko":   { "t": "목에 마취약을 뿌리겠습니다. 목이 얼얼해집니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ gây tê họng. Họng sẽ bị tê", "checked": false },
+        "pt":   { "t": "Vamos anestesiar a garganta. Ela vai ficar dormente", "checked": false },
+        "tl":   { "t": "Papamanhirin namin ang lalamunan mo gamit ang gamot", "checked": false },
+        "id":   { "t": "Kami akan membius tenggorokan Anda. Tenggorokan akan terasa kebas", "checked": false },
+        "ne":   { "t": "घाँटीमा लाटो पार्ने औषधि लगाउँछौं। घाँटी लाटो हुन्छ", "checked": false },
+        "my":   { "t": "လည်ချောင်းကို ထုံဆေး ပေးပါမည်။ လည်ချောင်း ထုံသွားပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a anestesiar la garganta. La sentirá adormecida", "checked": false },
+        "easy": { "t": "のどに ますいの くすりを します。のどが しびれます", "checked": false }
+      }
+    },
+    { "id": "s_endo_lie", "category": "procstep", "icon": "⬅️",
+      "ja": "左を下にして、横向きに寝てください",
+      "short": "左を下に寝る",
+      "text": {
+        "en":   { "t": "Please lie on your left side", "checked": false },
+        "zh":   { "t": "请向左侧躺下", "checked": false },
+        "ko":   { "t": "왼쪽으로 돌아 누워 주세요", "checked": false },
+        "vi":   { "t": "Hãy nằm nghiêng sang bên trái", "checked": false },
+        "pt":   { "t": "Deite-se do lado esquerdo", "checked": false },
+        "tl":   { "t": "Humiga nang patagilid sa kaliwa", "checked": false },
+        "id":   { "t": "Berbaringlah miring ke kiri", "checked": false },
+        "ne":   { "t": "देब्रे कोल्टे फर्केर सुत्नुहोस्", "checked": false },
+        "my":   { "t": "ဘယ်ဘက် စောင်း၍ အိပ်ပါ", "checked": false },
+        "es":   { "t": "Acuéstese sobre el lado izquierdo", "checked": false },
+        "easy": { "t": "ひだりを したに して、よこむきに ねて ください", "checked": false }
+      }
+    },
+    { "id": "s_endo_mouth", "category": "procstep", "icon": "🦷",
+      "ja": "マウスピースをくわえてください。口から細い管を入れます",
+      "short": "マウスピース",
+      "text": {
+        "en":   { "t": "Please bite on this mouthpiece. We will put a thin tube in through your mouth", "checked": false },
+        "zh":   { "t": "请咬住牙垫。我们会从嘴里放入一根细管", "checked": false },
+        "ko":   { "t": "마우스피스를 물어 주세요. 입으로 가는 관을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Hãy ngậm miếng ngậm này. Chúng tôi sẽ đưa ống nhỏ qua miệng", "checked": false },
+        "pt":   { "t": "Morda este bocal. Vamos passar um tubo fino pela boca", "checked": false },
+        "tl":   { "t": "Kagatin ang mouthpiece na ito. Maglalagay kami ng manipis na tubo sa bibig mo", "checked": false },
+        "id":   { "t": "Gigitlah pelindung mulut ini. Kami akan memasukkan selang tipis lewat mulut", "checked": false },
+        "ne":   { "t": "यो माउथपिस टोक्नुहोस्। मुखबाट पातलो नली छिराउँछौं", "checked": false },
+        "my":   { "t": "ဤ ပါးစပ်ခံကို ကိုက်ထားပါ။ ပါးစပ်မှ ပိုက်သေး ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Muerda esta boquilla. Le vamos a meter un tubo fino por la boca", "checked": false },
+        "easy": { "t": "マウスピースを くわえて ください。くちから ほそい くだを いれます", "checked": false }
+      }
+    },
+    { "id": "s_endo_spit", "category": "procstep", "icon": "💧",
+      "ja": "つばは飲みこまず、口から出してください",
+      "short": "つばは出す",
+      "text": {
+        "en":   { "t": "Do not swallow your saliva; let it come out of your mouth", "checked": false },
+        "zh":   { "t": "口水不要咽下去，请让它从嘴里流出来", "checked": false },
+        "ko":   { "t": "침은 삼키지 말고 입 밖으로 흘려 주세요", "checked": false },
+        "vi":   { "t": "Đừng nuốt nước bọt, hãy để nó chảy ra ngoài miệng", "checked": false },
+        "pt":   { "t": "Não engula a saliva; deixe sair pela boca", "checked": false },
+        "tl":   { "t": "Huwag lunukin ang laway; hayaang lumabas sa bibig", "checked": false },
+        "id":   { "t": "Jangan menelan ludah; biarkan keluar dari mulut", "checked": false },
+        "ne":   { "t": "थुक नघुट्नुहोस्, मुखबाट बाहिर निकाल्नुहोस्", "checked": false },
+        "my":   { "t": "တံတွေးကို မမျိုပါနှင့်၊ ပါးစပ်မှ ထွက်ပါစေ", "checked": false },
+        "es":   { "t": "No trague la saliva; déjela salir por la boca", "checked": false },
+        "easy": { "t": "つばは のみこまないで、くちから だして ください", "checked": false }
+      }
+    },
+    { "id": "s_tell_sick", "category": "procstep", "icon": "🤢",
+      "ja": "気分が悪くなったら、すぐ教えてください",
+      "short": "気分が悪いとき",
+      "text": {
+        "en":   { "t": "If you feel unwell, tell us right away", "checked": false },
+        "zh":   { "t": "如果感到不舒服，请马上告诉我们", "checked": false },
+        "ko":   { "t": "속이 안 좋으면 바로 알려 주세요", "checked": false },
+        "vi":   { "t": "Nếu thấy khó chịu, hãy báo ngay", "checked": false },
+        "pt":   { "t": "Se se sentir mal, avise imediatamente", "checked": false },
+        "tl":   { "t": "Kung masama ang pakiramdam mo, sabihin agad", "checked": false },
+        "id":   { "t": "Jika merasa tidak enak badan, segera beri tahu kami", "checked": false },
+        "ne":   { "t": "अस्वस्थ महसुस भएमा तुरुन्त भन्नुहोस्", "checked": false },
+        "my":   { "t": "နေမကောင်း ဖြစ်လာလျှင် ချက်ချင်း ပြောပါ", "checked": false },
+        "es":   { "t": "Si se siente mal, avísenos enseguida", "checked": false },
+        "easy": { "t": "きぶんが わるく なったら、すぐ おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_endo_after", "category": "procstep", "icon": "⏳",
+      "ja": "終わってから1時間は、食べたり飲んだりしないでください",
+      "short": "1時間は飲食しない",
+      "text": {
+        "en":   { "t": "Do not eat or drink for 1 hour after the test", "checked": false },
+        "zh":   { "t": "检查结束后1小时内，请不要吃喝", "checked": false },
+        "ko":   { "t": "끝나고 1시간 동안은 먹거나 마시지 마세요", "checked": false },
+        "vi":   { "t": "Không ăn uống trong 1 giờ sau khi xong", "checked": false },
+        "pt":   { "t": "Não coma nem beba por 1 hora depois do exame", "checked": false },
+        "tl":   { "t": "Huwag kumain o uminom sa loob ng 1 oras pagkatapos", "checked": false },
+        "id":   { "t": "Jangan makan atau minum selama 1 jam setelah selesai", "checked": false },
+        "ne":   { "t": "सकिएपछि १ घण्टासम्म केही नखानुहोस्, नपिउनुहोस्", "checked": false },
+        "my":   { "t": "ပြီးပြီးချင်း ၁ နာရီအတွင်း မစားပါနှင့်၊ မသောက်ပါနှင့်", "checked": false },
+        "es":   { "t": "No coma ni beba durante 1 hora después", "checked": false },
+        "easy": { "t": "おわってから 1じかんは、たべたり のんだり しないで ください", "checked": false }
+      }
+    },
+    { "id": "s_shot_where", "category": "procstep", "icon": "💪",
+      "ja": "腕（おしり）に注射をします",
+      "short": "腕（おしり）に注射",
+      "text": {
+        "en":   { "t": "We will give the injection in your arm (buttock)", "checked": false },
+        "zh":   { "t": "我们会在手臂（臀部）上打针", "checked": false },
+        "ko":   { "t": "팔(엉덩이)에 주사를 놓겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ tiêm vào cánh tay (mông)", "checked": false },
+        "pt":   { "t": "Vamos aplicar a injeção no braço (nas nádegas)", "checked": false },
+        "tl":   { "t": "Ituturok namin ito sa braso (puwit) mo", "checked": false },
+        "id":   { "t": "Kami akan menyuntik di lengan (bokong)", "checked": false },
+        "ne":   { "t": "हामी पाखुरा (चाक) मा सुई लगाउँछौं", "checked": false },
+        "my":   { "t": "လက်မောင်း (တင်ပါး) တွင် ဆေးထိုးပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner la inyección en el brazo (la nalga)", "checked": false },
+        "easy": { "t": "うで（おしり）に ちゅうしゃを します", "checked": false }
+      }
+    },
+    { "id": "s_tf_what", "category": "procstep", "icon": "🩸",
+      "ja": "足りない血液を、点滴で入れます",
+      "short": "点滴で血を入れる",
+      "text": {
+        "en":   { "t": "We will give you blood through a drip to replace what you lack", "checked": false },
+        "zh":   { "t": "我们会通过点滴给您输入缺少的血液", "checked": false },
+        "ko":   { "t": "부족한 피를 링거로 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ truyền máu qua đường truyền để bù lượng máu thiếu", "checked": false },
+        "pt":   { "t": "Vamos repor o sangue que falta pelo soro", "checked": false },
+        "tl":   { "t": "Bibigyan ka namin ng dugo sa pamamagitan ng swero", "checked": false },
+        "id":   { "t": "Kami akan memberikan darah yang kurang lewat infus", "checked": false },
+        "ne":   { "t": "नपुग रगत सलाइनको नलीबाट चढाउँछौं", "checked": false },
+        "my":   { "t": "မလုံလောက်သော သွေးကို ပိုက်မှတစ်ဆင့် သွင်းပါမည်", "checked": false },
+        "es":   { "t": "Le pondremos por suero la sangre que le falta", "checked": false },
+        "easy": { "t": "たりない ちを、てんてきで いれます", "checked": false }
+      }
+    },
+    { "id": "s_tf_check", "category": "procstep", "icon": "🪪",
+      "ja": "名前と血液型を確認します。名前を言ってください",
+      "short": "名前の確認",
+      "text": {
+        "en":   { "t": "We will check your name and blood type. Please tell us your name", "checked": false },
+        "zh":   { "t": "我们要确认您的姓名和血型。请说出您的名字", "checked": false },
+        "ko":   { "t": "이름과 혈액형을 확인하겠습니다. 이름을 말해 주세요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ xác nhận tên và nhóm máu. Hãy nói tên của bạn", "checked": false },
+        "pt":   { "t": "Vamos confirmar seu nome e tipo sanguíneo. Diga seu nome, por favor", "checked": false },
+        "tl":   { "t": "Kukumpirmahin namin ang pangalan at blood type mo. Pakisabi ang pangalan mo", "checked": false },
+        "id":   { "t": "Kami akan memastikan nama dan golongan darah Anda. Sebutkan nama Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको नाम र रगतको समूह जाँच्छौं। आफ्नो नाम भन्नुहोस्", "checked": false },
+        "my":   { "t": "နာမည်နှင့် သွေးအုပ်စုကို စစ်ဆေးပါမည်။ သင့်နာမည်ကို ပြောပါ", "checked": false },
+        "es":   { "t": "Vamos a confirmar su nombre y grupo sanguíneo. Diga su nombre, por favor", "checked": false },
+        "easy": { "t": "なまえと けつえきがたを たしかめます。なまえを いって ください", "checked": false }
+      }
+    },
+    { "id": "s_tf_watch", "category": "procstep", "icon": "👀",
+      "ja": "始めのうちは、何度も様子を見に来ます",
+      "short": "何度も見に来る",
+      "text": {
+        "en":   { "t": "At first, we will come to check on you many times", "checked": false },
+        "zh":   { "t": "刚开始时，我们会多次来看您的情况", "checked": false },
+        "ko":   { "t": "처음에는 여러 번 상태를 보러 오겠습니다", "checked": false },
+        "vi":   { "t": "Lúc đầu, chúng tôi sẽ đến kiểm tra nhiều lần", "checked": false },
+        "pt":   { "t": "No início, viremos ver como você está várias vezes", "checked": false },
+        "tl":   { "t": "Sa simula, madalas ka naming titingnan", "checked": false },
+        "id":   { "t": "Pada awalnya, kami akan sering datang memeriksa Anda", "checked": false },
+        "ne":   { "t": "सुरुमा हामी धेरै पटक तपाईंलाई हेर्न आउँछौं", "checked": false },
+        "my":   { "t": "အစပိုင်းတွင် သင့်အခြေအနေကို အကြိမ်ကြိမ် လာကြည့်ပါမည်", "checked": false },
+        "es":   { "t": "Al principio vendremos a verle muchas veces", "checked": false },
+        "easy": { "t": "はじめの うちは、なんども ようすを みに きます", "checked": false }
+      }
+    },
+    { "id": "s_tf_tell", "category": "procstep", "icon": "🥶",
+      "ja": "かゆい・寒気がする・息が苦しいときは、すぐ教えてください",
+      "short": "かゆい・寒気・息苦しい",
+      "text": {
+        "en":   { "t": "If you feel itchy, have chills, or have trouble breathing, tell us right away", "checked": false },
+        "zh":   { "t": "如果觉得痒、发冷或呼吸困难，请马上告诉我们", "checked": false },
+        "ko":   { "t": "가렵거나, 오한이 나거나, 숨이 차면 바로 알려 주세요", "checked": false },
+        "vi":   { "t": "Nếu bị ngứa, ớn lạnh hoặc khó thở, hãy báo ngay", "checked": false },
+        "pt":   { "t": "Se sentir coceira, calafrios ou falta de ar, avise imediatamente", "checked": false },
+        "tl":   { "t": "Kung nangangati ka, nanginginig sa lamig, o hirap huminga, sabihin agad", "checked": false },
+        "id":   { "t": "Jika gatal, menggigil, atau sesak napas, segera beri tahu kami", "checked": false },
+        "ne":   { "t": "चिलाएमा, जाडोले काँपेमा वा सास फेर्न गाह्रो भएमा तुरुन्त भन्नुहोस्", "checked": false },
+        "my":   { "t": "ယားလာလျှင်၊ ချမ်းတုန်လာလျှင်၊ အသက်ရှူ ကျပ်လာလျှင် ချက်ချင်း ပြောပါ", "checked": false },
+        "es":   { "t": "Si siente picor, escalofríos o falta de aire, avísenos enseguida", "checked": false },
+        "easy": { "t": "かゆい・さむけが する・いきが くるしい ときは、すぐ おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_o2_mask", "category": "procstep", "icon": "😷",
+      "ja": "鼻の管（マスク）から酸素が出ます",
+      "short": "鼻の管・マスク",
+      "text": {
+        "en":   { "t": "Oxygen will come through a tube in your nose (a mask)", "checked": false },
+        "zh":   { "t": "氧气会从鼻管（面罩）里出来", "checked": false },
+        "ko":   { "t": "코의 관(마스크)에서 산소가 나옵니다", "checked": false },
+        "vi":   { "t": "Oxy sẽ ra qua ống ở mũi (mặt nạ)", "checked": false },
+        "pt":   { "t": "O oxigênio vai sair por um tubo no nariz (uma máscara)", "checked": false },
+        "tl":   { "t": "Lalabas ang oxygen sa tubo sa ilong (mask) mo", "checked": false },
+        "id":   { "t": "Oksigen akan keluar dari selang di hidung (masker)", "checked": false },
+        "ne":   { "t": "नाकको नली (मास्क) बाट अक्सिजन आउँछ", "checked": false },
+        "my":   { "t": "နှာခေါင်းပိုက် (မျက်နှာဖုံး) မှ အောက်ဆီဂျင် ထွက်ပါမည်", "checked": false },
+        "es":   { "t": "El oxígeno saldrá por un tubo en la nariz (una mascarilla)", "checked": false },
+        "easy": { "t": "はなの くだ（マスク）から さんそが でます", "checked": false }
+      }
+    },
+    { "id": "s_o2_keep", "category": "procstep", "icon": "✋",
+      "ja": "自分で外さないでください",
+      "short": "外さない",
+      "text": {
+        "en":   { "t": "Please do not take it off yourself", "checked": false },
+        "zh":   { "t": "请不要自己取下来", "checked": false },
+        "ko":   { "t": "스스로 빼지 마세요", "checked": false },
+        "vi":   { "t": "Đừng tự tháo ra", "checked": false },
+        "pt":   { "t": "Não retire sozinho, por favor", "checked": false },
+        "tl":   { "t": "Huwag mo itong tanggalin nang mag-isa", "checked": false },
+        "id":   { "t": "Jangan melepasnya sendiri", "checked": false },
+        "ne":   { "t": "आफैं ननिकाल्नुहोस्", "checked": false },
+        "my":   { "t": "ကိုယ်တိုင် မဖြုတ်ပါနှင့်", "checked": false },
+        "es":   { "t": "No se lo quite usted mismo", "checked": false },
+        "easy": { "t": "じぶんで はずさないで ください", "checked": false }
+      }
+    },
+    { "id": "s_o2_fire", "category": "procstep", "icon": "🔥",
+      "ja": "酸素の近くで、たばこや火を使わないでください",
+      "short": "火を使わない",
+      "text": {
+        "en":   { "t": "Do not smoke or use fire near the oxygen", "checked": false },
+        "zh":   { "t": "在氧气附近请勿吸烟或用火", "checked": false },
+        "ko":   { "t": "산소 근처에서 담배나 불을 사용하지 마세요", "checked": false },
+        "vi":   { "t": "Không hút thuốc hoặc dùng lửa gần oxy", "checked": false },
+        "pt":   { "t": "Não fume nem use fogo perto do oxigênio", "checked": false },
+        "tl":   { "t": "Huwag manigarilyo o gumamit ng apoy malapit sa oxygen", "checked": false },
+        "id":   { "t": "Jangan merokok atau memakai api di dekat oksigen", "checked": false },
+        "ne":   { "t": "अक्सिजनको नजिक चुरोट वा आगो प्रयोग नगर्नुहोस्", "checked": false },
+        "my":   { "t": "အောက်ဆီဂျင် အနီးတွင် ဆေးလိပ် မသောက်ပါနှင့်၊ မီး မသုံးပါနှင့်", "checked": false },
+        "es":   { "t": "No fume ni use fuego cerca del oxígeno", "checked": false },
+        "easy": { "t": "さんその ちかくで、たばこや ひを つかわないで ください", "checked": false }
+      }
+    },
+    { "id": "s_o2_tell", "category": "procstep", "icon": "😮‍💨",
+      "ja": "息が苦しいときは、すぐ教えてください",
+      "short": "息が苦しいとき",
+      "text": {
+        "en":   { "t": "If it is hard to breathe, tell us right away", "checked": false },
+        "zh":   { "t": "如果呼吸困难，请马上告诉我们", "checked": false },
+        "ko":   { "t": "숨이 차면 바로 알려 주세요", "checked": false },
+        "vi":   { "t": "Nếu khó thở, hãy báo ngay", "checked": false },
+        "pt":   { "t": "Se sentir falta de ar, avise imediatamente", "checked": false },
+        "tl":   { "t": "Kung hirap kang huminga, sabihin agad", "checked": false },
+        "id":   { "t": "Jika sesak napas, segera beri tahu kami", "checked": false },
+        "ne":   { "t": "सास फेर्न गाह्रो भएमा तुरुन्त भन्नुहोस्", "checked": false },
+        "my":   { "t": "အသက်ရှူ ကျပ်လာလျှင် ချက်ချင်း ပြောပါ", "checked": false },
+        "es":   { "t": "Si le cuesta respirar, avísenos enseguida", "checked": false },
+        "easy": { "t": "いきが くるしい ときは、すぐ おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_cath_put", "category": "procstep", "icon": "🚽",
+      "ja": "おしっこの出口から、細い管を入れます",
+      "short": "管を入れる",
+      "text": {
+        "en":   { "t": "We will put a thin tube in through the opening where urine comes out", "checked": false },
+        "zh":   { "t": "我们会从尿道口插入一根细管", "checked": false },
+        "ko":   { "t": "소변이 나오는 곳으로 가는 관을 넣겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đưa ống nhỏ vào qua lỗ tiểu", "checked": false },
+        "pt":   { "t": "Vamos introduzir um tubo fino pela saída da urina", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng manipis na tubo sa butas na nilalabasan ng ihi", "checked": false },
+        "id":   { "t": "Kami akan memasukkan selang tipis lewat lubang kencing", "checked": false },
+        "ne":   { "t": "पिसाब निस्कने ठाउँबाट पातलो नली छिराउँछौं", "checked": false },
+        "my":   { "t": "ဆီးထွက်ပေါက်မှ ပိုက်သေး ထည့်ပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a introducir un tubo fino por donde sale la orina", "checked": false },
+        "easy": { "t": "おしっこの でぐちから、ほそい くだを いれます", "checked": false }
+      }
+    },
+    { "id": "s_cath_bag", "category": "procstep", "icon": "👜",
+      "ja": "おしっこは管を通って袋にたまります。トイレに行かなくて大丈夫です",
+      "short": "袋にたまる",
+      "text": {
+        "en":   { "t": "Urine will flow through the tube into a bag. You do not need to go to the toilet", "checked": false },
+        "zh":   { "t": "尿液会通过管子流到袋子里，不用去厕所", "checked": false },
+        "ko":   { "t": "소변은 관을 통해 주머니에 모입니다. 화장실에 가지 않아도 됩니다", "checked": false },
+        "vi":   { "t": "Nước tiểu sẽ chảy qua ống vào túi. Bạn không cần đi vệ sinh", "checked": false },
+        "pt":   { "t": "A urina vai pelo tubo até uma bolsa. Não precisa ir ao banheiro", "checked": false },
+        "tl":   { "t": "Dadaloy ang ihi sa tubo papunta sa bag. Hindi mo na kailangang pumunta sa banyo", "checked": false },
+        "id":   { "t": "Urine akan mengalir lewat selang ke kantong. Anda tidak perlu ke toilet", "checked": false },
+        "ne":   { "t": "पिसाब नलीबाट थैलीमा जम्मा हुन्छ। शौचालय जानु पर्दैन", "checked": false },
+        "my":   { "t": "ဆီးသည် ပိုက်မှတစ်ဆင့် အိတ်ထဲ စုပါမည်။ အိမ်သာ သွားရန် မလိုပါ", "checked": false },
+        "es":   { "t": "La orina pasa por el tubo a una bolsa. No necesita ir al baño", "checked": false },
+        "easy": { "t": "おしっこは くだを とおって ふくろに たまります。トイレに いかなくて だいじょうぶです", "checked": false }
+      }
+    },
+    { "id": "s_tube_pull", "category": "procstep", "icon": "⚠️",
+      "ja": "体についている管は、引っぱらないでください",
+      "short": "管を引っぱらない",
+      "text": {
+        "en":   { "t": "Please do not pull on the tubes attached to your body", "checked": false },
+        "zh":   { "t": "请不要拉扯身上的管子", "checked": false },
+        "ko":   { "t": "몸에 연결된 관을 잡아당기지 마세요", "checked": false },
+        "vi":   { "t": "Đừng kéo các ống gắn trên người", "checked": false },
+        "pt":   { "t": "Não puxe os tubos ligados ao seu corpo", "checked": false },
+        "tl":   { "t": "Huwag hilahin ang mga tubong nakakabit sa katawan mo", "checked": false },
+        "id":   { "t": "Jangan menarik selang yang terpasang di tubuh Anda", "checked": false },
+        "ne":   { "t": "शरीरमा जोडिएका नलीहरू नतान्नुहोस्", "checked": false },
+        "my":   { "t": "ကိုယ်ပေါ်တွင် တပ်ထားသော ပိုက်များကို မဆွဲပါနှင့်", "checked": false },
+        "es":   { "t": "No tire de los tubos que tiene en el cuerpo", "checked": false },
+        "easy": { "t": "からだに ついて いる くだは、ひっぱらないで ください", "checked": false }
+      }
+    },
+    { "id": "s_cath_tell", "category": "procstep", "icon": "🗣️",
+      "ja": "痛いとき・おなかが張るときは、教えてください",
+      "short": "痛い・張るとき",
+      "text": {
+        "en":   { "t": "Tell us if it hurts or your lower belly feels full", "checked": false },
+        "zh":   { "t": "如果疼痛或小腹发胀，请告诉我们", "checked": false },
+        "ko":   { "t": "아프거나 아랫배가 땅기면 알려 주세요", "checked": false },
+        "vi":   { "t": "Hãy báo nếu bị đau hoặc bụng dưới căng tức", "checked": false },
+        "pt":   { "t": "Avise se doer ou se a barriga ficar estufada", "checked": false },
+        "tl":   { "t": "Sabihin kung masakit o parang puno ang puson mo", "checked": false },
+        "id":   { "t": "Beri tahu jika sakit atau perut bawah terasa penuh", "checked": false },
+        "ne":   { "t": "दुखेमा वा तल्लो पेट फुलेको जस्तो भएमा भन्नुहोस्", "checked": false },
+        "my":   { "t": "နာလျှင် သို့မဟုတ် ဆီးစပ် တင်းလာလျှင် ပြောပါ", "checked": false },
+        "es":   { "t": "Avise si le duele o siente la parte baja del abdomen hinchada", "checked": false },
+        "easy": { "t": "いたい ときや、おなかが はる ときは、おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_wd_look", "category": "procstep", "icon": "🔍",
+      "ja": "傷を見せてください",
+      "short": "傷を見せる",
+      "text": {
+        "en":   { "t": "Please show me your wound", "checked": false },
+        "zh":   { "t": "请让我看看伤口", "checked": false },
+        "ko":   { "t": "상처를 보여 주세요", "checked": false },
+        "vi":   { "t": "Hãy cho tôi xem vết thương", "checked": false },
+        "pt":   { "t": "Mostre-me o ferimento, por favor", "checked": false },
+        "tl":   { "t": "Pakipakita ang sugat mo", "checked": false },
+        "id":   { "t": "Tolong tunjukkan luka Anda", "checked": false },
+        "ne":   { "t": "घाउ देखाउनुहोस्", "checked": false },
+        "my":   { "t": "အနာကို ပြပါ", "checked": false },
+        "es":   { "t": "Muéstreme la herida, por favor", "checked": false },
+        "easy": { "t": "きずを みせて ください", "checked": false }
+      }
+    },
+    { "id": "s_wd_clean", "category": "procstep", "icon": "🩹",
+      "ja": "傷をきれいにして、ガーゼを替えます",
+      "short": "ガーゼ交換",
+      "text": {
+        "en":   { "t": "We will clean the wound and change the gauze", "checked": false },
+        "zh":   { "t": "我们会清洁伤口，并更换纱布", "checked": false },
+        "ko":   { "t": "상처를 깨끗이 하고 거즈를 갈겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ làm sạch vết thương và thay gạc", "checked": false },
+        "pt":   { "t": "Vamos limpar o ferimento e trocar a gaze", "checked": false },
+        "tl":   { "t": "Lilinisin namin ang sugat at papalitan ang gasa", "checked": false },
+        "id":   { "t": "Kami akan membersihkan luka dan mengganti kasa", "checked": false },
+        "ne":   { "t": "घाउ सफा गरेर पट्टी फेर्छौं", "checked": false },
+        "my":   { "t": "အနာကို သန့်ရှင်းပြီး ပတ်တီး လဲပါမည်", "checked": false },
+        "es":   { "t": "Vamos a limpiar la herida y cambiar la gasa", "checked": false },
+        "easy": { "t": "きずを きれいに して、ガーゼを かえます", "checked": false }
+      }
+    },
+    { "id": "s_wd_sting", "category": "procstep", "icon": "💦",
+      "ja": "少ししみることがあります",
+      "short": "少ししみる",
+      "text": {
+        "en":   { "t": "It may sting a little", "checked": false },
+        "zh":   { "t": "可能会有点刺痛", "checked": false },
+        "ko":   { "t": "조금 따가울 수 있습니다", "checked": false },
+        "vi":   { "t": "Có thể hơi xót một chút", "checked": false },
+        "pt":   { "t": "Pode arder um pouco", "checked": false },
+        "tl":   { "t": "Maaaring medyo humapdi", "checked": false },
+        "id":   { "t": "Mungkin sedikit perih", "checked": false },
+        "ne":   { "t": "अलिकति पोल्न सक्छ", "checked": false },
+        "my":   { "t": "နည်းနည်း စပ်နိုင်ပါသည်", "checked": false },
+        "es":   { "t": "Puede escocer un poco", "checked": false },
+        "easy": { "t": "すこし しみる ことが あります", "checked": false }
+      }
+    },
+    { "id": "s_wd_dry", "category": "procstep", "icon": "🚱",
+      "ja": "傷はぬらさないでください",
+      "short": "ぬらさない",
+      "text": {
+        "en":   { "t": "Please keep the wound dry", "checked": false },
+        "zh":   { "t": "请不要让伤口沾水", "checked": false },
+        "ko":   { "t": "상처에 물이 닿지 않게 해 주세요", "checked": false },
+        "vi":   { "t": "Đừng để vết thương bị ướt", "checked": false },
+        "pt":   { "t": "Não molhe o ferimento", "checked": false },
+        "tl":   { "t": "Huwag basain ang sugat", "checked": false },
+        "id":   { "t": "Jangan sampai luka basah", "checked": false },
+        "ne":   { "t": "घाउ नभिजाउनुहोस्", "checked": false },
+        "my":   { "t": "အနာကို ရေ မစိုပါစေနှင့်", "checked": false },
+        "es":   { "t": "No moje la herida", "checked": false },
+        "easy": { "t": "きずは ぬらさないで ください", "checked": false }
+      }
+    },
+    { "id": "s_wd_tell", "category": "procstep", "icon": "🔴",
+      "ja": "赤くなる・はれる・うみが出るときは、教えてください",
+      "short": "赤い・はれ・うみ",
+      "text": {
+        "en":   { "t": "Tell us if it turns red, swells, or has pus", "checked": false },
+        "zh":   { "t": "如果伤口发红、肿胀或流脓，请告诉我们", "checked": false },
+        "ko":   { "t": "빨갛게 되거나, 붓거나, 고름이 나오면 알려 주세요", "checked": false },
+        "vi":   { "t": "Hãy báo nếu vết thương đỏ, sưng hoặc chảy mủ", "checked": false },
+        "pt":   { "t": "Avise se ficar vermelho, inchado ou com pus", "checked": false },
+        "tl":   { "t": "Sabihin kung namumula, namamaga, o may nana", "checked": false },
+        "id":   { "t": "Beri tahu jika merah, bengkak, atau bernanah", "checked": false },
+        "ne":   { "t": "रातो भएमा, सुन्निएमा वा पीप आएमा भन्नुहोस्", "checked": false },
+        "my":   { "t": "နီလာလျှင်၊ ရောင်လာလျှင်၊ ပြည်ထွက်လာလျှင် ပြောပါ", "checked": false },
+        "es":   { "t": "Avise si se pone roja, se hincha o sale pus", "checked": false },
+        "easy": { "t": "あかく なる・はれる・うみが でる ときは、おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_vt_time", "category": "procstep", "icon": "🕖",
+      "ja": "毎日決まった時間に、熱と血圧を測ります",
+      "short": "毎日測る",
+      "text": {
+        "en":   { "t": "We check your temperature and blood pressure at set times every day", "checked": false },
+        "zh":   { "t": "每天在固定时间测量体温和血压", "checked": false },
+        "ko":   { "t": "매일 정해진 시간에 체온과 혈압을 잽니다", "checked": false },
+        "vi":   { "t": "Mỗi ngày chúng tôi đo nhiệt độ và huyết áp vào giờ cố định", "checked": false },
+        "pt":   { "t": "Todos os dias medimos a temperatura e a pressão em horários fixos", "checked": false },
+        "tl":   { "t": "Araw-araw sa takdang oras, sinusukat namin ang temperatura at presyon mo", "checked": false },
+        "id":   { "t": "Setiap hari pada jam tertentu, kami mengukur suhu dan tekanan darah", "checked": false },
+        "ne":   { "t": "हरेक दिन तोकिएको समयमा ज्वरो र रक्तचाप नाप्छौं", "checked": false },
+        "my":   { "t": "နေ့တိုင်း သတ်မှတ်ချိန်တွင် ကိုယ်အပူချိန်နှင့် သွေးပေါင်ချိန် တိုင်းပါသည်", "checked": false },
+        "es":   { "t": "Todos los días, a horas fijas, medimos la temperatura y la presión", "checked": false },
+        "easy": { "t": "まいにち きまった じかんに、ねつと けつあつを はかります", "checked": false }
+      }
+    },
+    { "id": "s_vt_temp", "category": "procstep", "icon": "🌡️",
+      "ja": "体温計をわきにはさんでください",
+      "short": "体温計",
+      "text": {
+        "en":   { "t": "Please put the thermometer under your arm", "checked": false },
+        "zh":   { "t": "请把体温计夹在腋下", "checked": false },
+        "ko":   { "t": "체온계를 겨드랑이에 끼워 주세요", "checked": false },
+        "vi":   { "t": "Hãy kẹp nhiệt kế vào nách", "checked": false },
+        "pt":   { "t": "Coloque o termômetro debaixo do braço", "checked": false },
+        "tl":   { "t": "Ilagay ang thermometer sa kilikili mo", "checked": false },
+        "id":   { "t": "Jepit termometer di ketiak Anda", "checked": false },
+        "ne":   { "t": "थर्मोमिटर काखीमा च्यापिराख्नुहोस्", "checked": false },
+        "my":   { "t": "သာမိုမီတာကို ချိုင်းကြားတွင် ညှပ်ထားပါ", "checked": false },
+        "es":   { "t": "Póngase el termómetro debajo del brazo", "checked": false },
+        "easy": { "t": "たいおんけいを わきに はさんで ください", "checked": false }
+      }
+    },
+    { "id": "s_vt_bp", "category": "procstep", "icon": "💪",
+      "ja": "腕に血圧計を巻きます。少しきつくなります",
+      "short": "血圧計",
+      "text": {
+        "en":   { "t": "We will put a blood pressure cuff on your arm. It will get a little tight", "checked": false },
+        "zh":   { "t": "我们会在手臂上绑血压计，会有点紧", "checked": false },
+        "ko":   { "t": "팔에 혈압계를 감겠습니다. 조금 조입니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ quấn máy đo huyết áp vào tay. Sẽ hơi chặt", "checked": false },
+        "pt":   { "t": "Vamos colocar o medidor de pressão no braço. Vai apertar um pouco", "checked": false },
+        "tl":   { "t": "Ikakabit namin ang BP cuff sa braso mo. Hihigpit ito nang kaunti", "checked": false },
+        "id":   { "t": "Kami akan memasang manset tensimeter di lengan. Akan terasa sedikit kencang", "checked": false },
+        "ne":   { "t": "पाखुरामा रक्तचाप नाप्ने पट्टी बाँध्छौं। अलिकति कसिन्छ", "checked": false },
+        "my":   { "t": "လက်မောင်းတွင် သွေးပေါင်ချိန်ကိရိယာ ပတ်ပါမည်။ နည်းနည်း တင်းပါမည်", "checked": false },
+        "es":   { "t": "Le vamos a poner el manguito en el brazo. Apretará un poco", "checked": false },
+        "easy": { "t": "うでに けつあつけいを まきます。すこし きつく なります", "checked": false }
+      }
+    },
+    { "id": "s_vt_spo2", "category": "procstep", "icon": "📎",
+      "ja": "指にクリップをつけます。痛くありません",
+      "short": "指のクリップ",
+      "text": {
+        "en":   { "t": "We will put a clip on your finger. It does not hurt", "checked": false },
+        "zh":   { "t": "我们会在手指上夹一个夹子，不疼", "checked": false },
+        "ko":   { "t": "손가락에 집게를 끼우겠습니다. 아프지 않습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ kẹp một cái kẹp vào ngón tay. Không đau", "checked": false },
+        "pt":   { "t": "Vamos colocar um clipe no dedo. Não dói", "checked": false },
+        "tl":   { "t": "Maglalagay kami ng clip sa daliri mo. Hindi ito masakit", "checked": false },
+        "id":   { "t": "Kami akan memasang penjepit di jari Anda. Tidak sakit", "checked": false },
+        "ne":   { "t": "औंलामा क्लिप लगाउँछौं। दुख्दैन", "checked": false },
+        "my":   { "t": "လက်ချောင်းတွင် ကလစ် ညှပ်ပါမည်။ မနာပါ", "checked": false },
+        "es":   { "t": "Le vamos a poner una pinza en el dedo. No duele", "checked": false },
+        "easy": { "t": "ゆびに クリップを つけます。いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_an_sleep", "category": "procstep", "icon": "😴",
+      "ja": "麻酔で眠っている間に手術をします。痛くありません",
+      "short": "眠っている間に手術",
+      "text": {
+        "en":   { "t": "You will be asleep under anesthesia during the surgery. You will not feel pain", "checked": false },
+        "zh":   { "t": "您会在麻醉睡着时接受手术，不会疼", "checked": false },
+        "ko":   { "t": "마취로 잠든 동안 수술을 합니다. 아프지 않습니다", "checked": false },
+        "vi":   { "t": "Bạn sẽ được gây mê và ngủ trong lúc phẫu thuật. Không đau", "checked": false },
+        "pt":   { "t": "Você estará dormindo com anestesia durante a cirurgia. Não vai sentir dor", "checked": false },
+        "tl":   { "t": "Tulog ka dahil sa anesthesia habang inooperahan. Hindi ka makakaramdam ng sakit", "checked": false },
+        "id":   { "t": "Anda akan tertidur karena bius selama operasi. Tidak akan terasa sakit", "checked": false },
+        "ne":   { "t": "एनेस्थेसियाले निदाएको बेला शल्यक्रिया गर्छौं। दुख्दैन", "checked": false },
+        "my":   { "t": "မေ့ဆေးဖြင့် အိပ်ပျော်နေစဉ် ခွဲစိတ်ပါမည်။ မနာပါ", "checked": false },
+        "es":   { "t": "Estará dormido con anestesia durante la cirugía. No sentirá dolor", "checked": false },
+        "easy": { "t": "ますいで ねむって いる あいだに しゅじゅつを します。いたく ありません", "checked": false }
+      }
+    },
+    { "id": "s_an_teeth", "category": "procstep", "icon": "🦷",
+      "ja": "ぐらぐらする歯があれば、教えてください",
+      "short": "ぐらぐらする歯",
+      "text": {
+        "en":   { "t": "Tell us if you have any loose teeth", "checked": false },
+        "zh":   { "t": "如果有松动的牙齿，请告诉我们", "checked": false },
+        "ko":   { "t": "흔들리는 이가 있으면 알려 주세요", "checked": false },
+        "vi":   { "t": "Hãy báo nếu bạn có răng lung lay", "checked": false },
+        "pt":   { "t": "Avise se tiver algum dente mole", "checked": false },
+        "tl":   { "t": "Sabihin kung may umuugang ngipin ka", "checked": false },
+        "id":   { "t": "Beri tahu jika ada gigi yang goyang", "checked": false },
+        "ne":   { "t": "हल्लिने दाँत छ भने भन्नुहोस्", "checked": false },
+        "my":   { "t": "လှုပ်နေသော သွား ရှိလျှင် ပြောပါ", "checked": false },
+        "es":   { "t": "Avise si tiene algún diente flojo", "checked": false },
+        "easy": { "t": "ぐらぐら する はが あれば、おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_an_allergy", "category": "procstep", "icon": "🚫",
+      "ja": "薬のアレルギーがあれば、教えてください",
+      "short": "薬のアレルギー",
+      "text": {
+        "en":   { "t": "Tell us if you are allergic to any medicine", "checked": false },
+        "zh":   { "t": "如果对药物过敏，请告诉我们", "checked": false },
+        "ko":   { "t": "약 알레르기가 있으면 알려 주세요", "checked": false },
+        "vi":   { "t": "Hãy báo nếu bạn bị dị ứng thuốc", "checked": false },
+        "pt":   { "t": "Avise se tiver alergia a algum remédio", "checked": false },
+        "tl":   { "t": "Sabihin kung may allergy ka sa gamot", "checked": false },
+        "id":   { "t": "Beri tahu jika Anda alergi obat", "checked": false },
+        "ne":   { "t": "औषधिको एलर्जी छ भने भन्नुहोस्", "checked": false },
+        "my":   { "t": "ဆေး မတည့်ခြင်း ရှိလျှင် ပြောပါ", "checked": false },
+        "es":   { "t": "Avise si tiene alergia a algún medicamento", "checked": false },
+        "easy": { "t": "くすりの アレルギーが あれば、おしえて ください", "checked": false }
+      }
+    },
+    { "id": "s_an_mask", "category": "procstep", "icon": "🫁",
+      "ja": "口にマスクをつけます。深く息をしてください",
+      "short": "マスクで深呼吸",
+      "text": {
+        "en":   { "t": "We will put a mask over your mouth. Please breathe deeply", "checked": false },
+        "zh":   { "t": "我们会给您戴上面罩，请深呼吸", "checked": false },
+        "ko":   { "t": "입에 마스크를 대겠습니다. 깊게 숨을 쉬어 주세요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đặt mặt nạ lên miệng. Hãy hít thở sâu", "checked": false },
+        "pt":   { "t": "Vamos colocar uma máscara na boca. Respire fundo", "checked": false },
+        "tl":   { "t": "Lalagyan namin ng mask ang bibig mo. Huminga nang malalim", "checked": false },
+        "id":   { "t": "Kami akan memasang masker di mulut. Tarik napas dalam-dalam", "checked": false },
+        "ne":   { "t": "मुखमा मास्क लगाउँछौं। गहिरो सास फेर्नुहोस्", "checked": false },
+        "my":   { "t": "ပါးစပ်တွင် မျက်နှာဖုံး တပ်ပါမည်။ အသက်ကို ဝဝ ရှူပါ", "checked": false },
+        "es":   { "t": "Le pondremos una mascarilla en la boca. Respire hondo", "checked": false },
+        "easy": { "t": "くちに マスクを つけます。ふかく いきを して ください", "checked": false }
+      }
+    },
+    { "id": "s_an_wake", "category": "procstep", "icon": "📣",
+      "ja": "手術が終わったら、名前を呼んで起こします",
+      "short": "名前を呼んで起こす",
+      "text": {
+        "en":   { "t": "When the surgery is over, we will wake you up by calling your name", "checked": false },
+        "zh":   { "t": "手术结束后，我们会叫您的名字叫醒您", "checked": false },
+        "ko":   { "t": "수술이 끝나면 이름을 불러 깨우겠습니다", "checked": false },
+        "vi":   { "t": "Khi phẫu thuật xong, chúng tôi sẽ gọi tên để đánh thức bạn", "checked": false },
+        "pt":   { "t": "Quando a cirurgia terminar, vamos chamar seu nome para acordar você", "checked": false },
+        "tl":   { "t": "Pagkatapos ng operasyon, gigisingin ka namin sa pagtawag sa pangalan mo", "checked": false },
+        "id":   { "t": "Setelah operasi selesai, kami akan membangunkan Anda dengan memanggil nama Anda", "checked": false },
+        "ne":   { "t": "शल्यक्रिया सकिएपछि नाम बोलाएर ब्युँझाउँछौं", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ပြီးလျှင် နာမည်ခေါ်၍ နိုးပါမည်", "checked": false },
+        "es":   { "t": "Cuando termine la cirugía, le despertaremos llamándole por su nombre", "checked": false },
+        "easy": { "t": "しゅじゅつが おわったら、なまえを よんで おこします", "checked": false }
+      }
+    },
+    { "id": "s_po_done", "category": "procstep", "icon": "✅",
+      "ja": "手術は終わりました",
+      "short": "終わりました",
+      "text": {
+        "en":   { "t": "Your surgery is over", "checked": false },
+        "zh":   { "t": "手术已经结束了", "checked": false },
+        "ko":   { "t": "수술이 끝났습니다", "checked": false },
+        "vi":   { "t": "Ca phẫu thuật đã xong", "checked": false },
+        "pt":   { "t": "Sua cirurgia terminou", "checked": false },
+        "tl":   { "t": "Tapos na ang operasyon mo", "checked": false },
+        "id":   { "t": "Operasi Anda sudah selesai", "checked": false },
+        "ne":   { "t": "तपाईंको शल्यक्रिया सकियो", "checked": false },
+        "my":   { "t": "ခွဲစိတ်မှု ပြီးပါပြီ", "checked": false },
+        "es":   { "t": "Su cirugía ha terminado", "checked": false },
+        "easy": { "t": "しゅじゅつは おわりました", "checked": false }
+      }
+    },
+    { "id": "s_po_pain", "category": "procstep", "icon": "😣",
+      "ja": "痛いときは、がまんしないで教えてください。痛み止めがあります",
+      "short": "痛みはがまんしない",
+      "text": {
+        "en":   { "t": "If you are in pain, do not hold it in. Tell us. We have pain medicine", "checked": false },
+        "zh":   { "t": "疼的时候不要忍着，请告诉我们。我们有止痛药", "checked": false },
+        "ko":   { "t": "아프면 참지 말고 알려 주세요. 진통제가 있습니다", "checked": false },
+        "vi":   { "t": "Nếu đau, đừng chịu đựng, hãy báo cho chúng tôi. Có thuốc giảm đau", "checked": false },
+        "pt":   { "t": "Se sentir dor, não aguente. Avise. Temos remédio para dor", "checked": false },
+        "tl":   { "t": "Kung may masakit, huwag tiisin. Sabihin sa amin. May gamot kami sa sakit", "checked": false },
+        "id":   { "t": "Jika sakit, jangan ditahan, beri tahu kami. Ada obat pereda nyeri", "checked": false },
+        "ne":   { "t": "दुखेमा सहेर नबस्नुहोस्, भन्नुहोस्। दुखाइ कम गर्ने औषधि छ", "checked": false },
+        "my":   { "t": "နာလျှင် သည်းမခံပါနှင့်၊ ပြောပါ။ အကိုက်အခဲပျောက်ဆေး ရှိပါသည်", "checked": false },
+        "es":   { "t": "Si le duele, no aguante. Avísenos. Tenemos medicina para el dolor", "checked": false },
+        "easy": { "t": "いたい ときは、がまん しないで おしえて ください。いたみどめが あります", "checked": false }
+      }
+    },
+    { "id": "s_po_water", "category": "procstep", "icon": "🚰",
+      "ja": "水を飲んでいいかは、看護師が伝えます",
+      "short": "水はいつから",
+      "text": {
+        "en":   { "t": "The nurse will tell you when you can drink water", "checked": false },
+        "zh":   { "t": "什么时候可以喝水，护士会告诉您", "checked": false },
+        "ko":   { "t": "물을 마셔도 되는지는 간호사가 알려 드립니다", "checked": false },
+        "vi":   { "t": "Y tá sẽ cho bạn biết khi nào được uống nước", "checked": false },
+        "pt":   { "t": "A enfermeira vai dizer quando você pode beber água", "checked": false },
+        "tl":   { "t": "Sasabihin ng nars kung kailan ka puwedeng uminom ng tubig", "checked": false },
+        "id":   { "t": "Perawat akan memberi tahu kapan Anda boleh minum air", "checked": false },
+        "ne":   { "t": "कहिले पानी पिउन मिल्छ, नर्सले भन्नुहुनेछ", "checked": false },
+        "my":   { "t": "ရေ ဘယ်အချိန် သောက်လို့ရမလဲ ဆိုတာ သူနာပြုက ပြောပါမည်", "checked": false },
+        "es":   { "t": "La enfermera le dirá cuándo puede beber agua", "checked": false },
+        "easy": { "t": "みずを のんで いいかは、かんごしが つたえます", "checked": false }
+      }
+    },
+    { "id": "s_po_walk", "category": "procstep", "icon": "🚶",
+      "ja": "はじめて歩くときは、看護師と一緒に歩きます",
+      "short": "はじめて歩くとき",
+      "text": {
+        "en":   { "t": "The first time you walk, a nurse will walk with you", "checked": false },
+        "zh":   { "t": "第一次下床走路时，护士会陪着您", "checked": false },
+        "ko":   { "t": "처음 걸을 때는 간호사와 함께 걷습니다", "checked": false },
+        "vi":   { "t": "Lần đầu đi lại, y tá sẽ đi cùng bạn", "checked": false },
+        "pt":   { "t": "Na primeira vez que andar, a enfermeira vai andar com você", "checked": false },
+        "tl":   { "t": "Sa unang paglakad mo, sasamahan ka ng nars", "checked": false },
+        "id":   { "t": "Saat pertama kali berjalan, perawat akan menemani Anda", "checked": false },
+        "ne":   { "t": "पहिलो पटक हिँड्दा नर्ससँगै हिँड्नुहुन्छ", "checked": false },
+        "my":   { "t": "ပထမဆုံး လမ်းလျှောက်သည့်အခါ သူနာပြုနှင့်အတူ လျှောက်ပါမည်", "checked": false },
+        "es":   { "t": "La primera vez que camine, la enfermera caminará con usted", "checked": false },
+        "easy": { "t": "はじめて あるく ときは、かんごしと いっしょに あるきます", "checked": false }
+      }
+    },
+    { "id": "s_rs_bed", "category": "procstep", "icon": "🛏️",
+      "ja": "ベッドの上で過ごしてください",
+      "short": "ベッドの上で過ごす",
+      "text": {
+        "en":   { "t": "Please stay in bed", "checked": false },
+        "zh":   { "t": "请待在床上", "checked": false },
+        "ko":   { "t": "침대 위에서 지내 주세요", "checked": false },
+        "vi":   { "t": "Hãy nằm trên giường", "checked": false },
+        "pt":   { "t": "Fique na cama, por favor", "checked": false },
+        "tl":   { "t": "Manatili ka sa kama", "checked": false },
+        "id":   { "t": "Tetaplah di tempat tidur", "checked": false },
+        "ne":   { "t": "ओछ्यानमै बस्नुहोस्", "checked": false },
+        "my":   { "t": "အိပ်ရာပေါ်မှာပဲ နေပါ", "checked": false },
+        "es":   { "t": "Quédese en la cama, por favor", "checked": false },
+        "easy": { "t": "ベッドの うえで すごして ください", "checked": false }
+      }
+    },
+    { "id": "s_rs_toilet", "category": "procstep", "icon": "🚻",
+      "ja": "トイレに行くときは、看護師を呼んでください",
+      "short": "トイレは呼ぶ",
+      "text": {
+        "en":   { "t": "When you need to go to the toilet, please call a nurse", "checked": false },
+        "zh":   { "t": "要去厕所时，请叫护士", "checked": false },
+        "ko":   { "t": "화장실에 갈 때는 간호사를 불러 주세요", "checked": false },
+        "vi":   { "t": "Khi muốn đi vệ sinh, hãy gọi y tá", "checked": false },
+        "pt":   { "t": "Quando precisar ir ao banheiro, chame a enfermeira", "checked": false },
+        "tl":   { "t": "Kapag pupunta ka sa banyo, tawagin ang nars", "checked": false },
+        "id":   { "t": "Jika ingin ke toilet, panggil perawat", "checked": false },
+        "ne":   { "t": "शौचालय जानु पर्दा नर्सलाई बोलाउनुहोस्", "checked": false },
+        "my":   { "t": "အိမ်သာ သွားလိုလျှင် သူနာပြုကို ခေါ်ပါ", "checked": false },
+        "es":   { "t": "Cuando necesite ir al baño, llame a la enfermera", "checked": false },
+        "easy": { "t": "トイレに いく ときは、かんごしを よんで ください", "checked": false }
+      }
+    },
+    { "id": "s_rs_until", "category": "procstep", "icon": "👨‍⚕️",
+      "ja": "いつまで安静にするかは、医師が決めます",
+      "short": "いつまで安静か",
+      "text": {
+        "en":   { "t": "The doctor will decide how long you need to rest", "checked": false },
+        "zh":   { "t": "需要静养多久，由医生决定", "checked": false },
+        "ko":   { "t": "언제까지 안정해야 하는지는 의사가 정합니다", "checked": false },
+        "vi":   { "t": "Bác sĩ sẽ quyết định bạn cần nằm nghỉ bao lâu", "checked": false },
+        "pt":   { "t": "O médico vai decidir por quanto tempo você precisa ficar em repouso", "checked": false },
+        "tl":   { "t": "Ang doktor ang magpapasya kung gaano katagal kang magpapahinga", "checked": false },
+        "id":   { "t": "Dokter akan menentukan berapa lama Anda harus beristirahat", "checked": false },
+        "ne":   { "t": "कति समय आराम गर्ने भन्ने डाक्टरले निर्णय गर्नुहुन्छ", "checked": false },
+        "my":   { "t": "ဘယ်လောက်ကြာကြာ အနားယူရမလဲ ဆိုတာ ဆရာဝန်က ဆုံးဖြတ်ပါမည်", "checked": false },
+        "es":   { "t": "El médico decidirá cuánto tiempo debe guardar reposo", "checked": false },
+        "easy": { "t": "いつまで しずかに やすむかは、いしゃが きめます", "checked": false }
+      }
+    },
+    { "id": "s_rh_what", "category": "procstep", "icon": "🏋️",
+      "ja": "体を動かす練習（リハビリ）をします",
+      "short": "体を動かす練習",
+      "text": {
+        "en":   { "t": "You will practice moving your body (rehabilitation)", "checked": false },
+        "zh":   { "t": "您要做活动身体的练习（康复训练）", "checked": false },
+        "ko":   { "t": "몸을 움직이는 연습(재활)을 합니다", "checked": false },
+        "vi":   { "t": "Bạn sẽ tập vận động cơ thể (phục hồi chức năng)", "checked": false },
+        "pt":   { "t": "Você vai fazer exercícios para mexer o corpo (reabilitação)", "checked": false },
+        "tl":   { "t": "Mag-eensayo ka ng paggalaw ng katawan (rehabilitation)", "checked": false },
+        "id":   { "t": "Anda akan berlatih menggerakkan tubuh (rehabilitasi)", "checked": false },
+        "ne":   { "t": "शरीर चलाउने अभ्यास (रिह्याब) गर्नुहुन्छ", "checked": false },
+        "my":   { "t": "ကိုယ်ခန္ဓာ လှုပ်ရှားမှု လေ့ကျင့်ခန်း (ပြန်လည်သန်စွမ်းရေး) လုပ်ပါမည်", "checked": false },
+        "es":   { "t": "Va a practicar movimientos del cuerpo (rehabilitación)", "checked": false },
+        "easy": { "t": "からだを うごかす れんしゅう（リハビリ）を します", "checked": false }
+      }
+    },
+    { "id": "s_rh_staff", "category": "procstep", "icon": "🧑‍⚕️",
+      "ja": "リハビリの担当者が、迎えに来ます",
+      "short": "担当者が来る",
+      "text": {
+        "en":   { "t": "A rehabilitation staff member will come to get you", "checked": false },
+        "zh":   { "t": "康复治疗师会来接您", "checked": false },
+        "ko":   { "t": "재활 담당자가 데리러 옵니다", "checked": false },
+        "vi":   { "t": "Nhân viên phục hồi chức năng sẽ đến đón bạn", "checked": false },
+        "pt":   { "t": "Um profissional da reabilitação virá buscar você", "checked": false },
+        "tl":   { "t": "Susunduin ka ng staff ng rehabilitation", "checked": false },
+        "id":   { "t": "Petugas rehabilitasi akan datang menjemput Anda", "checked": false },
+        "ne":   { "t": "रिह्याबका कर्मचारी तपाईंलाई लिन आउनुहुन्छ", "checked": false },
+        "my":   { "t": "ပြန်လည်သန်စွမ်းရေး ဝန်ထမ်းက လာခေါ်ပါမည်", "checked": false },
+        "es":   { "t": "Un fisioterapeuta vendrá a buscarle", "checked": false },
+        "easy": { "t": "リハビリの たんとうの ひとが、むかえに きます", "checked": false }
+      }
+    },
+    { "id": "s_rh_clothes", "category": "procstep", "icon": "👟",
+      "ja": "動きやすい服と靴にしてください",
+      "short": "動きやすい服と靴",
+      "text": {
+        "en":   { "t": "Please wear clothes and shoes that are easy to move in", "checked": false },
+        "zh":   { "t": "请穿便于活动的衣服和鞋子", "checked": false },
+        "ko":   { "t": "움직이기 편한 옷과 신발을 신어 주세요", "checked": false },
+        "vi":   { "t": "Hãy mặc quần áo và mang giày dễ vận động", "checked": false },
+        "pt":   { "t": "Use roupas e sapatos confortáveis para se mexer", "checked": false },
+        "tl":   { "t": "Magsuot ng damit at sapatos na madaling galawan", "checked": false },
+        "id":   { "t": "Pakailah pakaian dan sepatu yang nyaman untuk bergerak", "checked": false },
+        "ne":   { "t": "चलाउन सजिलो लुगा र जुत्ता लगाउनुहोस्", "checked": false },
+        "my":   { "t": "လှုပ်ရှားရ လွယ်သော အဝတ်နှင့် ဖိနပ် ဝတ်ပါ", "checked": false },
+        "es":   { "t": "Use ropa y zapatos cómodos para moverse", "checked": false },
+        "easy": { "t": "うごきやすい ふくと くつに して ください", "checked": false }
+      }
+    },
+    { "id": "s_rh_tell", "category": "procstep", "icon": "🛑",
+      "ja": "痛い・疲れたときは、無理しないで言ってください",
+      "short": "無理しない",
+      "text": {
+        "en":   { "t": "If it hurts or you get tired, do not push yourself. Tell us", "checked": false },
+        "zh":   { "t": "疼或累的时候，不要勉强，请告诉我们", "checked": false },
+        "ko":   { "t": "아프거나 힘들면 무리하지 말고 말해 주세요", "checked": false },
+        "vi":   { "t": "Nếu đau hoặc mệt, đừng cố, hãy nói với chúng tôi", "checked": false },
+        "pt":   { "t": "Se doer ou cansar, não force. Avise", "checked": false },
+        "tl":   { "t": "Kung masakit o pagod ka na, huwag pilitin. Sabihin mo", "checked": false },
+        "id":   { "t": "Jika sakit atau lelah, jangan memaksakan diri, beri tahu kami", "checked": false },
+        "ne":   { "t": "दुखेमा वा थाकेमा जबरजस्ती नगर्नुहोस्, भन्नुहोस्", "checked": false },
+        "my":   { "t": "နာလျှင် သို့မဟုတ် ပင်ပန်းလျှင် အတင်း မလုပ်ပါနှင့်၊ ပြောပါ", "checked": false },
+        "es":   { "t": "Si le duele o se cansa, no se esfuerce. Díganoslo", "checked": false },
+        "easy": { "t": "いたい・つかれた ときは、むりを しないで いって ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_ownmed", "category": "procstep", "icon": "💊",
+      "ja": "家から持ってきた薬は、看護師に渡してください",
+      "short": "持ってきた薬",
+      "text": {
+        "en":   { "t": "Please give the nurse any medicine you brought from home", "checked": false },
+        "zh":   { "t": "请把从家里带来的药交给护士", "checked": false },
+        "ko":   { "t": "집에서 가져온 약은 간호사에게 주세요", "checked": false },
+        "vi":   { "t": "Hãy đưa thuốc mang từ nhà cho y tá", "checked": false },
+        "pt":   { "t": "Entregue à enfermeira os remédios que trouxe de casa", "checked": false },
+        "tl":   { "t": "Ibigay sa nars ang mga gamot na dala mo mula sa bahay", "checked": false },
+        "id":   { "t": "Serahkan obat yang Anda bawa dari rumah kepada perawat", "checked": false },
+        "ne":   { "t": "घरबाट ल्याएको औषधि नर्सलाई दिनुहोस्", "checked": false },
+        "my":   { "t": "အိမ်မှ ယူလာသော ဆေးများကို သူနာပြုထံ ပေးပါ", "checked": false },
+        "es":   { "t": "Entregue a la enfermera los medicamentos que trajo de casa", "checked": false },
+        "easy": { "t": "いえから もって きた くすりは、かんごしに わたして ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_wake", "category": "procstep", "icon": "⏰",
+      "ja": "起きる時間と、熱を測る時間が決まっています",
+      "short": "起きる時間・検温",
+      "text": {
+        "en":   { "t": "There are set times for waking up and for taking your temperature", "checked": false },
+        "zh":   { "t": "起床时间和测体温的时间是固定的", "checked": false },
+        "ko":   { "t": "일어나는 시간과 체온을 재는 시간이 정해져 있습니다", "checked": false },
+        "vi":   { "t": "Có giờ cố định để thức dậy và đo nhiệt độ", "checked": false },
+        "pt":   { "t": "Há horários fixos para acordar e para medir a temperatura", "checked": false },
+        "tl":   { "t": "May takdang oras para gumising at para sukatin ang temperatura mo", "checked": false },
+        "id":   { "t": "Ada jam tertentu untuk bangun dan untuk mengukur suhu", "checked": false },
+        "ne":   { "t": "उठ्ने समय र ज्वरो नाप्ने समय तोकिएको छ", "checked": false },
+        "my":   { "t": "အိပ်ရာထချိန်နှင့် ကိုယ်အပူချိန် တိုင်းချိန် သတ်မှတ်ထားပါသည်", "checked": false },
+        "es":   { "t": "Hay horarios fijos para levantarse y para tomar la temperatura", "checked": false },
+        "easy": { "t": "おきる じかんと、ねつを はかる じかんが きまって います", "checked": false }
+      }
+    },
+    { "id": "s_ad_round", "category": "procstep", "icon": "🩺",
+      "ja": "医師が毎日、様子を見に来ます（回診）",
+      "short": "回診",
+      "text": {
+        "en":   { "t": "The doctor will come to see you every day (rounds)", "checked": false },
+        "zh":   { "t": "医生每天会来查看您的情况（查房）", "checked": false },
+        "ko":   { "t": "의사가 매일 상태를 보러 옵니다(회진)", "checked": false },
+        "vi":   { "t": "Bác sĩ sẽ đến khám bạn mỗi ngày (đi buồng)", "checked": false },
+        "pt":   { "t": "O médico vem ver você todos os dias (visita médica)", "checked": false },
+        "tl":   { "t": "Pupuntahan ka ng doktor araw-araw para tingnan ka (rounds)", "checked": false },
+        "id":   { "t": "Dokter akan datang memeriksa Anda setiap hari (visite)", "checked": false },
+        "ne":   { "t": "डाक्टर हरेक दिन तपाईंलाई हेर्न आउनुहुन्छ (राउन्ड)", "checked": false },
+        "my":   { "t": "ဆရာဝန်က နေ့တိုင်း လာကြည့်ပါမည် (လှည့်လည်စစ်ဆေးခြင်း)", "checked": false },
+        "es":   { "t": "El médico vendrá a verle todos los días (pase de visita)", "checked": false },
+        "easy": { "t": "いしゃが まいにち、ようすを みに きます（かいしん）", "checked": false }
+      }
+    },
+    { "id": "s_ad_bath", "category": "procstep", "icon": "🚿",
+      "ja": "お風呂・シャワーの時間は決まっています。看護師に聞いてください",
+      "short": "お風呂・シャワー",
+      "text": {
+        "en":   { "t": "Bath and shower times are set. Please ask the nurse", "checked": false },
+        "zh":   { "t": "洗澡、淋浴的时间是固定的，请问护士", "checked": false },
+        "ko":   { "t": "목욕・샤워 시간이 정해져 있습니다. 간호사에게 물어봐 주세요", "checked": false },
+        "vi":   { "t": "Giờ tắm đã được quy định. Hãy hỏi y tá", "checked": false },
+        "pt":   { "t": "Os horários de banho são fixos. Pergunte à enfermeira", "checked": false },
+        "tl":   { "t": "May takdang oras para maligo. Magtanong sa nars", "checked": false },
+        "id":   { "t": "Jam mandi sudah ditentukan. Silakan tanya perawat", "checked": false },
+        "ne":   { "t": "नुहाउने समय तोकिएको छ। नर्सलाई सोध्नुहोस्", "checked": false },
+        "my":   { "t": "ရေချိုးချိန် သတ်မှတ်ထားပါသည်။ သူနာပြုကို မေးပါ", "checked": false },
+        "es":   { "t": "Los horarios de baño y ducha son fijos. Pregunte a la enfermera", "checked": false },
+        "easy": { "t": "おふろ・シャワーの じかんは きまって います。かんごしに きいて ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_laundry", "category": "procstep", "icon": "👕",
+      "ja": "洗濯は、家族にお願いするか、病院の洗濯機を使ってください",
+      "short": "洗濯",
+      "text": {
+        "en":   { "t": "For laundry, ask your family or use the hospital washing machines", "checked": false },
+        "zh":   { "t": "洗衣服请拜托家人，或使用医院的洗衣机", "checked": false },
+        "ko":   { "t": "빨래는 가족에게 부탁하거나 병원 세탁기를 사용해 주세요", "checked": false },
+        "vi":   { "t": "Về giặt đồ, hãy nhờ gia đình hoặc dùng máy giặt của bệnh viện", "checked": false },
+        "pt":   { "t": "Para lavar roupa, peça à família ou use as máquinas do hospital", "checked": false },
+        "tl":   { "t": "Sa paglalaba, makisuyo sa pamilya o gamitin ang washing machine ng ospital", "checked": false },
+        "id":   { "t": "Untuk mencuci pakaian, minta tolong keluarga atau pakai mesin cuci rumah sakit", "checked": false },
+        "ne":   { "t": "लुगा धुन परिवारलाई भन्नुहोस् वा अस्पतालको वासिङ मेसिन प्रयोग गर्नुहोस्", "checked": false },
+        "my":   { "t": "အဝတ်လျှော်ရန် မိသားစုကို အကူအညီ တောင်းပါ သို့မဟုတ် ဆေးရုံ၏ အဝတ်လျှော်စက်ကို သုံးပါ", "checked": false },
+        "es":   { "t": "Para lavar la ropa, pida ayuda a su familia o use las lavadoras del hospital", "checked": false },
+        "easy": { "t": "せんたくは、かぞくに おねがい するか、びょういんの せんたくきを つかって ください", "checked": false }
+      }
+    },
+    { "id": "s_ad_shop", "category": "procstep", "icon": "🏪",
+      "ja": "病院の中に売店があります",
+      "short": "売店",
+      "text": {
+        "en":   { "t": "There is a shop inside the hospital", "checked": false },
+        "zh":   { "t": "医院里有小卖部", "checked": false },
+        "ko":   { "t": "병원 안에 매점이 있습니다", "checked": false },
+        "vi":   { "t": "Trong bệnh viện có cửa hàng", "checked": false },
+        "pt":   { "t": "Há uma loja dentro do hospital", "checked": false },
+        "tl":   { "t": "May tindahan sa loob ng ospital", "checked": false },
+        "id":   { "t": "Ada toko di dalam rumah sakit", "checked": false },
+        "ne":   { "t": "अस्पतालभित्र पसल छ", "checked": false },
+        "my":   { "t": "ဆေးရုံအတွင်း၌ ဈေးဆိုင် ရှိပါသည်", "checked": false },
+        "es":   { "t": "Hay una tienda dentro del hospital", "checked": false },
+        "easy": { "t": "びょういんの なかに ばいてんが あります", "checked": false }
+      }
+    },
+    { "id": "s_ad_tv", "category": "procstep", "icon": "📺",
+      "ja": "テレビはイヤホンで聞いてください",
+      "short": "テレビ",
+      "text": {
+        "en":   { "t": "Please use earphones for the TV", "checked": false },
+        "zh":   { "t": "看电视请用耳机", "checked": false },
+        "ko":   { "t": "TV는 이어폰으로 들어 주세요", "checked": false },
+        "vi":   { "t": "Hãy dùng tai nghe khi xem TV", "checked": false },
+        "pt":   { "t": "Use fones de ouvido para a TV", "checked": false },
+        "tl":   { "t": "Gumamit ng earphones sa TV", "checked": false },
+        "id":   { "t": "Gunakan earphone untuk TV", "checked": false },
+        "ne":   { "t": "टिभी इयरफोनले सुन्नुहोस्", "checked": false },
+        "my":   { "t": "တီဗွီကို နားကြပ်ဖြင့် နားထောင်ပါ", "checked": false },
+        "es":   { "t": "Use auriculares para la televisión", "checked": false },
+        "easy": { "t": "テレビは イヤホンで きいて ください", "checked": false }
+      }
+    },
+    { "id": "s_dc_wound", "category": "procstep", "icon": "🩹",
+      "ja": "家での傷の手当ての仕方を説明します",
+      "short": "傷の手当て",
+      "text": {
+        "en":   { "t": "We will explain how to care for your wound at home", "checked": false },
+        "zh":   { "t": "我们会说明在家里如何处理伤口", "checked": false },
+        "ko":   { "t": "집에서 상처를 관리하는 방법을 설명하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ hướng dẫn cách chăm sóc vết thương ở nhà", "checked": false },
+        "pt":   { "t": "Vamos explicar como cuidar do ferimento em casa", "checked": false },
+        "tl":   { "t": "Ipapaliwanag namin kung paano alagaan ang sugat mo sa bahay", "checked": false },
+        "id":   { "t": "Kami akan menjelaskan cara merawat luka di rumah", "checked": false },
+        "ne":   { "t": "घरमा घाउको हेरचाह कसरी गर्ने भनेर बताउँछौं", "checked": false },
+        "my":   { "t": "အိမ်တွင် အနာကို ဘယ်လို ပြုစုရမလဲ ရှင်းပြပါမည်", "checked": false },
+        "es":   { "t": "Le explicaremos cómo cuidar la herida en casa", "checked": false },
+        "easy": { "t": "いえでの きずの てあての しかたを せつめい します", "checked": false }
+      }
+    },
+    { "id": "s_dc_food", "category": "procstep", "icon": "🍚",
+      "ja": "家での食事の注意を説明します",
+      "short": "家での食事",
+      "text": {
+        "en":   { "t": "We will explain what to be careful about with meals at home", "checked": false },
+        "zh":   { "t": "我们会说明在家饮食的注意事项", "checked": false },
+        "ko":   { "t": "집에서 식사할 때 주의할 점을 설명하겠습니다", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ hướng dẫn những điều cần chú ý khi ăn uống ở nhà", "checked": false },
+        "pt":   { "t": "Vamos explicar os cuidados com a alimentação em casa", "checked": false },
+        "tl":   { "t": "Ipapaliwanag namin ang mga dapat tandaan sa pagkain sa bahay", "checked": false },
+        "id":   { "t": "Kami akan menjelaskan hal yang perlu diperhatikan soal makan di rumah", "checked": false },
+        "ne":   { "t": "घरमा खानामा ध्यान दिनुपर्ने कुरा बताउँछौं", "checked": false },
+        "my":   { "t": "အိမ်တွင် အစားအသောက် သတိထားရမည့် အချက်များကို ရှင်းပြပါမည်", "checked": false },
+        "es":   { "t": "Le explicaremos qué cuidar en las comidas en casa", "checked": false },
+        "easy": { "t": "いえでの しょくじの ちゅういを せつめい します", "checked": false }
+      }
+    },
+    { "id": "s_dc_test", "category": "procstep", "icon": "🔬",
+      "ja": "次の検査の日に、病院に来てください",
+      "short": "次の検査",
+      "text": {
+        "en":   { "t": "Please come to the hospital on the day of your next test", "checked": false },
+        "zh":   { "t": "请在下次检查的日子来医院", "checked": false },
+        "ko":   { "t": "다음 검사 날에 병원에 와 주세요", "checked": false },
+        "vi":   { "t": "Hãy đến bệnh viện vào ngày xét nghiệm tiếp theo", "checked": false },
+        "pt":   { "t": "Venha ao hospital no dia do próximo exame", "checked": false },
+        "tl":   { "t": "Pumunta sa ospital sa araw ng susunod mong test", "checked": false },
+        "id":   { "t": "Datanglah ke rumah sakit pada hari pemeriksaan berikutnya", "checked": false },
+        "ne":   { "t": "अर्को जाँचको दिन अस्पताल आउनुहोस्", "checked": false },
+        "my":   { "t": "နောက်တစ်ကြိမ် စစ်ဆေးမည့်နေ့တွင် ဆေးရုံသို့ လာပါ", "checked": false },
+        "es":   { "t": "Venga al hospital el día de su próximo examen", "checked": false },
+        "easy": { "t": "つぎの けんさの ひに、びょういんに きて ください", "checked": false }
       }
     },
 
@@ -2572,6 +6094,11 @@ const PHRASES = {
         "ko":   { "t": "알겠습니다", "checked": false },
         "vi":   { "t": "Tôi hiểu rồi", "checked": false },
         "pt":   { "t": "Entendi", "checked": false },
+        "tl":   { "t": "Naiintindihan ko", "checked": false },
+        "id":   { "t": "Saya mengerti", "checked": false },
+        "ne":   { "t": "बुझें", "checked": false },
+        "my":   { "t": "နားလည်ပါပြီ", "checked": false },
+        "es":   { "t": "Entiendo", "checked": false },
         "easy": { "t": "わかりました", "checked": false }
       }
     },
@@ -2583,6 +6110,11 @@ const PHRASES = {
         "ko":   { "t": "바로 해 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ làm ngay", "checked": false },
         "pt":   { "t": "Vou fazer agora mesmo", "checked": false },
+        "tl":   { "t": "Gagawin ko agad", "checked": false },
+        "id":   { "t": "Akan segera saya lakukan", "checked": false },
+        "ne":   { "t": "म तुरुन्त गर्छु", "checked": false },
+        "my":   { "t": "ချက်ချင်း လုပ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Lo hago enseguida", "checked": false },
         "easy": { "t": "すぐに します", "checked": false }
       }
     },
@@ -2594,6 +6126,11 @@ const PHRASES = {
         "ko":   { "t": "바로 상태를 볼게요", "checked": false },
         "vi":   { "t": "Tôi sẽ kiểm tra cho bạn ngay", "checked": false },
         "pt":   { "t": "Vou ver como você está agora", "checked": false },
+        "tl":   { "t": "Titingnan kita ngayon", "checked": false },
+        "id":   { "t": "Saya akan segera memeriksa Anda", "checked": false },
+        "ne":   { "t": "म अहिले नै हेर्छु", "checked": false },
+        "my":   { "t": "ချက်ချင်း လာကြည့်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a revisarlo/la ahora", "checked": false },
         "easy": { "t": "すぐに ようすを みます", "checked": false }
       }
     },
@@ -2605,6 +6142,11 @@ const PHRASES = {
         "ko":   { "t": "의사에게 확인해 볼게요", "checked": false },
         "vi":   { "t": "Tôi sẽ hỏi lại bác sĩ", "checked": false },
         "pt":   { "t": "Vou confirmar com o médico", "checked": false },
+        "tl":   { "t": "Itatanong ko sa doktor", "checked": false },
+        "id":   { "t": "Saya akan menanyakan kepada dokter", "checked": false },
+        "ne":   { "t": "म डाक्टरलाई सोध्छु", "checked": false },
+        "my":   { "t": "ဆရာဝန်ကို မေးကြည့်ပါမည်", "checked": false },
+        "es":   { "t": "Lo voy a consultar con el médico", "checked": false },
         "easy": { "t": "いしゃに きいて みます", "checked": false }
       }
     },
@@ -2616,6 +6158,11 @@ const PHRASES = {
         "ko":   { "t": "의사를 불러 올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ gọi bác sĩ", "checked": false },
         "pt":   { "t": "Vou chamar o médico", "checked": false },
+        "tl":   { "t": "Tatawagin ko ang doktor", "checked": false },
+        "id":   { "t": "Saya akan memanggil dokter", "checked": false },
+        "ne":   { "t": "म डाक्टरलाई बोलाउँछु", "checked": false },
+        "my":   { "t": "ဆရာဝန်ကို ခေါ်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a llamar al médico", "checked": false },
         "easy": { "t": "いしゃを よびます", "checked": false }
       }
     },
@@ -2627,6 +6174,11 @@ const PHRASES = {
         "ko":   { "t": "가져올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ mang đến", "checked": false },
         "pt":   { "t": "Vou trazer", "checked": false },
+        "tl":   { "t": "Dadalhin ko", "checked": false },
+        "id":   { "t": "Akan saya ambilkan", "checked": false },
+        "ne":   { "t": "म ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Se lo traigo", "checked": false },
         "easy": { "t": "もって きます", "checked": false }
       }
     },
@@ -2638,6 +6190,11 @@ const PHRASES = {
         "ko":   { "t": "도와 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ giúp bạn", "checked": false },
         "pt":   { "t": "Vou ajudar você", "checked": false },
+        "tl":   { "t": "Tutulungan kita", "checked": false },
+        "id":   { "t": "Saya akan membantu Anda", "checked": false },
+        "ne":   { "t": "म सहयोग गर्छु", "checked": false },
+        "my":   { "t": "ကူညီပေးပါမည်", "checked": false },
+        "es":   { "t": "Le ayudo", "checked": false },
         "easy": { "t": "てつだいます", "checked": false }
       }
     },
@@ -2649,6 +6206,11 @@ const PHRASES = {
         "ko":   { "t": "같이 갈게요", "checked": false },
         "vi":   { "t": "Tôi sẽ đi cùng bạn", "checked": false },
         "pt":   { "t": "Vou com você", "checked": false },
+        "tl":   { "t": "Sasamahan kita", "checked": false },
+        "id":   { "t": "Saya akan menemani Anda", "checked": false },
+        "ne":   { "t": "म सँगै जान्छु", "checked": false },
+        "my":   { "t": "အတူ လိုက်သွားပါမည်", "checked": false },
+        "es":   { "t": "Lo/la acompaño", "checked": false },
         "easy": { "t": "いっしょに いきます", "checked": false }
       }
     },
@@ -2660,6 +6222,11 @@ const PHRASES = {
         "ko":   { "t": "옆에 있을게요", "checked": false },
         "vi":   { "t": "Tôi ở đây với bạn", "checked": false },
         "pt":   { "t": "Estou aqui com você", "checked": false },
+        "tl":   { "t": "Nandito lang ako", "checked": false },
+        "id":   { "t": "Saya ada di sini bersama Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको छेउमै छु", "checked": false },
+        "my":   { "t": "သင့်အနားမှာ ရှိပါတယ်", "checked": false },
+        "es":   { "t": "Estoy aquí con usted", "checked": false },
         "easy": { "t": "そばに います", "checked": false }
       }
     },
@@ -2671,6 +6238,11 @@ const PHRASES = {
         "ko":   { "t": "식사 담당자에게 전할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ báo cho bộ phận phụ trách bữa ăn", "checked": false },
         "pt":   { "t": "Vou avisar a equipe de refeições", "checked": false },
+        "tl":   { "t": "Sasabihin ko sa mga tagaluto", "checked": false },
+        "id":   { "t": "Saya akan memberi tahu petugas makanan", "checked": false },
+        "ne":   { "t": "म खाना विभागलाई भन्छु", "checked": false },
+        "my":   { "t": "အစားအစာ တာဝန်ခံကို ပြောပါမည်", "checked": false },
+        "es":   { "t": "Le avisaré al personal de cocina", "checked": false },
         "easy": { "t": "しょくじの かかりに つたえます", "checked": false }
       }
     },
@@ -2682,6 +6254,11 @@ const PHRASES = {
         "ko":   { "t": "이따가 다시 올게요", "checked": false },
         "vi":   { "t": "Lát nữa tôi sẽ quay lại", "checked": false },
         "pt":   { "t": "Volto daqui a pouco", "checked": false },
+        "tl":   { "t": "Babalik ako mamaya", "checked": false },
+        "id":   { "t": "Saya akan kembali nanti", "checked": false },
+        "ne":   { "t": "म पछि फेरि आउँछु", "checked": false },
+        "my":   { "t": "နောက်မှ ပြန်လာပါမည်", "checked": false },
+        "es":   { "t": "Vuelvo más tarde", "checked": false },
         "easy": { "t": "あとで また きます", "checked": false }
       }
     },
@@ -2693,6 +6270,11 @@ const PHRASES = {
         "ko":   { "t": "죄송해요, 지금은 안 돼요", "checked": false },
         "vi":   { "t": "Xin lỗi, bây giờ chưa được", "checked": false },
         "pt":   { "t": "Desculpe, agora não é possível", "checked": false },
+        "tl":   { "t": "Pasensya na, hindi namin magagawa iyan ngayon", "checked": false },
+        "id":   { "t": "Maaf, kami tidak bisa melakukannya sekarang", "checked": false },
+        "ne":   { "t": "माफ गर्नुहोस्, अहिले त्यो गर्न सकिँदैन", "checked": false },
+        "my":   { "t": "တောင်းပန်ပါတယ်၊ အခု မလုပ်ပေးနိုင်ပါ", "checked": false },
+        "es":   { "t": "Lo siento, no podemos hacerlo ahora", "checked": false },
         "easy": { "t": "ごめんなさい、いまは できません", "checked": false }
       }
     },
@@ -2704,6 +6286,11 @@ const PHRASES = {
         "ko":   { "t": "말해 줘서 고마워요", "checked": false },
         "vi":   { "t": "Cảm ơn bạn đã cho tôi biết", "checked": false },
         "pt":   { "t": "Obrigado(a) por me avisar", "checked": false },
+        "tl":   { "t": "Salamat sa pagsasabi mo", "checked": false },
+        "id":   { "t": "Terima kasih sudah memberi tahu", "checked": false },
+        "ne":   { "t": "भन्नुभएकोमा धन्यवाद", "checked": false },
+        "my":   { "t": "ပြောပြတဲ့အတွက် ကျေးဇူးတင်ပါတယ်", "checked": false },
+        "es":   { "t": "Gracias por decírmelo", "checked": false },
         "easy": { "t": "おしえて くれて ありがとう", "checked": false }
       }
     },
@@ -2715,10 +6302,15 @@ const PHRASES = {
         "ko":   { "t": "토할 때 쓸 봉투를 가져올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ mang túi nôn đến", "checked": false },
         "pt":   { "t": "Vou trazer um saquinho caso precise vomitar", "checked": false },
+        "tl":   { "t": "Magdadala ako ng supot kung sakaling masuka ka", "checked": false },
+        "id":   { "t": "Saya akan membawakan kantong kalau Anda mau muntah", "checked": false },
+        "ne":   { "t": "बान्ता भएमा प्रयोग गर्न म झोला ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "အန်ချင်ရင် သုံးဖို့ အိတ် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una bolsa por si vomita", "checked": false },
         "easy": { "t": "はいても いい ふくろを もって きます", "checked": false }
       }
     },
-    { "id": "rp_clean", "category": "reply", "icon": "🧻",
+    { "id": "rp_clean", "category": "reply", "icon": "👕",
       "ja": "きれいにします。着替えも手伝います",
       "text": {
         "en":   { "t": "I will clean up. I will also help you change clothes", "checked": false },
@@ -2726,6 +6318,11 @@ const PHRASES = {
         "ko":   { "t": "깨끗하게 치울게요. 옷 갈아입는 것도 도와 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ dọn sạch. Tôi cũng sẽ giúp bạn thay đồ", "checked": false },
         "pt":   { "t": "Vou limpar. Também ajudo você a trocar de roupa", "checked": false },
+        "tl":   { "t": "Lilinisin ko. Tutulungan din kitang magpalit ng damit", "checked": false },
+        "id":   { "t": "Saya akan membersihkannya. Saya juga akan membantu Anda ganti baju", "checked": false },
+        "ne":   { "t": "म सफा गर्छु। लुगा फेर्न पनि सहयोग गर्छु", "checked": false },
+        "my":   { "t": "သန့်ရှင်းပေးပါမည်။ အဝတ်လဲဖို့လည်း ကူညီပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a limpiar. También le ayudo a cambiarse de ropa", "checked": false },
         "easy": { "t": "きれいに します。きがえも てつだいます", "checked": false }
       }
     },
@@ -2737,6 +6334,11 @@ const PHRASES = {
         "ko":   { "t": "침대 등받이를 올려 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ nâng đầu giường lên", "checked": false },
         "pt":   { "t": "Vou levantar a cabeceira da cama", "checked": false },
+        "tl":   { "t": "Itataas ko ang ulunan ng kama mo", "checked": false },
+        "id":   { "t": "Saya akan menaikkan bagian kepala tempat tidur", "checked": false },
+        "ne":   { "t": "म बेडको टाउकोतर्फ उठाइदिन्छु", "checked": false },
+        "my":   { "t": "ကုတင်ခေါင်းရင်းကို မြှင့်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a levantar la cabecera de la cama", "checked": false },
         "easy": { "t": "ベッドを おこします", "checked": false }
       }
     },
@@ -2748,6 +6350,11 @@ const PHRASES = {
         "ko":   { "t": "담요를 가져올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ mang chăn đến", "checked": false },
         "pt":   { "t": "Vou trazer um cobertor", "checked": false },
+        "tl":   { "t": "Magdadala ako ng kumot", "checked": false },
+        "id":   { "t": "Saya akan membawakan selimut", "checked": false },
+        "ne":   { "t": "म कम्बल ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "စောင် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una manta", "checked": false },
         "easy": { "t": "もうふを もって きます", "checked": false }
       }
     },
@@ -2759,6 +6366,11 @@ const PHRASES = {
         "ko":   { "t": "방을 따뜻하게 할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ làm phòng ấm hơn", "checked": false },
         "pt":   { "t": "Vou deixar o quarto mais quente", "checked": false },
+        "tl":   { "t": "Papainitin ko ang kuwarto", "checked": false },
+        "id":   { "t": "Saya akan membuat kamar lebih hangat", "checked": false },
+        "ne":   { "t": "म कोठा न्यानो बनाउँछु", "checked": false },
+        "my":   { "t": "အခန်းကို နွေးအောင် လုပ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a calentar la habitación", "checked": false },
         "easy": { "t": "へやを あたたかく します", "checked": false }
       }
     },
@@ -2770,6 +6382,11 @@ const PHRASES = {
         "ko":   { "t": "방을 시원하게 할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ làm phòng mát hơn", "checked": false },
         "pt":   { "t": "Vou deixar o quarto mais fresco", "checked": false },
+        "tl":   { "t": "Palalamigin ko ang kuwarto", "checked": false },
+        "id":   { "t": "Saya akan membuat kamar lebih sejuk", "checked": false },
+        "ne":   { "t": "म कोठा चिसो बनाउँछु", "checked": false },
+        "my":   { "t": "အခန်းကို အေးအောင် လုပ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a refrescar la habitación", "checked": false },
         "easy": { "t": "へやを すずしく します", "checked": false }
       }
     },
@@ -2781,6 +6398,11 @@ const PHRASES = {
         "ko":   { "t": "얼음베개를 가져올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ mang túi chườm lạnh đến", "checked": false },
         "pt":   { "t": "Vou trazer uma bolsa de gelo", "checked": false },
+        "tl":   { "t": "Magdadala ako ng ice pack", "checked": false },
+        "id":   { "t": "Saya akan membawakan kompres es", "checked": false },
+        "ne":   { "t": "म बरफको थैली ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "ရေခဲအိတ် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una bolsa de hielo", "checked": false },
         "easy": { "t": "ひやす もの（こおりまくら）を もって きます", "checked": false }
       }
     },
@@ -2792,6 +6414,11 @@ const PHRASES = {
         "ko":   { "t": "그 부분을 보여 주세요", "checked": false },
         "vi":   { "t": "Cho tôi xem chỗ đó", "checked": false },
         "pt":   { "t": "Mostre-me o local, por favor", "checked": false },
+        "tl":   { "t": "Pakipakita sa akin ang bahagi", "checked": false },
+        "id":   { "t": "Tolong tunjukkan bagian itu kepada saya", "checked": false },
+        "ne":   { "t": "कृपया त्यो ठाउँ देखाउनुहोस्", "checked": false },
+        "my":   { "t": "ထိုနေရာကို ပြပေးပါ", "checked": false },
+        "es":   { "t": "Muéstreme la zona, por favor", "checked": false },
         "easy": { "t": "そこを みせて ください", "checked": false }
       }
     },
@@ -2803,6 +6430,11 @@ const PHRASES = {
         "ko":   { "t": "방을 어둡고 조용하게 할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ làm phòng tối và yên tĩnh", "checked": false },
         "pt":   { "t": "Vou deixar o quarto escuro e silencioso", "checked": false },
+        "tl":   { "t": "Gagawin kong madilim at tahimik ang kuwarto", "checked": false },
+        "id":   { "t": "Saya akan membuat kamar gelap dan tenang", "checked": false },
+        "ne":   { "t": "म कोठा अँध्यारो र शान्त बनाउँछु", "checked": false },
+        "my":   { "t": "အခန်းကို မှောင်ပြီး တိတ်ဆိတ်အောင် လုပ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a dejar la habitación oscura y tranquila", "checked": false },
         "easy": { "t": "へやを くらく、しずかに します", "checked": false }
       }
     },
@@ -2814,6 +6446,11 @@ const PHRASES = {
         "ko":   { "t": "수면제를 드시겠어요?", "checked": false },
         "vi":   { "t": "Bạn có muốn uống thuốc ngủ không?", "checked": false },
         "pt":   { "t": "Quer tomar um remédio para dormir?", "checked": false },
+        "tl":   { "t": "Gusto mo bang uminom ng pampatulog?", "checked": false },
+        "id":   { "t": "Apakah Anda mau minum obat tidur?", "checked": false },
+        "ne":   { "t": "निद्राको औषधि खानुहुन्छ?", "checked": false },
+        "my":   { "t": "အိပ်ဆေး သောက်မလား?", "checked": false },
+        "es":   { "t": "¿Quiere tomar una pastilla para dormir?", "checked": false },
         "easy": { "t": "ねむく なる くすりを のみますか？", "checked": false }
       }
     },
@@ -2825,6 +6462,11 @@ const PHRASES = {
         "ko":   { "t": "푹 쉬세요", "checked": false },
         "vi":   { "t": "Bạn hãy nghỉ ngơi", "checked": false },
         "pt":   { "t": "Descanse bem", "checked": false },
+        "tl":   { "t": "Magpahinga ka nang mabuti", "checked": false },
+        "id":   { "t": "Silakan beristirahat", "checked": false },
+        "ne":   { "t": "राम्रोसँग आराम गर्नुहोस्", "checked": false },
+        "my":   { "t": "ကောင်းကောင်း အနားယူပါ", "checked": false },
+        "es":   { "t": "Descanse, por favor", "checked": false },
         "easy": { "t": "ゆっくり やすんで ください", "checked": false }
       }
     },
@@ -2836,6 +6478,11 @@ const PHRASES = {
         "ko":   { "t": "마실 것을 가져올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ mang đồ uống đến", "checked": false },
         "pt":   { "t": "Vou trazer algo para beber", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng maiinom", "checked": false },
+        "id":   { "t": "Saya akan membawakan minuman", "checked": false },
+        "ne":   { "t": "म पिउने कुरा ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "သောက်စရာ ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo algo de beber", "checked": false },
         "easy": { "t": "のみものを もって きます", "checked": false }
       }
     },
@@ -2847,6 +6494,11 @@ const PHRASES = {
         "ko":   { "t": "다행이에요", "checked": false },
         "vi":   { "t": "Thật tốt quá", "checked": false },
         "pt":   { "t": "Que bom", "checked": false },
+        "tl":   { "t": "Natutuwa akong marinig iyan", "checked": false },
+        "id":   { "t": "Syukurlah", "checked": false },
+        "ne":   { "t": "सुनेर खुसी लाग्यो", "checked": false },
+        "my":   { "t": "ကြားရတာ ဝမ်းသာပါတယ်", "checked": false },
+        "es":   { "t": "Me alegra saberlo", "checked": false },
         "easy": { "t": "よかったです", "checked": false }
       }
     },
@@ -2858,6 +6510,11 @@ const PHRASES = {
         "ko":   { "t": "의사에게 설명해 달라고 할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ nhờ bác sĩ giải thích cho bạn", "checked": false },
         "pt":   { "t": "Vou pedir ao médico para explicar a você", "checked": false },
+        "tl":   { "t": "Hihilingin ko sa doktor na ipaliwanag ito sa iyo", "checked": false },
+        "id":   { "t": "Saya akan meminta dokter menjelaskan kepada Anda", "checked": false },
+        "ne":   { "t": "म डाक्टरलाई व्याख्या गर्न भन्छु", "checked": false },
+        "my":   { "t": "ဆရာဝန်ကို ရှင်းပြခိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le pediré al médico que se lo explique", "checked": false },
         "easy": { "t": "いしゃから せつめいして もらいます", "checked": false }
       }
     },
@@ -2869,6 +6526,11 @@ const PHRASES = {
         "ko":   { "t": "담당 간호사를 불러 올게요", "checked": false },
         "vi":   { "t": "Tôi sẽ gọi y tá phụ trách của bạn", "checked": false },
         "pt":   { "t": "Vou chamar a enfermeira responsável por você", "checked": false },
+        "tl":   { "t": "Tatawagin ko ang nars mo", "checked": false },
+        "id":   { "t": "Saya akan memanggil perawat Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको नर्सलाई बोलाउँछु", "checked": false },
+        "my":   { "t": "သင့်တာဝန်ခံ သူနာပြုကို ခေါ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a llamar a su enfermera", "checked": false },
         "easy": { "t": "たんとうの かんごしを よんで きます", "checked": false }
       }
     },
@@ -2880,6 +6542,11 @@ const PHRASES = {
         "ko":   { "t": "가족에게 연락할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ liên lạc với gia đình bạn", "checked": false },
         "pt":   { "t": "Vou entrar em contato com a sua família", "checked": false },
+        "tl":   { "t": "Kokontakin ko ang pamilya mo", "checked": false },
+        "id":   { "t": "Saya akan menghubungi keluarga Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको परिवारलाई सम्पर्क गर्छु", "checked": false },
+        "my":   { "t": "သင့်မိသားစုကို ဆက်သွယ်ပါမည်", "checked": false },
+        "es":   { "t": "Me comunicaré con su familia", "checked": false },
         "easy": { "t": "かぞくに れんらく します", "checked": false }
       }
     },
@@ -2891,6 +6558,11 @@ const PHRASES = {
         "ko":   { "t": "죄송해요. 천천히 말할게요", "checked": false },
         "vi":   { "t": "Xin lỗi. Tôi sẽ nói chậm lại", "checked": false },
         "pt":   { "t": "Desculpe. Vou falar devagar", "checked": false },
+        "tl":   { "t": "Pasensya na. Dadahan-dahanin ko ang pagsasalita", "checked": false },
+        "id":   { "t": "Maaf. Saya akan bicara pelan-pelan", "checked": false },
+        "ne":   { "t": "माफ गर्नुहोस्। म बिस्तारै बोल्छु", "checked": false },
+        "my":   { "t": "တောင်းပန်ပါတယ်။ ဖြည်းဖြည်း ပြောပါမည်", "checked": false },
+        "es":   { "t": "Perdón. Voy a hablar despacio", "checked": false },
         "easy": { "t": "ごめんなさい。ゆっくり はなします", "checked": false }
       }
     },
@@ -2902,6 +6574,11 @@ const PHRASES = {
         "ko":   { "t": "커튼을 칠게요", "checked": false },
         "vi":   { "t": "Tôi sẽ kéo rèm lại", "checked": false },
         "pt":   { "t": "Vou fechar a cortina", "checked": false },
+        "tl":   { "t": "Isasara ko ang kurtina", "checked": false },
+        "id":   { "t": "Saya akan menutup tirai", "checked": false },
+        "ne":   { "t": "म पर्दा लगाइदिन्छु", "checked": false },
+        "my":   { "t": "လိုက်ကာ ပိတ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a cerrar la cortina", "checked": false },
         "easy": { "t": "カーテンを しめます", "checked": false }
       }
     },
@@ -2913,6 +6590,11 @@ const PHRASES = {
         "ko":   { "t": "충전할 수 있게 해 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ giúp bạn sạc", "checked": false },
         "pt":   { "t": "Vou ajudar você a carregar", "checked": false },
+        "tl":   { "t": "Tutulungan kitang mag-charge", "checked": false },
+        "id":   { "t": "Saya akan membantu mengisi daya", "checked": false },
+        "ne":   { "t": "म चार्ज गर्न सहयोग गर्छु", "checked": false },
+        "my":   { "t": "အားသွင်းနိုင်အောင် ကူညီပေးပါမည်", "checked": false },
+        "es":   { "t": "Le ayudo a cargarlo", "checked": false },
         "easy": { "t": "じゅうでん できるように します", "checked": false }
       }
     },
@@ -2925,6 +6607,11 @@ const PHRASES = {
         "ko":   { "t": "못 먹는 음식을 아래에서 골라 주세요", "checked": false },
         "vi":   { "t": "Hãy chọn những món bạn không ăn được ở bên dưới", "checked": false },
         "pt":   { "t": "Escolha abaixo os alimentos que não pode comer", "checked": false },
+        "tl":   { "t": "Piliin sa ibaba ang mga pagkaing hindi mo puwedeng kainin", "checked": false },
+        "id":   { "t": "Silakan pilih makanan yang tidak bisa Anda makan di bawah ini", "checked": false },
+        "ne":   { "t": "खान नमिल्ने खानेकुरा तलबाट छान्नुहोस्", "checked": false },
+        "my":   { "t": "မစားနိုင်သော အစားအစာများကို အောက်တွင် ရွေးပါ", "checked": false },
+        "es":   { "t": "Elija abajo los alimentos que no puede comer", "checked": false },
         "easy": { "t": "たべられない ものを、したから えらんで ください", "checked": false }
       }
     },
@@ -2936,6 +6623,11 @@ const PHRASES = {
         "ko":   { "t": "곧 식사 시간이에요", "checked": false },
         "vi":   { "t": "Sắp đến giờ ăn rồi", "checked": false },
         "pt":   { "t": "Logo será a hora da refeição", "checked": false },
+        "tl":   { "t": "Malapit na ang oras ng pagkain", "checked": false },
+        "id":   { "t": "Sebentar lagi waktu makan", "checked": false },
+        "ne":   { "t": "चाँडै खानाको समय हुन्छ", "checked": false },
+        "my":   { "t": "မကြာမီ ထမင်းစားချိန် ရောက်ပါမည်", "checked": false },
+        "es":   { "t": "Pronto será la hora de comer", "checked": false },
         "easy": { "t": "もうすぐ しょくじの じかんです", "checked": false }
       }
     },
@@ -2947,6 +6639,11 @@ const PHRASES = {
         "ko":   { "t": "드실 수 있는 만큼만 드셔도 괜찮아요", "checked": false },
         "vi":   { "t": "Ăn được bao nhiêu thì ăn bấy nhiêu, không sao đâu", "checked": false },
         "pt":   { "t": "Coma só o quanto conseguir, tudo bem", "checked": false },
+        "tl":   { "t": "Kumain ka lang hangga't kaya mo", "checked": false },
+        "id":   { "t": "Makan saja semampu Anda", "checked": false },
+        "ne":   { "t": "सकेजति मात्र खानुहोस्", "checked": false },
+        "my":   { "t": "စားနိုင်သလောက်ပဲ စားပါ", "checked": false },
+        "es":   { "t": "Coma solo lo que pueda", "checked": false },
         "easy": { "t": "たべられる ぶんだけで だいじょうぶです", "checked": false }
       }
     },
@@ -2958,6 +6655,11 @@ const PHRASES = {
         "ko":   { "t": "식판을 치울게요", "checked": false },
         "vi":   { "t": "Tôi sẽ dọn khay ăn", "checked": false },
         "pt":   { "t": "Vou retirar a bandeja", "checked": false },
+        "tl":   { "t": "Liligpitin ko ang tray mo", "checked": false },
+        "id":   { "t": "Saya akan membereskan nampan Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको थाल लैजान्छु", "checked": false },
+        "my":   { "t": "ပန်းကန်ဗန်းကို သိမ်းပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a retirar su bandeja", "checked": false },
         "easy": { "t": "おさらを かたづけます", "checked": false }
       }
     },
@@ -2969,6 +6671,11 @@ const PHRASES = {
         "ko":   { "t": "부드러운 식사로 바꿀 수 있는지 확인할게요", "checked": false },
         "vi":   { "t": "Tôi sẽ hỏi xem có thể đổi sang đồ ăn mềm không", "checked": false },
         "pt":   { "t": "Vou verificar se podemos trocar por comida mais macia", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwedeng gawing malambot ang pagkain mo", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah makanan bisa diganti dengan yang lebih lunak", "checked": false },
+        "ne":   { "t": "नरम खाना दिन मिल्छ कि म बुझ्छु", "checked": false },
+        "my":   { "t": "ပျော့သော အစားအစာ ပြောင်းပေးနိုင်မလား စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a consultar si podemos cambiar a comida más blanda", "checked": false },
         "easy": { "t": "やわらかい しょくじに かえられるか、きいて みます", "checked": false }
       }
     },
@@ -2980,7 +6687,1212 @@ const PHRASES = {
         "ko":   { "t": "되도록 같은 성별의 간호사가 담당할게요", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ cố gắng để y tá cùng giới tính chăm sóc bạn", "checked": false },
         "pt":   { "t": "Vamos tentar que alguém do mesmo sexo cuide de você", "checked": false },
+        "tl":   { "t": "Sisikapin naming kapareho mo ng kasarian ang nars na mag-aalaga sa iyo", "checked": false },
+        "id":   { "t": "Kami akan berusaha agar Anda dirawat perawat sesama jenis kelamin", "checked": false },
+        "ne":   { "t": "सकेसम्म तपाईंकै लिङ्गको नर्सले हेरचाह गर्ने व्यवस्था गर्छौं", "checked": false },
+        "my":   { "t": "တတ်နိုင်သမျှ လိင်တူ သူနာပြုက ပြုစုပေးအောင် စီစဉ်ပါမည်", "checked": false },
+        "es":   { "t": "Trataremos de que lo/la atienda alguien de su mismo sexo", "checked": false },
         "easy": { "t": "できるだけ おなじ せいべつの かんごしが たんとう します", "checked": false }
+      }
+    },
+    { "id": "rp_painmed", "category": "reply", "icon": "💊",
+      "ja": "痛み止めを使えるか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you can have pain medicine", "checked": false },
+        "zh":   { "t": "我去确认能不能用止痛药", "checked": false },
+        "ko":   { "t": "진통제를 쓸 수 있는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem bạn có thể dùng thuốc giảm đau không", "checked": false },
+        "pt":   { "t": "Vou verificar se você pode tomar remédio para dor", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwede kang bigyan ng gamot sa sakit", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah Anda boleh minum obat pereda nyeri", "checked": false },
+        "ne":   { "t": "दुखाइ कम गर्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "အကိုက်အခဲပျောက်ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede tomar un analgésico", "checked": false },
+        "easy": { "t": "いたみどめを つかえるか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_howpain", "category": "reply", "icon": "🔢",
+      "answers": ["@painscale"],
+      "ja": "痛みの強さを、0から10で教えてください",
+      "text": {
+        "en":   { "t": "Please tell me how strong the pain is, from 0 to 10", "checked": false },
+        "zh":   { "t": "请用0到10告诉我疼痛的程度", "checked": false },
+        "ko":   { "t": "통증의 정도를 0부터 10으로 알려 주세요", "checked": false },
+        "vi":   { "t": "Hãy cho tôi biết mức độ đau từ 0 đến 10", "checked": false },
+        "pt":   { "t": "Diga a intensidade da dor, de 0 a 10", "checked": false },
+        "tl":   { "t": "Sabihin kung gaano kasakit, mula 0 hanggang 10", "checked": false },
+        "id":   { "t": "Beri tahu seberapa sakitnya, dari 0 sampai 10", "checked": false },
+        "ne":   { "t": "दुखाइ कति छ, ० देखि १० मा भन्नुहोस्", "checked": false },
+        "my":   { "t": "နာကျင်မှု ပမာဏကို ၀ မှ ၁၀ အထိ ပြောပါ", "checked": false },
+        "es":   { "t": "Dígame qué tan fuerte es el dolor, del 0 al 10", "checked": false },
+        "easy": { "t": "いたみの つよさを、0から 10で おしえて ください", "checked": false }
+      }
+    },
+    { "id": "rp_ecg", "category": "reply", "icon": "💓",
+      "explain": "x_ecg",
+      "ja": "心電図をとります",
+      "text": {
+        "en":   { "t": "I will take an ECG (heart test)", "checked": false },
+        "zh":   { "t": "我要给您做心电图", "checked": false },
+        "ko":   { "t": "심전도를 찍겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ đo điện tâm đồ", "checked": false },
+        "pt":   { "t": "Vou fazer um eletrocardiograma", "checked": false },
+        "tl":   { "t": "Kukuha ako ng ECG (test sa puso)", "checked": false },
+        "id":   { "t": "Saya akan melakukan rekam jantung (EKG)", "checked": false },
+        "ne":   { "t": "मुटुको जाँच (ईसीजी) गर्छु", "checked": false },
+        "my":   { "t": "နှလုံးလှိုင်း (ECG) ရိုက်ပါမည်", "checked": false },
+        "es":   { "t": "Le voy a hacer un electrocardiograma", "checked": false },
+        "easy": { "t": "しんでんずを とります", "checked": false }
+      }
+    },
+    { "id": "rp_ivcheck", "category": "reply", "icon": "🔍",
+      "ja": "点滴の針のところを確認します",
+      "text": {
+        "en":   { "t": "I will check where the IV needle is", "checked": false },
+        "zh":   { "t": "我来检查一下点滴针的地方", "checked": false },
+        "ko":   { "t": "링거 바늘 꽂은 곳을 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra chỗ kim truyền", "checked": false },
+        "pt":   { "t": "Vou verificar o local da agulha do soro", "checked": false },
+        "tl":   { "t": "Titingnan ko kung saan nakakabit ang karayom ng swero", "checked": false },
+        "id":   { "t": "Saya akan memeriksa tempat jarum infus", "checked": false },
+        "ne":   { "t": "सलाइनको सुई लगाएको ठाउँ जाँच्छु", "checked": false },
+        "my":   { "t": "ဆေးပိုက်အပ် ထိုးထားသော နေရာကို စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a revisar donde está la aguja del suero", "checked": false },
+        "easy": { "t": "てんてきの はりの ところを たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_ivstop", "category": "reply", "icon": "⏸️",
+      "ja": "点滴を一度止めます",
+      "text": {
+        "en":   { "t": "I will stop the IV for now", "checked": false },
+        "zh":   { "t": "我先把点滴停一下", "checked": false },
+        "ko":   { "t": "링거를 잠시 멈추겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ tạm dừng truyền dịch", "checked": false },
+        "pt":   { "t": "Vou parar o soro por enquanto", "checked": false },
+        "tl":   { "t": "Ihihinto ko muna ang swero", "checked": false },
+        "id":   { "t": "Saya akan menghentikan infus sebentar", "checked": false },
+        "ne":   { "t": "सलाइन एक पटक रोक्छु", "checked": false },
+        "my":   { "t": "ဆေးပိုက်ကို ခဏ ရပ်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a parar el suero por ahora", "checked": false },
+        "easy": { "t": "てんてきを いちど とめます", "checked": false }
+      }
+    },
+    { "id": "rp_ivredo", "category": "reply", "icon": "🔄",
+      "explain": "x_ivredo",
+      "ja": "点滴の針を、別のところに刺し替えます",
+      "text": {
+        "en":   { "t": "I will put the IV needle in a different place", "checked": false },
+        "zh":   { "t": "我给您换个地方重新扎针", "checked": false },
+        "ko":   { "t": "바늘을 다른 곳에 다시 꽂겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ đặt lại kim truyền ở chỗ khác", "checked": false },
+        "pt":   { "t": "Vou colocar a agulha do soro em outro lugar", "checked": false },
+        "tl":   { "t": "Ililipat ko ang karayom ng swero sa ibang lugar", "checked": false },
+        "id":   { "t": "Saya akan memasang ulang jarum infus di tempat lain", "checked": false },
+        "ne":   { "t": "सलाइनको सुई अर्को ठाउँमा फेरि लगाउँछु", "checked": false },
+        "my":   { "t": "ဆေးပိုက်အပ်ကို နေရာအသစ်တွင် ပြန်ထိုးပါမည်", "checked": false },
+        "es":   { "t": "Le voy a poner la aguja del suero en otro sitio", "checked": false },
+        "easy": { "t": "てんてきの はりを、べつの ところに さしなおします", "checked": false }
+      }
+    },
+    { "id": "rp_gargle", "category": "reply", "icon": "🥛",
+      "ja": "うがいをしましょう",
+      "text": {
+        "en":   { "t": "Let's gargle", "checked": false },
+        "zh":   { "t": "我们漱漱口吧", "checked": false },
+        "ko":   { "t": "가글(양치질)을 합시다", "checked": false },
+        "vi":   { "t": "Hãy súc miệng nhé", "checked": false },
+        "pt":   { "t": "Vamos gargarejar", "checked": false },
+        "tl":   { "t": "Magmumog tayo", "checked": false },
+        "id":   { "t": "Mari berkumur", "checked": false },
+        "ne":   { "t": "कुल्ला गरौं", "checked": false },
+        "my":   { "t": "ပါးစပ် ပလုတ်ကျင်းကြရအောင်", "checked": false },
+        "es":   { "t": "Hagamos gárgaras", "checked": false },
+        "easy": { "t": "うがいを しましょう", "checked": false }
+      }
+    },
+    { "id": "rp_mask", "category": "reply", "icon": "😷",
+      "ja": "マスクを持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a mask", "checked": false },
+        "zh":   { "t": "我去给您拿口罩", "checked": false },
+        "ko":   { "t": "마스크를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang khẩu trang đến", "checked": false },
+        "pt":   { "t": "Vou trazer uma máscara", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng mask", "checked": false },
+        "id":   { "t": "Saya akan membawakan masker", "checked": false },
+        "ne":   { "t": "मास्क ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "မျက်နှာဖုံး ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una mascarilla", "checked": false },
+        "easy": { "t": "マスクを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_tissue", "category": "reply", "icon": "🤧",
+      "ja": "ティッシュを持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you tissues", "checked": false },
+        "zh":   { "t": "我去给您拿纸巾", "checked": false },
+        "ko":   { "t": "티슈를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang khăn giấy đến", "checked": false },
+        "pt":   { "t": "Vou trazer lenços de papel", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng tissue", "checked": false },
+        "id":   { "t": "Saya akan membawakan tisu", "checked": false },
+        "ne":   { "t": "टिस्यु ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "တစ်ရှူး ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo pañuelos", "checked": false },
+        "easy": { "t": "ティッシュを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_change", "category": "reply", "icon": "👚",
+      "ja": "着替えを持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a change of clothes", "checked": false },
+        "zh":   { "t": "我去给您拿换的衣服", "checked": false },
+        "ko":   { "t": "갈아입을 옷을 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang quần áo để thay", "checked": false },
+        "pt":   { "t": "Vou trazer roupa para trocar", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng pamalit na damit", "checked": false },
+        "id":   { "t": "Saya akan membawakan baju ganti", "checked": false },
+        "ne":   { "t": "फेर्ने लुगा ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "လဲစရာ အဝတ် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo ropa para cambiarse", "checked": false },
+        "easy": { "t": "きがえを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_towel", "category": "reply", "icon": "🧺",
+      "ja": "タオルを持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a towel", "checked": false },
+        "zh":   { "t": "我去给您拿毛巾", "checked": false },
+        "ko":   { "t": "수건을 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang khăn đến", "checked": false },
+        "pt":   { "t": "Vou trazer uma toalha", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng tuwalya", "checked": false },
+        "id":   { "t": "Saya akan membawakan handuk", "checked": false },
+        "ne":   { "t": "तौलिया ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "မျက်နှာသုတ်ပဝါ ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una toalla", "checked": false },
+        "easy": { "t": "タオルを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_sheets", "category": "reply", "icon": "🛏️",
+      "ja": "シーツを替えます",
+      "text": {
+        "en":   { "t": "I will change the sheets", "checked": false },
+        "zh":   { "t": "我来换床单", "checked": false },
+        "ko":   { "t": "시트를 갈겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ thay ga giường", "checked": false },
+        "pt":   { "t": "Vou trocar o lençol", "checked": false },
+        "tl":   { "t": "Papalitan ko ang kumot sa kama", "checked": false },
+        "id":   { "t": "Saya akan mengganti seprai", "checked": false },
+        "ne":   { "t": "तन्ना फेरिदिन्छु", "checked": false },
+        "my":   { "t": "အိပ်ရာခင်း လဲပေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a cambiar las sábanas", "checked": false },
+        "easy": { "t": "シーツを かえます", "checked": false }
+      }
+    },
+    { "id": "rp_warmdrink", "category": "reply", "icon": "☕",
+      "ja": "温かい飲み物を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a warm drink", "checked": false },
+        "zh":   { "t": "我去给您拿热饮", "checked": false },
+        "ko":   { "t": "따뜻한 음료를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang đồ uống ấm đến", "checked": false },
+        "pt":   { "t": "Vou trazer uma bebida quente", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng mainit na inumin", "checked": false },
+        "id":   { "t": "Saya akan membawakan minuman hangat", "checked": false },
+        "ne":   { "t": "तातो पेय ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "နွေးသော အချိုရည် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una bebida caliente", "checked": false },
+        "easy": { "t": "あたたかい のみものを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_coldrink", "category": "reply", "icon": "🧊",
+      "ja": "冷たい飲み物を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a cold drink", "checked": false },
+        "zh":   { "t": "我去给您拿冷饮", "checked": false },
+        "ko":   { "t": "시원한 음료를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang đồ uống lạnh đến", "checked": false },
+        "pt":   { "t": "Vou trazer uma bebida gelada", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng malamig na inumin", "checked": false },
+        "id":   { "t": "Saya akan membawakan minuman dingin", "checked": false },
+        "ne":   { "t": "चिसो पेय ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "အေးသော အချိုရည် ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo una bebida fría", "checked": false },
+        "easy": { "t": "つめたい のみものを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_hotpack", "category": "reply", "icon": "♨️",
+      "ja": "体を温めるもの（湯たんぽ）を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you something to keep you warm (a hot water bottle)", "checked": false },
+        "zh":   { "t": "我去给您拿暖身的东西（热水袋）", "checked": false },
+        "ko":   { "t": "몸을 따뜻하게 할 것(보온 물주머니)을 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang túi chườm ấm đến", "checked": false },
+        "pt":   { "t": "Vou trazer algo para aquecer (bolsa de água quente)", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng pampainit (hot water bag)", "checked": false },
+        "id":   { "t": "Saya akan membawakan penghangat (botol air panas)", "checked": false },
+        "ne":   { "t": "जीउ तताउने कुरा (तातो पानीको थैली) ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "ကိုယ်ကို နွေးစေမည့် ပစ္စည်း (ရေနွေးအိတ်) ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo algo para calentarse (una bolsa de agua caliente)", "checked": false },
+        "easy": { "t": "からだを あたためる もの（ゆたんぽ）を もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_watercheck", "category": "reply", "icon": "🚰",
+      "ja": "水を飲んでいいか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you are allowed to drink water", "checked": false },
+        "zh":   { "t": "我去确认您能不能喝水", "checked": false },
+        "ko":   { "t": "물을 마셔도 되는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem bạn có được uống nước không", "checked": false },
+        "pt":   { "t": "Vou verificar se você pode beber água", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwede kang uminom ng tubig", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah Anda boleh minum air", "checked": false },
+        "ne":   { "t": "पानी पिउन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "ရေ သောက်လို့ရမရ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede beber agua", "checked": false },
+        "easy": { "t": "みずを のんで いいか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_smallsips", "category": "reply", "icon": "🥄",
+      "ja": "少しずつ飲んでください",
+      "text": {
+        "en":   { "t": "Please drink a little at a time", "checked": false },
+        "zh":   { "t": "请一点一点地喝", "checked": false },
+        "ko":   { "t": "조금씩 드세요", "checked": false },
+        "vi":   { "t": "Hãy uống từng chút một", "checked": false },
+        "pt":   { "t": "Beba aos poucos", "checked": false },
+        "tl":   { "t": "Uminom nang paunti-unti", "checked": false },
+        "id":   { "t": "Minumlah sedikit demi sedikit", "checked": false },
+        "ne":   { "t": "थोरै थोरै गरेर पिउनुहोस्", "checked": false },
+        "my":   { "t": "နည်းနည်းချင်း သောက်ပါ", "checked": false },
+        "es":   { "t": "Beba poco a poco", "checked": false },
+        "easy": { "t": "すこしずつ のんで ください", "checked": false }
+      }
+    },
+    { "id": "rp_mouthrinse", "category": "reply", "icon": "👄",
+      "ja": "口をゆすぎましょう",
+      "text": {
+        "en":   { "t": "Let's rinse your mouth", "checked": false },
+        "zh":   { "t": "我们漱一下口吧", "checked": false },
+        "ko":   { "t": "입을 헹굽시다", "checked": false },
+        "vi":   { "t": "Hãy súc miệng nhé", "checked": false },
+        "pt":   { "t": "Vamos enxaguar a boca", "checked": false },
+        "tl":   { "t": "Banlawan natin ang bibig mo", "checked": false },
+        "id":   { "t": "Mari berkumur membersihkan mulut", "checked": false },
+        "ne":   { "t": "मुख कुल्ला गरौं", "checked": false },
+        "my":   { "t": "ပါးစပ်ကို ရေဆေးကြရအောင်", "checked": false },
+        "es":   { "t": "Vamos a enjuagarle la boca", "checked": false },
+        "easy": { "t": "くちを ゆすぎましょう", "checked": false }
+      }
+    },
+    { "id": "rp_nausemed", "category": "reply", "icon": "💊",
+      "ja": "吐き気止めを使えるか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you can have medicine for nausea", "checked": false },
+        "zh":   { "t": "我去确认能不能用止吐药", "checked": false },
+        "ko":   { "t": "구토 억제제를 쓸 수 있는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem bạn có thể dùng thuốc chống nôn không", "checked": false },
+        "pt":   { "t": "Vou verificar se você pode tomar remédio para enjoo", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwede kang bigyan ng gamot sa pagsusuka", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah Anda boleh minum obat anti mual", "checked": false },
+        "ne":   { "t": "वाकवाकी रोक्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "ပျို့အန်ခြင်း ပျောက်ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede tomar algo para las náuseas", "checked": false },
+        "easy": { "t": "はきけどめを つかえるか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_sidelie", "category": "reply", "icon": "↪️",
+      "ja": "横向きに寝ると楽になります",
+      "text": {
+        "en":   { "t": "Lying on your side may help you feel better", "checked": false },
+        "zh":   { "t": "侧着躺会舒服一些", "checked": false },
+        "ko":   { "t": "옆으로 누우면 편해집니다", "checked": false },
+        "vi":   { "t": "Nằm nghiêng sẽ thấy dễ chịu hơn", "checked": false },
+        "pt":   { "t": "Deitar de lado pode aliviar", "checked": false },
+        "tl":   { "t": "Mas gagaan ang pakiramdam kung hihiga nang patagilid", "checked": false },
+        "id":   { "t": "Berbaring miring akan terasa lebih nyaman", "checked": false },
+        "ne":   { "t": "कोल्टे फर्केर सुत्दा सजिलो हुन्छ", "checked": false },
+        "my":   { "t": "ဘေးစောင်း အိပ်လျှင် သက်သာပါမည်", "checked": false },
+        "es":   { "t": "Acostarse de lado puede aliviar", "checked": false },
+        "easy": { "t": "よこむきに ねると らくに なります", "checked": false }
+      }
+    },
+    { "id": "rp_bloodsugar", "category": "reply", "icon": "☝️",
+      "explain": "x_glucose",
+      "ja": "血糖を測ります",
+      "text": {
+        "en":   { "t": "I will check your blood sugar", "checked": false },
+        "zh":   { "t": "我来给您测血糖", "checked": false },
+        "ko":   { "t": "혈당을 재겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ đo đường huyết", "checked": false },
+        "pt":   { "t": "Vou medir sua glicose", "checked": false },
+        "tl":   { "t": "Susukatin ko ang asukal sa dugo mo", "checked": false },
+        "id":   { "t": "Saya akan mengukur gula darah Anda", "checked": false },
+        "ne":   { "t": "रगतमा चिनी नाप्छु", "checked": false },
+        "my":   { "t": "သွေးတွင်း သကြားဓာတ် တိုင်းပါမည်", "checked": false },
+        "es":   { "t": "Le voy a medir el azúcar", "checked": false },
+        "easy": { "t": "けっとうを はかります", "checked": false }
+      }
+    },
+    { "id": "rp_bowelsound", "category": "reply", "icon": "🩺",
+      "ja": "おなかの音を聞きます",
+      "text": {
+        "en":   { "t": "I will listen to your stomach", "checked": false },
+        "zh":   { "t": "我来听一下您肚子的声音", "checked": false },
+        "ko":   { "t": "배 소리를 들어 보겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ nghe âm thanh trong bụng", "checked": false },
+        "pt":   { "t": "Vou escutar a sua barriga", "checked": false },
+        "tl":   { "t": "Pakikinggan ko ang tiyan mo", "checked": false },
+        "id":   { "t": "Saya akan mendengarkan suara perut Anda", "checked": false },
+        "ne":   { "t": "पेटको आवाज सुन्छु", "checked": false },
+        "my":   { "t": "ဗိုက်ထဲက အသံကို နားထောင်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a escuchar su abdomen", "checked": false },
+        "easy": { "t": "おなかの おとを ききます", "checked": false }
+      }
+    },
+    { "id": "rp_portable", "category": "reply", "icon": "🚽",
+      "ja": "ベッドのそばに、ポータブルトイレを置きます",
+      "text": {
+        "en":   { "t": "I will put a portable toilet next to your bed", "checked": false },
+        "zh":   { "t": "我会在床边放一个移动马桶", "checked": false },
+        "ko":   { "t": "침대 옆에 이동식 변기를 놓겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ đặt bô vệ sinh di động cạnh giường", "checked": false },
+        "pt":   { "t": "Vou colocar um vaso sanitário portátil ao lado da cama", "checked": false },
+        "tl":   { "t": "Maglalagay ako ng portable na inidoro sa tabi ng kama mo", "checked": false },
+        "id":   { "t": "Saya akan menaruh toilet portabel di samping tempat tidur", "checked": false },
+        "ne":   { "t": "ओछ्यानको छेउमा सार्न मिल्ने शौचालय राखिदिन्छु", "checked": false },
+        "my":   { "t": "အိပ်ရာဘေးတွင် ရွှေ့လို့ရသော အိမ်သာ ထားပေးပါမည်", "checked": false },
+        "es":   { "t": "Le pondré un inodoro portátil junto a la cama", "checked": false },
+        "easy": { "t": "ベッドの そばに、ポータブルトイレを おきます", "checked": false }
+      }
+    },
+    { "id": "rp_urinal", "category": "reply", "icon": "🫙",
+      "ja": "尿器（おしっこを取る入れ物）を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you a urinal (a container for urine)", "checked": false },
+        "zh":   { "t": "我去给您拿尿壶", "checked": false },
+        "ko":   { "t": "소변기(소변 받는 통)를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang bình tiểu đến", "checked": false },
+        "pt":   { "t": "Vou trazer um papagaio (recipiente para urina)", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng urinal (lalagyan ng ihi)", "checked": false },
+        "id":   { "t": "Saya akan membawakan pispot (wadah urine)", "checked": false },
+        "ne":   { "t": "पिसाब गर्ने भाँडो ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "ဆီးခံအိုး ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo un orinal", "checked": false },
+        "easy": { "t": "にょうき（おしっこを とる いれもの）を もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_keepstool", "category": "reply", "icon": "💩",
+      "ja": "便を流さずに、看護師に見せてください",
+      "text": {
+        "en":   { "t": "Please do not flush your stool. Show it to the nurse", "checked": false },
+        "zh":   { "t": "大便请不要冲掉，给护士看一下", "checked": false },
+        "ko":   { "t": "대변을 물에 내리지 말고 간호사에게 보여 주세요", "checked": false },
+        "vi":   { "t": "Đừng xả phân đi, hãy cho y tá xem", "checked": false },
+        "pt":   { "t": "Não dê descarga nas fezes. Mostre à enfermeira", "checked": false },
+        "tl":   { "t": "Huwag i-flush ang dumi. Ipakita sa nars", "checked": false },
+        "id":   { "t": "Jangan siram tinjanya. Tunjukkan kepada perawat", "checked": false },
+        "ne":   { "t": "दिसा नबगाउनुहोस्, नर्सलाई देखाउनुहोस्", "checked": false },
+        "my":   { "t": "ဝမ်းကို ရေ မဆွဲပါနှင့်၊ သူနာပြုကို ပြပါ", "checked": false },
+        "es":   { "t": "No tire la cadena. Muestre las heces a la enfermera", "checked": false },
+        "easy": { "t": "うんちを ながさないで、かんごしに みせて ください", "checked": false }
+      }
+    },
+    { "id": "rp_keepurine", "category": "reply", "icon": "🧪",
+      "ja": "おしっこを流さずに、看護師に見せてください",
+      "text": {
+        "en":   { "t": "Please do not flush your urine. Show it to the nurse", "checked": false },
+        "zh":   { "t": "小便请不要冲掉，给护士看一下", "checked": false },
+        "ko":   { "t": "소변을 물에 내리지 말고 간호사에게 보여 주세요", "checked": false },
+        "vi":   { "t": "Đừng xả nước tiểu đi, hãy cho y tá xem", "checked": false },
+        "pt":   { "t": "Não dê descarga na urina. Mostre à enfermeira", "checked": false },
+        "tl":   { "t": "Huwag i-flush ang ihi. Ipakita sa nars", "checked": false },
+        "id":   { "t": "Jangan siram urinenya. Tunjukkan kepada perawat", "checked": false },
+        "ne":   { "t": "पिसाब नबगाउनुहोस्, नर्सलाई देखाउनुहोस्", "checked": false },
+        "my":   { "t": "ဆီးကို ရေ မဆွဲပါနှင့်၊ သူနာပြုကို ပြပါ", "checked": false },
+        "es":   { "t": "No tire la cadena. Muestre la orina a la enfermera", "checked": false },
+        "easy": { "t": "おしっこを ながさないで、かんごしに みせて ください", "checked": false }
+      }
+    },
+    { "id": "rp_laxative", "category": "reply", "icon": "💊",
+      "ja": "便をやわらかくする薬を使えるか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you can have medicine to soften your stool", "checked": false },
+        "zh":   { "t": "我去确认能不能用软便的药", "checked": false },
+        "ko":   { "t": "변을 부드럽게 하는 약을 쓸 수 있는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem bạn có thể dùng thuốc làm mềm phân không", "checked": false },
+        "pt":   { "t": "Vou verificar se você pode tomar laxante", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwede kang bigyan ng gamot na pampalambot ng dumi", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah Anda boleh minum obat pelunak tinja", "checked": false },
+        "ne":   { "t": "दिसा नरम पार्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "ဝမ်းပျော့ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede tomar un laxante", "checked": false },
+        "easy": { "t": "うんちを やわらかく する くすりを つかえるか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_drinkmore", "category": "reply", "icon": "💧",
+      "ja": "水分を多めにとりましょう",
+      "text": {
+        "en":   { "t": "Let's drink plenty of fluids", "checked": false },
+        "zh":   { "t": "我们多喝点水吧", "checked": false },
+        "ko":   { "t": "수분을 충분히 섭취합시다", "checked": false },
+        "vi":   { "t": "Hãy uống nhiều nước nhé", "checked": false },
+        "pt":   { "t": "Vamos beber bastante líquido", "checked": false },
+        "tl":   { "t": "Uminom tayo ng maraming tubig", "checked": false },
+        "id":   { "t": "Mari minum lebih banyak cairan", "checked": false },
+        "ne":   { "t": "धेरै पानी पिऔं", "checked": false },
+        "my":   { "t": "ရေ များများ သောက်ကြရအောင်", "checked": false },
+        "es":   { "t": "Vamos a tomar bastante líquido", "checked": false },
+        "easy": { "t": "みずを おおめに のみましょう", "checked": false }
+      }
+    },
+    { "id": "rp_walkmore", "category": "reply", "icon": "🚶",
+      "ja": "少し歩くと、便が出やすくなります",
+      "text": {
+        "en":   { "t": "Walking a little can help your bowels move", "checked": false },
+        "zh":   { "t": "稍微走一走，大便会比较容易出来", "checked": false },
+        "ko":   { "t": "조금 걸으면 변이 잘 나옵니다", "checked": false },
+        "vi":   { "t": "Đi lại một chút sẽ giúp dễ đi ngoài hơn", "checked": false },
+        "pt":   { "t": "Andar um pouco ajuda o intestino a funcionar", "checked": false },
+        "tl":   { "t": "Ang kaunting paglalakad ay makakatulong sa pagdumi", "checked": false },
+        "id":   { "t": "Berjalan sedikit membantu agar mudah buang air besar", "checked": false },
+        "ne":   { "t": "अलिकति हिँड्दा दिसा सजिलै आउँछ", "checked": false },
+        "my":   { "t": "နည်းနည်း လမ်းလျှောက်လျှင် ဝမ်း သွားရ လွယ်ပါမည်", "checked": false },
+        "es":   { "t": "Caminar un poco ayuda a ir al baño", "checked": false },
+        "easy": { "t": "すこし あるくと、うんちが でやすく なります", "checked": false }
+      }
+    },
+    { "id": "rp_noscratch", "category": "reply", "icon": "✋",
+      "ja": "かかないでください",
+      "text": {
+        "en":   { "t": "Please do not scratch", "checked": false },
+        "zh":   { "t": "请不要抓", "checked": false },
+        "ko":   { "t": "긁지 마세요", "checked": false },
+        "vi":   { "t": "Đừng gãi nhé", "checked": false },
+        "pt":   { "t": "Não coce, por favor", "checked": false },
+        "tl":   { "t": "Huwag kamutin", "checked": false },
+        "id":   { "t": "Jangan digaruk", "checked": false },
+        "ne":   { "t": "नकन्याउनुहोस्", "checked": false },
+        "my":   { "t": "မကုတ်ပါနှင့်", "checked": false },
+        "es":   { "t": "No se rasque, por favor", "checked": false },
+        "easy": { "t": "かかないで ください", "checked": false }
+      }
+    },
+    { "id": "rp_itchmed", "category": "reply", "icon": "🧴",
+      "ja": "かゆみ止めの薬を使えるか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you can have medicine for itching", "checked": false },
+        "zh":   { "t": "我去确认能不能用止痒药", "checked": false },
+        "ko":   { "t": "가려움 약을 쓸 수 있는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem bạn có thể dùng thuốc chống ngứa không", "checked": false },
+        "pt":   { "t": "Vou verificar se você pode usar remédio para coceira", "checked": false },
+        "tl":   { "t": "Titingnan ko kung puwede kang bigyan ng gamot sa pangangati", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah Anda boleh memakai obat gatal", "checked": false },
+        "ne":   { "t": "चिलाउने रोक्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "ယားယံခြင်း ပျောက်ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede usar algo para el picor", "checked": false },
+        "easy": { "t": "かゆみどめの くすりを つかえるか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_newthing", "category": "reply", "icon": "❓",
+      "ja": "最近、新しい薬や食べ物をとりましたか？",
+      "text": {
+        "en":   { "t": "Have you taken any new medicine or food recently?", "checked": false },
+        "zh":   { "t": "最近有没有吃过新的药或食物？", "checked": false },
+        "ko":   { "t": "최근에 새로운 약이나 음식을 드셨나요?", "checked": false },
+        "vi":   { "t": "Gần đây bạn có dùng thuốc hoặc ăn món gì mới không?", "checked": false },
+        "pt":   { "t": "Você tomou algum remédio ou comeu algo novo recentemente?", "checked": false },
+        "tl":   { "t": "May bago ka bang ininom na gamot o kinain kamakailan?", "checked": false },
+        "id":   { "t": "Apakah Anda baru minum obat atau makan makanan baru?", "checked": false },
+        "ne":   { "t": "हालै कुनै नयाँ औषधि वा खाना खानुभयो?", "checked": false },
+        "my":   { "t": "မကြာသေးမီက ဆေး သို့မဟုတ် အစားအစာ အသစ် စားခဲ့ပါသလား?", "checked": false },
+        "es":   { "t": "¿Ha tomado algún medicamento o comida nueva últimamente?", "checked": false },
+        "easy": { "t": "さいきん、あたらしい くすりや たべものを とりましたか？", "checked": false }
+      }
+    },
+    { "id": "rp_pressure", "category": "reply", "icon": "🩹",
+      "ja": "押さえて、血を止めます",
+      "text": {
+        "en":   { "t": "I will press on it to stop the bleeding", "checked": false },
+        "zh":   { "t": "我来按住止血", "checked": false },
+        "ko":   { "t": "눌러서 피를 멈추겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ ấn để cầm máu", "checked": false },
+        "pt":   { "t": "Vou pressionar para parar o sangramento", "checked": false },
+        "tl":   { "t": "Didiinan ko ito para tumigil ang pagdurugo", "checked": false },
+        "id":   { "t": "Saya akan menekannya untuk menghentikan perdarahan", "checked": false },
+        "ne":   { "t": "थिचेर रगत रोक्छु", "checked": false },
+        "my":   { "t": "ဖိပြီး သွေးကို တိတ်စေပါမည်", "checked": false },
+        "es":   { "t": "Voy a presionar para parar el sangrado", "checked": false },
+        "easy": { "t": "おさえて、ちを とめます", "checked": false }
+      }
+    },
+    { "id": "rp_raiseleg", "category": "reply", "icon": "🦵",
+      "ja": "足を高くしましょう",
+      "text": {
+        "en":   { "t": "Let's raise your legs", "checked": false },
+        "zh":   { "t": "我们把腿抬高吧", "checked": false },
+        "ko":   { "t": "다리를 높이 올립시다", "checked": false },
+        "vi":   { "t": "Hãy kê chân cao lên nhé", "checked": false },
+        "pt":   { "t": "Vamos elevar as pernas", "checked": false },
+        "tl":   { "t": "Itaas natin ang mga binti mo", "checked": false },
+        "id":   { "t": "Mari tinggikan kaki Anda", "checked": false },
+        "ne":   { "t": "खुट्टा माथि राखौं", "checked": false },
+        "my":   { "t": "ခြေထောက်ကို မြှင့်ထားကြရအောင်", "checked": false },
+        "es":   { "t": "Vamos a elevarle las piernas", "checked": false },
+        "easy": { "t": "あしを たかく しましょう", "checked": false }
+      }
+    },
+    { "id": "rp_neuro", "category": "reply", "icon": "🖐️",
+      "ja": "手や足が動くか、確認します",
+      "text": {
+        "en":   { "t": "I will check if you can move your hands and feet", "checked": false },
+        "zh":   { "t": "我来确认一下您的手脚能不能动", "checked": false },
+        "ko":   { "t": "손발이 움직이는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem tay chân bạn có cử động được không", "checked": false },
+        "pt":   { "t": "Vou verificar se você consegue mexer as mãos e os pés", "checked": false },
+        "tl":   { "t": "Titingnan ko kung naigagalaw mo ang mga kamay at paa mo", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah tangan dan kaki Anda bisa bergerak", "checked": false },
+        "ne":   { "t": "हात खुट्टा चल्छ कि चल्दैन, जाँच्छु", "checked": false },
+        "my":   { "t": "လက်နှင့် ခြေထောက် လှုပ်နိုင်မနိုင် စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si puede mover las manos y los pies", "checked": false },
+        "easy": { "t": "てや あしが うごくか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_eyes", "category": "reply", "icon": "👁️",
+      "ja": "目を見せてください",
+      "text": {
+        "en":   { "t": "Please let me look at your eyes", "checked": false },
+        "zh":   { "t": "请让我看看您的眼睛", "checked": false },
+        "ko":   { "t": "눈을 보여 주세요", "checked": false },
+        "vi":   { "t": "Hãy cho tôi xem mắt bạn", "checked": false },
+        "pt":   { "t": "Deixe-me ver seus olhos", "checked": false },
+        "tl":   { "t": "Patingin ng mga mata mo", "checked": false },
+        "id":   { "t": "Tolong perlihatkan mata Anda", "checked": false },
+        "ne":   { "t": "आँखा देखाउनुहोस्", "checked": false },
+        "my":   { "t": "မျက်စိကို ပြပါ", "checked": false },
+        "es":   { "t": "Déjeme ver sus ojos", "checked": false },
+        "easy": { "t": "めを みせて ください", "checked": false }
+      }
+    },
+    { "id": "rp_bedrail", "category": "reply", "icon": "🚧",
+      "ja": "ベッドの柵を上げます",
+      "text": {
+        "en":   { "t": "I will raise the bed rails", "checked": false },
+        "zh":   { "t": "我把床栏拉起来", "checked": false },
+        "ko":   { "t": "침대 난간을 올리겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kéo thanh chắn giường lên", "checked": false },
+        "pt":   { "t": "Vou levantar as grades da cama", "checked": false },
+        "tl":   { "t": "Itataas ko ang harang ng kama", "checked": false },
+        "id":   { "t": "Saya akan menaikkan pagar tempat tidur", "checked": false },
+        "ne":   { "t": "ओछ्यानको बार माथि उठाउँछु", "checked": false },
+        "my":   { "t": "အိပ်ရာ ဘေးကာ တန်းကို မြှင့်ပါမည်", "checked": false },
+        "es":   { "t": "Voy a subir las barandillas de la cama", "checked": false },
+        "easy": { "t": "ベッドの さくを あげます", "checked": false }
+      }
+    },
+    { "id": "rp_earplug", "category": "reply", "icon": "🎧",
+      "ja": "耳栓を持ってきます",
+      "text": {
+        "en":   { "t": "I will bring you earplugs", "checked": false },
+        "zh":   { "t": "我去给您拿耳塞", "checked": false },
+        "ko":   { "t": "귀마개를 가져오겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ mang nút bịt tai đến", "checked": false },
+        "pt":   { "t": "Vou trazer protetores de ouvido", "checked": false },
+        "tl":   { "t": "Dadalhan kita ng earplugs", "checked": false },
+        "id":   { "t": "Saya akan membawakan penyumbat telinga", "checked": false },
+        "ne":   { "t": "कानको बिर्को (इयरप्लग) ल्याइदिन्छु", "checked": false },
+        "my":   { "t": "နားပိတ်ဆို့ ယူလာပေးပါမည်", "checked": false },
+        "es":   { "t": "Le traigo tapones para los oídos", "checked": false },
+        "easy": { "t": "みみせんを もって きます", "checked": false }
+      }
+    },
+    { "id": "rp_talk", "category": "reply", "icon": "💬",
+      "ja": "お話を聞きます",
+      "text": {
+        "en":   { "t": "I will listen to you", "checked": false },
+        "zh":   { "t": "我来听您说", "checked": false },
+        "ko":   { "t": "이야기를 들을게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ lắng nghe bạn", "checked": false },
+        "pt":   { "t": "Vou ouvir você", "checked": false },
+        "tl":   { "t": "Pakikinggan kita", "checked": false },
+        "id":   { "t": "Saya akan mendengarkan Anda", "checked": false },
+        "ne":   { "t": "म तपाईंको कुरा सुन्छु", "checked": false },
+        "my":   { "t": "သင့်စကားကို နားထောင်ပါမည်", "checked": false },
+        "es":   { "t": "Le escucho", "checked": false },
+        "easy": { "t": "おはなしを ききます", "checked": false }
+      }
+    },
+    { "id": "rp_phonefam", "category": "reply", "icon": "📱",
+      "ja": "ご家族と電話できるようにします",
+      "text": {
+        "en":   { "t": "I will help you call your family", "checked": false },
+        "zh":   { "t": "我帮您和家人通电话", "checked": false },
+        "ko":   { "t": "가족과 통화할 수 있게 하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ giúp bạn gọi điện cho gia đình", "checked": false },
+        "pt":   { "t": "Vou ajudar você a ligar para a sua família", "checked": false },
+        "tl":   { "t": "Tutulungan kitang tawagan ang pamilya mo", "checked": false },
+        "id":   { "t": "Saya akan membantu Anda menelepon keluarga", "checked": false },
+        "ne":   { "t": "परिवारसँग फोनमा कुरा गर्न मिलाइदिन्छु", "checked": false },
+        "my":   { "t": "မိသားစုနှင့် ဖုန်းပြောနိုင်အောင် လုပ်ပေးပါမည်", "checked": false },
+        "es":   { "t": "Le ayudaré a llamar a su familia", "checked": false },
+        "easy": { "t": "ごかぞくと でんわ できるように します", "checked": false }
+      }
+    },
+    { "id": "rp_visit", "category": "reply", "icon": "👨‍👩‍👧",
+      "ja": "面会できる時間を確認します",
+      "text": {
+        "en":   { "t": "I will check the visiting hours", "checked": false },
+        "zh":   { "t": "我去确认探视时间", "checked": false },
+        "ko":   { "t": "면회 가능한 시간을 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra giờ thăm bệnh", "checked": false },
+        "pt":   { "t": "Vou verificar o horário de visitas", "checked": false },
+        "tl":   { "t": "Titingnan ko ang oras ng pagbisita", "checked": false },
+        "id":   { "t": "Saya akan memeriksa jam besuk", "checked": false },
+        "ne":   { "t": "भेट्न आउन मिल्ने समय जाँच्छु", "checked": false },
+        "my":   { "t": "လူနာ လာတွေ့ချိန်ကို စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a consultar el horario de visitas", "checked": false },
+        "easy": { "t": "めんかい できる じかんを たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_tellagain", "category": "reply", "icon": "🔔",
+      "ja": "また具合が悪くなったら、すぐに呼んでください",
+      "text": {
+        "en":   { "t": "If you feel unwell again, call us right away", "checked": false },
+        "zh":   { "t": "如果又不舒服，请马上叫我们", "checked": false },
+        "ko":   { "t": "다시 몸이 안 좋아지면 바로 불러 주세요", "checked": false },
+        "vi":   { "t": "Nếu lại thấy không khỏe, hãy gọi chúng tôi ngay", "checked": false },
+        "pt":   { "t": "Se voltar a se sentir mal, chame-nos imediatamente", "checked": false },
+        "tl":   { "t": "Kung sumama ulit ang pakiramdam mo, tawagin kami agad", "checked": false },
+        "id":   { "t": "Jika merasa tidak enak lagi, segera panggil kami", "checked": false },
+        "ne":   { "t": "फेरि अस्वस्थ भएमा तुरुन्त बोलाउनुहोस्", "checked": false },
+        "my":   { "t": "နောက်တစ်ခါ နေမကောင်း ဖြစ်လျှင် ချက်ချင်း ခေါ်ပါ", "checked": false },
+        "es":   { "t": "Si vuelve a sentirse mal, llámenos enseguida", "checked": false },
+        "easy": { "t": "また ぐあいが わるく なったら、すぐに よんで ください", "checked": false }
+      }
+    },
+    { "id": "rp_drinkonly", "category": "reply", "icon": "🥤",
+      "ja": "飲み物だけでも、とりましょう",
+      "text": {
+        "en":   { "t": "Let's at least have something to drink", "checked": false },
+        "zh":   { "t": "至少喝点东西吧", "checked": false },
+        "ko":   { "t": "음료만이라도 드세요", "checked": false },
+        "vi":   { "t": "Ít nhất hãy uống chút gì đó nhé", "checked": false },
+        "pt":   { "t": "Vamos pelo menos beber alguma coisa", "checked": false },
+        "tl":   { "t": "Kahit inumin man lang, inumin natin", "checked": false },
+        "id":   { "t": "Setidaknya minumlah sesuatu", "checked": false },
+        "ne":   { "t": "कम्तीमा केही पिऔं", "checked": false },
+        "my":   { "t": "အနည်းဆုံး အချိုရည်လောက် သောက်ကြရအောင်", "checked": false },
+        "es":   { "t": "Al menos tome algo de beber", "checked": false },
+        "easy": { "t": "のみものだけでも、とりましょう", "checked": false }
+      }
+    },
+    { "id": "rp_medcheck", "category": "reply", "icon": "💊",
+      "ja": "使える薬があるか、確認します",
+      "text": {
+        "en":   { "t": "I will check if there is medicine you can use", "checked": false },
+        "zh":   { "t": "我去确认有没有可以用的药", "checked": false },
+        "ko":   { "t": "쓸 수 있는 약이 있는지 확인하겠습니다", "checked": false },
+        "vi":   { "t": "Tôi sẽ kiểm tra xem có thuốc nào bạn dùng được không", "checked": false },
+        "pt":   { "t": "Vou verificar se há algum remédio que você possa usar", "checked": false },
+        "tl":   { "t": "Titingnan ko kung may gamot na puwede sa iyo", "checked": false },
+        "id":   { "t": "Saya akan memeriksa apakah ada obat yang bisa Anda pakai", "checked": false },
+        "ne":   { "t": "प्रयोग गर्न मिल्ने औषधि छ कि छैन, जाँच्छु", "checked": false },
+        "my":   { "t": "သုံးလို့ရသော ဆေး ရှိမရှိ စစ်ဆေးပါမည်", "checked": false },
+        "es":   { "t": "Voy a ver si hay algún medicamento que pueda usar", "checked": false },
+        "easy": { "t": "つかえる くすりが あるか、たしかめます", "checked": false }
+      }
+    },
+    { "id": "rp_watch", "category": "reply", "icon": "👀",
+      "ja": "このまま様子を見ましょう",
+      "text": {
+        "en":   { "t": "Let's keep an eye on how you are", "checked": false },
+        "zh":   { "t": "我们先观察一下情况吧", "checked": false },
+        "ko":   { "t": "이대로 상태를 지켜봅시다", "checked": false },
+        "vi":   { "t": "Chúng ta cứ theo dõi thêm nhé", "checked": false },
+        "pt":   { "t": "Vamos observar como você fica", "checked": false },
+        "tl":   { "t": "Bantayan muna natin ang lagay mo", "checked": false },
+        "id":   { "t": "Mari kita pantau dulu keadaannya", "checked": false },
+        "ne":   { "t": "यस्तै अवस्थामा हेर्दै जाऔं", "checked": false },
+        "my":   { "t": "ဒီအတိုင်း အခြေအနေကို စောင့်ကြည့်ကြရအောင်", "checked": false },
+        "es":   { "t": "Vamos a ver cómo sigue", "checked": false },
+        "easy": { "t": "このまま ようすを みましょう", "checked": false }
+      }
+    },
+    { "id": "m_1x", "category": "med", "icon": "1️⃣",
+      "group": "freq",
+      "ja": "1日1回",
+      "text": {
+        "en":   { "t": "Once a day", "checked": false },
+        "zh":   { "t": "每天1次", "checked": false },
+        "ko":   { "t": "하루 1번", "checked": false },
+        "vi":   { "t": "Ngày 1 lần", "checked": false },
+        "pt":   { "t": "1 vez por dia", "checked": false },
+        "tl":   { "t": "Isang beses sa isang araw", "checked": false },
+        "id":   { "t": "1 kali sehari", "checked": false },
+        "ne":   { "t": "दिनमा १ पटक", "checked": false },
+        "my":   { "t": "တစ်နေ့ ၁ ကြိမ်", "checked": false },
+        "es":   { "t": "1 vez al día", "checked": false },
+        "easy": { "t": "1にち 1かい", "checked": false }
+      }
+    },
+    { "id": "m_2x", "category": "med", "icon": "2️⃣",
+      "group": "freq",
+      "ja": "1日2回",
+      "text": {
+        "en":   { "t": "Twice a day", "checked": false },
+        "zh":   { "t": "每天2次", "checked": false },
+        "ko":   { "t": "하루 2번", "checked": false },
+        "vi":   { "t": "Ngày 2 lần", "checked": false },
+        "pt":   { "t": "2 vezes por dia", "checked": false },
+        "tl":   { "t": "Dalawang beses sa isang araw", "checked": false },
+        "id":   { "t": "2 kali sehari", "checked": false },
+        "ne":   { "t": "दिनमा २ पटक", "checked": false },
+        "my":   { "t": "တစ်နေ့ ၂ ကြိမ်", "checked": false },
+        "es":   { "t": "2 veces al día", "checked": false },
+        "easy": { "t": "1にち 2かい", "checked": false }
+      }
+    },
+    { "id": "m_3x", "category": "med", "icon": "3️⃣",
+      "group": "freq",
+      "ja": "1日3回",
+      "text": {
+        "en":   { "t": "3 times a day", "checked": false },
+        "zh":   { "t": "每天3次", "checked": false },
+        "ko":   { "t": "하루 3번", "checked": false },
+        "vi":   { "t": "Ngày 3 lần", "checked": false },
+        "pt":   { "t": "3 vezes por dia", "checked": false },
+        "tl":   { "t": "Tatlong beses sa isang araw", "checked": false },
+        "id":   { "t": "3 kali sehari", "checked": false },
+        "ne":   { "t": "दिनमा ३ पटक", "checked": false },
+        "my":   { "t": "တစ်နေ့ ၃ ကြိမ်", "checked": false },
+        "es":   { "t": "3 veces al día", "checked": false },
+        "easy": { "t": "1にち 3かい", "checked": false }
+      }
+    },
+    { "id": "m_prn", "category": "med", "icon": "🆘",
+      "group": "freq",
+      "ja": "痛いときやつらいときだけ（頓服）",
+      "text": {
+        "en":   { "t": "Only when you have pain or feel unwell", "checked": false },
+        "zh":   { "t": "只在疼痛或不舒服时服用", "checked": false },
+        "ko":   { "t": "아프거나 힘들 때만", "checked": false },
+        "vi":   { "t": "Chỉ uống khi đau hoặc khó chịu", "checked": false },
+        "pt":   { "t": "Só quando tiver dor ou mal-estar", "checked": false },
+        "tl":   { "t": "Kapag may sakit o masama lang ang pakiramdam", "checked": false },
+        "id":   { "t": "Hanya saat nyeri atau merasa tidak enak badan", "checked": false },
+        "ne":   { "t": "दुखेको वा बिसञ्चो भएको बेला मात्र", "checked": false },
+        "my":   { "t": "နာလျှင် သို့မဟုတ် နေမကောင်းလျှင်သာ", "checked": false },
+        "es":   { "t": "Solo cuando tenga dolor o se sienta mal", "checked": false },
+        "easy": { "t": "いたい とき・つらい ときだけ", "checked": false }
+      }
+    },
+    { "id": "m_morning", "category": "med", "icon": "🌅",
+      "group": "time",
+      "ja": "朝",
+      "text": {
+        "en":   { "t": "Morning", "checked": false },
+        "zh":   { "t": "早上", "checked": false },
+        "ko":   { "t": "아침", "checked": false },
+        "vi":   { "t": "Buổi sáng", "checked": false },
+        "pt":   { "t": "De manhã", "checked": false },
+        "tl":   { "t": "Umaga", "checked": false },
+        "id":   { "t": "Pagi", "checked": false },
+        "ne":   { "t": "बिहान", "checked": false },
+        "my":   { "t": "မနက်", "checked": false },
+        "es":   { "t": "Mañana", "checked": false },
+        "easy": { "t": "あさ", "checked": false }
+      }
+    },
+    { "id": "m_noon", "category": "med", "icon": "☀️",
+      "group": "time",
+      "ja": "昼",
+      "text": {
+        "en":   { "t": "Noon", "checked": false },
+        "zh":   { "t": "中午", "checked": false },
+        "ko":   { "t": "점심", "checked": false },
+        "vi":   { "t": "Buổi trưa", "checked": false },
+        "pt":   { "t": "Ao meio-dia", "checked": false },
+        "tl":   { "t": "Tanghali", "checked": false },
+        "id":   { "t": "Siang", "checked": false },
+        "ne":   { "t": "दिउँसो", "checked": false },
+        "my":   { "t": "နေ့လယ်", "checked": false },
+        "es":   { "t": "Mediodía", "checked": false },
+        "easy": { "t": "ひる", "checked": false }
+      }
+    },
+    { "id": "m_evening", "category": "med", "icon": "🌇",
+      "group": "time",
+      "ja": "夕",
+      "text": {
+        "en":   { "t": "Evening", "checked": false },
+        "zh":   { "t": "晚上", "checked": false },
+        "ko":   { "t": "저녁", "checked": false },
+        "vi":   { "t": "Buổi tối", "checked": false },
+        "pt":   { "t": "À noite", "checked": false },
+        "tl":   { "t": "Gabi", "checked": false },
+        "id":   { "t": "Sore/malam", "checked": false },
+        "ne":   { "t": "बेलुका", "checked": false },
+        "my":   { "t": "ညနေ", "checked": false },
+        "es":   { "t": "Tarde/noche", "checked": false },
+        "easy": { "t": "ゆうがた", "checked": false }
+      }
+    },
+    { "id": "m_bedtime", "category": "med", "icon": "🌙",
+      "group": "time",
+      "ja": "寝る前",
+      "text": {
+        "en":   { "t": "Before bed", "checked": false },
+        "zh":   { "t": "睡前", "checked": false },
+        "ko":   { "t": "자기 전", "checked": false },
+        "vi":   { "t": "Trước khi đi ngủ", "checked": false },
+        "pt":   { "t": "Antes de dormir", "checked": false },
+        "tl":   { "t": "Bago matulog", "checked": false },
+        "id":   { "t": "Sebelum tidur", "checked": false },
+        "ne":   { "t": "सुत्नुअघि", "checked": false },
+        "my":   { "t": "မအိပ်မီ", "checked": false },
+        "es":   { "t": "Antes de dormir", "checked": false },
+        "easy": { "t": "ねる まえ", "checked": false }
+      }
+    },
+    { "id": "m_before", "category": "med", "icon": "⏮️",
+      "group": "time",
+      "ja": "食前（食事の30分前）",
+      "text": {
+        "en":   { "t": "Before meals (30 minutes before eating)", "checked": false },
+        "zh":   { "t": "饭前（饭前30分钟）", "checked": false },
+        "ko":   { "t": "식전 (식사 30분 전)", "checked": false },
+        "vi":   { "t": "Trước bữa ăn (30 phút trước khi ăn)", "checked": false },
+        "pt":   { "t": "Antes das refeições (30 minutos antes)", "checked": false },
+        "tl":   { "t": "Bago kumain (30 minuto bago kumain)", "checked": false },
+        "id":   { "t": "Sebelum makan (30 menit sebelum makan)", "checked": false },
+        "ne":   { "t": "खानाअघि (खानुभन्दा ३० मिनेट अघि)", "checked": false },
+        "my":   { "t": "အစာမစားမီ (စားခြင်း မတိုင်မီ မိနစ် ၃၀)", "checked": false },
+        "es":   { "t": "Antes de las comidas (30 minutos antes)", "checked": false },
+        "easy": { "t": "ごはんの まえ（30ぷん まえ）", "checked": false }
+      }
+    },
+    { "id": "m_after", "category": "med", "icon": "⏭️",
+      "group": "time",
+      "ja": "食後（食事のあと30分以内）",
+      "text": {
+        "en":   { "t": "After meals (within 30 minutes after eating)", "checked": false },
+        "zh":   { "t": "饭后（饭后30分钟内）", "checked": false },
+        "ko":   { "t": "식후 (식사 후 30분 이내)", "checked": false },
+        "vi":   { "t": "Sau bữa ăn (trong vòng 30 phút)", "checked": false },
+        "pt":   { "t": "Depois das refeições (até 30 minutos depois)", "checked": false },
+        "tl":   { "t": "Pagkatapos kumain (sa loob ng 30 minuto)", "checked": false },
+        "id":   { "t": "Sesudah makan (dalam 30 menit setelah makan)", "checked": false },
+        "ne":   { "t": "खानापछि (खाएको ३० मिनेटभित्र)", "checked": false },
+        "my":   { "t": "အစာစားပြီး (စားပြီး မိနစ် ၃၀ အတွင်း)", "checked": false },
+        "es":   { "t": "Después de las comidas (dentro de 30 minutos)", "checked": false },
+        "easy": { "t": "ごはんの あと（30ぷん いない）", "checked": false }
+      }
+    },
+    { "id": "m_between", "category": "med", "icon": "↔️",
+      "group": "time",
+      "ja": "食間（食事のあと2時間くらい）",
+      "text": {
+        "en":   { "t": "Between meals (about 2 hours after eating)", "checked": false },
+        "zh":   { "t": "两餐之间（饭后约2小时）", "checked": false },
+        "ko":   { "t": "식간 (식후 약 2시간)", "checked": false },
+        "vi":   { "t": "Giữa các bữa ăn (khoảng 2 giờ sau khi ăn)", "checked": false },
+        "pt":   { "t": "Entre as refeições (cerca de 2 horas depois de comer)", "checked": false },
+        "tl":   { "t": "Sa pagitan ng mga kain (mga 2 oras pagkatapos kumain)", "checked": false },
+        "id":   { "t": "Di antara waktu makan (sekitar 2 jam setelah makan)", "checked": false },
+        "ne":   { "t": "दुई खानाको बीचमा (खाएको करिब २ घण्टापछि)", "checked": false },
+        "my":   { "t": "အစာနှစ်နပ်ကြား (စားပြီး ၂ နာရီခန့်)", "checked": false },
+        "es":   { "t": "Entre comidas (unas 2 horas después de comer)", "checked": false },
+        "easy": { "t": "ごはんと ごはんの あいだ（たべて 2じかん あと）", "checked": false }
+      }
+    },
+    { "id": "m_d1", "category": "med", "icon": "💊",
+      "group": "dose",
+      "ja": "1回1錠",
+      "text": {
+        "en":   { "t": "1 tablet each time", "checked": false },
+        "zh":   { "t": "每次1片", "checked": false },
+        "ko":   { "t": "한 번에 1알", "checked": false },
+        "vi":   { "t": "Mỗi lần 1 viên", "checked": false },
+        "pt":   { "t": "1 comprimido por vez", "checked": false },
+        "tl":   { "t": "1 tableta bawat inom", "checked": false },
+        "id":   { "t": "1 tablet sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा १ चक्की", "checked": false },
+        "my":   { "t": "တစ်ကြိမ်လျှင် ၁ လုံး", "checked": false },
+        "es":   { "t": "1 pastilla cada vez", "checked": false },
+        "easy": { "t": "1かいに 1つぶ", "checked": false }
+      }
+    },
+    { "id": "m_d2", "category": "med", "icon": "💊",
+      "group": "dose",
+      "ja": "1回2錠",
+      "text": {
+        "en":   { "t": "2 tablets each time", "checked": false },
+        "zh":   { "t": "每次2片", "checked": false },
+        "ko":   { "t": "한 번에 2알", "checked": false },
+        "vi":   { "t": "Mỗi lần 2 viên", "checked": false },
+        "pt":   { "t": "2 comprimidos por vez", "checked": false },
+        "tl":   { "t": "2 tableta bawat inom", "checked": false },
+        "id":   { "t": "2 tablet sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा २ चक्की", "checked": false },
+        "my":   { "t": "တစ်ကြိမ်လျှင် ၂ လုံး", "checked": false },
+        "es":   { "t": "2 pastillas cada vez", "checked": false },
+        "easy": { "t": "1かいに 2つぶ", "checked": false }
+      }
+    },
+    { "id": "m_d3", "category": "med", "icon": "💊",
+      "group": "dose",
+      "ja": "1回3錠",
+      "text": {
+        "en":   { "t": "3 tablets each time", "checked": false },
+        "zh":   { "t": "每次3片", "checked": false },
+        "ko":   { "t": "한 번에 3알", "checked": false },
+        "vi":   { "t": "Mỗi lần 3 viên", "checked": false },
+        "pt":   { "t": "3 comprimidos por vez", "checked": false },
+        "tl":   { "t": "3 tableta bawat inom", "checked": false },
+        "id":   { "t": "3 tablet sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा ३ चक्की", "checked": false },
+        "my":   { "t": "တစ်ကြိမ်လျှင် ၃ လုံး", "checked": false },
+        "es":   { "t": "3 pastillas cada vez", "checked": false },
+        "easy": { "t": "1かいに 3つぶ", "checked": false }
+      }
+    },
+    { "id": "m_dhalf", "category": "med", "icon": "🌗",
+      "group": "dose",
+      "ja": "1回半分（半錠）",
+      "text": {
+        "en":   { "t": "Half a tablet each time", "checked": false },
+        "zh":   { "t": "每次半片", "checked": false },
+        "ko":   { "t": "한 번에 반 알", "checked": false },
+        "vi":   { "t": "Mỗi lần nửa viên", "checked": false },
+        "pt":   { "t": "Meio comprimido por vez", "checked": false },
+        "tl":   { "t": "Kalahating tableta bawat inom", "checked": false },
+        "id":   { "t": "Setengah tablet sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा आधा चक्की", "checked": false },
+        "my":   { "t": "တစ်ကြိမ်လျှင် တစ်ဝက်", "checked": false },
+        "es":   { "t": "Media pastilla cada vez", "checked": false },
+        "easy": { "t": "1かいに はんぶん", "checked": false }
+      }
+    },
+    { "id": "m_dpack", "category": "med", "icon": "🧂",
+      "group": "dose",
+      "ja": "1回1包（粉薬）",
+      "text": {
+        "en":   { "t": "1 packet (powder) each time", "checked": false },
+        "zh":   { "t": "每次1包（药粉）", "checked": false },
+        "ko":   { "t": "한 번에 1포 (가루약)", "checked": false },
+        "vi":   { "t": "Mỗi lần 1 gói (thuốc bột)", "checked": false },
+        "pt":   { "t": "1 sachê (pó) por vez", "checked": false },
+        "tl":   { "t": "1 pakete (pulbos) bawat inom", "checked": false },
+        "id":   { "t": "1 bungkus (puyer) sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा १ पुरिया (धुलो औषधि)", "checked": false },
+        "my":   { "t": "တစ်ကြိမ်လျှင် ၁ ထုပ် (ဆေးမှုန့်)", "checked": false },
+        "es":   { "t": "1 sobre (polvo) cada vez", "checked": false },
+        "easy": { "t": "1かいに 1ふくろ（こなの くすり）", "checked": false }
+      }
+    },
+    { "id": "m_3d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "3日分",
+      "text": {
+        "en":   { "t": "For 3 days", "checked": false },
+        "zh":   { "t": "3天的量", "checked": false },
+        "ko":   { "t": "3일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 3 ngày", "checked": false },
+        "pt":   { "t": "Para 3 dias", "checked": false },
+        "tl":   { "t": "Para sa 3 araw", "checked": false },
+        "id":   { "t": "Untuk 3 hari", "checked": false },
+        "ne":   { "t": "३ दिनको लागि", "checked": false },
+        "my":   { "t": "၃ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 3 días", "checked": false },
+        "easy": { "t": "3にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_5d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "5日分",
+      "text": {
+        "en":   { "t": "For 5 days", "checked": false },
+        "zh":   { "t": "5天的量", "checked": false },
+        "ko":   { "t": "5일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 5 ngày", "checked": false },
+        "pt":   { "t": "Para 5 dias", "checked": false },
+        "tl":   { "t": "Para sa 5 araw", "checked": false },
+        "id":   { "t": "Untuk 5 hari", "checked": false },
+        "ne":   { "t": "५ दिनको लागि", "checked": false },
+        "my":   { "t": "၅ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 5 días", "checked": false },
+        "easy": { "t": "5にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_7d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "7日分",
+      "text": {
+        "en":   { "t": "For 7 days", "checked": false },
+        "zh":   { "t": "7天的量", "checked": false },
+        "ko":   { "t": "7일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 7 ngày", "checked": false },
+        "pt":   { "t": "Para 7 dias", "checked": false },
+        "tl":   { "t": "Para sa 7 araw", "checked": false },
+        "id":   { "t": "Untuk 7 hari", "checked": false },
+        "ne":   { "t": "७ दिनको लागि", "checked": false },
+        "my":   { "t": "၇ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 7 días", "checked": false },
+        "easy": { "t": "7にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_14d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "14日分",
+      "text": {
+        "en":   { "t": "For 14 days", "checked": false },
+        "zh":   { "t": "14天的量", "checked": false },
+        "ko":   { "t": "14일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 14 ngày", "checked": false },
+        "pt":   { "t": "Para 14 dias", "checked": false },
+        "tl":   { "t": "Para sa 14 na araw", "checked": false },
+        "id":   { "t": "Untuk 14 hari", "checked": false },
+        "ne":   { "t": "१४ दिनको लागि", "checked": false },
+        "my":   { "t": "၁၄ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 14 días", "checked": false },
+        "easy": { "t": "14にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_water", "category": "med", "icon": "🥛",
+      "group": "note",
+      "ja": "水かぬるま湯で飲んでください",
+      "text": {
+        "en":   { "t": "Take it with water or lukewarm water", "checked": false },
+        "zh":   { "t": "请用水或温开水服用", "checked": false },
+        "ko":   { "t": "물이나 미지근한 물로 드세요", "checked": false },
+        "vi":   { "t": "Uống với nước lọc hoặc nước ấm", "checked": false },
+        "pt":   { "t": "Tome com água ou água morna", "checked": false },
+        "tl":   { "t": "Inumin kasama ng tubig o maligamgam na tubig", "checked": false },
+        "id":   { "t": "Minum dengan air putih atau air hangat", "checked": false },
+        "ne":   { "t": "पानी वा मनतातो पानीसँग खानुहोस्", "checked": false },
+        "my":   { "t": "ရေ သို့မဟုတ် ရေနွေးနွေးဖြင့် သောက်ပါ", "checked": false },
+        "es":   { "t": "Tómelo con agua o agua tibia", "checked": false },
+        "easy": { "t": "みずか ぬるい おゆで のんで ください", "checked": false }
+      }
+    },
+    { "id": "m_nochew", "category": "med", "icon": "🚫",
+      "group": "note",
+      "ja": "かまずに、そのまま飲んでください",
+      "text": {
+        "en":   { "t": "Swallow it whole without chewing", "checked": false },
+        "zh":   { "t": "请整片吞服，不要咀嚼", "checked": false },
+        "ko":   { "t": "씹지 말고 그대로 삼키세요", "checked": false },
+        "vi":   { "t": "Nuốt nguyên viên, không nhai", "checked": false },
+        "pt":   { "t": "Engula inteiro, sem mastigar", "checked": false },
+        "tl":   { "t": "Lunukin nang buo, huwag nguyain", "checked": false },
+        "id":   { "t": "Telan utuh, jangan dikunyah", "checked": false },
+        "ne":   { "t": "नचपाई सिधै निल्नुहोस्", "checked": false },
+        "my":   { "t": "မဝါးဘဲ တစ်ခါတည်း မျိုချပါ", "checked": false },
+        "es":   { "t": "Tráguelo entero, sin masticar", "checked": false },
+        "easy": { "t": "かまないで、そのまま のんで ください", "checked": false }
+      }
+    },
+    { "id": "m_sleepy", "category": "med", "icon": "😪",
+      "group": "note",
+      "ja": "眠くなることがあります。車の運転はしないでください",
+      "text": {
+        "en":   { "t": "It may make you sleepy. Do not drive", "checked": false },
+        "zh":   { "t": "可能会犯困，请不要开车", "checked": false },
+        "ko":   { "t": "졸릴 수 있어요. 운전하지 마세요", "checked": false },
+        "vi":   { "t": "Thuốc có thể gây buồn ngủ. Không lái xe", "checked": false },
+        "pt":   { "t": "Pode dar sono. Não dirija", "checked": false },
+        "tl":   { "t": "Maaari kang antukin. Huwag magmaneho", "checked": false },
+        "id":   { "t": "Obat ini bisa membuat mengantuk. Jangan menyetir", "checked": false },
+        "ne":   { "t": "निद्रा लाग्न सक्छ। गाडी नचलाउनुहोस्", "checked": false },
+        "my":   { "t": "အိပ်ငိုက်နိုင်ပါသည်။ ကား မမောင်းပါနှင့်", "checked": false },
+        "es":   { "t": "Puede darle sueño. No maneje", "checked": false },
+        "easy": { "t": "ねむく なる ことが あります。くるまの うんてんは しないで ください", "checked": false }
+      }
+    },
+    { "id": "m_noalcohol", "category": "med", "icon": "🍺",
+      "group": "note",
+      "ja": "お酒と一緒に飲まないでください",
+      "text": {
+        "en":   { "t": "Do not take it with alcohol", "checked": false },
+        "zh":   { "t": "请不要和酒一起服用", "checked": false },
+        "ko":   { "t": "술과 함께 드시지 마세요", "checked": false },
+        "vi":   { "t": "Không uống cùng rượu bia", "checked": false },
+        "pt":   { "t": "Não tome com bebida alcoólica", "checked": false },
+        "tl":   { "t": "Huwag inumin kasabay ng alak", "checked": false },
+        "id":   { "t": "Jangan diminum bersama alkohol", "checked": false },
+        "ne":   { "t": "रक्सीसँग नखानुहोस्", "checked": false },
+        "my":   { "t": "အရက်နှင့် တွဲ၍ မသောက်ပါနှင့်", "checked": false },
+        "es":   { "t": "No lo tome con alcohol", "checked": false },
+        "easy": { "t": "おさけと いっしょに のまないで ください", "checked": false }
+      }
+    },
+    { "id": "m_missed", "category": "med", "icon": "⏰",
+      "group": "note",
+      "ja": "飲み忘れても、2回分を一度に飲まないでください",
+      "text": {
+        "en":   { "t": "If you miss a dose, do not take two doses at once", "checked": false },
+        "zh":   { "t": "忘记服药时，也不要一次服用2次的量", "checked": false },
+        "ko":   { "t": "잊어버려도 2번 분량을 한꺼번에 드시지 마세요", "checked": false },
+        "vi":   { "t": "Nếu quên uống, đừng uống gộp 2 liều cùng lúc", "checked": false },
+        "pt":   { "t": "Se esquecer uma dose, não tome duas de uma vez", "checked": false },
+        "tl":   { "t": "Kung nakalimutan mong uminom, huwag uminom ng dalawang dosis nang sabay", "checked": false },
+        "id":   { "t": "Jika lupa minum, jangan minum dua dosis sekaligus", "checked": false },
+        "ne":   { "t": "खान बिर्सनुभयो भने पनि दुई पटकको मात्रा एकैचोटि नखानुहोस्", "checked": false },
+        "my":   { "t": "သောက်ရန် မေ့သွားလျှင်လည်း နှစ်ကြိမ်စာကို တစ်ခါတည်း မသောက်ပါနှင့်", "checked": false },
+        "es":   { "t": "Si olvida una dosis, no tome dos dosis juntas", "checked": false },
+        "easy": { "t": "のみわすれても、2かいぶんを いっしょに のまないで ください", "checked": false }
+      }
+    },
+    { "id": "m_nostop", "category": "med", "icon": "✋",
+      "group": "note",
+      "ja": "自分の判断でやめないでください",
+      "text": {
+        "en":   { "t": "Do not stop taking it on your own", "checked": false },
+        "zh":   { "t": "请不要自行停药", "checked": false },
+        "ko":   { "t": "마음대로 끊지 마세요", "checked": false },
+        "vi":   { "t": "Không tự ý ngừng thuốc", "checked": false },
+        "pt":   { "t": "Não pare de tomar por conta própria", "checked": false },
+        "tl":   { "t": "Huwag itigil ang pag-inom nang kusa", "checked": false },
+        "id":   { "t": "Jangan berhenti minum obat atas kemauan sendiri", "checked": false },
+        "ne":   { "t": "आफ्नै निर्णयले औषधि नछोड्नुहोस्", "checked": false },
+        "my":   { "t": "ကိုယ့်သဘောဖြင့် ဆေးကို မရပ်ပါနှင့်", "checked": false },
+        "es":   { "t": "No deje de tomarlo por su cuenta", "checked": false },
+        "easy": { "t": "じぶんで かってに やめないで ください", "checked": false }
+      }
+    },
+    { "id": "m_finish", "category": "med", "icon": "✅",
+      "group": "note",
+      "ja": "最後まで全部飲んでください",
+      "text": {
+        "en":   { "t": "Take all of it until it is finished", "checked": false },
+        "zh":   { "t": "请把药全部吃完", "checked": false },
+        "ko":   { "t": "끝까지 다 드세요", "checked": false },
+        "vi":   { "t": "Uống hết toàn bộ thuốc", "checked": false },
+        "pt":   { "t": "Tome tudo até acabar", "checked": false },
+        "tl":   { "t": "Inumin hanggang maubos", "checked": false },
+        "id":   { "t": "Minum sampai habis", "checked": false },
+        "ne":   { "t": "सबै औषधि सकिनेगरी खानुहोस्", "checked": false },
+        "my":   { "t": "ကုန်သည်အထိ အားလုံး သောက်ပါ", "checked": false },
+        "es":   { "t": "Tómelo todo hasta terminarlo", "checked": false },
+        "easy": { "t": "さいごまで ぜんぶ のんで ください", "checked": false }
+      }
+    },
+    { "id": "m_ask", "category": "med", "icon": "💬",
+      "group": "note",
+      "ja": "わからないことは、看護師か薬剤師に聞いてください",
+      "text": {
+        "en":   { "t": "If anything is unclear, ask a nurse or pharmacist", "checked": false },
+        "zh":   { "t": "有不明白的地方，请问护士或药剂师", "checked": false },
+        "ko":   { "t": "모르는 것은 간호사나 약사에게 물어보세요", "checked": false },
+        "vi":   { "t": "Nếu có gì chưa rõ, hãy hỏi y tá hoặc dược sĩ", "checked": false },
+        "pt":   { "t": "Se tiver dúvidas, pergunte à enfermagem ou ao farmacêutico", "checked": false },
+        "tl":   { "t": "Kung may hindi malinaw, magtanong sa nars o parmasyutiko", "checked": false },
+        "id":   { "t": "Jika ada yang kurang jelas, tanyakan kepada perawat atau apoteker", "checked": false },
+        "ne":   { "t": "बुझ्न नसकेको कुरा नर्स वा फार्मासिस्टलाई सोध्नुहोस्", "checked": false },
+        "my":   { "t": "နားမလည်သည်များကို သူနာပြု သို့မဟုတ် ဆေးဝါးကျွမ်းကျင်သူကို မေးပါ", "checked": false },
+        "es":   { "t": "Si algo no le queda claro, pregunte a la enfermera o al farmacéutico", "checked": false },
+        "easy": { "t": "わからない ことは、かんごしか やくざいしに きいて ください", "checked": false }
       }
     },
     { "id": "a_good", "category": "answer", "icon": "😊",
@@ -2992,6 +7904,11 @@ const PHRASES = {
         "ko":   { "t": "좋아요", "checked": false },
         "vi":   { "t": "Tôi thấy khỏe", "checked": false },
         "pt":   { "t": "Estou bem", "checked": false },
+        "tl":   { "t": "Mabuti ang pakiramdam ko", "checked": false },
+        "id":   { "t": "Saya merasa baik", "checked": false },
+        "ne":   { "t": "मलाई ठीक छ", "checked": false },
+        "my":   { "t": "နေကောင်းပါတယ်", "checked": false },
+        "es":   { "t": "Me siento bien", "checked": false },
         "easy": { "t": "いいです", "checked": false }
       }
     },
@@ -3004,6 +7921,11 @@ const PHRASES = {
         "ko":   { "t": "그저 그래요", "checked": false },
         "vi":   { "t": "Bình thường", "checked": false },
         "pt":   { "t": "Mais ou menos", "checked": false },
+        "tl":   { "t": "Katamtaman lang", "checked": false },
+        "id":   { "t": "Biasa saja", "checked": false },
+        "ne":   { "t": "सामान्य छ", "checked": false },
+        "my":   { "t": "ပုံမှန်ပါပဲ", "checked": false },
+        "es":   { "t": "Más o menos", "checked": false },
         "easy": { "t": "ふつうです", "checked": false }
       }
     },
@@ -3016,6 +7938,11 @@ const PHRASES = {
         "ko":   { "t": "안 좋아요", "checked": false },
         "vi":   { "t": "Không khỏe", "checked": false },
         "pt":   { "t": "Não estou bem", "checked": false },
+        "tl":   { "t": "Hindi mabuti", "checked": false },
+        "id":   { "t": "Tidak baik", "checked": false },
+        "ne":   { "t": "ठीक छैन", "checked": false },
+        "my":   { "t": "မကောင်းပါ", "checked": false },
+        "es":   { "t": "No muy bien", "checked": false },
         "easy": { "t": "よくないです", "checked": false }
       }
     },
@@ -3028,6 +7955,11 @@ const PHRASES = {
         "ko":   { "t": "다 먹었어요", "checked": false },
         "vi":   { "t": "Tôi đã ăn hết", "checked": false },
         "pt":   { "t": "Comi tudo", "checked": false },
+        "tl":   { "t": "Naubos ko lahat", "checked": false },
+        "id":   { "t": "Saya makan semuanya", "checked": false },
+        "ne":   { "t": "मैले सबै खाएँ", "checked": false },
+        "my":   { "t": "အားလုံး စားခဲ့ပါတယ်", "checked": false },
+        "es":   { "t": "Me lo comí todo", "checked": false },
         "easy": { "t": "ぜんぶ たべました", "checked": false }
       }
     },
@@ -3040,6 +7972,11 @@ const PHRASES = {
         "ko":   { "t": "반 정도 먹었어요", "checked": false },
         "vi":   { "t": "Tôi ăn được khoảng một nửa", "checked": false },
         "pt":   { "t": "Comi mais ou menos a metade", "checked": false },
+        "tl":   { "t": "Nakain ko ang mga kalahati", "checked": false },
+        "id":   { "t": "Saya makan sekitar setengahnya", "checked": false },
+        "ne":   { "t": "मैले करिब आधा खाएँ", "checked": false },
+        "my":   { "t": "တစ်ဝက်လောက် စားခဲ့ပါတယ်", "checked": false },
+        "es":   { "t": "Comí más o menos la mitad", "checked": false },
         "easy": { "t": "はんぶんくらい たべました", "checked": false }
       }
     },
@@ -3052,6 +7989,11 @@ const PHRASES = {
         "ko":   { "t": "조금만 먹었어요", "checked": false },
         "vi":   { "t": "Tôi chỉ ăn được một ít", "checked": false },
         "pt":   { "t": "Comi só um pouco", "checked": false },
+        "tl":   { "t": "Kaunti lang ang nakain ko", "checked": false },
+        "id":   { "t": "Saya hanya makan sedikit", "checked": false },
+        "ne":   { "t": "मैले थोरै मात्र खाएँ", "checked": false },
+        "my":   { "t": "နည်းနည်းပဲ စားခဲ့ပါတယ်", "checked": false },
+        "es":   { "t": "Comí solo un poco", "checked": false },
         "easy": { "t": "すこしだけ たべました", "checked": false }
       }
     },
@@ -3064,6 +8006,11 @@ const PHRASES = {
         "ko":   { "t": "못 먹었어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được", "checked": false },
         "pt":   { "t": "Não consegui comer", "checked": false },
+        "tl":   { "t": "Hindi ako nakakain", "checked": false },
+        "id":   { "t": "Saya tidak bisa makan", "checked": false },
+        "ne":   { "t": "मैले खान सकिनँ", "checked": false },
+        "my":   { "t": "မစားနိုင်ခဲ့ပါ", "checked": false },
+        "es":   { "t": "No pude comer", "checked": false },
         "easy": { "t": "たべられませんでした", "checked": false }
       }
     },
@@ -3076,6 +8023,11 @@ const PHRASES = {
         "ko":   { "t": "비슷해요", "checked": false },
         "vi":   { "t": "Vẫn như cũ", "checked": false },
         "pt":   { "t": "Está igual", "checked": false },
+        "tl":   { "t": "Ganoon pa rin", "checked": false },
+        "id":   { "t": "Sama saja", "checked": false },
+        "ne":   { "t": "उस्तै छ", "checked": false },
+        "my":   { "t": "အတူတူပါပဲ", "checked": false },
+        "es":   { "t": "Igual", "checked": false },
         "easy": { "t": "かわりません", "checked": false }
       }
     },
@@ -3088,6 +8040,11 @@ const PHRASES = {
         "ko":   { "t": "특별히 없어요", "checked": false },
         "vi":   { "t": "Không có gì đặc biệt", "checked": false },
         "pt":   { "t": "Nada em especial", "checked": false },
+        "tl":   { "t": "Wala naman", "checked": false },
+        "id":   { "t": "Tidak ada", "checked": false },
+        "ne":   { "t": "केही छैन", "checked": false },
+        "my":   { "t": "ဘာမှ မရှိပါ", "checked": false },
+        "es":   { "t": "Nada en especial", "checked": false },
         "easy": { "t": "とくに ありません", "checked": false }
       }
     },
@@ -3100,6 +8057,11 @@ const PHRASES = {
         "ko":   { "t": "종이에 써서 보여 드릴게요", "checked": false },
         "vi":   { "t": "Tôi sẽ viết ra giấy cho bạn xem", "checked": false },
         "pt":   { "t": "Vou escrever num papel e mostrar", "checked": false },
+        "tl":   { "t": "Isusulat ko at ipapakita sa iyo", "checked": false },
+        "id":   { "t": "Saya akan menulisnya dan menunjukkannya kepada Anda", "checked": false },
+        "ne":   { "t": "म कागजमा लेखेर देखाउँछु", "checked": false },
+        "my":   { "t": "စာရွက်ပေါ်မှာ ရေးပြပါမယ်", "checked": false },
+        "es":   { "t": "Lo voy a escribir y se lo muestro", "checked": false },
         "easy": { "t": "かみに かいて みせます", "checked": false }
       }
     },
@@ -3112,7 +8074,426 @@ const PHRASES = {
         "ko":   { "t": "약을 가지고 있어요. 보여 드릴게요", "checked": false },
         "vi":   { "t": "Tôi có mang thuốc theo. Tôi sẽ cho bạn xem", "checked": false },
         "pt":   { "t": "Estou com o remédio. Vou mostrar", "checked": false },
+        "tl":   { "t": "Dala ko ang gamot ko. Ipapakita ko sa iyo", "checked": false },
+        "id":   { "t": "Saya membawa obat saya. Akan saya tunjukkan", "checked": false },
+        "ne":   { "t": "मसँग मेरो औषधि छ। देखाउँछु", "checked": false },
+        "my":   { "t": "ကျွန်ုပ်၏ ဆေး ပါလာပါတယ်။ ပြပါမယ်", "checked": false },
+        "es":   { "t": "Tengo mis medicamentos aquí. Se los muestro", "checked": false },
         "easy": { "t": "くすりを もって います。みせます", "checked": false }
+      }
+    },
+    { "id": "st_1", "category": "answer", "icon": "pic:stool1",
+      "replies": ["rp_thanks", "rp_askdoc"],
+      "ja": "コロコロした硬い便",
+      "text": {
+        "en":   { "t": "Separate hard lumps", "checked": false },
+        "zh":   { "t": "一颗颗的硬球", "checked": false },
+        "ko":   { "t": "딱딱한 덩어리 변", "checked": false },
+        "vi":   { "t": "Phân cục cứng rời rạc", "checked": false },
+        "pt":   { "t": "Bolinhas duras separadas", "checked": false },
+        "tl":   { "t": "Magkakahiwalay na matigas na buo-buo", "checked": false },
+        "id":   { "t": "Gumpalan keras terpisah-pisah", "checked": false },
+        "ne":   { "t": "छुट्टाछुट्टै कडा डल्ला", "checked": false },
+        "my":   { "t": "သီးခြားစီ မာသော အလုံးလေးများ", "checked": false },
+        "es":   { "t": "Bolitas duras separadas", "checked": false },
+        "easy": { "t": "コロコロ かたい うんち", "checked": false }
+      }
+    },
+    { "id": "st_2", "category": "answer", "icon": "pic:stool2",
+      "replies": ["rp_thanks", "rp_askdoc"],
+      "ja": "硬くてゴツゴツした便",
+      "text": {
+        "en":   { "t": "Hard and lumpy", "checked": false },
+        "zh":   { "t": "硬而成块", "checked": false },
+        "ko":   { "t": "딱딱하고 울퉁불퉁한 변", "checked": false },
+        "vi":   { "t": "Phân cứng, lổn nhổn", "checked": false },
+        "pt":   { "t": "Dura e encaroçada", "checked": false },
+        "tl":   { "t": "Matigas at buo-buo", "checked": false },
+        "id":   { "t": "Keras dan bergumpal", "checked": false },
+        "ne":   { "t": "कडा र डल्लाडल्ला भएको", "checked": false },
+        "my":   { "t": "မာပြီး အဖုအထစ်ပါသော", "checked": false },
+        "es":   { "t": "Dura y con grumos", "checked": false },
+        "easy": { "t": "かたくて ごつごつ した うんち", "checked": false }
+      }
+    },
+    { "id": "st_3", "category": "answer", "icon": "pic:stool3",
+      "replies": ["rp_thanks"],
+      "ja": "少し硬い便",
+      "text": {
+        "en":   { "t": "A little hard, with cracks", "checked": false },
+        "zh":   { "t": "略硬，有裂纹", "checked": false },
+        "ko":   { "t": "조금 딱딱한 변", "checked": false },
+        "vi":   { "t": "Phân hơi cứng, có vết nứt", "checked": false },
+        "pt":   { "t": "Um pouco dura, com rachaduras", "checked": false },
+        "tl":   { "t": "Medyo matigas, may bitak", "checked": false },
+        "id":   { "t": "Agak keras, ada retakan", "checked": false },
+        "ne":   { "t": "अलिकति कडा, चिरा परेको", "checked": false },
+        "my":   { "t": "နည်းနည်းမာပြီး အက်ကြောင်းပါသော", "checked": false },
+        "es":   { "t": "Un poco dura, con grietas", "checked": false },
+        "easy": { "t": "すこし かたい うんち", "checked": false }
+      }
+    },
+    { "id": "st_4", "category": "answer", "icon": "pic:stool4",
+      "replies": ["rp_good"],
+      "ja": "ふつうの便（バナナのよう）",
+      "text": {
+        "en":   { "t": "Normal (smooth and soft, like a banana)", "checked": false },
+        "zh":   { "t": "正常（像香蕉一样光滑柔软）", "checked": false },
+        "ko":   { "t": "보통 변 (바나나 같은)", "checked": false },
+        "vi":   { "t": "Phân bình thường (mềm, như quả chuối)", "checked": false },
+        "pt":   { "t": "Normal (lisa e macia, como uma banana)", "checked": false },
+        "tl":   { "t": "Normal (makinis at malambot, parang saging)", "checked": false },
+        "id":   { "t": "Normal (lembut dan halus, seperti pisang)", "checked": false },
+        "ne":   { "t": "सामान्य (केरा जस्तो नरम र चिल्लो)", "checked": false },
+        "my":   { "t": "ပုံမှန် (ငှက်ပျောသီးကဲ့သို့ ချောပြီး ပျော့)", "checked": false },
+        "es":   { "t": "Normal (lisa y blanda, como un plátano)", "checked": false },
+        "easy": { "t": "ふつうの うんち（バナナの よう）", "checked": false }
+      }
+    },
+    { "id": "st_5", "category": "answer", "icon": "pic:stool5",
+      "replies": ["rp_thanks"],
+      "ja": "やわらかい便",
+      "text": {
+        "en":   { "t": "Soft pieces", "checked": false },
+        "zh":   { "t": "软的", "checked": false },
+        "ko":   { "t": "무른 변", "checked": false },
+        "vi":   { "t": "Phân mềm", "checked": false },
+        "pt":   { "t": "Mole, em pedaços", "checked": false },
+        "tl":   { "t": "Malalambot na piraso", "checked": false },
+        "id":   { "t": "Potongan lunak", "checked": false },
+        "ne":   { "t": "नरम टुक्राहरू", "checked": false },
+        "my":   { "t": "ပျော့သော အပိုင်းအစများ", "checked": false },
+        "es":   { "t": "Trozos blandos", "checked": false },
+        "easy": { "t": "やわらかい うんち", "checked": false }
+      }
+    },
+    { "id": "st_6", "category": "answer", "icon": "pic:stool6",
+      "replies": ["rp_thanks", "rp_askdoc"],
+      "ja": "どろどろの便",
+      "text": {
+        "en":   { "t": "Mushy", "checked": false },
+        "zh":   { "t": "糊状", "checked": false },
+        "ko":   { "t": "진흙 같은 변", "checked": false },
+        "vi":   { "t": "Phân sệt", "checked": false },
+        "pt":   { "t": "Pastosa", "checked": false },
+        "tl":   { "t": "Malapot (parang lugaw)", "checked": false },
+        "id":   { "t": "Lembek seperti bubur", "checked": false },
+        "ne":   { "t": "लेदो जस्तो", "checked": false },
+        "my":   { "t": "ပျစ်ပျစ်ပျော့ပျော့", "checked": false },
+        "es":   { "t": "Pastosa", "checked": false },
+        "easy": { "t": "どろどろの うんち", "checked": false }
+      }
+    },
+    { "id": "st_7", "category": "answer", "icon": "pic:stool7",
+      "replies": ["rp_check", "rp_askdoc"],
+      "ja": "水のような便",
+      "text": {
+        "en":   { "t": "Watery", "checked": false },
+        "zh":   { "t": "水样", "checked": false },
+        "ko":   { "t": "물 같은 변", "checked": false },
+        "vi":   { "t": "Phân lỏng như nước", "checked": false },
+        "pt":   { "t": "Aquosa (como água)", "checked": false },
+        "tl":   { "t": "Matubig", "checked": false },
+        "id":   { "t": "Cair seperti air", "checked": false },
+        "ne":   { "t": "पानी जस्तो", "checked": false },
+        "my":   { "t": "ရေကဲ့သို့", "checked": false },
+        "es":   { "t": "Líquida como agua", "checked": false },
+        "easy": { "t": "みずの ような うんち", "checked": false }
+      }
+    },
+    { "id": "uc_1", "category": "answer", "icon": "pic:urine1",
+      "replies": ["rp_thanks"],
+      "ja": "ほとんど透明",
+      "text": {
+        "en":   { "t": "Almost clear", "checked": false },
+        "zh":   { "t": "几乎透明", "checked": false },
+        "ko":   { "t": "거의 투명", "checked": false },
+        "vi":   { "t": "Gần như trong", "checked": false },
+        "pt":   { "t": "Quase transparente", "checked": false },
+        "tl":   { "t": "Halos malinaw", "checked": false },
+        "id":   { "t": "Hampir bening", "checked": false },
+        "ne":   { "t": "लगभग पारदर्शी", "checked": false },
+        "my":   { "t": "ကြည်လုနီးပါး", "checked": false },
+        "es":   { "t": "Casi transparente", "checked": false },
+        "easy": { "t": "ほとんど とうめい", "checked": false }
+      }
+    },
+    { "id": "uc_2", "category": "answer", "icon": "pic:urine2",
+      "replies": ["rp_thanks"],
+      "ja": "うすい黄色",
+      "text": {
+        "en":   { "t": "Light yellow", "checked": false },
+        "zh":   { "t": "淡黄色", "checked": false },
+        "ko":   { "t": "연한 노란색", "checked": false },
+        "vi":   { "t": "Vàng nhạt", "checked": false },
+        "pt":   { "t": "Amarelo-claro", "checked": false },
+        "tl":   { "t": "Mapusyaw na dilaw", "checked": false },
+        "id":   { "t": "Kuning muda", "checked": false },
+        "ne":   { "t": "हल्का पहेंलो", "checked": false },
+        "my":   { "t": "အဝါဖျော့", "checked": false },
+        "es":   { "t": "Amarillo claro", "checked": false },
+        "easy": { "t": "うすい きいろ", "checked": false }
+      }
+    },
+    { "id": "uc_3", "category": "answer", "icon": "pic:urine3",
+      "replies": ["rp_thanks"],
+      "ja": "黄色",
+      "text": {
+        "en":   { "t": "Yellow", "checked": false },
+        "zh":   { "t": "黄色", "checked": false },
+        "ko":   { "t": "노란색", "checked": false },
+        "vi":   { "t": "Vàng", "checked": false },
+        "pt":   { "t": "Amarelo", "checked": false },
+        "tl":   { "t": "Dilaw", "checked": false },
+        "id":   { "t": "Kuning", "checked": false },
+        "ne":   { "t": "पहेंलो", "checked": false },
+        "my":   { "t": "အဝါ", "checked": false },
+        "es":   { "t": "Amarillo", "checked": false },
+        "easy": { "t": "きいろ", "checked": false }
+      }
+    },
+    { "id": "uc_4", "category": "answer", "icon": "pic:urine4",
+      "replies": ["rp_water", "rp_askdoc"],
+      "ja": "濃い黄色・茶色っぽい",
+      "text": {
+        "en":   { "t": "Dark yellow or brownish", "checked": false },
+        "zh":   { "t": "深黄色或偏褐色", "checked": false },
+        "ko":   { "t": "진한 노란색·갈색빛", "checked": false },
+        "vi":   { "t": "Vàng đậm hoặc hơi nâu", "checked": false },
+        "pt":   { "t": "Amarelo-escuro ou acastanhado", "checked": false },
+        "tl":   { "t": "Matingkad na dilaw o kulay-kape", "checked": false },
+        "id":   { "t": "Kuning tua atau kecokelatan", "checked": false },
+        "ne":   { "t": "गाढा पहेंलो वा खैरो जस्तो", "checked": false },
+        "my":   { "t": "အဝါရင့် သို့မဟုတ် အညိုရောင်ဆန်ဆန်", "checked": false },
+        "es":   { "t": "Amarillo oscuro o marrón", "checked": false },
+        "easy": { "t": "こい きいろ・ちゃいろっぽい", "checked": false }
+      }
+    },
+    { "id": "uc_5", "category": "answer", "icon": "pic:urine5",
+      "replies": ["rp_check", "rp_askdoc"],
+      "ja": "赤い・ピンク",
+      "text": {
+        "en":   { "t": "Red or pink", "checked": false },
+        "zh":   { "t": "红色或粉红色", "checked": false },
+        "ko":   { "t": "빨간색·분홍색", "checked": false },
+        "vi":   { "t": "Đỏ hoặc hồng", "checked": false },
+        "pt":   { "t": "Vermelha ou rosada", "checked": false },
+        "tl":   { "t": "Pula o rosas", "checked": false },
+        "id":   { "t": "Merah atau merah muda", "checked": false },
+        "ne":   { "t": "रातो वा गुलाबी", "checked": false },
+        "my":   { "t": "အနီ သို့မဟုတ် ပန်းရောင်", "checked": false },
+        "es":   { "t": "Roja o rosada", "checked": false },
+        "easy": { "t": "あかい・ピンク", "checked": false }
+      }
+    },
+    { "id": "uc_6", "category": "answer", "icon": "pic:urine6",
+      "replies": ["rp_check", "rp_askdoc"],
+      "ja": "にごっている",
+      "text": {
+        "en":   { "t": "Cloudy", "checked": false },
+        "zh":   { "t": "浑浊", "checked": false },
+        "ko":   { "t": "탁해요", "checked": false },
+        "vi":   { "t": "Đục", "checked": false },
+        "pt":   { "t": "Turva", "checked": false },
+        "tl":   { "t": "Malabo", "checked": false },
+        "id":   { "t": "Keruh", "checked": false },
+        "ne":   { "t": "धमिलो", "checked": false },
+        "my":   { "t": "နောက်နေသော", "checked": false },
+        "es":   { "t": "Turbia", "checked": false },
+        "easy": { "t": "にごって いる", "checked": false }
+      }
+    },
+    { "id": "e_dontmove", "category": "urgent", "icon": "✋",
+      "ja": "動かないでください",
+      "text": {
+        "en":   { "t": "Please don't move", "checked": false },
+        "zh":   { "t": "请不要动", "checked": false },
+        "ko":   { "t": "움직이지 마세요", "checked": false },
+        "vi":   { "t": "Xin đừng cử động", "checked": false },
+        "pt":   { "t": "Não se mexa, por favor", "checked": false },
+        "tl":   { "t": "Huwag kang gumalaw", "checked": false },
+        "id":   { "t": "Jangan bergerak", "checked": false },
+        "ne":   { "t": "नचल्नुहोस्", "checked": false },
+        "my":   { "t": "မလှုပ်ပါနှင့်", "checked": false },
+        "es":   { "t": "No se mueva, por favor", "checked": false },
+        "easy": { "t": "うごかないで ください", "checked": false }
+      }
+    },
+    { "id": "e_staylie", "category": "urgent", "icon": "🛌",
+      "ja": "そのまま横になっていてください",
+      "text": {
+        "en":   { "t": "Please stay lying down", "checked": false },
+        "zh":   { "t": "请保持躺着", "checked": false },
+        "ko":   { "t": "그대로 누워 계세요", "checked": false },
+        "vi":   { "t": "Hãy cứ nằm yên", "checked": false },
+        "pt":   { "t": "Fique deitado(a)", "checked": false },
+        "tl":   { "t": "Manatili kang nakahiga", "checked": false },
+        "id":   { "t": "Tetap berbaring", "checked": false },
+        "ne":   { "t": "त्यसै पल्टिरहनुहोस्", "checked": false },
+        "my":   { "t": "ဒီအတိုင်း လှဲနေပါ", "checked": false },
+        "es":   { "t": "Quédese acostado/a", "checked": false },
+        "easy": { "t": "そのまま よこに なって いて ください", "checked": false }
+      }
+    },
+    { "id": "e_breathe", "category": "urgent", "icon": "🌬️",
+      "ja": "ゆっくり深く息をしてください",
+      "text": {
+        "en":   { "t": "Breathe slowly and deeply", "checked": false },
+        "zh":   { "t": "请慢慢地深呼吸", "checked": false },
+        "ko":   { "t": "천천히 깊게 숨 쉬세요", "checked": false },
+        "vi":   { "t": "Hãy thở chậm và sâu", "checked": false },
+        "pt":   { "t": "Respire devagar e fundo", "checked": false },
+        "tl":   { "t": "Huminga nang dahan-dahan at malalim", "checked": false },
+        "id":   { "t": "Tarik napas pelan-pelan dan dalam", "checked": false },
+        "ne":   { "t": "बिस्तारै र गहिरो सास लिनुहोस्", "checked": false },
+        "my":   { "t": "ဖြည်းဖြည်း နက်နက် အသက်ရှူပါ", "checked": false },
+        "es":   { "t": "Respire lenta y profundamente", "checked": false },
+        "easy": { "t": "ゆっくり ふかく いきを して ください", "checked": false }
+      }
+    },
+    { "id": "e_withyou", "category": "urgent", "icon": "🤝",
+      "ja": "大丈夫です。そばにいます",
+      "text": {
+        "en":   { "t": "It's okay. I'm right here with you", "checked": false },
+        "zh":   { "t": "没事的，我就在您身边", "checked": false },
+        "ko":   { "t": "괜찮아요. 옆에 있을게요", "checked": false },
+        "vi":   { "t": "Không sao đâu. Tôi ở ngay bên cạnh", "checked": false },
+        "pt":   { "t": "Está tudo bem. Estou aqui com você", "checked": false },
+        "tl":   { "t": "Okay lang. Nandito lang ako sa tabi mo", "checked": false },
+        "id":   { "t": "Tidak apa-apa. Saya ada di sini bersama Anda", "checked": false },
+        "ne":   { "t": "ठीक छ। म तपाईंको छेउमै छु", "checked": false },
+        "my":   { "t": "ကိစ္စမရှိပါဘူး။ သင့်အနားမှာ ရှိပါတယ်", "checked": false },
+        "es":   { "t": "Tranquilo/a. Estoy aquí con usted", "checked": false },
+        "easy": { "t": "だいじょうぶです。そばに います", "checked": false }
+      }
+    },
+    { "id": "e_calm", "category": "urgent", "icon": "💙",
+      "ja": "落ち着いてください。私たちが助けます",
+      "text": {
+        "en":   { "t": "Please stay calm. We are here to help you", "checked": false },
+        "zh":   { "t": "请冷静，我们会帮助您", "checked": false },
+        "ko":   { "t": "진정하세요. 저희가 도와드릴게요", "checked": false },
+        "vi":   { "t": "Hãy bình tĩnh. Chúng tôi sẽ giúp bạn", "checked": false },
+        "pt":   { "t": "Fique calmo(a). Estamos aqui para ajudar", "checked": false },
+        "tl":   { "t": "Kumalma ka. Nandito kami para tumulong", "checked": false },
+        "id":   { "t": "Tenang ya. Kami di sini untuk membantu Anda", "checked": false },
+        "ne":   { "t": "शान्त हुनुहोस्। हामी तपाईंलाई सहयोग गर्छौं", "checked": false },
+        "my":   { "t": "စိတ်အေးအေး ထားပါ။ ကျွန်ုပ်တို့ ကူညီပေးပါမယ်", "checked": false },
+        "es":   { "t": "Mantenga la calma. Estamos aquí para ayudarle", "checked": false },
+        "easy": { "t": "おちついて ください。わたしたちが たすけます", "checked": false }
+      }
+    },
+    { "id": "e_doctor", "category": "urgent", "icon": "👨‍⚕️",
+      "ja": "すぐに医師が来ます",
+      "text": {
+        "en":   { "t": "A doctor is coming right away", "checked": false },
+        "zh":   { "t": "医生马上就来", "checked": false },
+        "ko":   { "t": "의사가 곧 올 거예요", "checked": false },
+        "vi":   { "t": "Bác sĩ sẽ đến ngay", "checked": false },
+        "pt":   { "t": "O médico já está vindo", "checked": false },
+        "tl":   { "t": "Parating na ang doktor", "checked": false },
+        "id":   { "t": "Dokter segera datang", "checked": false },
+        "ne":   { "t": "डाक्टर तुरुन्तै आउँदै हुनुहुन्छ", "checked": false },
+        "my":   { "t": "ဆရာဝန် ချက်ချင်း လာပါမယ်", "checked": false },
+        "es":   { "t": "El médico viene enseguida", "checked": false },
+        "easy": { "t": "すぐに いしゃが きます", "checked": false }
+      }
+    },
+    { "id": "e_hearme", "category": "urgent", "icon": "👂",
+      "ja": "聞こえますか？",
+      "text": {
+        "en":   { "t": "Can you hear me?", "checked": false },
+        "zh":   { "t": "您听得见吗？", "checked": false },
+        "ko":   { "t": "들리세요?", "checked": false },
+        "vi":   { "t": "Bạn có nghe thấy tôi không?", "checked": false },
+        "pt":   { "t": "Você está me ouvindo?", "checked": false },
+        "tl":   { "t": "Naririnig mo ba ako?", "checked": false },
+        "id":   { "t": "Apakah Anda bisa mendengar saya?", "checked": false },
+        "ne":   { "t": "तपाईंले मेरो कुरा सुन्नुहुन्छ?", "checked": false },
+        "my":   { "t": "ကျွန်ုပ်ပြောတာ ကြားရပါသလား?", "checked": false },
+        "es":   { "t": "¿Me escucha?", "checked": false },
+        "easy": { "t": "きこえますか？", "checked": false }
+      }
+    },
+    { "id": "e_openeyes", "category": "urgent", "icon": "👀",
+      "ja": "目を開けてください",
+      "text": {
+        "en":   { "t": "Please open your eyes", "checked": false },
+        "zh":   { "t": "请睁开眼睛", "checked": false },
+        "ko":   { "t": "눈을 떠 보세요", "checked": false },
+        "vi":   { "t": "Hãy mở mắt ra", "checked": false },
+        "pt":   { "t": "Abra os olhos", "checked": false },
+        "tl":   { "t": "Idilat mo ang mga mata mo", "checked": false },
+        "id":   { "t": "Tolong buka mata Anda", "checked": false },
+        "ne":   { "t": "आँखा खोल्नुहोस्", "checked": false },
+        "my":   { "t": "မျက်စိ ဖွင့်ပါ", "checked": false },
+        "es":   { "t": "Abra los ojos, por favor", "checked": false },
+        "easy": { "t": "めを あけて ください", "checked": false }
+      }
+    },
+    { "id": "e_squeeze", "category": "urgent", "icon": "✊",
+      "ja": "私の手を握ってください",
+      "text": {
+        "en":   { "t": "Please squeeze my hand", "checked": false },
+        "zh":   { "t": "请握住我的手", "checked": false },
+        "ko":   { "t": "제 손을 잡아 보세요", "checked": false },
+        "vi":   { "t": "Hãy nắm chặt tay tôi", "checked": false },
+        "pt":   { "t": "Aperte a minha mão", "checked": false },
+        "tl":   { "t": "Pisilin mo ang kamay ko", "checked": false },
+        "id":   { "t": "Tolong genggam tangan saya", "checked": false },
+        "ne":   { "t": "मेरो हात समात्नुहोस्", "checked": false },
+        "my":   { "t": "ကျွန်ုပ်၏ လက်ကို ဆုပ်ကိုင်ပါ", "checked": false },
+        "es":   { "t": "Apriete mi mano, por favor", "checked": false },
+        "easy": { "t": "わたしの てを にぎって ください", "checked": false }
+      }
+    },
+    { "id": "e_wherepain", "category": "urgent", "icon": "👉",
+      "ja": "痛いところを指でさしてください",
+      "text": {
+        "en":   { "t": "Point to where it hurts", "checked": false },
+        "zh":   { "t": "请用手指指出哪里痛", "checked": false },
+        "ko":   { "t": "아픈 곳을 손가락으로 가리켜 주세요", "checked": false },
+        "vi":   { "t": "Hãy chỉ vào chỗ đau", "checked": false },
+        "pt":   { "t": "Aponte onde dói", "checked": false },
+        "tl":   { "t": "Ituro kung saan masakit", "checked": false },
+        "id":   { "t": "Tunjuk bagian yang sakit", "checked": false },
+        "ne":   { "t": "दुखेको ठाउँ औंलाले देखाउनुहोस्", "checked": false },
+        "my":   { "t": "နာသောနေရာကို လက်ညှိုးဖြင့် ထိုးပြပါ", "checked": false },
+        "es":   { "t": "Señale dónde le duele", "checked": false },
+        "easy": { "t": "いたい ところを ゆびで さして ください", "checked": false }
+      }
+    },
+    { "id": "e_vomit", "category": "urgent", "icon": "🤮",
+      "ja": "吐きそうなら、言ってください。袋があります",
+      "text": {
+        "en":   { "t": "If you feel like vomiting, tell me. Here is a bag", "checked": false },
+        "zh":   { "t": "如果想吐，请告诉我。这里有袋子", "checked": false },
+        "ko":   { "t": "토할 것 같으면 말씀하세요. 봉투가 있어요", "checked": false },
+        "vi":   { "t": "Nếu buồn nôn, hãy nói với tôi. Có túi đây", "checked": false },
+        "pt":   { "t": "Se sentir vontade de vomitar, avise. Aqui tem um saco", "checked": false },
+        "tl":   { "t": "Kung nasusuka ka, sabihin mo. May supot dito", "checked": false },
+        "id":   { "t": "Kalau mau muntah, beri tahu saya. Ini ada kantong", "checked": false },
+        "ne":   { "t": "बान्ता आउला जस्तो भए भन्नुहोस्। यहाँ झोला छ", "checked": false },
+        "my":   { "t": "အန်ချင်ရင် ပြောပါ။ အိတ် ရှိပါတယ်", "checked": false },
+        "es":   { "t": "Si siente ganas de vomitar, avíseme. Aquí hay una bolsa", "checked": false },
+        "easy": { "t": "はきそうなら いって ください。ふくろが あります", "checked": false }
+      }
+    },
+    { "id": "e_oxygen", "category": "urgent", "icon": "😷",
+      "explain": "x_oxygen",
+      "ja": "酸素のマスクをつけます",
+      "text": {
+        "en":   { "t": "I'm putting an oxygen mask on you", "checked": false },
+        "zh":   { "t": "给您戴上氧气面罩", "checked": false },
+        "ko":   { "t": "산소 마스크를 씌울게요", "checked": false },
+        "vi":   { "t": "Tôi sẽ đeo mặt nạ oxy cho bạn", "checked": false },
+        "pt":   { "t": "Vou colocar a máscara de oxigênio", "checked": false },
+        "tl":   { "t": "Lalagyan kita ng oxygen mask", "checked": false },
+        "id":   { "t": "Saya akan memasang masker oksigen", "checked": false },
+        "ne":   { "t": "म अक्सिजन मास्क लगाइदिन्छु", "checked": false },
+        "my":   { "t": "အောက်ဆီဂျင် မျက်နှာဖုံး တပ်ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le voy a poner una mascarilla de oxígeno", "checked": false },
+        "easy": { "t": "さんその マスクを つけます", "checked": false }
       }
     },
 
@@ -3124,6 +8505,11 @@ const PHRASES = {
         "ko":   { "t": "언어를 선택해 주세요", "checked": false },
         "vi":   { "t": "Vui lòng chọn ngôn ngữ của bạn", "checked": false },
         "pt":   { "t": "Escolha o seu idioma", "checked": false },
+        "tl":   { "t": "Pumili ng iyong wika", "checked": false },
+        "id":   { "t": "Silakan pilih bahasa Anda", "checked": false },
+        "ne":   { "t": "आफ्नो भाषा छान्नुहोस्", "checked": false },
+        "my":   { "t": "သင့်ဘာသာစကားကို ရွေးပါ", "checked": false },
+        "es":   { "t": "Elija su idioma", "checked": false },
         "easy": { "t": "ことばを えらんで ください", "checked": false }
       }
     },
@@ -3135,6 +8521,11 @@ const PHRASES = {
         "ko":   { "t": "어디가 아파요?", "checked": false },
         "vi":   { "t": "Bạn đau ở đâu?", "checked": false },
         "pt":   { "t": "Onde dói?", "checked": false },
+        "tl":   { "t": "Saan masakit?", "checked": false },
+        "id":   { "t": "Bagian mana yang sakit?", "checked": false },
+        "ne":   { "t": "कहाँ दुख्छ?", "checked": false },
+        "my":   { "t": "ဘယ်နေရာ နာပါသလဲ?", "checked": false },
+        "es":   { "t": "¿Dónde le duele?", "checked": false },
         "easy": { "t": "どこが いたいですか？", "checked": false }
       }
     },
@@ -3146,6 +8537,11 @@ const PHRASES = {
         "ko":   { "t": "얼마나 아파요?", "checked": false },
         "vi":   { "t": "Đau đến mức nào?", "checked": false },
         "pt":   { "t": "Quanto dói?", "checked": false },
+        "tl":   { "t": "Gaano kasakit?", "checked": false },
+        "id":   { "t": "Seberapa sakit?", "checked": false },
+        "ne":   { "t": "कति दुख्छ?", "checked": false },
+        "my":   { "t": "ဘယ်လောက် နာပါသလဲ?", "checked": false },
+        "es":   { "t": "¿Cuánto le duele?", "checked": false },
         "easy": { "t": "どのくらい いたいですか？", "checked": false }
       }
     },
@@ -3157,6 +8553,11 @@ const PHRASES = {
         "ko":   { "t": "어떻게 아파요?", "checked": false },
         "vi":   { "t": "Đau như thế nào?", "checked": false },
         "pt":   { "t": "Como é a dor?", "checked": false },
+        "tl":   { "t": "Anong klaseng sakit?", "checked": false },
+        "id":   { "t": "Sakitnya seperti apa?", "checked": false },
+        "ne":   { "t": "कस्तो दुखाइ हो?", "checked": false },
+        "my":   { "t": "ဘယ်လို နာပါသလဲ?", "checked": false },
+        "es":   { "t": "¿Qué tipo de dolor es?", "checked": false },
         "easy": { "t": "どんな いたみですか？", "checked": false }
       }
     },
@@ -3168,6 +8569,11 @@ const PHRASES = {
         "ko":   { "t": "앞", "checked": false },
         "vi":   { "t": "Phía trước", "checked": false },
         "pt":   { "t": "Frente", "checked": false },
+        "tl":   { "t": "Harap", "checked": false },
+        "id":   { "t": "Depan", "checked": false },
+        "ne":   { "t": "अगाडि", "checked": false },
+        "my":   { "t": "ရှေ့", "checked": false },
+        "es":   { "t": "Frente", "checked": false },
         "easy": { "t": "まえ", "checked": false }
       }
     },
@@ -3179,6 +8585,11 @@ const PHRASES = {
         "ko":   { "t": "뒤", "checked": false },
         "vi":   { "t": "Phía sau", "checked": false },
         "pt":   { "t": "Atrás", "checked": false },
+        "tl":   { "t": "Likod", "checked": false },
+        "id":   { "t": "Belakang", "checked": false },
+        "ne":   { "t": "पछाडि", "checked": false },
+        "my":   { "t": "နောက်", "checked": false },
+        "es":   { "t": "Espalda", "checked": false },
         "easy": { "t": "うしろ", "checked": false }
       }
     },
@@ -3190,6 +8601,11 @@ const PHRASES = {
         "ko":   { "t": "다른 곳", "checked": false },
         "vi":   { "t": "Chỗ khác", "checked": false },
         "pt":   { "t": "Outros lugares", "checked": false },
+        "tl":   { "t": "Iba pang bahagi", "checked": false },
+        "id":   { "t": "Bagian lain", "checked": false },
+        "ne":   { "t": "अरू ठाउँ", "checked": false },
+        "my":   { "t": "အခြားနေရာ", "checked": false },
+        "es":   { "t": "Otras partes", "checked": false },
         "easy": { "t": "ほかの ところ", "checked": false }
       }
     },
@@ -3201,6 +8617,11 @@ const PHRASES = {
         "ko":   { "t": "보여 주기", "checked": false },
         "vi":   { "t": "Hiển thị", "checked": false },
         "pt":   { "t": "Mostrar", "checked": false },
+        "tl":   { "t": "Ipakita", "checked": false },
+        "id":   { "t": "Tunjukkan", "checked": false },
+        "ne":   { "t": "देखाउनुहोस्", "checked": false },
+        "my":   { "t": "ပြမည်", "checked": false },
+        "es":   { "t": "Mostrar", "checked": false },
         "easy": { "t": "みせる", "checked": false }
       }
     },
@@ -3212,6 +8633,11 @@ const PHRASES = {
         "ko":   { "t": "지우기", "checked": false },
         "vi":   { "t": "Xóa", "checked": false },
         "pt":   { "t": "Limpar", "checked": false },
+        "tl":   { "t": "Burahin", "checked": false },
+        "id":   { "t": "Hapus", "checked": false },
+        "ne":   { "t": "मेटाउनुहोस्", "checked": false },
+        "my":   { "t": "ဖျက်မည်", "checked": false },
+        "es":   { "t": "Borrar", "checked": false },
         "easy": { "t": "けす", "checked": false }
       }
     },
@@ -3223,6 +8649,11 @@ const PHRASES = {
         "ko":   { "t": "숫자", "checked": false },
         "vi":   { "t": "Số", "checked": false },
         "pt":   { "t": "Número", "checked": false },
+        "tl":   { "t": "Numero", "checked": false },
+        "id":   { "t": "Angka", "checked": false },
+        "ne":   { "t": "अंक", "checked": false },
+        "my":   { "t": "ဂဏန်း", "checked": false },
+        "es":   { "t": "Número", "checked": false },
         "easy": { "t": "かず", "checked": false }
       }
     },
@@ -3234,6 +8665,11 @@ const PHRASES = {
         "ko":   { "t": "시각", "checked": false },
         "vi":   { "t": "Giờ", "checked": false },
         "pt":   { "t": "Horário", "checked": false },
+        "tl":   { "t": "Oras", "checked": false },
+        "id":   { "t": "Jam", "checked": false },
+        "ne":   { "t": "समय", "checked": false },
+        "my":   { "t": "အချိန်", "checked": false },
+        "es":   { "t": "Hora", "checked": false },
         "easy": { "t": "なんじ", "checked": false }
       }
     },
@@ -3245,6 +8681,11 @@ const PHRASES = {
         "ko":   { "t": "분", "checked": false },
         "vi":   { "t": "Phút", "checked": false },
         "pt":   { "t": "Minutos", "checked": false },
+        "tl":   { "t": "Minuto", "checked": false },
+        "id":   { "t": "Menit", "checked": false },
+        "ne":   { "t": "मिनेट", "checked": false },
+        "my":   { "t": "မိနစ်", "checked": false },
+        "es":   { "t": "Minutos", "checked": false },
         "easy": { "t": "ふん", "checked": false }
       }
     },
@@ -3256,6 +8697,11 @@ const PHRASES = {
         "ko":   { "t": "아직 없어요.", "checked": false },
         "vi":   { "t": "Chưa có gì.", "checked": false },
         "pt":   { "t": "Ainda não há nada.", "checked": false },
+        "tl":   { "t": "Wala pa rito.", "checked": false },
+        "id":   { "t": "Belum ada.", "checked": false },
+        "ne":   { "t": "अहिलेसम्म केही छैन।", "checked": false },
+        "my":   { "t": "မရှိသေးပါ။", "checked": false },
+        "es":   { "t": "Todavía no hay nada.", "checked": false },
         "easy": { "t": "まだ ありません。", "checked": false }
       }
     },
@@ -3267,6 +8713,11 @@ const PHRASES = {
         "ko":   { "t": "대답을 골라 주세요", "checked": false },
         "vi":   { "t": "Vui lòng chọn câu trả lời", "checked": false },
         "pt":   { "t": "Escolha a sua resposta", "checked": false },
+        "tl":   { "t": "Piliin ang sagot mo", "checked": false },
+        "id":   { "t": "Silakan pilih jawaban Anda", "checked": false },
+        "ne":   { "t": "आफ्नो जवाफ छान्नुहोस्", "checked": false },
+        "my":   { "t": "သင့်အဖြေကို ရွေးပါ", "checked": false },
+        "es":   { "t": "Elija su respuesta", "checked": false },
         "easy": { "t": "こたえを えらんで ください", "checked": false }
       }
     },
@@ -3278,6 +8729,11 @@ const PHRASES = {
         "ko":   { "t": "몸 상태에 대해", "checked": false },
         "vi":   { "t": "Về tình trạng sức khỏe", "checked": false },
         "pt":   { "t": "Sobre como você está", "checked": false },
+        "tl":   { "t": "Tungkol sa pakiramdam mo", "checked": false },
+        "id":   { "t": "Tentang kondisi Anda", "checked": false },
+        "ne":   { "t": "तपाईंको अवस्थाबारे", "checked": false },
+        "my":   { "t": "သင့်ကျန်းမာရေး အခြေအနေ", "checked": false },
+        "es":   { "t": "Sobre cómo se siente", "checked": false },
         "easy": { "t": "からだの ちょうしに ついて", "checked": false }
       }
     },
@@ -3289,6 +8745,11 @@ const PHRASES = {
         "ko":   { "t": "입원할 때 묻는 것", "checked": false },
         "vi":   { "t": "Câu hỏi khi nhập viện", "checked": false },
         "pt":   { "t": "Perguntas na internação", "checked": false },
+        "tl":   { "t": "Mga tanong sa pagpasok sa ospital", "checked": false },
+        "id":   { "t": "Pertanyaan saat masuk rumah sakit", "checked": false },
+        "ne":   { "t": "भर्ना हुँदा सोधिने प्रश्न", "checked": false },
+        "my":   { "t": "ဆေးရုံတက်ချိန် မေးခွန်းများ", "checked": false },
+        "es":   { "t": "Preguntas al ingresar", "checked": false },
         "easy": { "t": "にゅういんの ときに きく こと", "checked": false }
       }
     },
@@ -3300,7 +8761,204 @@ const PHRASES = {
         "ko":   { "t": "확인할게요", "checked": false },
         "vi":   { "t": "Xác nhận với bạn", "checked": false },
         "pt":   { "t": "Confirmações", "checked": false },
+        "tl":   { "t": "Pagkumpirma", "checked": false },
+        "id":   { "t": "Konfirmasi", "checked": false },
+        "ne":   { "t": "पुष्टि", "checked": false },
+        "my":   { "t": "အတည်ပြုချက်", "checked": false },
+        "es":   { "t": "Confirmaciones", "checked": false },
         "easy": { "t": "かくにん", "checked": false }
+      }
+    },
+    { "id": "ui_cg_pain", "category": "ui", "icon": "",
+      "ja": "痛いところ",
+      "text": {
+        "en":   { "t": "Pain", "checked": false },
+        "zh":   { "t": "疼痛", "checked": false },
+        "ko":   { "t": "아픈 곳", "checked": false },
+        "vi":   { "t": "Chỗ đau", "checked": false },
+        "pt":   { "t": "Dor", "checked": false },
+        "tl":   { "t": "Masakit", "checked": false },
+        "id":   { "t": "Rasa sakit", "checked": false },
+        "ne":   { "t": "दुखाइ", "checked": false },
+        "my":   { "t": "နာကျင်မှု", "checked": false },
+        "es":   { "t": "Dolor", "checked": false },
+        "easy": { "t": "いたい ところ", "checked": false }
+      }
+    },
+    { "id": "ui_cg_body", "category": "ui", "icon": "",
+      "ja": "熱・体全体",
+      "text": {
+        "en":   { "t": "Fever & whole body", "checked": false },
+        "zh":   { "t": "发烧・全身", "checked": false },
+        "ko":   { "t": "열・몸 전체", "checked": false },
+        "vi":   { "t": "Sốt, toàn thân", "checked": false },
+        "pt":   { "t": "Febre e corpo todo", "checked": false },
+        "tl":   { "t": "Lagnat at buong katawan", "checked": false },
+        "id":   { "t": "Demam & seluruh badan", "checked": false },
+        "ne":   { "t": "ज्वरो र पूरै शरीर", "checked": false },
+        "my":   { "t": "အဖျား နှင့် ကိုယ်တစ်ခုလုံး", "checked": false },
+        "es":   { "t": "Fiebre y todo el cuerpo", "checked": false },
+        "easy": { "t": "ねつ・からだ ぜんたい", "checked": false }
+      }
+    },
+    { "id": "ui_cg_breath", "category": "ui", "icon": "",
+      "ja": "息・胸・鼻",
+      "text": {
+        "en":   { "t": "Breathing, chest & nose", "checked": false },
+        "zh":   { "t": "呼吸・胸・鼻", "checked": false },
+        "ko":   { "t": "숨・가슴・코", "checked": false },
+        "vi":   { "t": "Hô hấp, ngực, mũi", "checked": false },
+        "pt":   { "t": "Respiração, peito e nariz", "checked": false },
+        "tl":   { "t": "Paghinga, dibdib at ilong", "checked": false },
+        "id":   { "t": "Napas, dada & hidung", "checked": false },
+        "ne":   { "t": "सास, छाती र नाक", "checked": false },
+        "my":   { "t": "အသက်ရှူ၊ ရင်ဘတ်၊ နှာခေါင်း", "checked": false },
+        "es":   { "t": "Respiración, pecho y nariz", "checked": false },
+        "easy": { "t": "いき・むね・はな", "checked": false }
+      }
+    },
+    { "id": "ui_cg_stomach", "category": "ui", "icon": "",
+      "ja": "おなか・食事",
+      "text": {
+        "en":   { "t": "Stomach & eating", "checked": false },
+        "zh":   { "t": "肚子・饮食", "checked": false },
+        "ko":   { "t": "배・식사", "checked": false },
+        "vi":   { "t": "Bụng, ăn uống", "checked": false },
+        "pt":   { "t": "Barriga e alimentação", "checked": false },
+        "tl":   { "t": "Tiyan at pagkain", "checked": false },
+        "id":   { "t": "Perut & makan", "checked": false },
+        "ne":   { "t": "पेट र खाना", "checked": false },
+        "my":   { "t": "ဗိုက် နှင့် အစားအသောက်", "checked": false },
+        "es":   { "t": "Estómago y comida", "checked": false },
+        "easy": { "t": "おなか・しょくじ", "checked": false }
+      }
+    },
+    { "id": "ui_cg_toilet", "category": "ui", "icon": "",
+      "ja": "おしっこ",
+      "text": {
+        "en":   { "t": "Urine", "checked": false },
+        "zh":   { "t": "小便", "checked": false },
+        "ko":   { "t": "소변", "checked": false },
+        "vi":   { "t": "Đi tiểu", "checked": false },
+        "pt":   { "t": "Urina (xixi)", "checked": false },
+        "tl":   { "t": "Pag-ihi", "checked": false },
+        "id":   { "t": "Buang air kecil", "checked": false },
+        "ne":   { "t": "पिसाब", "checked": false },
+        "my":   { "t": "ဆီး", "checked": false },
+        "es":   { "t": "Orina", "checked": false },
+        "easy": { "t": "おしっこ", "checked": false }
+      }
+    },
+    { "id": "ui_cg_other", "category": "ui", "icon": "",
+      "ja": "皮ふ・目・そのほか",
+      "text": {
+        "en":   { "t": "Skin, eyes & other", "checked": false },
+        "zh":   { "t": "皮肤・眼睛・其他", "checked": false },
+        "ko":   { "t": "피부・눈・기타", "checked": false },
+        "vi":   { "t": "Da, mắt, khác", "checked": false },
+        "pt":   { "t": "Pele, olhos e outros", "checked": false },
+        "tl":   { "t": "Balat, mata at iba pa", "checked": false },
+        "id":   { "t": "Kulit, mata & lainnya", "checked": false },
+        "ne":   { "t": "छाला, आँखा र अन्य", "checked": false },
+        "my":   { "t": "အရေပြား၊ မျက်စိ နှင့် အခြား", "checked": false },
+        "es":   { "t": "Piel, ojos y otros", "checked": false },
+        "easy": { "t": "ひふ・め・そのほか", "checked": false }
+      }
+    },
+    { "id": "ui_cg_mind", "category": "ui", "icon": "",
+      "ja": "気持ち",
+      "text": {
+        "en":   { "t": "Feelings", "checked": false },
+        "zh":   { "t": "心情", "checked": false },
+        "ko":   { "t": "마음", "checked": false },
+        "vi":   { "t": "Tâm trạng", "checked": false },
+        "pt":   { "t": "Sentimentos", "checked": false },
+        "tl":   { "t": "Damdamin", "checked": false },
+        "id":   { "t": "Perasaan", "checked": false },
+        "ne":   { "t": "मनको अवस्था", "checked": false },
+        "my":   { "t": "စိတ်ခံစားမှု", "checked": false },
+        "es":   { "t": "Sentimientos", "checked": false },
+        "easy": { "t": "きもち", "checked": false }
+      }
+    },
+    { "id": "ui_cg_now", "category": "ui", "icon": "",
+      "ja": "今の調子",
+      "text": {
+        "en":   { "t": "How I am now", "checked": false },
+        "zh":   { "t": "现在的状况", "checked": false },
+        "ko":   { "t": "지금 상태", "checked": false },
+        "vi":   { "t": "Hiện giờ tôi thấy", "checked": false },
+        "pt":   { "t": "Como estou agora", "checked": false },
+        "tl":   { "t": "Ang lagay ko ngayon", "checked": false },
+        "id":   { "t": "Keadaan saya sekarang", "checked": false },
+        "ne":   { "t": "अहिलेको अवस्था", "checked": false },
+        "my":   { "t": "အခု အခြေအနေ", "checked": false },
+        "es":   { "t": "Cómo estoy ahora", "checked": false },
+        "easy": { "t": "いまの ちょうし", "checked": false }
+      }
+    },
+    { "id": "ui_xg_test", "category": "ui", "icon": "",
+      "ja": "検査",
+      "text": {
+        "en":   { "t": "Tests", "checked": false },
+        "zh":   { "t": "检查", "checked": false },
+        "ko":   { "t": "검사", "checked": false },
+        "vi":   { "t": "Xét nghiệm", "checked": false },
+        "pt":   { "t": "Exames", "checked": false },
+        "tl":   { "t": "Mga test", "checked": false },
+        "id":   { "t": "Pemeriksaan", "checked": false },
+        "ne":   { "t": "जाँच", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု", "checked": false },
+        "es":   { "t": "Exámenes", "checked": false },
+        "easy": { "t": "けんさ", "checked": false }
+      }
+    },
+    { "id": "ui_xg_treat", "category": "ui", "icon": "",
+      "ja": "処置・治療",
+      "text": {
+        "en":   { "t": "Treatments", "checked": false },
+        "zh":   { "t": "处置・治疗", "checked": false },
+        "ko":   { "t": "처치・치료", "checked": false },
+        "vi":   { "t": "Thủ thuật, điều trị", "checked": false },
+        "pt":   { "t": "Tratamentos", "checked": false },
+        "tl":   { "t": "Mga gamutan", "checked": false },
+        "id":   { "t": "Tindakan & pengobatan", "checked": false },
+        "ne":   { "t": "उपचार", "checked": false },
+        "my":   { "t": "ကုသမှု", "checked": false },
+        "es":   { "t": "Tratamientos", "checked": false },
+        "easy": { "t": "しょち・ちりょう", "checked": false }
+      }
+    },
+    { "id": "ui_xg_surg", "category": "ui", "icon": "",
+      "ja": "手術",
+      "text": {
+        "en":   { "t": "Surgery", "checked": false },
+        "zh":   { "t": "手术", "checked": false },
+        "ko":   { "t": "수술", "checked": false },
+        "vi":   { "t": "Phẫu thuật", "checked": false },
+        "pt":   { "t": "Cirurgia", "checked": false },
+        "tl":   { "t": "Operasyon", "checked": false },
+        "id":   { "t": "Operasi", "checked": false },
+        "ne":   { "t": "शल्यक्रिया (अपरेसन)", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ကုသမှု", "checked": false },
+        "es":   { "t": "Cirugía", "checked": false },
+        "easy": { "t": "しゅじゅつ", "checked": false }
+      }
+    },
+    { "id": "ui_xg_stay", "category": "ui", "icon": "",
+      "ja": "入院・退院",
+      "text": {
+        "en":   { "t": "Hospital stay & discharge", "checked": false },
+        "zh":   { "t": "住院・出院", "checked": false },
+        "ko":   { "t": "입원・퇴원", "checked": false },
+        "vi":   { "t": "Nhập viện, xuất viện", "checked": false },
+        "pt":   { "t": "Internação e alta", "checked": false },
+        "tl":   { "t": "Pagpasok at paglabas sa ospital", "checked": false },
+        "id":   { "t": "Rawat inap & pulang", "checked": false },
+        "ne":   { "t": "भर्ना र डिस्चार्ज", "checked": false },
+        "my":   { "t": "ဆေးရုံတက်ခြင်း၊ ဆင်းခြင်း", "checked": false },
+        "es":   { "t": "Ingreso y alta", "checked": false },
+        "easy": { "t": "にゅういん・たいいん", "checked": false }
       }
     },
     { "id": "ui_isThisYourLang", "category": "ui", "icon": "",
@@ -3311,6 +8969,11 @@ const PHRASES = {
         "ko":   { "t": "이 언어가 맞아요?", "checked": false },
         "vi":   { "t": "Đây có phải ngôn ngữ của bạn không?", "checked": false },
         "pt":   { "t": "Este é o seu idioma?", "checked": false },
+        "tl":   { "t": "Ito ba ang wika mo?", "checked": false },
+        "id":   { "t": "Apakah ini bahasa Anda?", "checked": false },
+        "ne":   { "t": "के यो तपाईंको भाषा हो?", "checked": false },
+        "my":   { "t": "ဤသည် သင့်ဘာသာစကား ဟုတ်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Este es su idioma?", "checked": false },
         "easy": { "t": "この ことばで いいですか？", "checked": false }
       }
     },
@@ -3322,6 +8985,11 @@ const PHRASES = {
         "ko":   { "t": "못 먹는 음식・식사 규칙 (해당하는 것을 모두 골라 주세요)", "checked": false },
         "vi":   { "t": "Món không ăn được / quy định ăn uống (chọn tất cả mục đúng với bạn)", "checked": false },
         "pt":   { "t": "Alimentos que não pode comer / regras alimentares (escolha todos que se aplicam)", "checked": false },
+        "tl":   { "t": "Mga pagkaing bawal / patakaran sa pagkain (piliin lahat ng tugma)", "checked": false },
+        "id":   { "t": "Makanan yang tidak bisa dimakan / aturan makan (pilih semua yang sesuai)", "checked": false },
+        "ne":   { "t": "खान नमिल्ने खानेकुरा / खानाका नियम (मिल्ने सबै छान्नुहोस्)", "checked": false },
+        "my":   { "t": "မစားနိုင်သော အစားအစာ / အစားအသောက် စည်းကမ်း (ကိုက်ညီသမျှ အားလုံး ရွေးပါ)", "checked": false },
+        "es":   { "t": "Alimentos que no puede comer / reglas de alimentación (elija todo lo que corresponda)", "checked": false },
         "easy": { "t": "たべられない もの・たべものの きまり（あう ものを ぜんぶ えらんで ください）", "checked": false }
       }
     },
@@ -3333,6 +9001,11 @@ const PHRASES = {
         "ko":   { "t": "그 밖에", "checked": false },
         "vi":   { "t": "Khác", "checked": false },
         "pt":   { "t": "Outros", "checked": false },
+        "tl":   { "t": "Iba pa", "checked": false },
+        "id":   { "t": "Lainnya", "checked": false },
+        "ne":   { "t": "अरू", "checked": false },
+        "my":   { "t": "အခြား", "checked": false },
+        "es":   { "t": "Otros", "checked": false },
         "easy": { "t": "そのほか", "checked": false }
       }
     },
@@ -3344,6 +9017,11 @@ const PHRASES = {
         "ko":   { "t": "다음", "checked": false },
         "vi":   { "t": "Tiếp", "checked": false },
         "pt":   { "t": "Próximo", "checked": false },
+        "tl":   { "t": "Susunod", "checked": false },
+        "id":   { "t": "Berikutnya", "checked": false },
+        "ne":   { "t": "अर्को", "checked": false },
+        "my":   { "t": "ရှေ့သို့", "checked": false },
+        "es":   { "t": "Siguiente", "checked": false },
         "easy": { "t": "つぎへ", "checked": false }
       }
     },
@@ -3355,6 +9033,11 @@ const PHRASES = {
         "ko":   { "t": "이전", "checked": false },
         "vi":   { "t": "Quay lại", "checked": false },
         "pt":   { "t": "Anterior", "checked": false },
+        "tl":   { "t": "Bumalik", "checked": false },
+        "id":   { "t": "Sebelumnya", "checked": false },
+        "ne":   { "t": "अघिल्लो", "checked": false },
+        "my":   { "t": "နောက်သို့", "checked": false },
+        "es":   { "t": "Anterior", "checked": false },
         "easy": { "t": "まえへ", "checked": false }
       }
     },
@@ -3366,6 +9049,11 @@ const PHRASES = {
         "ko":   { "t": "목록으로", "checked": false },
         "vi":   { "t": "Về danh sách", "checked": false },
         "pt":   { "t": "Voltar à lista", "checked": false },
+        "tl":   { "t": "Bumalik sa listahan", "checked": false },
+        "id":   { "t": "Kembali ke daftar", "checked": false },
+        "ne":   { "t": "सूचीमा फर्कनुहोस्", "checked": false },
+        "my":   { "t": "စာရင်းသို့ ပြန်သွားမည်", "checked": false },
+        "es":   { "t": "Volver a la lista", "checked": false },
         "easy": { "t": "いちらんに もどる", "checked": false }
       }
     },
@@ -3377,7 +9065,156 @@ const PHRASES = {
         "ko":   { "t": "이해하셨어요?", "checked": false },
         "vi":   { "t": "Bạn hiểu chưa?", "checked": false },
         "pt":   { "t": "Você entendeu?", "checked": false },
+        "tl":   { "t": "Naiintindihan mo ba?", "checked": false },
+        "id":   { "t": "Apakah Anda mengerti?", "checked": false },
+        "ne":   { "t": "तपाईंले बुझ्नुभयो?", "checked": false },
+        "my":   { "t": "နားလည်ပါသလား?", "checked": false },
+        "es":   { "t": "¿Entiende?", "checked": false },
         "easy": { "t": "わかりましたか？", "checked": false }
+      }
+    },
+    { "id": "ui_med", "category": "ui", "icon": "",
+      "ja": "薬",
+      "text": {
+        "en":   { "t": "Medicine", "checked": false },
+        "zh":   { "t": "药", "checked": false },
+        "ko":   { "t": "약", "checked": false },
+        "vi":   { "t": "Thuốc", "checked": false },
+        "pt":   { "t": "Remédio", "checked": false },
+        "tl":   { "t": "Gamot", "checked": false },
+        "id":   { "t": "Obat", "checked": false },
+        "ne":   { "t": "औषधि", "checked": false },
+        "my":   { "t": "ဆေး", "checked": false },
+        "es":   { "t": "Medicamento", "checked": false },
+        "easy": { "t": "くすり", "checked": false }
+      }
+    },
+    { "id": "ui_medTitle", "category": "ui", "icon": "",
+      "ja": "この薬の飲み方",
+      "text": {
+        "en":   { "t": "How to take this medicine", "checked": false },
+        "zh":   { "t": "这个药的服用方法", "checked": false },
+        "ko":   { "t": "이 약 먹는 방법", "checked": false },
+        "vi":   { "t": "Cách uống thuốc này", "checked": false },
+        "pt":   { "t": "Como tomar este remédio", "checked": false },
+        "tl":   { "t": "Paano inumin ang gamot na ito", "checked": false },
+        "id":   { "t": "Cara minum obat ini", "checked": false },
+        "ne":   { "t": "यो औषधि खाने तरिका", "checked": false },
+        "my":   { "t": "ဤဆေး သောက်နည်း", "checked": false },
+        "es":   { "t": "Cómo tomar este medicamento", "checked": false },
+        "easy": { "t": "この くすりの のみかた", "checked": false }
+      }
+    },
+    { "id": "ui_mg_freq", "category": "ui", "icon": "",
+      "ja": "回数",
+      "text": {
+        "en":   { "t": "How often", "checked": false },
+        "zh":   { "t": "次数", "checked": false },
+        "ko":   { "t": "횟수", "checked": false },
+        "vi":   { "t": "Số lần", "checked": false },
+        "pt":   { "t": "Quantas vezes", "checked": false },
+        "tl":   { "t": "Gaano kadalas", "checked": false },
+        "id":   { "t": "Berapa kali", "checked": false },
+        "ne":   { "t": "कति पटक", "checked": false },
+        "my":   { "t": "ဘယ်နှစ်ကြိမ်", "checked": false },
+        "es":   { "t": "Cuántas veces", "checked": false },
+        "easy": { "t": "かいすう", "checked": false }
+      }
+    },
+    { "id": "ui_mg_time", "category": "ui", "icon": "",
+      "ja": "飲む時間",
+      "text": {
+        "en":   { "t": "When to take it", "checked": false },
+        "zh":   { "t": "服药时间", "checked": false },
+        "ko":   { "t": "먹는 시간", "checked": false },
+        "vi":   { "t": "Thời điểm uống", "checked": false },
+        "pt":   { "t": "Quando tomar", "checked": false },
+        "tl":   { "t": "Kailan iinumin", "checked": false },
+        "id":   { "t": "Kapan diminum", "checked": false },
+        "ne":   { "t": "कहिले खाने", "checked": false },
+        "my":   { "t": "ဘယ်အချိန် သောက်ရမလဲ", "checked": false },
+        "es":   { "t": "Cuándo tomarlo", "checked": false },
+        "easy": { "t": "のむ じかん", "checked": false }
+      }
+    },
+    { "id": "ui_mg_dose", "category": "ui", "icon": "",
+      "ja": "1回の量",
+      "text": {
+        "en":   { "t": "How much each time", "checked": false },
+        "zh":   { "t": "每次的量", "checked": false },
+        "ko":   { "t": "한 번에 먹는 양", "checked": false },
+        "vi":   { "t": "Lượng mỗi lần", "checked": false },
+        "pt":   { "t": "Quantidade por vez", "checked": false },
+        "tl":   { "t": "Gaano karami bawat inom", "checked": false },
+        "id":   { "t": "Berapa banyak sekali minum", "checked": false },
+        "ne":   { "t": "एक पटकमा कति", "checked": false },
+        "my":   { "t": "တစ်ကြိမ် ဘယ်လောက်", "checked": false },
+        "es":   { "t": "Cuánto cada vez", "checked": false },
+        "easy": { "t": "1かいの りょう", "checked": false }
+      }
+    },
+    { "id": "ui_mg_days", "category": "ui", "icon": "",
+      "ja": "何日分",
+      "text": {
+        "en":   { "t": "For how many days", "checked": false },
+        "zh":   { "t": "几天的量", "checked": false },
+        "ko":   { "t": "며칠분", "checked": false },
+        "vi":   { "t": "Bao nhiêu ngày", "checked": false },
+        "pt":   { "t": "Por quantos dias", "checked": false },
+        "tl":   { "t": "Ilang araw", "checked": false },
+        "id":   { "t": "Untuk berapa hari", "checked": false },
+        "ne":   { "t": "कति दिनको लागि", "checked": false },
+        "my":   { "t": "ဘယ်နှစ်ရက်စာ", "checked": false },
+        "es":   { "t": "Por cuántos días", "checked": false },
+        "easy": { "t": "なんにちぶん", "checked": false }
+      }
+    },
+    { "id": "ui_mg_note", "category": "ui", "icon": "",
+      "ja": "注意",
+      "text": {
+        "en":   { "t": "Important points", "checked": false },
+        "zh":   { "t": "注意事项", "checked": false },
+        "ko":   { "t": "주의할 점", "checked": false },
+        "vi":   { "t": "Lưu ý", "checked": false },
+        "pt":   { "t": "Cuidados", "checked": false },
+        "tl":   { "t": "Mahahalagang paalala", "checked": false },
+        "id":   { "t": "Hal penting", "checked": false },
+        "ne":   { "t": "ध्यान दिनुपर्ने कुरा", "checked": false },
+        "my":   { "t": "သတိပြုရန်", "checked": false },
+        "es":   { "t": "Puntos importantes", "checked": false },
+        "easy": { "t": "ちゅうい", "checked": false }
+      }
+    },
+    { "id": "ui_printTitle", "category": "ui", "icon": "",
+      "ja": "指差し会話シート",
+      "text": {
+        "en":   { "t": "Pointing conversation sheet", "checked": false },
+        "zh":   { "t": "指认对话表", "checked": false },
+        "ko":   { "t": "손가락으로 가리키는 대화표", "checked": false },
+        "vi":   { "t": "Bảng hội thoại bằng cách chỉ tay", "checked": false },
+        "pt":   { "t": "Folha de conversa para apontar", "checked": false },
+        "tl":   { "t": "Papel na pang-turo para makipag-usap", "checked": false },
+        "id":   { "t": "Lembar percakapan dengan menunjuk", "checked": false },
+        "ne":   { "t": "औंलाले देखाएर कुरा गर्ने पाना", "checked": false },
+        "my":   { "t": "လက်ညှိုးထိုး၍ စကားပြော စာရွက်", "checked": false },
+        "es":   { "t": "Hoja para conversar señalando", "checked": false },
+        "easy": { "t": "ゆびさし かいわ シート", "checked": false }
+      }
+    },
+    { "id": "ui_printHow", "category": "ui", "icon": "",
+      "ja": "伝えたいことを、指でさしてください",
+      "text": {
+        "en":   { "t": "Point to what you want to say", "checked": false },
+        "zh":   { "t": "请用手指指出您想说的话", "checked": false },
+        "ko":   { "t": "하고 싶은 말을 손가락으로 가리켜 주세요", "checked": false },
+        "vi":   { "t": "Hãy chỉ tay vào điều bạn muốn nói", "checked": false },
+        "pt":   { "t": "Aponte com o dedo o que você quer dizer", "checked": false },
+        "tl":   { "t": "Ituro ang gusto mong sabihin", "checked": false },
+        "id":   { "t": "Tunjuk apa yang ingin Anda sampaikan", "checked": false },
+        "ne":   { "t": "भन्न चाहेको कुरा औंलाले देखाउनुहोस्", "checked": false },
+        "my":   { "t": "ပြောချင်သည်ကို လက်ညှိုးဖြင့် ထိုးပြပါ", "checked": false },
+        "es":   { "t": "Señale lo que quiere decir", "checked": false },
+        "easy": { "t": "つたえたい ことを、ゆびで さして ください", "checked": false }
       }
     },
     { "id": "ui_histEmpty", "category": "ui", "icon": "",
@@ -3388,6 +9225,11 @@ const PHRASES = {
         "ko":   { "t": "아직 없어요.", "checked": false },
         "vi":   { "t": "Chưa có gì.", "checked": false },
         "pt":   { "t": "Ainda não há nada.", "checked": false },
+        "tl":   { "t": "Wala pa rito.", "checked": false },
+        "id":   { "t": "Belum ada.", "checked": false },
+        "ne":   { "t": "अहिलेसम्म केही छैन।", "checked": false },
+        "my":   { "t": "မရှိသေးပါ။", "checked": false },
+        "es":   { "t": "Todavía no hay nada.", "checked": false },
         "easy": { "t": "まだ ありません。", "checked": false }
       }
     }

@@ -75,9 +75,11 @@
     return (c && Array.isArray(c.replies)) ? c.replies : [];
   }
   // 看護師の質問への「患者さんの答え」の候補（はい／いいえ だけでは答えられない質問につける。phrases.js の "answers"）
+  // "answers": ["@painscale"] と書くと、答えの代わりに痛みの強さ（0〜10の数字と顔の絵）を出す
+  const PAIN_SCALE = '@painscale';
   function answersFor(p) {
     return (Array.isArray(p.answers) ? p.answers : []).filter(id => {
-      if (P[id]) return true;
+      if (P[id] || id === PAIN_SCALE) return true;
       console.warn('[phrases.js] 答えのIDが見つかりません: ' + id + '（' + p.id + '）');
       return false;
     });
@@ -134,6 +136,44 @@
       missing: lines.some(l => l.missing)
     };
   }
+  /* ---------- 絵のアイコン（"icon": "pic:stool4" など。ふつうは絵文字） ---------- */
+  // 便の形（ブリストル便形状スケールにそった7つ）と、おしっこの色（6つ）
+  const URINE = { urine1: '#f3f1e4', urine2: '#f8ec9a', urine3: '#f2cf3a', urine4: '#c27f17', urine5: '#d9534f', urine6: '#e6dcae' };
+  function picSvg(name) {
+    const s = sv('svg', { viewBox: '0 0 100 100', class: 'pic', 'aria-hidden': 'true' });
+    const brown = '#8b5a2b', dark = '#5e3a17';
+    const add = (tag, at) => s.appendChild(sv(tag, Object.assign({ fill: brown, stroke: dark, 'stroke-width': 2.5 }, at)));
+    if (URINE[name]) {
+      // コップに入ったおしっこ
+      s.appendChild(sv('path', { d: 'M24 14 L76 14 L70 90 L30 90 Z', fill: '#fff', stroke: '#51657e', 'stroke-width': 3 }));
+      s.appendChild(sv('path', { d: 'M27 40 L73 40 L70 87 L30 87 Z', fill: URINE[name] }));
+      if (name === 'urine6') [[40, 55], [56, 62], [47, 72], [60, 78], [38, 80]].forEach(([x, y]) => s.appendChild(sv('circle', { cx: x, cy: y, r: 3.5, fill: '#fff', opacity: .75 })));
+      return s;
+    }
+    switch (name) {
+      case 'stool1': [[22, 40], [48, 34], [74, 44], [32, 66], [60, 64]].forEach(([x, y]) => add('circle', { cx: x, cy: y, r: 10 })); break;
+      case 'stool2': [18, 32, 46, 60, 74, 86].forEach((x, i) => add('circle', { cx: x, cy: 50 + (i % 2 ? -3 : 3), r: 12 })); break;
+      case 'stool3':
+        add('rect', { x: 8, y: 36, width: 84, height: 28, rx: 14 });
+        [[28, 36, 32, 48], [48, 64, 52, 52], [66, 36, 70, 47], [40, 36, 42, 44]].forEach(([x1, y1, x2, y2]) => s.appendChild(sv('line', { x1, y1, x2, y2, stroke: dark, 'stroke-width': 2.5 })));
+        break;
+      case 'stool4': add('path', { d: 'M12 62 C 22 30, 50 30, 60 46 S 86 62, 90 40', fill: 'none', stroke: brown, 'stroke-width': 18, 'stroke-linecap': 'round' }); break;
+      case 'stool5': [[24, 52, 15, 11], [52, 44, 14, 10], [76, 56, 13, 10]].forEach(([cx, cy, rx, ry]) => add('ellipse', { cx, cy, rx, ry })); break;
+      case 'stool6': add('path', { d: 'M14 62 C 10 46, 28 40, 34 46 C 38 32, 58 30, 62 42 C 72 34, 90 44, 84 58 C 92 70, 70 76, 58 70 C 50 80, 30 78, 26 70 C 16 74, 10 68, 14 62 Z' }); break;
+      case 'stool7':
+        add('ellipse', { cx: 50, cy: 66, rx: 40, ry: 12, fill: '#b98a4e' });
+        [[30, 34], [52, 26], [72, 38]].forEach(([x, y]) => add('path', { d: `M${x} ${y - 10} C ${x + 7} ${y}, ${x + 6} ${y + 8}, ${x} ${y + 8} C ${x - 6} ${y + 8}, ${x - 7} ${y}, ${x} ${y - 10} Z`, fill: '#b98a4e' }));
+        break;
+      default: return null;
+    }
+    return s;
+  }
+  // フレーズの "icon" を表示用に：絵文字はそのまま、"pic:〜" は絵にする
+  function icon(spec) {
+    if (typeof spec === 'string' && spec.startsWith('pic:')) return picSvg(spec.slice(4)) || '';
+    return spec || '';
+  }
+
   // 患者さんの言語（上）と日本語（下）を並べた表示
   function biEl(ln, cls) {
     const w = el('div', { class: 'bi' + (cls ? ' ' + cls : '') },
@@ -201,6 +241,7 @@
     if (!S.lang || S.picking) {
       app.className = 'picking';
       app.appendChild(picker());
+      fitPicker();
       return;
     }
     app.className = '';
@@ -268,6 +309,7 @@
       el('button', { class: 'hbtn nurse-only', onclick: () => { S.picking = true; render(); } }, '🌐 ', el('span', { lang: L.voice }, L.name)),
       el('div', { class: 'langname patient-only', lang: L.voice }, '🌐 ' + L.name),
       el('div', { class: 'ttl' }, '指差し会話シート'),
+      el('button', { class: 'hbtn urgentbtn nurse-only', onclick: openUrgent }, '🚨 急ぎ'),
       el('button', { class: 'hbtn nurse-only', onclick: () => openTranslate() }, '✍ 入力して訳す'),
       el('button', { class: 'hbtn nurse-only', onclick: () => setMode('patient') }, '🔒 患者モードへ'),
       lockBtn(),
@@ -332,6 +374,7 @@
     if (!c) return;
     c.innerHTML = '';
     c.scrollTop = 0;
+    c.style.removeProperty('--f');
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
     syncBar();
     if (cat.view === 'fav') favView(c);
@@ -340,7 +383,7 @@
     else if (cat.view === 'food') foodView(c);
     else if (cat.view === 'explain') explainView(c);
     else if (cat.view === 'history') historyView(c);
-    else if (cat.view === 'ask') askView(c, cat);
+    else if (cat.view === 'ask' || (cat.view === 'list' && cat.groups)) askView(c, cat);   // "groups" があるときは見出しごとに並べる
     else c.appendChild(el('div', { class: 'grid' }, phrasesOf(cat.id).map(p => card(p))));
   }
 
@@ -348,9 +391,9 @@
     const ln = line(p);
     return el('button', {
       class: 'card' + (extraCls ? ' ' + extraCls : ''),
-      onclick: () => { bump(p.id); showLines([ln], p.icon, null, false, repliesFor(p), answersFor(p)); }
+      onclick: () => { bump(p.id); showLines([ln], p.icon, p.yesno === false ? 'noyn' : null, false, repliesFor(p), answersFor(p), explainOf(p)); }
     },
-    el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
+    el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
     biEl(ln),
     el('span', { class: 'spk', 'aria-hidden': 'true' }, '🔊'),
     badge ? el('span', { class: 'cnt nurse-only' }, badge) : null);
@@ -455,7 +498,7 @@
   function chip(id, onPick, cls, varsP, varsJ) {
     const item = get(id);
     return el('button', { class: 'chip' + (cls ? ' ' + cls : ''), 'data-id': id, onclick: onPick },
-      item.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, item.icon) : null,
+      item.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(item.icon)) : null,
       biEl(line(item, varsP, varsJ), 'sm'));
   }
   function stepHead(mark, ln) {
@@ -519,12 +562,12 @@
     s.innerHTML = '';
     const lines = painLines();
     s.hidden = !lines.length;
-    if (!lines.length) return;
-    s.append(
+    if (lines.length) s.append(
       el('div', { class: 'lines' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, '🤕'), el('div', {}, lines.map(l => biEl(l, 'sm')))),
       el('div', { class: 'btnrow' },
         showBtn(() => showLines(painLines(), '🤕', null, false, repliesOfCat('pain'))),
         clearBtn(() => { pain.parts = []; pain.level = null; pain.types = []; refreshPain(); })));
+    fitContent();   // まとめが出たり増えたりしても、スクロールしなくても全部見えるようにする
   }
 
   /* ---------- 数字・時間 ---------- */
@@ -538,45 +581,110 @@
     num.n = ''; num.unit = null; num.rel = null;
     clk.day = null; clk.h = null; clk.m = 0; clk.pm = false;
     diet.sel = [];
-    expl.proc = null; expl.i = 0;
+    med.freq = null; med.time = []; med.dose = null; med.days = null; med.note = [];
+    expl.proc = null; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null;
     hist.length = 0;
     mt.text = ''; mt.out = null;
   }
 
+  // 「数」と「時刻」は1つずつ出す（両方を並べると、画面に入りきらないため）。上のボタンで切り替える
+  const numUI = { view: 'num' };
   function numberView(c) {
-    c.appendChild(el('div', { class: 'grid sm' }, phrasesOf('numq').map(p => card(p, 'sm'))));
+    const qs = el('div', { class: 'grid sm numqs' }, phrasesOf('numq').map(p => card(p, 'sm')));
+    const segBtn = (v, mark, id) => el('button', {
+      class: numUI.view === v ? 'on' : '',
+      onclick: () => { if (numUI.view !== v) { numUI.view = v; renderContent(); } }
+    }, el('span', { class: 'ic', 'aria-hidden': 'true' }, mark), biEl(line(get(id)), 'sm'));
+    const seg = el('div', { class: 'numseg' }, segBtn('num', '🔢', 'ui_number'), segBtn('clk', '🕒', 'ui_clock'), segBtn('med', '💊', 'ui_med'));
 
-    const numSec = el('section', { class: 'panel' },
-      stepHead('#', line(get('ui_number'))),
-      el('div', { class: 'disp', id: 'numdisp' }),
-      el('div', { class: 'keys' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map(k =>
-        el('button', { class: 'key', onclick: () => numKey(k), 'aria-label': k === '⌫' ? '1文字消す' : k }, k))),
-      el('div', { class: 'chips' }, phrasesOf('unit').map(p =>
-        chip(p.id, () => { num.unit = num.unit === p.id ? null : p.id; refreshNum(); }, 'unit-chip', strip))),
-      el('div', { class: 'chips' }, ['t_ago', 't_later'].map(id =>
-        chip(id, () => { num.rel = num.rel === id ? null : id; refreshNum(); }, 'rel-chip', strip))),
-      el('div', { class: 'btnrow' },
-        showBtn(() => { const l = numLine(); if (l) showLines([l], '🔢'); }),
-        clearBtn(() => { num.n = ''; num.unit = null; num.rel = null; refreshNum(); })));
+    const numSec = el('section', { class: 'panel npcols' },
+      el('div', { class: 'npl' },
+        el('div', { class: 'disp', id: 'numdisp' }),
+        el('div', { class: 'keys' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map(k =>
+          el('button', { class: 'key', onclick: () => numKey(k), 'aria-label': k === '⌫' ? '1文字消す' : k }, k)))),
+      el('div', { class: 'npr' },
+        el('div', { class: 'chips' }, phrasesOf('unit').map(p =>
+          chip(p.id, () => { num.unit = num.unit === p.id ? null : p.id; refreshNum(); }, 'unit-chip', strip))),
+        el('div', { class: 'chips' }, ['t_ago', 't_later'].map(id =>
+          chip(id, () => { num.rel = num.rel === id ? null : id; refreshNum(); }, 'rel-chip', strip))),
+        el('div', { class: 'btnrow' },
+          showBtn(() => { const l = numLine(); if (l) showLines([l], '🔢'); }),
+          clearBtn(() => { num.n = ''; num.unit = null; num.rel = null; refreshNum(); }))));
 
-    const clkSec = el('section', { class: 'panel' },
-      stepHead('🕒', line(get('ui_clock'))),
-      el('div', { class: 'disp', id: 'clkdisp' }),
-      el('div', { class: 'chips center' }, ['t_yesterday', 't_today', 't_tomorrow'].map(id =>
-        chip(id, () => { clk.day = clk.day === id ? null : id; refreshClock(); }, 'day-chip'))),
-      el('div', { class: 'chips center' }, ['t_am', 't_pm'].map(id =>
-        chip(id, () => { clk.pm = id === 't_pm'; refreshClock(); }, 'ampm-chip'))),
-      el('div', { class: 'dial', id: 'dial' }),
-      el('div', { class: 'subh' }, biEl(line(get('ui_minutes')), 'xs')),
-      el('div', { class: 'chips center' }, [0, 15, 30, 45].map(m =>
-        el('button', { class: 'chip min-chip', 'data-min': m, onclick: () => { clk.m = m; refreshClock(); } }, ':' + pad(m)))),
-      el('div', { class: 'btnrow' },
-        showBtn(() => { const l = clockLine(); if (l) showLines([l], '🕒'); }),
-        clearBtn(() => { clk.day = null; clk.h = null; clk.m = 0; clk.pm = false; refreshClock(); })));
+    const clkSec = el('section', { class: 'panel npcols' },
+      el('div', { class: 'npl' },
+        el('div', { class: 'dial', id: 'dial' }),
+        el('div', { class: 'subh' }, biEl(line(get('ui_minutes')), 'xs')),
+        el('div', { class: 'chips center' }, [0, 15, 30, 45].map(m =>
+          el('button', { class: 'chip min-chip', 'data-min': m, onclick: () => { clk.m = m; refreshClock(); } }, ':' + pad(m))))),
+      el('div', { class: 'npr' },
+        el('div', { class: 'disp', id: 'clkdisp' }),
+        el('div', { class: 'chips center' }, ['t_yesterday', 't_today', 't_tomorrow'].map(id =>
+          chip(id, () => { clk.day = clk.day === id ? null : id; refreshClock(); }, 'day-chip'))),
+        el('div', { class: 'chips center' }, ['t_am', 't_pm'].map(id =>
+          chip(id, () => { clk.pm = id === 't_pm'; refreshClock(); }, 'ampm-chip'))),
+        el('div', { class: 'btnrow' },
+          showBtn(() => { const l = clockLine(); if (l) showLines([l], '🕒'); }),
+          clearBtn(() => { clk.day = null; clk.h = null; clk.m = 0; clk.pm = false; refreshClock(); }))));
 
-    c.appendChild(el('div', { class: 'numwrap' }, numSec, clkSec));
+    c.appendChild(el('div', { class: 'numview' + (numUI.view === 'med' ? ' medview' : '') }, numUI.view === 'med' ? null : qs, seg, numUI.view === 'num' ? numSec : numUI.view === 'clk' ? clkSec : medPanel()));
     refreshNum();
     refreshClock();
+    refreshMed();
+    fitContent();
+  }
+
+  /* ---------- 💊 薬の飲み方（回数・時間・量・日数・注意を選んで、まとめて見せる） ---------- */
+  const med = { freq: null, time: [], dose: null, days: null, note: [] };
+  const MED_ONE = ['freq', 'dose', 'days'];   // 1つだけ選ぶもの（ほかは、いくつでも）
+  // 1画面に入るように、グループ（回数・時間・量・日数・注意）を1つずつ出す。右にまとめと「見せる」をいつも出す
+  const MED_GROUPS = [['freq', 'ui_mg_freq'], ['time', 'ui_mg_time'], ['dose', 'ui_mg_dose'], ['days', 'ui_mg_days'], ['note', 'ui_mg_note']];
+  const medUI = { g: 'freq' };
+  function medPanel() {
+    const has = g => MED_ONE.includes(g) ? !!med[g] : med[g].length > 0;
+    const tabs = el('div', { class: 'medtabs' }, MED_GROUPS.map(([g, label], i) =>
+      el('button', { class: (medUI.g === g ? 'on' : '') + (has(g) ? ' done' : ''), 'data-g': g, onclick: () => { medUI.g = g; renderContent(); } },
+        el('span', { class: 'no' }, has(g) ? '✓' : String(i + 1)), biEl(line(get(label)), 'xs'))));
+    const g = medUI.g;
+    const chips = el('div', { class: 'chips' }, D.phrases.filter(p => p.category === 'med' && p.group === g).map(p =>
+      chip(p.id, () => {
+        if (MED_ONE.includes(g)) {
+          med[g] = med[g] === p.id ? null : p.id;
+          // 1つだけ選ぶグループは、選んだら次のグループへ進む
+          const i = MED_GROUPS.findIndex(x => x[0] === g);
+          if (med[g] && i < MED_GROUPS.length - 1) { medUI.g = MED_GROUPS[i + 1][0]; renderContent(); return; }
+        } else toggleIn(med[g], p.id);
+        renderContent();
+      }, 'med-chip')));
+    return el('section', { class: 'panel npcols medpanel' },
+      el('div', { class: 'npl' }, tabs, chips),
+      el('div', { class: 'npr' },
+        el('div', { class: 'medsum', id: 'medsum' }),
+        el('div', { class: 'btnrow' },
+          showBtn(() => { const ls = medLines(); if (ls.length) showLines([line(get('ui_medTitle'))].concat(ls), '💊'); }),
+          clearBtn(() => { med.freq = null; med.time = []; med.dose = null; med.days = null; med.note = []; medUI.g = 'freq'; renderContent(); }))));
+  }
+  // 一覧の順に並べる。「飲む時間」は1行にまとめる（例：朝・夕・食後）
+  function medLines() {
+    const pick = g => D.phrases.filter(p => p.category === 'med' && p.group === g && (MED_ONE.includes(g) ? med[g] === p.id : med[g].includes(p.id)));
+    const out = [];
+    pick('freq').forEach(p => out.push(line(p)));
+    const t = pick('time');
+    if (t.length) out.push(joinLines(t.map(p => line(p)), curLang().sep || ', ', '・'));
+    ['dose', 'days', 'note'].forEach(g => pick(g).forEach(p => out.push(line(p))));
+    return out;
+  }
+  function refreshMed() {
+    const s = document.getElementById('medsum');
+    if (!s) return;
+    document.querySelectorAll('#content .med-chip').forEach(n => {
+      const id = n.getAttribute('data-id'), g = (P[id] || {}).group;
+      n.classList.toggle('on', MED_ONE.includes(g) ? med[g] === id : (med[g] || []).includes(id));
+    });
+    s.innerHTML = '';
+    const ls = medLines();
+    s.appendChild(ls.length ? el('div', { class: 'stack' }, ls.map(l => biEl(l, 'sm'))) : el('div', { class: 'placeholder' }, '—'));
+    fitContent();
   }
 
   function numKey(k) {
@@ -702,60 +810,114 @@
   }
 
   /* ---------- 📋検査・処置の説明（1枚ずつ見せる） ---------- */
-  const expl = { proc: null, i: 0 };
+  // seen：見せた手順の番号（ボタンの色を変える）。only：ほかの画面から来たとき、見せる手順をしぼる（"explainSteps"）
+  // intro：説明を開いたばかり（はじめに説明の名前〈「採血をします」など〉を読み上げる）
+  // pick：選べる手順（"choices"。血糖を測る回数など）で選んだもの { 手順のID: 選んだID }
+  const expl = { proc: null, i: 0, seen: new Set(), only: null, intro: false, pick: {} };
+  // フレーズの "explain"（説明の ID）と "explainSteps"（その中の、見せる手順だけ）
+  function explainOf(p) {
+    if (!p || !p.explain || !P[p.explain]) return null;
+    const all = P[p.explain].steps || [];
+    const only = Array.isArray(p.explainSteps) ? p.explainSteps.filter(id => all.includes(id)) : [];
+    return { id: p.explain, only: only.length ? only : null };
+  }
 
   function explainView(c) {
     if (expl.proc && P[expl.proc]) { stepView(c); return; }
-    c.append(
-      el('p', { class: 'note nurse-only' }, '説明する検査・処置を選んでください。1枚ずつ、患者さんの言葉で表示して読み上げます。内容は data/phrases.js で直せます。'),
-      el('div', { class: 'grid' }, phrasesOf('proc').map(p => {
-        const ln = line(p);
-        return el('button', { class: 'card', onclick: () => { expl.proc = p.id; expl.i = 0; renderContent(); } },
-          el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''),
-          biEl(ln),
-          el('span', { class: 'cnt' }, (p.steps || []).length + ' ▶'));
-      })));
+    const procCard = p => el('button', { class: 'card', onclick: () => { expl.proc = p.id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null; expl.intro = true; renderContent(); } },
+      el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
+      biEl(line(p)),
+      el('span', { class: 'cnt' }, (p.steps || []).length + ' ▶'));
+    c.append(el('p', { class: 'note nurse-only' }, '説明する検査・処置・入院・退院を選んでください。1枚ずつ、患者さんの言葉で表示して読み上げます。内容は data/phrases.js で直せます。'));
+    // "groups"（検査・処置・手術・入院退院）ごとに見出しをつけて並べる
+    const cat = CATS.find(x => x.id === 'explain') || {};
+    const groups = cat.groups || [];
+    const all = phrasesOf('proc');
+    groups.forEach(g => {
+      const ps = all.filter(p => p.group === g.id);
+      if (!ps.length) return;
+      c.append(el('div', { class: 'subh big' }, biEl(line(get(g.label)), 'sm')), el('div', { class: 'grid' }, ps.map(procCard)));
+    });
+    const rest = all.filter(p => !groups.some(g => g.id === p.group));
+    if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(procCard)));
+  }
+  // ほかの画面から、説明の1枚目へそのまま移る（「心電図をとります」の返事から心電図の説明へ、など）
+  function goExplain(id, only) {
+    if (!P[id]) return;
+    S.cat = 'explain';
+    document.querySelectorAll('#nav .tab').forEach(t => t.classList.toggle('on', t.getAttribute('data-cat') === 'explain'));
+    expl.proc = id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = only || null; expl.intro = true;
+    closeOv();
+    renderContent();
   }
   function stepView(c) {
     const p = P[expl.proc];
-    const steps = (p.steps || []).map(get);
+    // "choices" がある手順は、看護師が選んだもの（1日2回 など）に置きかえて見せる
+    const shown = s => (s && expl.pick[s.id] && P[expl.pick[s.id]]) ? P[expl.pick[s.id]] : s;
+    const base = (p.steps || []).filter(id => !expl.only || expl.only.includes(id)).map(get);
+    const steps = base.map(shown);
     const n = steps.length;
     if (expl.i >= n) expl.i = Math.max(0, n - 1);
     const st = steps[expl.i];
+    const raw = base[expl.i];
+    const choices = (raw && Array.isArray(raw.choices)) ? raw.choices.filter(id => P[id]) : [];
     const ln = st ? line(st) : line(p);
+    expl.seen.add(expl.i);
     const go = d => { expl.i = Math.min(n - 1, Math.max(0, expl.i + d)); renderContent(); };
     const navBtn = (id, d, disabled, cls) => el('button', { class: 'bigbtn ' + cls, disabled, onclick: () => go(d) }, biEl(line(get(id)), 'btn'));
 
     c.append(
       el('div', { class: 'stephead' },
-        el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
-        el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, p.icon || ''), biEl(line(p), 'sm'))),
+        el('button', { class: 'bigbtn ghost', onclick: () => { expl.proc = null; expl.only = null; stopSpeak(); renderContent(); } }, '◀ ', biEl(line(get('ui_toList')), 'btn')),
+        el('div', { class: 'stepttl' }, el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)), biEl(line(p), 'sm'),
+          el('button', { class: 'ttlspk', 'aria-label': '説明の名前を読み上げる', onclick: () => speakLines([line(p)]) }, '🔊'))),
+      // 手順のボタン：番号だけでなく、絵と短い名前（"short"）を出す。必要なものだけ選んで見せられる
       el('div', { class: 'dots', 'aria-label': (expl.i + 1) + ' / ' + n },
-        range(n).map(i => el('button', { class: 'dot' + (i === expl.i ? ' on' : '') + (i < expl.i ? ' done' : ''), onclick: () => { expl.i = i; renderContent(); } }, String(i + 1)))),
+        steps.map((s, i) => el('button', {
+          class: 'dot' + (i === expl.i ? ' on' : '') + (expl.seen.has(i) && i !== expl.i ? ' done' : ''),
+          onclick: () => { expl.i = i; renderContent(); }
+        },
+        el('span', { class: 'no' }, String(i + 1)),
+        s.icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(s.icon)) : null,
+        el('span', { class: 'lb', lang: 'ja' }, s.short || s.ja)))),
       // 「前へ・次へ」はスクロールしなくても押せるように、説明の上に置く
       el('div', { class: 'btnrow steprow' },
         navBtn('ui_prev', -1, expl.i === 0, 'ghost'),
         el('button', { class: 'bigbtn ghost', onclick: () => showLines([line(get('ui_understand'))], '❓') }, '❓ ', biEl(line(get('ui_understand')), 'btn')),
         navBtn('ui_next', 1, expl.i >= n - 1, '')),
+      // 選べる手順（血糖を測る回数など）：看護師が選ぶと、その文に変わって読み上げる
+      choices.length ? el('div', { class: 'chips center choicerow' },
+        el('span', { class: 'chlb', lang: 'ja' }, '選ぶ：'),
+        choices.map(id => el('button', {
+          class: 'chip' + (expl.pick[raw.id] === id ? ' on' : ''),
+          onclick: () => { expl.pick[raw.id] = expl.pick[raw.id] === id ? null : id; renderContent(); }
+        }, P[id].icon ? el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(P[id].icon)) : null,
+          el('span', { class: 'lb', lang: 'ja' }, P[id].short || P[id].ja)))) : null,
       el('section', { class: 'stepcard' },
         el('div', { class: 'stepno' }, (expl.i + 1) + ' / ' + n),
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: () => speakLines([ln]) }, '🔊'),
-        el('div', { class: 'ovic', 'aria-hidden': 'true' }, (st && st.icon) || ''),
+        el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon((st && st.icon) || '')),
         biEl(ln, 'huge')));
-    speakLines([ln]);
+    fitContent();
+    // 開いたばかりのときは、説明の名前（「採血をします」など）を読んでから、1枚目を読む
+    if (expl.intro) {
+      expl.intro = false;
+      speakLines([line(p), ln]);
+      logHist([line(p)], p.icon);
+    } else speakLines([ln]);
     logHist([ln], (st && st.icon) || p.icon);
   }
 
   /* ---------- 🕘会話の履歴（保存しない。画面を閉じる・言語を変えると消える） ---------- */
   const hist = [];
   const HIST_MAX = 100;
-  function logHist(lines, icon, kind, replies, answers) {
+  function logHist(lines, ic, kind, replies, answers) {
     if (!lines || !lines.length) return;
     const key = lines.map(l => l.p).join('\n');
     const last = hist[hist.length - 1];
     // 同じものを続けて見せたときは、時刻だけ新しくする
     if (last && last.key === key) { last.at = new Date(); return; }
-    hist.push({ at: new Date(), lines, icon, kind, key, replies: replies || [], answers: answers || [] });
+    hist.push({ at: new Date(), lines, icon: ic, kind, key, replies: replies || [], answers: answers || [] });
     if (hist.length > HIST_MAX) hist.shift();
   }
   function historyView(c) {
@@ -770,7 +932,7 @@
       el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies, h.answers) },
         el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
         h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩‍⚕️➜') : null,
-        el('span', { class: 'ic', 'aria-hidden': 'true' }, h.icon || ''),
+        el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(h.icon)),
         el('div', { class: 'stack' }, h.lines.map(l => biEl(l, 'sm')))))));
     c.appendChild(el('div', { class: 'btnrow nurse-only' },
       el('button', {
@@ -795,22 +957,31 @@
   /* ---------- 大きく見せる画面 ---------- */
   // replies：患者さんの言葉のときに出す「看護師の返事」の候補（フレーズのID）
   // answers：看護師の質問のときに出す「患者さんの答え」の候補（フレーズのID）
-  function showLines(lines, icon, kind, fromHistory, replies, answers) {
+  // explain：続けて見せられる「検査・処置・入退院の説明」（explainOf の結果。例：心電図をとります → x_ecg）
+  function showLines(lines, ic, kind, fromHistory, replies, answers, explain) {
     const ov = document.getElementById('ov');
     if (!ov || !lines.length) return;
     replies = (replies || []).filter(id => P[id]);
-    answers = (answers || []).filter(id => P[id]);
-    if (!fromHistory) logHist(lines, icon, kind, replies, answers);
-    ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length || answers.length ? ' hasreplies' : '');
+    answers = (answers || []).filter(id => P[id] || id === PAIN_SCALE);
+    if (!fromHistory) logHist(lines, ic, kind, replies, answers);
+    // 3行以上のときは、行の間をつめて、「未確認」の印は最後に1つだけ出す（1画面に入るように）
+    const multi = lines.length >= 3;
+    ov.className = 'show' + (kind ? ' ' + kind : '') + (replies.length || answers.length ? ' hasreplies' : '') + (multi ? ' multi' : '');
     // 看護師の返事を見せたら帯を出す。はい／いいえの答えを見せている間も、そのまま出しておく
     // ただし、選択肢から答えてもらう返事（「食べられないものを、下から選んでください」など）では帯を出さず、選択肢を広く見せる
-    if (kind === 'reply') { if (answers.length) hideBar(); else syncBar(true); }
+    if (kind === 'reply' || kind === 'urgent') { if (answers.length) hideBar(); else syncBar(true); }
+    else if (kind === 'noyn') hideBar();   // 「どれに近いですか？」など、はい／いいえ では答えない質問
     else if (!(kind && kind.startsWith('yn-'))) syncBar();
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
       kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩‍⚕️ ➜') : null,
-      icon ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon) : null,
+      ic ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon(ic)) : null,
       lines.map(l => biEl(l, 'huge')),
+      multi && lines.some(l => !l.ok) ? el('span', { class: 'unv' }, lines.some(l => l.missing) ? '訳なしを含む' : '未確認') : null,
+      explain ? el('div', { class: 'ovgo' },
+        el('button', { class: 'bigbtn', onclick: e => { e.stopPropagation(); goExplain(explain.id, explain.only); } },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, '📋'),
+          el('span', { class: 'gotx', lang: 'ja' }, '続けて説明する：' + (explain.only ? explain.only.map(id => P[id].short || P[id].ja).join('・') : P[explain.id].ja)))) : null,
       el('div', { class: 'ovbtns' },
         el('button', { class: 'ovspk', 'aria-label': 'もう一度読み上げる', onclick: e => { e.stopPropagation(); speakLines(lines); } }, '🔊'),
         el('button', { class: 'ovclose', 'aria-label': 'とじる' }, '✕')),
@@ -821,17 +992,30 @@
   }
   // 患者さんが答えを選ぶところ（患者さんの言葉を大きく、日本語を小さく）。選んだ答えには、看護師が返事を選べる
   function answerBox(answers) {
+    if (answers.includes(PAIN_SCALE)) return painScaleBox();
     const head = line(get('ui_pickAnswer'));
     return el('div', { class: 'replies answers', onclick: e => e.stopPropagation() },
       el('div', { class: 'rph' }, '👉 ', biEl(head, 'sm')),
       el('div', { class: 'rpgrid' }, answers.map(id => {
         const a = get(id), ln = line(a);
         return el('button', { class: 'rp ans', onclick: () => { showLines([ln], a.icon, 'answer', false, repliesFor(a)); } },
-          el('span', { class: 'ic', 'aria-hidden': 'true' }, a.icon || ''),
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(a.icon)),
           el('span', { class: 'rpt' },
             el('span', { class: 'rj', lang: curLang().voice }, ln.p),
             ln.p !== a.ja ? el('span', { class: 'rpp', lang: 'ja' }, a.ja) : null));
       })));
+  }
+  // 痛みの強さを、数字（0〜10）か顔の絵を指でさして答えてもらう。選んだ強さを大きく見せて、看護師が返事を選べる
+  function painScaleBox() {
+    const pick = n => {
+      const l = line(get('pl' + levelGroup(n)));
+      showLines([{ p: n + ' / 10 — ' + l.p, j: n + ' / 10 — ' + l.j, ok: l.ok, missing: l.missing }], '🤕', 'answer', false, repliesOfCat('pain'));
+    };
+    return el('div', { class: 'replies answers ovscale', onclick: e => e.stopPropagation() },
+      el('div', { class: 'rph' }, '👉 ', biEl(line(get('ui_pickAnswer')), 'sm')),
+      el('div', { class: 'levels' }, range(11).map(n => el('button', { class: 'lv lv' + n, onclick: () => pick(n) }, String(n)))),
+      el('div', { class: 'faces' }, range(6).map(i => el('button', { class: 'facebtn', onclick: () => pick(i * 2) },
+        face(i), biEl(line(get('pl' + i)), 'xs center')))));
   }
   // 看護師が返事を選ぶところ（日本語を大きく、患者さんの言葉を小さく）
   function replyBox(replies) {
@@ -839,26 +1023,40 @@
       el('div', { class: 'rph' }, '↩ 返事を選ぶ（患者さんの言葉で表示します）'),
       el('div', { class: 'rpgrid' }, replies.map(id => {
         const r = get(id), ln = line(r);
-        return el('button', { class: 'rp', onclick: () => showLines([ln], r.icon, 'reply', false, [], answersFor(r)) },
-          el('span', { class: 'ic', 'aria-hidden': 'true' }, r.icon || ''),
+        return el('button', { class: 'rp', onclick: () => showLines([ln], r.icon, 'reply', false, [], answersFor(r), explainOf(r)) },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(r.icon)),
           el('span', { class: 'rpt' },
             el('span', { class: 'rj', lang: 'ja' }, r.ja),
             ln.p !== r.ja ? el('span', { class: 'rpp', lang: curLang().voice }, ln.p) : null));
       })));
   }
   // 大きく見せる画面が1画面に入らないときは、入るまで文字や選択肢を小さくする（スクロールしなくてよいように）
+  // box の中身が1画面に入るまで、--f（文字や絵の倍率）を小さくする。それでも入らないときだけスクロールする
+  function fitBox(box) {
+    let f = 1;
+    box.style.setProperty('--f', f);
+    while (box.scrollHeight > box.clientHeight + 1 && f > 0.4) {
+      f = Math.round((f - 0.05) * 100) / 100;
+      box.style.setProperty('--f', f);
+    }
+  }
+  // 上の大きな文字・絵から小さくなる（選択肢の文字は、読めるように 85% より小さくしない）
   function fitOv() {
     const ov = document.getElementById('ov');
     if (!ov || !ov.className) return;
-    let f = 1;
-    ov.style.setProperty('--f', f);
-    // 上の大きな文字・絵から小さくなる（選択肢の文字は、読めるように 85% より小さくしない）。それでも入らないときだけスクロールする
-    while (ov.scrollHeight > ov.clientHeight + 1 && f > 0.4) {
-      f = Math.round((f - 0.05) * 100) / 100;
-      ov.style.setProperty('--f', f);
-    }
+    fitBox(ov);
   }
-  window.addEventListener('resize', fitOv);
+  // 検査・処置の説明（1枚ずつの手順）と、数字・時間の画面も、スクロールしなくても全部見えるようにする
+  function fitContent() {
+    const c = document.getElementById('content');
+    if (c && c.querySelector('.stepcard, .numview, .pain')) fitBox(c);
+  }
+  // 言語を選ぶ画面も（11言語あるので）スクロールしなくても全部見えるようにする
+  function fitPicker() {
+    const p = document.querySelector('#app > .picker');
+    if (p) fitBox(p);
+  }
+  window.addEventListener('resize', () => { fitOv(); fitContent(); fitPicker(); });
   function closeOv() {
     const ov = document.getElementById('ov');
     if (ov && ov.className) { ov.className = ''; ov.innerHTML = ''; stopSpeak(); }
@@ -866,7 +1064,8 @@
   }
   // 「はい／いいえ／わからない」は、最初から出さない（一覧が見にくくなるので）。
   // 看護師が質問する画面（phrases.js の "yesno": true）で、質問を大きく見せている間と、
-  // 看護師の返事を見せている間（「眠剤を飲みますか？」などに答えられるように）だけ出す
+  // 看護師の返事を見せている間（「眠剤を飲みますか？」などに答えられるように）だけ出す。
+  // 検査・処置・入退院の説明を1枚ずつ見せている間も出す（「わかりましたか？」を押さなくても答えられるように）
   function hideBar() { const yn = document.getElementById('bar'); if (yn) yn.hidden = true; }
   function syncBar(showNow) {
     const yn = document.getElementById('bar');
@@ -874,7 +1073,67 @@
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
     const ov = document.getElementById('ov');
     const showing = !!(ov && ov.className);
-    yn.hidden = !(showNow || (cat.yesno && showing));
+    const stepping = cat.view === 'explain' && !!(expl.proc && P[expl.proc]);
+    yn.hidden = !(showNow || (cat.yesno && (showing || stepping)));
+    // 説明を見せている間は、説明の文が隠れないように細いバーにする（大きく見せる画面のときは、いつもの大きさ）
+    yn.classList.toggle('slim', stepping && !showing && !showNow);
+    fitContent();
+  }
+
+  /* ---------- 🚨 急ぎのとき（看護師モードのみ。どの画面からでもすぐ出せる） ---------- */
+  function urgentItems() {
+    const c = CATS.find(x => x.id === 'urgent');
+    return phrasesOf('urgent').concat(((c && c.items) || []).filter(id => P[id]).map(id => P[id]));
+  }
+  function openUrgent() {
+    const sheet = el('div', { class: 'sheet urgentsheet' },
+      el('div', { class: 'sheethead' }, el('h2', {}, '🚨 急ぎのとき'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
+      el('p', { class: 'note' }, 'タップすると、患者さんの言葉で大きく表示して読み上げます。下に「はい／いいえ」も出ます。'),
+      el('div', { class: 'grid urgentgrid' }, urgentItems().map(p => {
+        const ln = line(p);
+        return el('button', { class: 'card urgent', onclick: () => { closeModal(); showLines([ln], p.icon, 'urgent', false, [], answersFor(p), explainOf(p)); } },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
+          biEl(ln));
+      })));
+    openModal(sheet);
+    fitBox(sheet);   // スクロールしなくても全部見えるように
+  }
+
+  /* ---------- 🖨 紙の指差しシート（タブレットが使えないときのために印刷する） ---------- */
+  function openPrintSheet() {
+    const L = curLang();
+    const pline = p => line(p);
+    const item = p => el('div', { class: 'pitem' },
+      el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
+      el('div', { class: 'pt' }, el('div', { class: 'pp', lang: L.voice }, pline(p).p), el('div', { class: 'pj', lang: 'ja' }, p.ja)));
+    const sec = (title, ps) => ps.length ? el('section', { class: 'psec' },
+      el('h3', {}, el('span', { lang: L.voice }, title.p), title.j !== title.p ? el('small', {}, '　' + title.j) : null),
+      el('div', { class: 'pgrid' }, ps.map(item))) : null;
+    const catTitle = id => line(CATS.find(c => c.id === id) || { ja: id, text: {} });
+    const yn = ['yes', 'no', 'dontknow'].map(get);
+    openModal(el('div', { class: 'sheet printsheet' },
+      el('div', { class: 'sheethead noprint' },
+        el('h2', {}, '🖨 紙の指差しシート（' + L.jaName + '）'),
+        el('div', { class: 'spacer' }),
+        el('button', { class: 'hbtn dark', onclick: () => { document.body.classList.add('printing'); window.print(); } }, '🖨 印刷'),
+        el('button', { class: 'hbtn dark', onclick: openSettings }, '← 設定'),
+        el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
+      el('p', { class: 'note noprint' }, 'タブレットが使えないとき（充電切れ・故障など）のための紙です。今の言語（' + L.jaName + '）で印刷します。ほかの言語は、言語を選びなおしてから印刷してください。訳はまだ確認していないものがあります。'),
+      el('div', { class: 'phead' },
+        el('div', { class: 'ptitle', lang: L.voice }, '🌐 ' + line(get('ui_printTitle')).p),
+        el('div', { class: 'phow', lang: L.voice }, '👉 ' + line(get('ui_printHow')).p),
+        el('div', { class: 'phowj' }, '指差し会話シート（' + L.jaName + '）　伝えたいことを、指でさしてもらってください')),
+      el('div', { class: 'pyn' }, yn.map((p, i) => el('div', { class: 'pynb ' + ['yes', 'no', 'dk'][i] },
+        el('span', { class: 'ic' }, p.icon), el('div', {}, el('div', { class: 'pp', lang: L.voice }, pline(p).p), el('div', { class: 'pj' }, p.ja))))),
+      el('section', { class: 'psec' },
+        el('h3', {}, el('span', { lang: L.voice }, line(get('ui_howMuch')).p), el('small', {}, '　' + get('ui_howMuch').ja)),
+        el('div', { class: 'pscale' }, range(11).map(i => el('div', { class: 'pnum' }, face(Math.round(i / 2)), el('b', {}, String(i)))))),
+      sec(catTitle('condition'), phrasesOf('condition')),
+      sec(catTitle('request'), phrasesOf('request')),
+      sec(catTitle('food'), phrasesOf('food').concat(phrasesOf('diet'))),
+      sec(catTitle('ask'), phrasesOf('ask').filter(p => !p.answers || p.answers.length < 3)),
+      sec(catTitle('nurse'), phrasesOf('nurse')),
+      el('p', { class: 'pfoot' }, '指差し会話シート　※翻訳には、まだ確認していないものがあります。大事な説明は医療通訳を使ってください。')), true);
   }
 
   /* ---------- ✍ 入力して訳す（看護師モードのみ） ----------
@@ -1202,6 +1461,8 @@
     openModal(el('div', { class: 'sheet' },
       el('div', { class: 'sheethead' }, el('h2', {}, '⚙ 設定（看護師用）'), el('button', { class: 'hbtn dark', onclick: closeModal }, '✕ 閉じる')),
       row('未確認の翻訳', el('button', { class: 'bigbtn', onclick: () => openUnverified() }, '📋 未確認の一覧を見る（' + unverifiedRows('all').length + '件）')),
+      row('紙の指差しシート', el('button', { class: 'bigbtn ghost', onclick: openPrintSheet }, '🖨 ' + curLang().jaName + 'のシートを見る・印刷する'),
+        el('p', { class: 'note' }, 'タブレットが使えないとき（充電切れなど）のために、紙に印刷しておけます。')),
       row('自由な質問をしたいとき', el('ul', { class: 'guide' },
         el('li', {}, el('b', {}, 'パソコンの Chrome / Edge'), ' なら、上の「✍ 入力して訳す」で、外部に送らずに翻訳できます' + (hasMT ? '（この端末で使えます）。' : '（この端末では使えません）。')),
         el('li', {}, 'タブレットでは、', el('b', {}, '病院で許可された翻訳アプリ'), 'を使ってください。'),

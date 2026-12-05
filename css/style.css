@@ -32,8 +32,10 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 /* ベトナム語などの記号（ế ữ など）を正しく表示できる文字の形を使う */
-:lang(vi), :lang(en), :lang(pt) { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+:lang(vi), :lang(en), :lang(pt), :lang(fil), :lang(id), :lang(es) { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
 :lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+:lang(ne) { font-family: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", system-ui, sans-serif; }
+:lang(my) { font-family: "Myanmar Text", "Noto Sans Myanmar", "Myanmar Sangam MN", Padauk, system-ui, sans-serif; line-height: 1.6; }
 :lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; word-break: keep-all; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 4px solid #ff9800; outline-offset: 2px; }
@@ -225,6 +227,12 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
 .yn .ic { font-size: calc(48px * var(--k)); font-weight: 900; line-height: 1; }
 .yn .bi .p { font-size: calc(30px * var(--k)); }
 .yn .bi .j { color: rgba(255, 255, 255, .88); font-size: calc(17px * var(--k)); }
+/* 説明を1枚ずつ見せている間の細いバー（説明の文が隠れないように） */
+#bar.slim { gap: 8px; padding: 6px 10px; }
+#bar.slim .yn { flex-direction: row; gap: 8px; min-height: calc(58px * var(--k)); padding: 4px 8px; border-radius: 14px; text-align: left; }
+#bar.slim .yn .ic { font-size: calc(30px * var(--k)); }
+#bar.slim .yn .bi .p { font-size: calc(22px * var(--k)); }
+#bar.slim .yn .bi .j { font-size: calc(13px * var(--k)); margin-top: 0; }
 
 /* ---------- 大きく見せる画面 ---------- */
 #ov {
@@ -251,6 +259,10 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
 #ov .bi.huge .j { font-size: calc(min(34px, 4.2vw) * var(--k) * var(--f, 1)); }
 .bi.huge .p { font-size: calc(min(60px, 7vw) * var(--k)); }
 .bi.huge .j { font-size: calc(min(34px, 4.2vw) * var(--k)); }
+/* 「続けて説明する」（返事から、検査・処置の説明へそのまま移る） */
+.ovgo { display: flex; justify-content: center; margin-top: calc(12px * var(--f, 1)); }
+.ovgo .bigbtn { min-height: calc(64px * max(var(--f, 1), .75)); padding-left: 24px; padding-right: 24px; }
+.ovgo .gotx { font-size: calc(22px * var(--k) * max(var(--f, 1), .8)); font-weight: 800; }
 .ovbtns { display: flex; justify-content: center; gap: 24px; margin-top: calc(10px * var(--f, 1)); }
 .ovbtns button {
   width: calc(88px * max(var(--f, 1), .7)); height: calc(88px * max(var(--f, 1), .7));
@@ -425,6 +437,30 @@ body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
 /* 小さな場所では「未確認」の印を省く（一覧ではすべて確認できる） */
 .sumbar .unv, .facebtn .unv, .fig .unv, .subh .unv { display: none; }
 
+/* 痛み：1画面に入るように（--f は app.js の fitBox が決める。文字は 70% より小さくしない） */
+.pain, #painsum { --ff: max(var(--f, 1), .7); }
+.pain { gap: calc(16px * var(--f, 1)); }
+.pain .col { gap: calc(16px * var(--f, 1)); }
+.pain .panel { padding: calc(14px * var(--f, 1)); }
+.pain .step { margin-bottom: calc(12px * var(--f, 1)); }
+.pain .stepnum { width: calc(48px * var(--ff)); height: calc(48px * var(--ff)); font-size: calc(24px * var(--ff)); }
+.pain .step .bi .p { font-size: calc(26px * var(--k) * var(--ff)); }
+.pain .step .bi .j { font-size: calc(16px * var(--k) * var(--ff)); }
+.pain .bodysvg { max-height: calc(62vh * var(--f, 1)); }
+.pain .subh { margin-top: calc(14px * var(--f, 1)); }
+.pain .chips { gap: calc(10px * var(--f, 1)); margin-top: calc(12px * var(--f, 1)); }
+.pain .chip { min-height: calc(66px * var(--k) * var(--ff)); padding: calc(8px * var(--f, 1)) 14px; }
+.pain .chip .ic { font-size: calc(30px * var(--k) * var(--ff)); }
+.pain .chip .bi.sm .p { font-size: calc(21px * var(--k) * var(--ff)); }
+.pain .chip .bi.sm .j { font-size: calc(15px * var(--k) * var(--ff)); }
+.pain .lv { min-height: calc(64px * var(--k) * var(--ff)); font-size: calc(28px * var(--k) * var(--ff)); }
+.pain .faces { gap: calc(8px * var(--f, 1)); margin-top: calc(12px * var(--f, 1)); }
+.pain .facesvg { max-width: calc(88px * var(--f, 1)); }
+.pain .facebtn .bi.xs .p { font-size: calc(16px * var(--k) * var(--ff)); }
+.pain .facebtn .bi.xs .j { font-size: calc(12px * var(--k) * var(--ff)); }
+#painsum { margin-top: calc(16px * var(--f, 1)); padding-top: calc(12px * var(--f, 1)); padding-bottom: calc(16px * var(--f, 1)); }
+#painsum .bigbtn { min-height: calc(60px * var(--ff)); }
+
 /* ---------- 数字・時間 ---------- */
 .numwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .disp {
@@ -529,32 +565,65 @@ body.patient .picker .note { display: none; }
 
 /* ---------- 📋検査・処置の説明 ---------- */
 .stephead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.stephead .bigbtn { min-height: 60px; }
+.stephead .bigbtn { min-height: calc(60px * max(var(--f, 1), .75)); }
 .stepttl { display: flex; align-items: center; gap: 10px; flex: 1 1 300px; }
-.stepttl .ic { font-size: calc(40px * var(--k)); }
-.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 0; }
+.stepttl .ic { font-size: calc(40px * var(--k) * max(var(--f, 1), .7)); }
+/* 説明の中で選べる手順（血糖を測る回数など） */
+.choicerow { margin-top: calc(10px * var(--f, 1)); align-items: center; }
+.choicerow .chlb { font-weight: 800; color: var(--sub); }
+.choicerow .chip { min-height: calc(56px * var(--k) * max(var(--f, 1), .75)); padding: 4px 18px; font-size: calc(22px * var(--k) * max(var(--f, 1), .8)); font-weight: 800; }
+.choicerow .chip.on { border-color: var(--pri); background: var(--pri-l); box-shadow: 0 0 0 2px var(--pri) inset; }
+/* 説明の名前を読み上げるボタン */
+.ttlspk { flex: none; width: calc(56px * max(var(--f, 1), .8)); height: calc(56px * max(var(--f, 1), .8)); border-radius: 50%; border: 3px solid var(--pri); background: #fff; color: var(--pri); font-size: calc(26px * max(var(--f, 1), .8)); }
+.ttlspk:active { background: var(--pri-l); }
+/* 手順のボタン（番号・絵・短い名前）。必要なものだけ押して見せられる */
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--f, 1)); margin: calc(14px * var(--f, 1)) 0 0; }
 .dot {
-  width: 52px; height: 52px;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: calc(52px * max(var(--f, 1), .8));
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px;
   border: 3px solid var(--line);
   background: #fff;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--sub);
+  font-size: calc(17px * var(--k) * max(var(--f, 1), .8));
+  font-weight: 700;
+  color: var(--ink);
 }
-.dot.done { background: var(--pri-l); border-color: var(--pri-l); color: var(--pri); }
+.dot .no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.7em; height: 1.7em;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--sub);
+  font-weight: 800;
+  font-size: .9em;
+}
+.dot .ic { font-size: 1.25em; line-height: 1; }
+.dot .lb { white-space: nowrap; }
+.dot.done { background: var(--pri-l); border-color: var(--pri-l); }
+.dot.done .no { background: var(--pri); color: #fff; }
 .dot.on { background: var(--pri); border-color: var(--pri); color: #fff; }
+.dot.on .no { background: #fff; color: var(--pri); }
 .stepcard {
   position: relative;
-  padding: 18px 20px 22px;
+  padding: calc(18px * var(--f, 1)) 20px calc(22px * var(--f, 1));
   text-align: center;
   background: #fff;
   border: 3px solid var(--pri);
   border-radius: 22px;
 }
 .stepno { position: absolute; top: 12px; left: 18px; font-size: 20px; font-weight: 800; color: var(--sub); }
-.stepcard { margin-top: 14px; }
-.stepcard .ovic { font-size: calc(80px * var(--k)); }
+.stepcard { margin-top: calc(14px * var(--f, 1)); }
+.stepcard .ovic { font-size: calc(80px * var(--k) * var(--f, 1)); }
+/* 説明の文字：1画面に入らないときは app.js の fitBox が --f を小さくする */
+#content .stepcard .bi.huge .p { font-size: calc(min(60px, 7vw) * var(--k) * var(--f, 1)); }
+#content .stepcard .bi.huge .j { font-size: calc(min(34px, 4.2vw) * var(--k) * max(var(--f, 1), .6)); }
+.steprow { margin-top: calc(14px * var(--f, 1)); }
+.steprow .bigbtn { min-height: calc(72px * max(var(--f, 1), .75)); }
 .stepcard .ovspk {
   position: absolute;
   top: 12px; right: 14px;
@@ -745,7 +814,7 @@ body.patient .picker .note { display: none; }
   .tab .bi .p { font-size: calc(17px * var(--k)); }
   .tab .bi .j { font-size: calc(12px * var(--k)); }
   .pain, .numwrap { grid-template-columns: minmax(0, 1fr); }
-  .bodysvg { max-height: 46vh; }
+  .bodysvg, .pain .bodysvg { max-height: calc(46vh * var(--f, 1)); }
   .langgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .yn { flex-direction: column; gap: 2px; text-align: center; }
   .yn .ic { font-size: calc(36px * var(--k)); }
@@ -783,3 +852,187 @@ body.patient .picker .note { display: none; }
 .rp.ans { border-color: #b8860b; }
 .rp.ans:active { background: #ffefb3; }
 .replies.answers + .replies { margin-top: 10px; }
+/* 痛みの強さを数字・顔の絵で答える（大きく見せる画面の下） */
+.ovscale .levels { margin-top: calc(6px * var(--f, 1)); }
+.ovscale .lv { min-height: calc(60px * var(--k) * max(var(--f, 1), .7)); font-size: calc(26px * var(--k) * max(var(--f, 1), .7)); }
+.ovscale .faces { margin-top: calc(8px * var(--f, 1)); }
+.ovscale .facesvg { max-width: calc(72px * max(var(--f, 1), .6)); }
+.ovscale .facebtn .bi.xs .p { font-size: calc(15px * var(--k) * max(var(--f, 1), .8)); }
+.ovscale .facebtn .bi.xs .j { font-size: calc(12px * var(--k) * max(var(--f, 1), .8)); }
+
+/* ---------- 数字・時間：1画面に入るように（--f は app.js の fitBox が決める） ---------- */
+.numview { --ff: max(var(--f, 1), .7); }
+.numview .numqs { grid-template-columns: repeat(auto-fill, minmax(calc(190px * var(--k) * var(--ff)), 1fr)); gap: calc(10px * var(--f, 1)); margin-bottom: calc(12px * var(--f, 1)); }
+.numview .card.sm { min-height: calc(64px * var(--k) * var(--f, 1)); padding-top: calc(6px * var(--f, 1)); padding-bottom: calc(6px * var(--f, 1)); }
+.numview .card.sm .ic { font-size: calc(30px * var(--k) * var(--ff)); }
+.numview .card.sm .bi .p { font-size: calc(20px * var(--k) * var(--ff)); }
+.numview .card.sm .bi .j { font-size: calc(14px * var(--k) * var(--ff)); }
+.numseg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: calc(12px * var(--f, 1)); }
+.numseg button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: calc(60px * var(--k) * var(--ff));
+  padding: 4px 12px;
+  background: #fff; border: 3px solid var(--line); border-radius: 16px; color: var(--ink);
+}
+.numseg .ic { font-size: calc(30px * var(--k) * var(--ff)); }
+.numseg button.on { background: var(--pri); border-color: var(--pri); color: #fff; }
+.numseg button.on .bi .j { color: rgba(255, 255, 255, .85); }
+.numseg button.on .unv { display: none; }
+.npcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.npr > .chips:first-child, .npr > .disp:first-child { margin-top: 0; }
+.numview .disp { min-height: calc(110px * var(--k) * var(--f, 1)); }
+.numview .disp .bi.big .p { font-size: calc(38px * var(--k) * var(--ff)); }
+.numview .disp .bi.big .j { font-size: calc(22px * var(--k) * var(--ff)); }
+.numview .keys { gap: calc(10px * var(--f, 1)); margin-top: calc(12px * var(--f, 1)); }
+.numview .key { min-height: calc(76px * var(--k) * var(--f, 1)); font-size: calc(36px * var(--k) * var(--ff)); }
+.numview .chips { gap: calc(10px * var(--f, 1)); margin-top: calc(12px * var(--f, 1)); }
+.numview .chip { min-height: calc(62px * var(--k) * var(--ff)); padding: calc(6px * var(--f, 1)) 14px; }
+.numview .min-chip { font-size: calc(26px * var(--k) * var(--ff)); }
+.numview .btnrow { margin-top: calc(14px * var(--f, 1)); }
+.numview .bigbtn { min-height: calc(72px * var(--ff)); }
+.numview .dial { margin-top: 0; }
+.numview .dialsvg { max-width: calc(380px * var(--f, 1)); }
+.numview .subh { margin-top: calc(8px * var(--f, 1)); text-align: center; }
+.numview .min-chip { min-width: calc(80px * var(--ff)); }
+@media (max-width: 640px) { .npcols { grid-template-columns: minmax(0, 1fr); } }
+/* 数字・時間の画面では、小さな場所の「未確認」の印を省く（一覧は ⚙設定 で確認できる。大きく見せたときには出る） */
+.numview .unv { display: none; }
+.numview .numqs { grid-template-columns: repeat(auto-fill, minmax(calc(150px * var(--k) * var(--ff)), 1fr)); }
+.numview .card.sm { min-height: calc(54px * var(--k) * var(--ff)); gap: 8px; padding-left: 10px; padding-right: 26px; }
+.numview .card.sm .bi .p { font-size: calc(18px * var(--k) * var(--ff)); line-height: 1.15; }
+.numview .card.sm .bi .j { font-size: calc(12px * var(--k) * var(--ff)); line-height: 1.2; }
+.numview .card.sm .ic { font-size: calc(26px * var(--k) * var(--ff)); }
+.numview .chip .bi.sm .p { font-size: calc(21px * var(--k) * var(--ff)); }
+.numview .chip .bi.sm .j { font-size: calc(14px * var(--k) * var(--ff)); }
+.numview .chip .ic { font-size: calc(26px * var(--k) * var(--ff)); }
+.numview .chip { min-height: calc(54px * var(--k) * var(--ff)); }
+.numview .bigbtn { min-height: calc(60px * var(--ff)); }
+.numview .bi.btn .p { font-size: calc(20px * var(--k) * var(--ff)); }
+.numview .disp { min-height: calc(90px * var(--k) * var(--f, 1)); }
+.numview .numseg button { min-height: calc(52px * var(--k) * var(--ff)); }
+.numview .numqs { grid-template-columns: repeat(auto-fit, minmax(calc(150px * var(--k)), 1fr)); }
+.numview .card.sm { padding-right: 34px; }
+.numview .card.sm .bi .p { font-size: calc(18px * var(--k) * max(var(--f, 1), .9)); }
+.numview .card.sm .bi .j { font-size: calc(13px * var(--k) * max(var(--f, 1), .9)); }
+
+/* ---------- 絵のアイコン（便の形・おしっこの色） ---------- */
+svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: middle; }
+.rp .ic svg.pic { width: calc(56px * var(--k) * max(var(--f, 1), .8)); height: calc(56px * var(--k) * max(var(--f, 1), .8)); }
+.ovic svg.pic { width: 1.1em; height: 1.1em; }
+
+/* ---------- 🚨 急ぎのとき ---------- */
+.hbtn.urgentbtn { background: #c62828; border-color: #ffcdd2; }
+.hbtn.urgentbtn:active { background: #8e0000; }
+.urgentgrid { grid-template-columns: repeat(auto-fill, minmax(calc(260px * var(--k)), 1fr)); }
+.card.urgent { border-color: #e57373; }
+.card.urgent:active { background: #ffebee; }
+#ov.urgent { background: #fff5f5; }
+
+/* ---------- 💊 薬の飲み方 ---------- */
+.numseg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.medgrp .subh { margin-top: calc(8px * var(--f, 1)); }
+.medgrp:first-child .subh { margin-top: 0; }
+.medgrp .chips { margin-top: calc(4px * var(--f, 1)); gap: calc(8px * var(--f, 1)); }
+.numview .medpanel .chip { min-height: calc(48px * var(--k) * var(--ff)); padding: calc(4px * var(--f, 1)) 10px; gap: 6px; }
+.numview .medpanel .chip .bi.sm .p { font-size: calc(18px * var(--k) * var(--ff)); }
+.numview .medpanel .chip .bi.sm .j { font-size: calc(12px * var(--k) * var(--ff)); }
+.numview .medpanel .chip .ic { font-size: calc(22px * var(--k) * var(--ff)); }
+.medsum {
+  margin-top: calc(12px * var(--f, 1));
+  padding: calc(8px * var(--f, 1)) 12px;
+  min-height: calc(60px * var(--f, 1));
+  background: var(--warn-bg);
+  border: 3px solid var(--warn);
+  border-radius: 16px;
+}
+.medsum .placeholder { font-size: 30px; color: #b0a070; font-weight: 800; text-align: center; }
+.medsum .stack { gap: 4px; }
+.medsum .bi.sm .p { font-size: calc(19px * var(--k) * var(--ff)); }
+.medsum .bi.sm .j { font-size: calc(13px * var(--k) * var(--ff)); }
+.medsum .unv { display: none; }
+
+/* ---------- 🖨 紙の指差しシート ---------- */
+.printsheet .phead { margin: 6px 0 12px; padding: 10px 14px; border: 3px solid var(--pri); border-radius: 14px; }
+.printsheet .ptitle { font-size: 26px; font-weight: 800; }
+.printsheet .phow { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.printsheet .phowj { font-size: 14px; color: var(--sub); margin-top: 4px; }
+.pyn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.pynb { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; color: #fff; }
+.pynb .ic { font-size: 40px; font-weight: 900; }
+.pynb .pp { font-size: 26px; font-weight: 800; }
+.pynb .pj { font-size: 14px; opacity: .9; }
+.pynb.yes { background: var(--yes); } .pynb.no { background: var(--no); } .pynb.dk { background: var(--dk); }
+.psec { margin: 12px 0; }
+.psec h3 { margin: 0 0 6px; padding: 4px 10px; font-size: 20px; background: var(--pri-l); border-radius: 8px; }
+.psec h3 small { font-size: 13px; color: var(--sub); font-weight: 600; }
+.pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pitem { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; break-inside: avoid; page-break-inside: avoid; }
+.pitem .ic { flex: none; font-size: 26px; }
+.pitem .pp { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.pitem .pj { font-size: 12px; color: var(--sub); line-height: 1.25; }
+.pscale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.pnum { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 2px solid var(--line); border-radius: 10px; }
+.pnum .facesvg { width: 100%; max-width: 48px; height: auto; }
+.pnum b { font-size: 22px; }
+.pfoot { margin-top: 12px; font-size: 12px; color: var(--sub); }
+@media print {
+  body.printing .printsheet { font-size: 10pt; }
+  body.printing .printsheet .pitem, body.printing .pynb, body.printing .pnum { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.printing .psec { break-inside: auto; }
+  body.printing .psec h3 { break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.medtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: calc(10px * var(--f, 1)); }
+.medtabs button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: calc(6px * var(--f, 1)) 4px;
+  background: #fff; border: 2px solid var(--line); border-radius: 12px; color: var(--ink);
+}
+.medtabs .no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--line); font-weight: 800; font-size: 15px; }
+.medtabs button.done .no { background: var(--yes); color: #fff; }
+.medtabs button.on { border-color: var(--pri); box-shadow: 0 0 0 2px var(--pri) inset; background: var(--pri-l); }
+.medtabs .bi.xs .p { font-size: calc(14px * var(--k)); line-height: 1.15; }
+.medtabs .bi.xs .j { font-size: calc(11px * var(--k)); }
+.medtabs .unv { display: none; }
+.medpanel .npr .medsum { margin-top: 0; }
+.numview .medpanel .chip { min-height: calc(56px * var(--k) * var(--ff)); padding: calc(6px * var(--f, 1)) 12px; }
+.numview .medpanel .chip .bi.sm .p { font-size: calc(20px * var(--k) * var(--ff)); }
+.numview .medpanel .chip .bi.sm .j { font-size: calc(13px * var(--k) * var(--ff)); }
+.numview .medpanel .chip .ic { font-size: calc(26px * var(--k) * var(--ff)); }
+.medpanel .npl > .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--k) * var(--ff)), 1fr)); gap: calc(8px * var(--f, 1)); margin-top: 0; }
+.medpanel .npl > .chips .chip { align-items: center; }
+/* 3行以上を大きく見せるとき（薬の飲み方・痛みのまとめなど） */
+#ov.multi .bi.huge { margin: calc(2px * var(--f, 1)) 0 calc(6px * var(--f, 1)); }
+#ov.multi .bi.huge .p { font-size: calc(min(40px, 5vw) * var(--k) * var(--f, 1)); line-height: 1.2; }
+#ov.multi .bi.huge .j { font-size: calc(min(22px, 2.8vw) * var(--k) * max(var(--f, 1), .7)); }
+#ov.multi .bi.huge .unv { display: none; }
+#ov.multi .ovic { font-size: calc(64px * var(--k) * var(--f, 1)); }
+.medview .medpanel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.urgentsheet .urgentgrid { grid-template-columns: repeat(auto-fill, minmax(calc(230px * var(--k) * max(var(--f, 1), .8)), 1fr)); gap: calc(10px * var(--f, 1)); }
+.urgentsheet .card.urgent { min-height: calc(70px * var(--k) * var(--f, 1)); padding-top: calc(8px * var(--f, 1)); padding-bottom: calc(8px * var(--f, 1)); }
+.urgentsheet .card.urgent .ic { font-size: calc(40px * var(--k) * max(var(--f, 1), .7)); }
+.urgentsheet .card.urgent .bi .p { font-size: calc(24px * var(--k) * max(var(--f, 1), .75)); }
+.urgentsheet .card.urgent .bi .j { font-size: calc(15px * var(--k) * max(var(--f, 1), .8)); }
+.urgentsheet .card.urgent .unv { display: none; }
+.urgentsheet .note { margin: calc(6px * var(--f, 1)) 0; }
+.sheet.urgentsheet { width: min(1200px, 100%); }
+
+/* 言語を選ぶ画面：11言語が1画面に入るように、--f で小さくする（fitPicker） */
+.picker { justify-content: safe center; gap: calc(18px * var(--f, 1)); padding: calc(20px * var(--f, 1)) 20px; }
+.pk-globe { font-size: calc(56px * var(--f, 1)); }
+.pk-head { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; max-width: 1150px; line-height: 1.5; font-size: calc(18px * var(--k) * max(var(--f, 1), .7)); }
+.langgrid { grid-template-columns: repeat(auto-fill, minmax(calc(240px * var(--k) * max(var(--f, 1), .6)), 1fr)); gap: calc(14px * var(--f, 1)); width: min(1200px, 100%); }
+.langpick { min-height: calc(118px * var(--k) * var(--f, 1)); gap: calc(4px * var(--f, 1)); padding: calc(8px * var(--f, 1)) 8px; }
+.langpick .nm { font-size: calc(36px * var(--k) * max(var(--f, 1), .6)); }
+.langpick .flags { font-size: calc(30px * var(--k) * max(var(--f, 1), .6)); }
+.langpick .ja { font-size: calc(15px * max(var(--f, 1), .8)); }
+/* 訳が長い言語（タガログ語・インドネシア語など）でも、薬の画面と急ぎの画面が1画面に入るように */
+.numview.medview { --ff: max(var(--f, 1), .6); }
+.medview .medpanel { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.medview .medpanel .npl > .chips { grid-template-columns: repeat(auto-fill, minmax(calc(190px * var(--k) * var(--ff)), 1fr)); }
+.medview .medtabs .bi.xs .p { font-size: calc(14px * var(--k) * max(var(--f, 1), .8)); }
+.medview .medtabs .bi.xs .j { font-size: calc(11px * var(--k) * max(var(--f, 1), .85)); }
+.urgentsheet .urgentgrid { grid-template-columns: repeat(auto-fill, minmax(calc(230px * var(--k) * max(var(--f, 1), .7)), 1fr)); }
+.urgentsheet .card.urgent .bi .p { font-size: calc(24px * var(--k) * max(var(--f, 1), .65)); line-height: 1.15; }
+.urgentsheet .card.urgent .bi .j { font-size: calc(15px * var(--k) * max(var(--f, 1), .7)); }
+.urgentsheet .card.urgent .ic { font-size: calc(40px * var(--k) * max(var(--f, 1), .6)); }
+.urgentsheet .card.urgent { padding-left: calc(12px * max(var(--f, 1), .6)); padding-right: calc(12px * max(var(--f, 1), .6)); gap: calc(10px * var(--f, 1)); hyphens: auto; }
