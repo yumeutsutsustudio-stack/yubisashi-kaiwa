@@ -163,7 +163,7 @@ const PHRASES = {
       "ja": "数字・時間",
       "text": {
         "en":   { "t": "Numbers & time", "checked": false },
-        "zh":   { "t": "数字・时间", "checked": false },
+        "zh":   { "t": "数字/时间", "checked": false },
         "ko":   { "t": "숫자・시간", "checked": false },
         "vi":   { "t": "Số và giờ", "checked": false },
         "pt":   { "t": "Números e horas", "checked": false },
@@ -180,7 +180,7 @@ const PHRASES = {
       "ja": "検査・処置・入退院の説明",
       "text": {
         "en":   { "t": "Tests, procedures & hospital stay", "checked": false },
-        "zh":   { "t": "检查・治疗・住院出院说明", "checked": false },
+        "zh":   { "t": "检查/治疗/住院出院说明", "checked": false },
         "ko":   { "t": "검사・처치・입퇴원 설명", "checked": false },
         "vi":   { "t": "Xét nghiệm, thủ thuật, nhập viện, xuất viện", "checked": false },
         "pt":   { "t": "Exames, procedimentos, internação e alta", "checked": false },
@@ -771,7 +771,7 @@ const PHRASES = {
         "vi":   { "t": "Tôi bị ợ nóng", "checked": false },
         "pt":   { "t": "Estou com azia", "checked": false },
         "tl":   { "t": "May heartburn ako (mahapdi ang sikmura)", "checked": false },
-        "id":   { "t": "Ulu hati saya terasa panas (maag)", "checked": false },
+        "id":   { "t": "Ulu hati saya terasa panas dan perih", "checked": false },
         "ne":   { "t": "मेरो छाती पोलेको छ (एसिडिटी)", "checked": false },
         "my":   { "t": "ရင်ပူသည်", "checked": false },
         "es":   { "t": "Tengo acidez", "checked": false },
@@ -931,7 +931,7 @@ const PHRASES = {
         "zh":   { "t": "我起了疹子", "checked": false },
         "ko":   { "t": "두드러기(발진)가 났어요", "checked": false },
         "vi":   { "t": "Tôi bị nổi mẩn", "checked": false },
-        "pt":   { "t": "Apareceram manchas na pele (alergia)", "checked": false },
+        "pt":   { "t": "Apareceram manchas ou bolinhas na pele", "checked": false },
         "tl":   { "t": "May pantal ako", "checked": false },
         "id":   { "t": "Muncul ruam di kulit saya", "checked": false },
         "ne":   { "t": "मेरो छालामा बिमिरा आएको छ", "checked": false },
@@ -1492,7 +1492,7 @@ const PHRASES = {
         "id":   { "t": "Saya lebih suka dirawat perawat yang sesama jenis kelamin", "checked": false },
         "ne":   { "t": "मलाई आफ्नै लिङ्गको नर्स चाहियो", "checked": false },
         "my":   { "t": "လိင်တူ သူနာပြုကို ပိုနှစ်သက်ပါသည်", "checked": false },
-        "es":   { "t": "Prefiero una enfermera de mi mismo sexo", "checked": false },
+        "es":   { "t": "Prefiero que me atienda personal de mi mismo sexo", "checked": false },
         "easy": { "t": "おなじ せいべつの かんごしが いいです", "checked": false }
       }
     },
@@ -3150,7 +3150,7 @@ const PHRASES = {
       "ja": "牛乳・乳製品がだめです",
       "text": {
         "en":   { "t": "I cannot have milk or dairy products", "checked": false },
-        "zh":   { "t": "我不能吃牛奶和奶制品", "checked": false },
+        "zh":   { "t": "我不能喝牛奶，也不能吃奶制品", "checked": false },
         "ko":   { "t": "우유와 유제품을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không dùng được sữa và các món từ sữa", "checked": false },
         "pt":   { "t": "Não posso consumir leite nem derivados", "checked": false },
@@ -3185,7 +3185,7 @@ const PHRASES = {
         "zh":   { "t": "我不能吃坚果和花生", "checked": false },
         "ko":   { "t": "견과류와 땅콩을 못 먹어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được các loại hạt và đậu phộng", "checked": false },
-        "pt":   { "t": "Não posso comer nozes nem amendoim", "checked": false },
+        "pt":   { "t": "Não posso comer castanhas, nozes nem amendoim", "checked": false },
         "tl":   { "t": "Hindi ako puwedeng kumain ng mani o nuts", "checked": false },
         "id":   { "t": "Saya tidak bisa makan kacang-kacangan atau kacang tanah", "checked": false },
         "ne":   { "t": "म बदाम र नट्स खान सक्दिनँ", "checked": false },
@@ -3332,7 +3332,7 @@ const PHRASES = {
       "ja": "口・歯",
       "text": {
         "en":   { "t": "Mouth / teeth", "checked": false },
-        "zh":   { "t": "嘴・牙齿", "checked": false },
+        "zh":   { "t": "嘴/牙齿", "checked": false },
         "ko":   { "t": "입・이", "checked": false },
         "vi":   { "t": "Miệng / răng", "checked": false },
         "pt":   { "t": "Boca / dentes", "checked": false },
@@ -3657,7 +3657,7 @@ const PHRASES = {
         "ko":   { "t": "꽤 아파요", "checked": false },
         "vi":   { "t": "Khá đau", "checked": false },
         "pt":   { "t": "Dor forte", "checked": false },
-        "tl":   { "t": "Sobrang sakit", "checked": false },
+        "tl":   { "t": "Talagang masakit", "checked": false },
         "id":   { "t": "Cukup sakit", "checked": false },
         "ne":   { "t": "निकै दुख्छ", "checked": false },
         "my":   { "t": "တော်တော် နာသည်", "checked": false },
@@ -9966,13 +9966,13 @@ const PHRASES = {
       "ja": "私の手を握ってください",
       "text": {
         "en":   { "t": "Please squeeze my hand", "checked": false },
-        "zh":   { "t": "请握住我的手", "checked": false },
-        "ko":   { "t": "제 손을 잡아 보세요", "checked": false },
+        "zh":   { "t": "请用力握一下我的手", "checked": false },
+        "ko":   { "t": "제 손을 꽉 쥐어 보세요", "checked": false },
         "vi":   { "t": "Hãy nắm chặt tay tôi", "checked": false },
         "pt":   { "t": "Aperte a minha mão", "checked": false },
         "tl":   { "t": "Pisilin mo ang kamay ko", "checked": false },
         "id":   { "t": "Tolong genggam tangan saya", "checked": false },
-        "ne":   { "t": "मेरो हात समात्नुहोस्", "checked": false },
+        "ne":   { "t": "मेरो हात कसेर समात्नुहोस्", "checked": false },
         "my":   { "t": "ကျွန်ုပ်၏ လက်ကို ဆုပ်ကိုင်ပါ", "checked": false },
         "es":   { "t": "Apriete mi mano, por favor", "checked": false },
         "easy": { "t": "わたしの てを にぎって ください", "checked": false }
@@ -13279,7 +13279,7 @@ const PHRASES = {
       "ja": "電子マネー・QRコード",
       "text": {
         "en":   { "t": "E-money / QR code.", "checked": false },
-        "zh":   { "t": "电子钱包・扫码支付。", "checked": false },
+        "zh":   { "t": "电子钱包/扫码支付。", "checked": false },
         "ko":   { "t": "전자 머니・QR 코드요.", "checked": false },
         "vi":   { "t": "Ví điện tử / mã QR.", "checked": false },
         "pt":   { "t": "Dinheiro eletrônico / QR code.", "checked": false },
@@ -13599,7 +13599,7 @@ const PHRASES = {
       "ja": "診察・検査",
       "text": {
         "en":   { "t": "Examination & tests", "checked": false },
-        "zh":   { "t": "诊察・检查", "checked": false },
+        "zh":   { "t": "诊察/检查", "checked": false },
         "ko":   { "t": "진찰・검사", "checked": false },
         "vi":   { "t": "Khám và xét nghiệm", "checked": false },
         "pt":   { "t": "Consulta e exames", "checked": false },
@@ -13615,7 +13615,7 @@ const PHRASES = {
       "ja": "薬・次の予約",
       "text": {
         "en":   { "t": "Medicine & next visit", "checked": false },
-        "zh":   { "t": "取药・下次预约", "checked": false },
+        "zh":   { "t": "取药/下次预约", "checked": false },
         "ko":   { "t": "약・다음 예약", "checked": false },
         "vi":   { "t": "Thuốc, hẹn lần sau", "checked": false },
         "pt":   { "t": "Remédios e próxima consulta", "checked": false },
@@ -13823,7 +13823,7 @@ const PHRASES = {
       "ja": "ギプス・装具・動き方",
       "text": {
         "en":   { "t": "Cast, brace and moving", "checked": false },
-        "zh":   { "t": "石膏・护具・活动方法", "checked": false },
+        "zh":   { "t": "石膏/护具/活动方法", "checked": false },
         "ko":   { "t": "깁스・보조기・움직이는 방법", "checked": false },
         "vi":   { "t": "Bó bột, nẹp và cách vận động", "checked": false },
         "pt":   { "t": "Gesso, órtese e movimentação", "checked": false },
@@ -14175,7 +14175,7 @@ const PHRASES = {
       "ja": "熱・体全体",
       "text": {
         "en":   { "t": "Fever & whole body", "checked": false },
-        "zh":   { "t": "发烧・全身", "checked": false },
+        "zh":   { "t": "发烧/全身", "checked": false },
         "ko":   { "t": "열・몸 전체", "checked": false },
         "vi":   { "t": "Sốt, toàn thân", "checked": false },
         "pt":   { "t": "Febre e corpo todo", "checked": false },
@@ -14191,7 +14191,7 @@ const PHRASES = {
       "ja": "息・胸・鼻",
       "text": {
         "en":   { "t": "Breathing, chest & nose", "checked": false },
-        "zh":   { "t": "呼吸・胸・鼻", "checked": false },
+        "zh":   { "t": "呼吸/胸/鼻", "checked": false },
         "ko":   { "t": "숨・가슴・코", "checked": false },
         "vi":   { "t": "Hô hấp, ngực, mũi", "checked": false },
         "pt":   { "t": "Respiração, peito e nariz", "checked": false },
@@ -14207,7 +14207,7 @@ const PHRASES = {
       "ja": "おなか・食事",
       "text": {
         "en":   { "t": "Stomach & eating", "checked": false },
-        "zh":   { "t": "肚子・饮食", "checked": false },
+        "zh":   { "t": "肚子/饮食", "checked": false },
         "ko":   { "t": "배・식사", "checked": false },
         "vi":   { "t": "Bụng, ăn uống", "checked": false },
         "pt":   { "t": "Barriga e alimentação", "checked": false },
@@ -14239,7 +14239,7 @@ const PHRASES = {
       "ja": "皮ふ・目・そのほか",
       "text": {
         "en":   { "t": "Skin, eyes & other", "checked": false },
-        "zh":   { "t": "皮肤・眼睛・其他", "checked": false },
+        "zh":   { "t": "皮肤/眼睛/其他", "checked": false },
         "ko":   { "t": "피부・눈・기타", "checked": false },
         "vi":   { "t": "Da, mắt, khác", "checked": false },
         "pt":   { "t": "Pele, olhos e outros", "checked": false },
@@ -14303,7 +14303,7 @@ const PHRASES = {
       "ja": "処置・治療",
       "text": {
         "en":   { "t": "Treatments", "checked": false },
-        "zh":   { "t": "处置・治疗", "checked": false },
+        "zh":   { "t": "处置/治疗", "checked": false },
         "ko":   { "t": "처치・치료", "checked": false },
         "vi":   { "t": "Thủ thuật, điều trị", "checked": false },
         "pt":   { "t": "Tratamentos", "checked": false },
@@ -14335,7 +14335,7 @@ const PHRASES = {
       "ja": "入院・退院",
       "text": {
         "en":   { "t": "Hospital stay & discharge", "checked": false },
-        "zh":   { "t": "住院・出院", "checked": false },
+        "zh":   { "t": "住院/出院", "checked": false },
         "ko":   { "t": "입원・퇴원", "checked": false },
         "vi":   { "t": "Nhập viện, xuất viện", "checked": false },
         "pt":   { "t": "Internação e alta", "checked": false },
@@ -14367,7 +14367,7 @@ const PHRASES = {
       "ja": "食べられないもの・食事の決まり（あてはまるものを全部選んでください）",
       "text": {
         "en":   { "t": "Foods you cannot eat / food rules (choose all that apply)", "checked": false },
-        "zh":   { "t": "不能吃的东西・饮食禁忌（请选择所有符合的选项）", "checked": false },
+        "zh":   { "t": "不能吃的东西/饮食禁忌（请选择所有符合的选项）", "checked": false },
         "ko":   { "t": "못 먹는 음식・식사 규칙 (해당하는 것을 모두 골라 주세요)", "checked": false },
         "vi":   { "t": "Món không ăn được / quy định ăn uống (chọn tất cả mục đúng với bạn)", "checked": false },
         "pt":   { "t": "Alimentos que não pode comer / regras alimentares (escolha todos que se aplicam)", "checked": false },
