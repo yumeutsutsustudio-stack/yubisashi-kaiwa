@@ -1119,3 +1119,29 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
   .answers .rpgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .answers .rp { padding: 6px 8px; gap: 6px; }
 }
+
+/* ---------- 📌マイセット ---------- */
+.settools { display: grid; gap: 10px; margin-bottom: 14px; }
+.settools .btnrow { justify-content: flex-start; flex-wrap: wrap; }
+.settools .bigbtn { min-height: 56px; font-size: 18px; }
+/* 言葉を選んでいる途中のお知らせ（上にとめておく） */
+.pinbar {
+  position: sticky; top: -16px; z-index: 5;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: -16px -16px 14px; padding: 10px 16px;
+  background: #fff3cd; border-bottom: 3px solid #e0b44c;
+  font-weight: 800; color: #5c3d00;
+}
+.pinbar .pbtx { flex: 1; min-width: 200px; font-size: 17px; }
+.pinbar .bigbtn { min-height: 52px; font-size: 19px; background: var(--yes); }
+.card.pinmode { border-style: dashed; }
+.card.pinned { border: 4px solid #f0a020; background: #fff8e6; }
+.card .pinmark { position: absolute; top: 6px; right: 8px; font-size: 26px; line-height: 1; color: #b07000; font-weight: 900; }
+.setitem { display: grid; gap: 4px; }
+.setmove { display: flex; gap: 6px; justify-content: flex-end; }
+.setmove .mini:disabled { opacity: .35; }
+@media (max-width: 600px) {
+  .pinbar { top: -10px; margin: -10px -10px 10px; padding: 8px 10px; }
+  .pinbar .pbtx { font-size: 14px; }
+  .settools .bigbtn { min-height: 46px; font-size: 15px; padding: 4px 12px; }
+}

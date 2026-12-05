@@ -104,11 +104,17 @@
     counts: store.get('counts', {}),
     rate: store.get('rate', 0.85),
     size: store.get('size', 'l'),
+    // 📌マイセット：看護師が自分で選んだ言葉のまとまり（言葉のIDだけを保存する。患者さんのことは保存しない）
+    sets: store.get('sets', null),
+    setIdx: store.get('setIdx', 0),
+    pinning: false,   // 「言葉を選ぶ」の途中（タップすると、表示ではなくマイセットに入れる／外す）
     cat: null,
     picking: false
   };
   if (S.lang && !LANGS.some(l => l.code === S.lang)) S.lang = null;
   if (typeof S.counts !== 'object' || !S.counts) S.counts = {};
+  if (!Array.isArray(S.sets) || !S.sets.length || !S.sets.every(s => s && typeof s.name === 'string' && Array.isArray(s.ids))) S.sets = [{ name: 'マイセット1', ids: [] }];
+  if (!(S.setIdx >= 0 && S.setIdx < S.sets.length)) S.setIdx = 0;
 
   const curLang = () => LANGS.find(l => l.code === S.lang) || LANGS[0];
   const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food' || c.view === 'ask')).map(c => c.id).concat(['numq']);
@@ -291,7 +297,8 @@
       return;
     }
     app.className = '';
-    if (!S.cat) S.cat = Object.keys(S.counts).length ? 'fav' : 'condition';
+    // 開いたときは、マイセットに言葉があればマイセット、なければ「よく使う」か「体調」
+    if (!S.cat) S.cat = curSet().ids.some(id => P[id]) ? 'myset' : Object.keys(S.counts).length ? 'fav' : 'condition';
     app.append(
       header(),
       el('div', { id: 'main' },
@@ -394,6 +401,7 @@
   function setMode(m) {
     S.mode = m;
     store.set('mode', m);
+    if (m === 'patient' && S.pinning) { S.pinning = false; renderContent(); }
     closeModal();
     applyBody();
     if (m === 'patient') toast('患者モードにしました（戻すときは🔒を3秒長押し）');
@@ -424,7 +432,9 @@
     c.style.removeProperty('--f');
     const cat = CATS.find(x => x.id === S.cat) || CATS[0];
     syncBar();
-    if (cat.view === 'fav') favView(c);
+    if (S.pinning) c.appendChild(pinBar());
+    if (cat.view === 'myset') mysetView(c);
+    else if (cat.view === 'fav') favView(c);
     else if (cat.view === 'pain') painView(c);
     else if (cat.view === 'number') numberView(c);
     else if (cat.view === 'food') foodView(c);
@@ -437,13 +447,116 @@
   function card(p, extraCls, badge) {
     const ln = line(p);
     return el('button', {
-      class: 'card' + (extraCls ? ' ' + extraCls : ''),
-      onclick: () => { bump(p.id); showLines([ln], p.icon, p.yesno === false ? 'noyn' : null, false, repliesFor(p), answersFor(p), explainOf(p)); }
+      class: 'card' + (extraCls ? ' ' + extraCls : '') + pinCls(p.id),
+      onclick: e => {
+        if (S.pinning) { pinTap(p.id, e.currentTarget); return; }
+        bump(p.id); showLines([ln], p.icon, p.yesno === false ? 'noyn' : null, false, repliesFor(p), answersFor(p), explainOf(p));
+      }
     },
     el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
     biEl(ln),
-    el('span', { class: 'spk', 'aria-hidden': 'true' }, '🔊'),
+    S.pinning ? pinMark(p.id) : el('span', { class: 'spk', 'aria-hidden': 'true' }, '🔊'),
     badge ? el('span', { class: 'cnt nurse-only' }, badge) : null);
+  }
+  // 検査・処置の説明のボタン（📋の一覧と、マイセットで使う）
+  function procCard(p, open) {
+    return el('button', { class: 'card' + pinCls(p.id), onclick: e => { if (S.pinning) { pinTap(p.id, e.currentTarget); return; } open(); } },
+      el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
+      biEl(line(p)),
+      S.pinning ? pinMark(p.id) : el('span', { class: 'cnt' }, (p.steps || []).length + ' ▶'));
+  }
+
+  /* ---------- 📌マイセット（自分で選んだ言葉だけを1つのタブに集める） ---------- */
+  const curSet = () => S.sets[S.setIdx] || S.sets[0];
+  const isPinned = id => curSet().ids.includes(id);
+  const pinCls = id => (S.pinning ? ' pinmode' + (isPinned(id) ? ' pinned' : '') : '');
+  const pinMark = id => el('span', { class: 'pinmark', 'aria-hidden': 'true' }, isPinned(id) ? '📌' : '＋');
+  function saveSets() { store.set('sets', S.sets); store.set('setIdx', S.setIdx); }
+  function setTab(id) {
+    S.cat = id;
+    document.querySelectorAll('#nav .tab').forEach(t => t.classList.toggle('on', t.getAttribute('data-cat') === id));
+  }
+  // 選んでいる途中：タップした言葉を入れる／外す（画面を作りなおさないので、スクロールの位置はそのまま）
+  function pinTap(id, node) {
+    const s = curSet(), i = s.ids.indexOf(id);
+    if (i >= 0) s.ids.splice(i, 1); else s.ids.push(id);
+    saveSets();
+    node.classList.toggle('pinned', i < 0);
+    const m = node.querySelector('.pinmark');
+    if (m) m.textContent = i < 0 ? '📌' : '＋';
+    const t = document.getElementById('pbtx');
+    if (t) t.textContent = pinBarText();
+  }
+  const pinBarText = () => '📌「' + curSet().name + '」に入れる言葉をタップしてください（もう一度タップで外す）　いま ' + curSet().ids.length + '個';
+  function pinBar() {
+    return el('div', { class: 'pinbar nurse-only' },
+      el('span', { class: 'pbtx', id: 'pbtx' }, pinBarText()),
+      el('button', { class: 'bigbtn', onclick: () => { S.pinning = false; setTab('myset'); renderContent(); } }, '✔ 完了'));
+  }
+  function askSetName(title, def) {
+    const v = window.prompt(title + '\n（例：外来用・夜勤用・入院の日）\n※ 患者さんの名前は入れないでください', def);
+    if (v === null) return null;
+    return v.trim().slice(0, 20) || def;
+  }
+  function addSet() {
+    const name = askSetName('新しいセットの名前', 'マイセット' + (S.sets.length + 1));
+    if (name === null) return;
+    S.sets.push({ name, ids: [] });
+    S.setIdx = S.sets.length - 1;
+    saveSets();
+    renderContent();
+  }
+  function renameSet() {
+    const name = askSetName('セットの名前を変える', curSet().name);
+    if (name === null) return;
+    curSet().name = name;
+    saveSets();
+    renderContent();
+  }
+  function deleteSet() {
+    if (!window.confirm('「' + curSet().name + '」を消しますか？（選んだ言葉の一覧が消えます。言葉そのものは消えません）')) return;
+    S.sets.splice(S.setIdx, 1);
+    if (!S.sets.length) S.sets = [{ name: 'マイセット1', ids: [] }];
+    S.setIdx = Math.min(S.setIdx, S.sets.length - 1);
+    saveSets();
+    renderContent();
+    toast('セットを消しました');
+  }
+  // 並べかえ：選んでいる途中だけ、マイセットのタブに ◀ ▶ を出す
+  function moveInSet(id, d) {
+    const ids = curSet().ids, i = ids.indexOf(id), j = i + d;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    saveSets();
+    renderContent();
+  }
+  function mysetView(c) {
+    const set = curSet();
+    c.append(el('div', { class: 'settools nurse-only' },
+      el('div', { class: 'chips' },
+        S.sets.map((s, i) => el('button', { class: 'chip' + (i === S.setIdx ? ' on' : ''), onclick: () => { S.setIdx = i; saveSets(); renderContent(); } }, '📌 ' + s.name + '（' + s.ids.filter(id => P[id]).length + '）')),
+        S.sets.length < 8 ? el('button', { class: 'chip', onclick: addSet }, '＋ 新しいセット') : null),
+      S.pinning ? null : el('div', { class: 'btnrow' },
+        el('button', { class: 'bigbtn', onclick: () => { S.pinning = true; renderContent(); } }, '✏️ 言葉を選ぶ'),
+        el('button', { class: 'bigbtn ghost', onclick: renameSet }, '✎ 名前を変える'),
+        el('button', { class: 'bigbtn ghost', onclick: deleteSet }, '🗑 このセットを消す'))));
+    const ids = set.ids.filter(id => P[id]);
+    if (!ids.length) {
+      c.append(el('div', { class: 'empty' }, el('div', { class: 'ic' }, '📌'),
+        el('p', { class: 'nurse-only' }, '「✏️ 言葉を選ぶ」を押してから、ほかのタブ（体調・看護師から・外来・説明 など）の言葉をタップすると、ここに集まります。最後に「✔ 完了」を押してください。'),
+        // 患者モードでは「言葉を選ぶ」を出さないので、看護師モードへの戻り方を書いておく
+        el('p', { class: 'patient-only' }, 'マイセットは看護師モードで作ります（右上の🔒を3秒長押しすると看護師モードに戻ります）。')));
+      return;
+    }
+    c.append(el('div', { class: 'grid' }, ids.map((id, i) => {
+      const p = P[id];
+      const b = p.category === 'proc' ? procCard(p, () => goExplain(id)) : card(p);
+      if (!S.pinning) return b;
+      return el('div', { class: 'setitem' }, b,
+        el('div', { class: 'setmove' },
+          el('button', { class: 'mini', 'aria-label': '前へ', disabled: i === 0 ? '' : null, onclick: () => moveInSet(id, -1) }, '◀ 前へ'),
+          el('button', { class: 'mini', 'aria-label': '後ろへ', disabled: i === ids.length - 1 ? '' : null, onclick: () => moveInSet(id, 1) }, '後ろへ ▶')));
+    })));
   }
   function bump(id) {
     S.counts[id] = (S.counts[id] || 0) + 1;
@@ -876,10 +989,7 @@
 
   function explainView(c) {
     if (expl.proc && P[expl.proc]) { stepView(c); return; }
-    const procCard = p => el('button', { class: 'card', onclick: () => { expl.proc = p.id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null; expl.intro = true; renderContent(); } },
-      el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(p.icon)),
-      biEl(line(p)),
-      el('span', { class: 'cnt' }, (p.steps || []).length + ' ▶'));
+    const openCard = p => procCard(p, () => { expl.proc = p.id; expl.i = 0; expl.seen.clear(); expl.pick = {}; expl.only = null; expl.intro = true; renderContent(); });
     c.append(el('p', { class: 'note nurse-only' }, '説明する検査・処置・入院・退院を選んでください。1枚ずつ、患者さんの言葉で表示して読み上げます。内容は data/phrases.js で直せます。'));
     // "groups"（検査・処置・手術・入院退院）ごとに見出しをつけて並べる
     const cat = CATS.find(x => x.id === 'explain') || {};
@@ -888,10 +998,10 @@
     groups.forEach(g => {
       const ps = all.filter(p => p.group === g.id);
       if (!ps.length) return;
-      c.append(el('div', { class: 'subh big' }, biEl(line(get(g.label)), 'sm')), el('div', { class: 'grid' }, ps.map(procCard)));
+      c.append(el('div', { class: 'subh big' }, biEl(line(get(g.label)), 'sm')), el('div', { class: 'grid' }, ps.map(openCard)));
     });
     const rest = all.filter(p => !groups.some(g => g.id === p.group));
-    if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(procCard)));
+    if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(openCard)));
   }
   // ほかの画面から、説明の1枚目へそのまま移る（「心電図をとります」の返事から心電図の説明へ、など）
   function goExplain(id, only) {

@@ -27,6 +27,22 @@ const PHRASES = {
   ],
 
   "categories": [
+    { "id": "myset", "icon": "📌", "tab": true, "view": "myset", "yesno": true,
+      "ja": "マイセット",
+      "text": {
+        "en":   { "t": "Selected phrases", "checked": false },
+        "zh":   { "t": "选好的句子", "checked": false },
+        "ko":   { "t": "골라 둔 말", "checked": false },
+        "vi":   { "t": "Câu đã chọn", "checked": false },
+        "pt":   { "t": "Frases escolhidas", "checked": false },
+        "tl":   { "t": "Mga piniling parirala", "checked": false },
+        "id":   { "t": "Kalimat pilihan", "checked": false },
+        "ne":   { "t": "छानिएका वाक्यहरू", "checked": false },
+        "my":   { "t": "ရွေးထားသော စကားများ", "checked": false },
+        "es":   { "t": "Frases elegidas", "checked": false },
+        "easy": { "t": "えらんだ ことば", "checked": false }
+      }
+    },
     { "id": "fav", "icon": "⭐", "tab": true, "view": "fav",
       "ja": "よく使う",
       "text": {
