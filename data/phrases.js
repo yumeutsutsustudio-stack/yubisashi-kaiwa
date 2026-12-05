@@ -109,7 +109,7 @@ const PHRASES = {
         "easy": { "t": "して ほしい こと", "checked": false }
       }
     },
-    { "id": "nurse", "icon": "👩🏻‍⚕️", "tab": true, "view": "list", "yesno": true,
+    { "id": "nurse", "icon": "pic:nurse", "tab": true, "view": "list", "yesno": true,
       "groups": [{ "id": "care", "label": "ui_ng_care" }, { "id": "prep", "label": "ui_ng_prep" }, { "id": "mc", "label": "ui_ng_mc" }],
       "ja": "看護師から",
       "text": {
@@ -1156,7 +1156,7 @@ const PHRASES = {
         "easy": { "t": "みずが のみたいです", "checked": false }
       }
     },
-    { "id": "r_nurse", "category": "request", "icon": "👩🏻‍⚕️",
+    { "id": "r_nurse", "category": "request", "icon": "pic:nurse",
       "replies": ["rp_callnurse", "n_wait"],
       "ja": "看護師を呼んでください",
       "text": {
@@ -1462,7 +1462,7 @@ const PHRASES = {
         "easy": { "t": "あるきたいです", "checked": false }
       }
     },
-    { "id": "r_samesex", "category": "request", "icon": "🧑🏻‍⚕️",
+    { "id": "r_samesex", "category": "request", "icon": "pic:nurse",
       "replies": ["rp_samesex", "n_wait"],
       "ja": "同性の看護師にしてほしい",
       "text": {
@@ -10807,7 +10807,7 @@ const PHRASES = {
         "easy": { "t": "しつれいします（へやに はいります）", "checked": false }
       }
     },
-    { "id": "g_mynurse", "category": "chat", "icon": "👩🏻‍⚕️",
+    { "id": "g_mynurse", "category": "chat", "icon": "pic:nurse",
       "group": "greet",
       "yesno": false,
       "ja": "今日、担当する看護師です。よろしくお願いします",

@@ -170,6 +170,24 @@
         add('ellipse', { cx: 50, cy: 66, rx: 40, ry: 12, fill: '#b98a4e' });
         [[30, 34], [52, 26], [72, 38]].forEach(([x, y]) => add('path', { d: `M${x} ${y - 10} C ${x + 7} ${y}, ${x + 6} ${y + 8}, ${x} ${y + 8} C ${x - 6} ${y + 8}, ${x - 7} ${y}, ${x} ${y - 10} Z`, fill: '#b98a4e' }));
         break;
+      case 'nurse': {
+        // 看護師（このアプリのために描いたオリジナルの絵）：ピンクの白衣（スクラブ）とナースキャップで、医師の白衣と見分けられるようにする
+        const P = (tag, at) => s.appendChild(sv(tag, at));
+        const skin = '#f6d3b8', line = '#7a4a2e', pink = '#f48fb1', pinkD = '#c2185b', hair = '#3b2a20';
+        P('path', { d: 'M12 100 C12 77 28 66 50 66 C72 66 88 77 88 100 Z', fill: pink, stroke: pinkD, 'stroke-width': 2.5 });
+        P('path', { d: 'M40 67 L50 83 L60 67 Z', fill: skin, stroke: pinkD, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+        P('rect', { x: 62, y: 84, width: 14, height: 11, rx: 2, fill: '#fff', stroke: pinkD, 'stroke-width': 2 });
+        P('line', { x1: 66, y1: 80, x2: 66, y2: 90, stroke: '#1d4f91', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+        P('path', { d: 'M28 50 C24 30 34 20 50 20 C66 20 76 30 72 50 C72 60 68 64 66 64 L34 64 C32 64 28 60 28 50 Z', fill: hair });
+        P('circle', { cx: 50, cy: 45, r: 18, fill: skin, stroke: line, 'stroke-width': 2 });
+        P('path', { d: 'M32 42 C34 28 46 26 50 28 C56 26 66 30 68 42 C62 36 56 34 50 35 C44 34 38 36 32 42 Z', fill: hair });
+        P('circle', { cx: 43, cy: 47, r: 2.4, fill: '#222' });
+        P('circle', { cx: 57, cy: 47, r: 2.4, fill: '#222' });
+        P('path', { d: 'M44 54 Q50 59 56 54', fill: 'none', stroke: '#222', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+        P('path', { d: 'M34 27 L38 12 L62 12 L66 27 Q50 22 34 27 Z', fill: '#fff', stroke: pinkD, 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
+        P('path', { d: 'M50 14 V24 M45 19 H55', stroke: pinkD, 'stroke-width': 3, 'stroke-linecap': 'round' });
+        return s;
+      }
       default: return null;
     }
     return s;
@@ -420,7 +438,7 @@
             renderContent();
           }
         },
-        el('span', { class: 'ic', 'aria-hidden': 'true' }, c.icon || ''),
+        el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(c.icon)),
         biEl(line(c), 'tabtxt'))));
   }
 
@@ -1144,7 +1162,7 @@
     c.appendChild(el('div', { class: 'histlist' }, hist.slice().reverse().map(h =>
       el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies, h.answers) },
         el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
-        h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩🏻‍⚕️➜') : null,
+        h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, icon('pic:nurse'), '➜') : null,
         el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(h.icon)),
         el('div', { class: 'stack' }, h.lines.map(l => biEl(l, 'sm')))))));
     c.appendChild(el('div', { class: 'btnrow nurse-only' },
@@ -1187,7 +1205,7 @@
     else if (!(kind && kind.startsWith('yn-'))) syncBar();
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
-      kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩🏻‍⚕️ ➜') : null,
+      kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, icon('pic:nurse'), ' ➜') : null,
       ic ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon(ic)) : null,
       lines.map(l => biEl(l, 'huge')),
       multi && lines.some(l => !l.ok) ? el('span', { class: 'unv' }, lines.some(l => l.missing) ? '訳なしを含む' : '未確認') : null,
@@ -1339,7 +1357,7 @@
         el('div', { class: 'phow', lang: L.voice }, '👉 ' + line(get('ui_printHow')).p),
         el('div', { class: 'phowj' }, '指差し会話シート（' + L.jaName + '）　伝えたいことを、指でさしてもらってください')),
       el('div', { class: 'pyn' }, yn.map((p, i) => el('div', { class: 'pynb ' + ['yes', 'no', 'dk'][i] },
-        el('span', { class: 'ic' }, p.icon), el('div', {}, el('div', { class: 'pp', lang: L.voice }, pline(p).p), el('div', { class: 'pj' }, p.ja))))),
+        el('span', { class: 'ic' }, icon(p.icon)), el('div', {}, el('div', { class: 'pp', lang: L.voice }, pline(p).p), el('div', { class: 'pj' }, p.ja))))),
       el('section', { class: 'psec' },
         el('h3', {}, el('span', { lang: L.voice }, line(get('ui_howMuch')).p), el('small', {}, '　' + get('ui_howMuch').ja)),
         el('div', { class: 'pscale' }, range(11).map(i => el('div', { class: 'pnum' }, face(Math.round(i / 2)), el('b', {}, String(i)))))),
