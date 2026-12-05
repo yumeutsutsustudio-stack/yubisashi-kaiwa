@@ -957,10 +957,10 @@
     const h24 = clk.pm ? (h12 % 12) + 12 : h12 % 12;
     const ap = line(get(clk.pm ? 't_pm' : 't_am'));
     const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
-    const base = { h12, h24, m: clk.m, mm: pad(clk.m) };
-    // 日本語の行だけ、夜中の0時台を「午前12時」ではなく「午前0時」と出す（お昼の12時台は「午後12時」のまま）
-    const baseJ = Object.assign({}, base, { h12: !clk.pm && h12 === 12 ? 0 : h12 });
-    let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, baseJ));
+    // h0 … h12 と同じだが、夜中の0時台だけ 12 ではなく 0（「午前0時」用。お昼の12時台は 12 のまま）
+    const h0 = !clk.pm && h12 === 12 ? 0 : h12;
+    const base = { h12, h0, h24, m: clk.m, mm: pad(clk.m) };
+    let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));
     if (/\{ampm\}/.test(tx(tmpl, S.lang).t)) { l.ok = l.ok && ap.ok; l.missing = l.missing || ap.missing; }
     if (clk.day) {
       const d = line(get(clk.day));
@@ -983,7 +983,7 @@
       const x = 120 + 92 * Math.sin(a), y = 120 - 92 * Math.cos(a);
       s.appendChild(sv('g', { class: 'hr' + (clk.h === h ? ' on' : ''), onclick: () => { clk.h = h; refreshClock(); } },
         sv('circle', { cx: x, cy: y, r: 20 }),
-        sv('text', { x, y }, String(h))));
+        sv('text', { x, y }, h === 12 && !clk.pm ? '0' : String(h))));  // 「午前」のときだけ、12 を 0 と書く（選ばれる時刻は夜中の0時のまま）
     }
     return s;
   }

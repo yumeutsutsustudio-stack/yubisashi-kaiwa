@@ -4182,7 +4182,7 @@ const PHRASES = {
       }
     },
     { "id": "t_clock", "category": "time", "icon": "",
-      "ja": "{ampm}{h12}時{m}分",
+      "ja": "{ampm}{h0}時{m}分",
       "text": {
         "en":   { "t": "{h12}:{mm} {ampm}", "checked": false },
         "zh":   { "t": "{h24}点{mm}分", "checked": false },
@@ -4194,11 +4194,11 @@ const PHRASES = {
         "ne":   { "t": "{h24}:{mm} बजे", "checked": false },
         "my":   { "t": "{h24}:{mm} နာရီ", "checked": false },
         "es":   { "t": "{h12}:{mm} {ampm}", "checked": false },
-        "easy": { "t": "{ampm} {h12}じ {m}ふん", "checked": false }
+        "easy": { "t": "{ampm} {h0}じ {m}ふん", "checked": false }
       }
     },
     { "id": "t_clockhour", "category": "time", "icon": "",
-      "ja": "{ampm}{h12}時",
+      "ja": "{ampm}{h0}時",
       "text": {
         "en":   { "t": "{h12} {ampm}", "checked": false },
         "zh":   { "t": "{h24}点", "checked": false },
@@ -4210,7 +4210,7 @@ const PHRASES = {
         "ne":   { "t": "{h24} बजे", "checked": false },
         "my":   { "t": "{h24} နာရီ", "checked": false },
         "es":   { "t": "{h12}:00 {ampm}", "checked": false },
-        "easy": { "t": "{ampm} {h12}じ", "checked": false }
+        "easy": { "t": "{ampm} {h0}じ", "checked": false }
       }
     },
 
