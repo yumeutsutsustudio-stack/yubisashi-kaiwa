@@ -119,6 +119,7 @@ body.nurse .patient-only { display: none !important; }
 
 /* ---------- 文字（患者さんの言語＝上、日本語＝下） ---------- */
 .bi .p { font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.bi .p:lang(my) { line-height: 1.6; }   /* ミャンマー語は字の上下が高いので、行の高さを広げて切れないようにする */
 .bi .j { color: var(--sub); font-size: .72em; line-height: 1.3; margin-top: 3px; overflow-wrap: anywhere; }
 .bi.center { text-align: center; }
 .unv {
@@ -808,7 +809,7 @@ body.patient .picker .note { display: none; }
   #main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   #nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));   /* タブが11個（2段に収める） */
+    grid-template-columns: repeat(7, minmax(0, 1fr));   /* タブが13個（2段に収める） */
     gap: 6px;
     padding: 8px;
     border-right: 0;
@@ -1101,6 +1102,11 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
   #bar .unv { display: none; }
   #bar.slim .yn { min-height: calc(48px * var(--k)); flex-direction: row; gap: 6px; }
   #bar.slim .yn .bi .j { display: none; }
+  /* 〇×の字が切れたり、マークに重なったりしないように */
+  .yn .ic { margin-bottom: 5px; }
+  .yn .bi .p { line-height: 1.3; }
+  .yn .bi .p:lang(my) { line-height: 1.6; }
+  #bar.slim .yn .bi .p { font-size: calc(16px * var(--k)); }
 
   /* 言語を選ぶ画面 */
   .langgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
