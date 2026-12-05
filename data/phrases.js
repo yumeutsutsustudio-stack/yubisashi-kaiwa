@@ -4750,7 +4750,7 @@ const PHRASES = {
         "id":   { "t": "Sehari di bangsal", "checked": false },
         "ne":   { "t": "वार्डमा एक दिन", "checked": false },
         "my":   { "t": "ဆေးရုံ အဆောင်ရှိ တစ်နေ့တာ", "checked": false },
-        "es":   { "t": "Un día en la planta", "checked": false },
+        "es":   { "t": "Un día en el hospital", "checked": false },
         "easy": { "t": "びょうとうの 1にち", "checked": false }
       }
     },
@@ -5975,7 +5975,7 @@ const PHRASES = {
         "ko":   { "t": "목에 마취약을 뿌리겠습니다. 목이 얼얼해집니다", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ gây tê họng. Họng sẽ bị tê", "checked": false },
         "pt":   { "t": "Vamos anestesiar a garganta. Ela vai ficar dormente", "checked": false },
-        "tl":   { "t": "Papamanhirin namin ang lalamunan mo gamit ang gamot", "checked": false },
+        "tl":   { "t": "Papamanhirin namin ang lalamunan mo gamit ang gamot. Mamamanhid ang lalamunan mo.", "checked": false },
         "id":   { "t": "Kami akan membius tenggorokan Anda. Tenggorokan akan terasa kebas", "checked": false },
         "ne":   { "t": "घाँटीमा लाटो पार्ने औषधि लगाउँछौं। घाँटी लाटो हुन्छ", "checked": false },
         "my":   { "t": "လည်ချောင်းကို ထုံဆေး ပေးပါမည်။ လည်ချောင်း ထုံသွားပါမည်", "checked": false },
@@ -6149,7 +6149,7 @@ const PHRASES = {
         "id":   { "t": "Jika gatal, menggigil, atau sesak napas, segera beri tahu kami", "checked": false },
         "ne":   { "t": "चिलाएमा, जाडोले काँपेमा वा सास फेर्न गाह्रो भएमा तुरुन्त भन्नुहोस्", "checked": false },
         "my":   { "t": "ယားလာလျှင်၊ ချမ်းတုန်လာလျှင်၊ အသက်ရှူ ကျပ်လာလျှင် ချက်ချင်း ပြောပါ", "checked": false },
-        "es":   { "t": "Si siente picor, escalofríos o falta de aire, avísenos enseguida", "checked": false },
+        "es":   { "t": "Si siente comezón, escalofríos o falta de aire, avísenos enseguida", "checked": false },
         "easy": { "t": "かゆい・さむけが する・いきが くるしい ときは、すぐ おしえて ください", "checked": false }
       }
     },
@@ -6178,7 +6178,7 @@ const PHRASES = {
         "zh":   { "t": "请不要自己取下来", "checked": false },
         "ko":   { "t": "스스로 빼지 마세요", "checked": false },
         "vi":   { "t": "Đừng tự tháo ra", "checked": false },
-        "pt":   { "t": "Não retire sozinho, por favor", "checked": false },
+        "pt":   { "t": "Não retire sozinho(a), por favor", "checked": false },
         "tl":   { "t": "Huwag mo itong tanggalin nang mag-isa", "checked": false },
         "id":   { "t": "Jangan melepasnya sendiri", "checked": false },
         "ne":   { "t": "आफैं ननिकाल्नुहोस्", "checked": false },
@@ -6336,7 +6336,7 @@ const PHRASES = {
         "id":   { "t": "Mungkin sedikit perih", "checked": false },
         "ne":   { "t": "अलिकति पोल्न सक्छ", "checked": false },
         "my":   { "t": "နည်းနည်း စပ်နိုင်ပါသည်", "checked": false },
-        "es":   { "t": "Puede escocer un poco", "checked": false },
+        "es":   { "t": "Puede arder un poco", "checked": false },
         "easy": { "t": "すこし しみる ことが あります", "checked": false }
       }
     },
@@ -6473,7 +6473,7 @@ const PHRASES = {
         "id":   { "t": "Tolong lepas sepatu (sandal) Anda", "checked": false },
         "ne":   { "t": "कृपया जुत्ता (चप्पल) फुकाल्नुहोस्", "checked": false },
         "my":   { "t": "ဖိနပ် (ညှပ်ဖိနပ်) ကို ချွတ်ပေးပါ", "checked": false },
-        "es":   { "t": "Quítese los zapatos (las zapatillas), por favor", "checked": false },
+        "es":   { "t": "Quítese los zapatos (las pantuflas), por favor", "checked": false },
         "easy": { "t": "くつ（スリッパ）を ぬいで ください", "checked": false }
       }
     },
@@ -6490,7 +6490,7 @@ const PHRASES = {
         "id":   { "t": "Tolong lepas jaket dan letakkan barang berat (HP, dompet)", "checked": false },
         "ne":   { "t": "कृपया ज्याकेट फुकाल्नुहोस् र गह्रौं सामान (फोन, पर्स) राख्नुहोस्", "checked": false },
         "my":   { "t": "အပေါ်အင်္ကျီကို ချွတ်ပြီး လေးတဲ့ပစ္စည်း (ဖုန်း၊ ပိုက်ဆံအိတ်) ကို ချထားပါ", "checked": false },
-        "es":   { "t": "Quítese la chaqueta y deje las cosas pesadas (móvil, cartera)", "checked": false },
+        "es":   { "t": "Quítese la chaqueta y deje las cosas pesadas (celular, cartera)", "checked": false },
         "easy": { "t": "うわぎを ぬいで、おもい もの（スマホ・さいふ）を おいて ください", "checked": false }
       }
     },
@@ -6536,12 +6536,12 @@ const PHRASES = {
         "zh":   { "t": "请站到体重秤上，不要动", "checked": false },
         "ko":   { "t": "체중계 위에 올라가서 움직이지 마세요", "checked": false },
         "vi":   { "t": "Hãy bước lên cân và đứng yên", "checked": false },
-        "pt":   { "t": "Suba na balança e fique parado", "checked": false },
+        "pt":   { "t": "Suba na balança e fique parado(a)", "checked": false },
         "tl":   { "t": "Tumuntong sa timbangan at huwag gumalaw", "checked": false },
         "id":   { "t": "Naik ke timbangan dan jangan bergerak", "checked": false },
         "ne":   { "t": "तौल मेसिनमाथि उभिनुहोस् र नचल्नुहोस्", "checked": false },
         "my":   { "t": "ကိုယ်အလေးချိန်စက်ပေါ် တက်ပြီး မလှုပ်ပါနဲ့", "checked": false },
-        "es":   { "t": "Súbase a la báscula y quédese quieto", "checked": false },
+        "es":   { "t": "Súbase a la báscula y quédese quieto/a", "checked": false },
         "easy": { "t": "たいじゅうけいに のって、うごかないで ください", "checked": false }
       }
     },
@@ -8365,7 +8365,7 @@ const PHRASES = {
         "id":   { "t": "Saya akan memeriksa apakah Anda boleh memakai obat gatal", "checked": false },
         "ne":   { "t": "चिलाउने रोक्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
         "my":   { "t": "ယားယံခြင်း ပျောက်ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
-        "es":   { "t": "Voy a ver si puede usar algo para el picor", "checked": false },
+        "es":   { "t": "Voy a ver si puede usar algo para el comezón", "checked": false },
         "easy": { "t": "かゆみどめの くすりを つかえるか、たしかめます", "checked": false }
       }
     },
