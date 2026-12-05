@@ -863,8 +863,9 @@
   }
 
   /* ---------- 💊 薬の飲み方（回数・時間・量・日数・注意を選んで、まとめて見せる） ---------- */
-  const med = { freq: null, time: [], dose: null, days: null, note: [] };
-  const MED_ONE = ['freq', 'dose', 'days'];   // 1つだけ選ぶもの（ほかは、いくつでも）
+  const med = { freq: null, prngap: null, prnmax: null, time: [], dose: null, days: null, note: [] };
+  const MED_ONE = ['freq', 'prngap', 'prnmax', 'dose', 'days'];
+  const isPrn = () => /^m_prn/.test(med.freq || '');   // 頓服のときだけ「◯時間あけて」「1日◯回まで」を選べる   // 1つだけ選ぶもの（ほかは、いくつでも）
   // 1画面に入るように、グループ（回数・時間・量・日数・注意）を1つずつ出す。右にまとめと「見せる」をいつも出す
   const MED_GROUPS = [['freq', 'ui_mg_freq'], ['time', 'ui_mg_time'], ['dose', 'ui_mg_dose'], ['days', 'ui_mg_days'], ['note', 'ui_mg_note']];
   const medUI = { g: 'freq' };
@@ -874,29 +875,35 @@
       el('button', { class: (medUI.g === g ? 'on' : '') + (has(g) ? ' done' : ''), 'data-g': g, onclick: () => { medUI.g = g; renderContent(); } },
         el('span', { class: 'no' }, has(g) ? '✓' : String(i + 1)), biEl(line(get(label)), 'xs'))));
     const g = medUI.g;
-    const chips = el('div', { class: 'chips' }, D.phrases.filter(p => p.category === 'med' && p.group === g).map(p =>
+    const chipsOf = gg => el('div', { class: 'chips' }, D.phrases.filter(p => p.category === 'med' && p.group === gg).map(p =>
       chip(p.id, () => {
-        if (MED_ONE.includes(g)) {
-          med[g] = med[g] === p.id ? null : p.id;
-          // 1つだけ選ぶグループは、選んだら次のグループへ進む
-          const i = MED_GROUPS.findIndex(x => x[0] === g);
-          if (med[g] && i < MED_GROUPS.length - 1) { medUI.g = MED_GROUPS[i + 1][0]; renderContent(); return; }
-        } else toggleIn(med[g], p.id);
+        if (MED_ONE.includes(gg)) {
+          med[gg] = med[gg] === p.id ? null : p.id;
+          if (gg === 'freq' && !isPrn()) { med.prngap = null; med.prnmax = null; }
+          // 1つだけ選ぶグループは、選んだら次のグループへ進む（頓服は、あける時間と回数を選べるように、そのまま）
+          const i = MED_GROUPS.findIndex(x => x[0] === gg);
+          if (med[gg] && i >= 0 && i < MED_GROUPS.length - 1 && !isPrn()) { medUI.g = MED_GROUPS[i + 1][0]; renderContent(); return; }
+        } else toggleIn(med[gg], p.id);
         renderContent();
       }, 'med-chip')));
+    const chips = el('div', {}, chipsOf(g),
+      g === 'freq' && isPrn() ? [
+        el('div', { class: 'subh' }, biEl(line(get('ui_mg_prngap')), 'xs')), chipsOf('prngap'),
+        el('div', { class: 'subh' }, biEl(line(get('ui_mg_prnmax')), 'xs')), chipsOf('prnmax')] : null);
     return el('section', { class: 'panel npcols medpanel' },
       el('div', { class: 'npl' }, tabs, chips),
       el('div', { class: 'npr' },
         el('div', { class: 'medsum', id: 'medsum' }),
         el('div', { class: 'btnrow' },
           showBtn(() => { const ls = medLines(); if (ls.length) showLines([line(get('ui_medTitle'))].concat(ls), '💊'); }),
-          clearBtn(() => { med.freq = null; med.time = []; med.dose = null; med.days = null; med.note = []; medUI.g = 'freq'; renderContent(); }))));
+          clearBtn(() => { med.freq = null; med.prngap = null; med.prnmax = null; med.time = []; med.dose = null; med.days = null; med.note = []; medUI.g = 'freq'; renderContent(); }))));
   }
   // 一覧の順に並べる。「飲む時間」は1行にまとめる（例：朝・夕・食後）
   function medLines() {
     const pick = g => D.phrases.filter(p => p.category === 'med' && p.group === g && (MED_ONE.includes(g) ? med[g] === p.id : med[g].includes(p.id)));
     const out = [];
     pick('freq').forEach(p => out.push(line(p)));
+    if (isPrn()) ['prngap', 'prnmax'].forEach(g => pick(g).forEach(p => out.push(line(p))));
     const t = pick('time');
     if (t.length) out.push(joinLines(t.map(p => line(p)), curLang().sep || ', ', '・'));
     ['dose', 'days', 'note'].forEach(g => pick(g).forEach(p => out.push(line(p))));
