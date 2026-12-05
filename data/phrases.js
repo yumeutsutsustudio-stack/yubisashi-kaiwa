@@ -1190,7 +1190,7 @@ const PHRASES = {
         "easy": { "t": "たんを とって ほしいです", "checked": false }
       }
     },
-    { "id": "r_doctor", "category": "request", "icon": "👨‍⚕️",
+    { "id": "r_doctor", "category": "request", "icon": "👨🏻‍⚕️",
       "replies": ["rp_calldoc", "n_wait", "n_callinterp"],
       "ja": "医師と話したい",
       "text": {
@@ -1445,7 +1445,7 @@ const PHRASES = {
         "easy": { "t": "はを みがきたいです", "checked": false }
       }
     },
-    { "id": "r_walk", "category": "request", "icon": "🚶",
+    { "id": "r_walk", "category": "request", "icon": "🚶🏻",
       "replies": ["rp_together", "n_nowalk", "rp_askdoc"],
       "ja": "歩きたい",
       "text": {
@@ -1753,7 +1753,7 @@ const PHRASES = {
         "easy": { "t": "きぶんは どうですか？", "checked": false }
       }
     },
-    { "id": "n_liedown", "category": "nurse", "icon": "🛌",
+    { "id": "n_liedown", "category": "nurse", "icon": "🛌🏻",
       "group": "care",
       "ja": "横になってください",
       "text": {
@@ -1821,7 +1821,7 @@ const PHRASES = {
         "easy": { "t": "なにも たべないで、のまないで ください", "checked": false }
       }
     },
-    { "id": "n_nowalk", "category": "nurse", "icon": "🚶",
+    { "id": "n_nowalk", "category": "nurse", "icon": "🚶🏻",
       "group": "care",
       "ja": "一人で歩かないでください。呼んでください",
       "text": {
@@ -1944,7 +1944,7 @@ const PHRASES = {
         "easy": { "t": "せつめいの ときは、つうやくを ようい します", "checked": false }
       }
     },
-    { "id": "m_family", "category": "nurse", "icon": "👪",
+    { "id": "m_family", "category": "nurse", "icon": "👨🏻‍👩🏻‍👧🏻",
       "group": "prep",
       "ja": "ご家族も一緒に、説明を聞きますか？",
       "text": {
@@ -2357,7 +2357,7 @@ const PHRASES = {
         "easy": { "t": "いつも のんで いる くすりは ありますか？", "checked": false }
       }
     },
-    { "id": "n_pregnant", "category": "ask", "icon": "🤰",
+    { "id": "n_pregnant", "category": "ask", "icon": "🤰🏻",
       "group": "hist",
       "ja": "妊娠している可能性はありますか？",
       "text": {
@@ -2515,7 +2515,7 @@ const PHRASES = {
         "easy": { "t": "さむいですか？", "checked": false }
       }
     },
-    { "id": "q_slept", "category": "ask", "icon": "🛌",
+    { "id": "q_slept", "category": "ask", "icon": "🛌🏻",
       "group": "cond",
       "ja": "よく眠れましたか？",
       "text": {
@@ -2899,7 +2899,7 @@ const PHRASES = {
         "easy": { "t": "かぞくに れんらく しても いいですか？", "checked": false }
       }
     },
-    { "id": "q_japanfamily", "category": "ask", "icon": "👨‍👩‍👧",
+    { "id": "q_japanfamily", "category": "ask", "icon": "👨🏻‍👩🏻‍👧🏻",
       "group": "daily",
       "ja": "日本に家族や知り合いはいますか？",
       "text": {
@@ -3825,7 +3825,7 @@ const PHRASES = {
         "easy": { "t": "ときどき いたい", "checked": false }
       }
     },
-    { "id": "pt_moving", "category": "paintype", "icon": "🚶",
+    { "id": "pt_moving", "category": "paintype", "icon": "🚶🏻",
       "ja": "動くと痛い",
       "text": {
         "en":   { "t": "It hurts when I move", "checked": false },
@@ -4647,7 +4647,7 @@ const PHRASES = {
         "easy": { "t": "ますいに ついて", "checked": false }
       }
     },
-    { "id": "x_postop", "category": "proc", "icon": "🛌",
+    { "id": "x_postop", "category": "proc", "icon": "🛌🏻",
       "group": "surg",
       "steps": ["s_po_done", "s_po_pain", "s_tube_pull", "s_po_water", "s_po_walk", "n_callbutton"],
       "ja": "手術のあと",
@@ -4719,7 +4719,7 @@ const PHRASES = {
         "easy": { "t": "しずかに やすんで ください", "checked": false }
       }
     },
-    { "id": "x_rehab", "category": "proc", "icon": "🏋️",
+    { "id": "x_rehab", "category": "proc", "icon": "🏋🏻",
       "group": "stay",
       "steps": ["s_rh_what", "s_rh_staff", "s_rh_clothes", "s_rh_tell"],
       "ja": "リハビリをします",
@@ -4841,7 +4841,7 @@ const PHRASES = {
         "easy": { "t": "うでに ほそい くだを いれて、くすりを いれます", "checked": false }
       }
     },
-    { "id": "s_iv_arm", "category": "procstep", "icon": "🙅",
+    { "id": "s_iv_arm", "category": "procstep", "icon": "🙅🏻",
       "ja": "点滴をしている腕は、あまり曲げないでください",
       "short": "腕を曲げない",
       "text": {
@@ -5045,7 +5045,7 @@ const PHRASES = {
         "easy": { "t": "いたく ありません", "checked": false }
       }
     },
-    { "id": "s_nomove", "category": "procstep", "icon": "🧍",
+    { "id": "s_nomove", "category": "procstep", "icon": "🧍🏻",
       "ja": "検査の間は、体を動かさないでください",
       "short": "動かない",
       "text": {
@@ -5351,7 +5351,7 @@ const PHRASES = {
         "easy": { "t": "ベッドで しゅじゅつしつに いきます", "checked": false }
       }
     },
-    { "id": "s_surg_family", "category": "procstep", "icon": "👨‍👩‍👧",
+    { "id": "s_surg_family", "category": "procstep", "icon": "👨🏻‍👩🏻‍👧🏻",
       "ja": "ご家族は、待合室で待っていてください",
       "short": "家族は待合室",
       "text": {
@@ -5470,7 +5470,7 @@ const PHRASES = {
         "easy": { "t": "びょういんの なかと しきちでは、たばこは すえません", "checked": false }
       }
     },
-    { "id": "s_ad_visit", "category": "procstep", "icon": "👨‍👩‍👧",
+    { "id": "s_ad_visit", "category": "procstep", "icon": "👨🏻‍👩🏻‍👧🏻",
       "ja": "面会の時間は決まっています。くわしくは看護師に聞いてください",
       "short": "面会",
       "text": {
@@ -5589,7 +5589,7 @@ const PHRASES = {
         "easy": { "t": "おふろや シャワーは、いしゃが いいと いってから にして ください", "checked": false }
       }
     },
-    { "id": "s_dc_work", "category": "procstep", "icon": "🏃",
+    { "id": "s_dc_work", "category": "procstep", "icon": "🏃🏻",
       "ja": "仕事や運動は、医師に相談してから始めてください",
       "short": "仕事・運動",
       "text": {
@@ -6679,7 +6679,7 @@ const PHRASES = {
         "easy": { "t": "みずを のんで いいかは、かんごしが つたえます", "checked": false }
       }
     },
-    { "id": "s_po_walk", "category": "procstep", "icon": "🚶",
+    { "id": "s_po_walk", "category": "procstep", "icon": "🚶🏻",
       "ja": "はじめて歩くときは、看護師と一緒に歩きます",
       "short": "はじめて歩くとき",
       "text": {
@@ -6730,7 +6730,7 @@ const PHRASES = {
         "easy": { "t": "トイレに いく ときは、かんごしを よんで ください", "checked": false }
       }
     },
-    { "id": "s_rs_until", "category": "procstep", "icon": "👨‍⚕️",
+    { "id": "s_rs_until", "category": "procstep", "icon": "👨🏻‍⚕️",
       "ja": "いつまで安静にするかは、医師が決めます",
       "short": "いつまで安静か",
       "text": {
@@ -6747,7 +6747,7 @@ const PHRASES = {
         "easy": { "t": "いつまで しずかに やすむかは、いしゃが きめます", "checked": false }
       }
     },
-    { "id": "s_rh_what", "category": "procstep", "icon": "🏋️",
+    { "id": "s_rh_what", "category": "procstep", "icon": "🏋🏻",
       "ja": "体を動かす練習（リハビリ）をします",
       "short": "体を動かす練習",
       "text": {
@@ -7002,7 +7002,7 @@ const PHRASES = {
         "easy": { "t": "わかりました", "checked": false }
       }
     },
-    { "id": "rp_now", "category": "reply", "icon": "🏃",
+    { "id": "rp_now", "category": "reply", "icon": "🏃🏻",
       "ja": "すぐにします",
       "text": {
         "en":   { "t": "I will do it right away", "checked": false },
@@ -7034,7 +7034,7 @@ const PHRASES = {
         "easy": { "t": "すぐに ようすを みます", "checked": false }
       }
     },
-    { "id": "rp_askdoc", "category": "reply", "icon": "👨‍⚕️",
+    { "id": "rp_askdoc", "category": "reply", "icon": "👨🏻‍⚕️",
       "ja": "医師に確認します",
       "text": {
         "en":   { "t": "I will check with the doctor", "checked": false },
@@ -7098,7 +7098,7 @@ const PHRASES = {
         "easy": { "t": "てつだいます", "checked": false }
       }
     },
-    { "id": "rp_together", "category": "reply", "icon": "🚶",
+    { "id": "rp_together", "category": "reply", "icon": "🚶🏻",
       "ja": "一緒に行きます",
       "text": {
         "en":   { "t": "I will go with you", "checked": false },
@@ -7242,7 +7242,7 @@ const PHRASES = {
         "easy": { "t": "ベッドを おこします", "checked": false }
       }
     },
-    { "id": "rp_blanket", "category": "reply", "icon": "🛌",
+    { "id": "rp_blanket", "category": "reply", "icon": "🛌🏻",
       "ja": "毛布を持ってきます",
       "text": {
         "en":   { "t": "I will bring a blanket", "checked": false },
@@ -8047,7 +8047,7 @@ const PHRASES = {
         "easy": { "t": "みずを おおめに のみましょう", "checked": false }
       }
     },
-    { "id": "rp_walkmore", "category": "reply", "icon": "🚶",
+    { "id": "rp_walkmore", "category": "reply", "icon": "🚶🏻",
       "ja": "少し歩くと、便が出やすくなります",
       "text": {
         "en":   { "t": "Walking a little can help your bowels move", "checked": false },
@@ -8239,7 +8239,7 @@ const PHRASES = {
         "easy": { "t": "ごかぞくと でんわ できるように します", "checked": false }
       }
     },
-    { "id": "rp_visit", "category": "reply", "icon": "👨‍👩‍👧",
+    { "id": "rp_visit", "category": "reply", "icon": "👨🏻‍👩🏻‍👧🏻",
       "ja": "面会できる時間を確認します",
       "text": {
         "en":   { "t": "I will check the visiting hours", "checked": false },
@@ -9050,7 +9050,7 @@ const PHRASES = {
         "easy": { "t": "すこしだけ たべました", "checked": false }
       }
     },
-    { "id": "a_atenone", "category": "answer", "icon": "🙅",
+    { "id": "a_atenone", "category": "answer", "icon": "🙅🏻",
       "replies": ["rp_check", "rp_softfood", "rp_askdoc"],
       "ja": "食べられませんでした",
       "text": {
@@ -9372,7 +9372,7 @@ const PHRASES = {
         "easy": { "t": "うごかないで ください", "checked": false }
       }
     },
-    { "id": "e_staylie", "category": "urgent", "icon": "🛌",
+    { "id": "e_staylie", "category": "urgent", "icon": "🛌🏻",
       "ja": "そのまま横になっていてください",
       "text": {
         "en":   { "t": "Please stay lying down", "checked": false },
@@ -9436,7 +9436,7 @@ const PHRASES = {
         "easy": { "t": "おちついて ください。わたしたちが たすけます", "checked": false }
       }
     },
-    { "id": "e_doctor", "category": "urgent", "icon": "👨‍⚕️",
+    { "id": "e_doctor", "category": "urgent", "icon": "👨🏻‍⚕️",
       "ja": "すぐに医師が来ます",
       "text": {
         "en":   { "t": "A doctor is coming right away", "checked": false },
@@ -9965,7 +9965,7 @@ const PHRASES = {
         "easy": { "t": "まって いる あいだに ぐあいが わるく なったら、すぐに いって ください", "checked": false }
       }
     },
-    { "id": "o_doctor", "category": "outpatient", "icon": "👨‍⚕️",
+    { "id": "o_doctor", "category": "outpatient", "icon": "👨🏻‍⚕️",
       "group": "exam",
       "ja": "これから医師が診察します",
       "text": {
@@ -10771,7 +10771,7 @@ const PHRASES = {
         "easy": { "t": "ありがとう ございます", "checked": false }
       }
     },
-    { "id": "g_sorry", "category": "chat", "icon": "🙇",
+    { "id": "g_sorry", "category": "chat", "icon": "🙇🏻",
       "group": "greet",
       "yesno": false,
       "ja": "すみません（ごめんなさい）",
@@ -10861,7 +10861,7 @@ const PHRASES = {
         "easy": { "t": "はじめまして", "checked": false }
       }
     },
-    { "id": "g_seeoff", "category": "chat", "icon": "🚶",
+    { "id": "g_seeoff", "category": "chat", "icon": "🚶🏻",
       "group": "greet",
       "yesno": false,
       "ja": "いってらっしゃい（検査に行くとき）",
@@ -10933,7 +10933,7 @@ const PHRASES = {
         "easy": { "t": "きょうの きぶんは どうですか？", "checked": false }
       }
     },
-    { "id": "k_slept", "category": "chat", "icon": "🛌",
+    { "id": "k_slept", "category": "chat", "icon": "🛌🏻",
       "group": "care",
       "answers": ["a_good", "a_soso", "a_bad"],
       "ja": "昨日の夜は、よく眠れましたか？",
@@ -11200,7 +11200,7 @@ const PHRASES = {
         "easy": { "t": "きょうは かおいろが いいですね", "checked": false }
       }
     },
-    { "id": "k_walked", "category": "chat", "icon": "🚶",
+    { "id": "k_walked", "category": "chat", "icon": "🚶🏻",
       "group": "care",
       "yesno": false,
       "ja": "今日は少し歩けましたね",
@@ -11723,7 +11723,7 @@ const PHRASES = {
         "easy": { "t": "たいくつです", "checked": false }
       }
     },
-    { "id": "p_sorry", "category": "chat", "icon": "🙇",
+    { "id": "p_sorry", "category": "chat", "icon": "🙇🏻",
       "group": "pt",
       "replies": ["rp_noproblem", "rp_welcome"],
       "ja": "迷惑をかけて、すみません",
@@ -11759,7 +11759,7 @@ const PHRASES = {
         "easy": { "t": "きょうは きぶんが いいです", "checked": false }
       }
     },
-    { "id": "p_walk", "category": "chat", "icon": "🚶",
+    { "id": "p_walk", "category": "chat", "icon": "🚶🏻",
       "group": "pt",
       "replies": ["rp_askdoc", "rp_together", "rp_cannot"],
       "ja": "少し散歩したいです",
