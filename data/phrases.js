@@ -6183,7 +6183,7 @@ const PHRASES = {
         "id":   { "t": "Jangan melepasnya sendiri", "checked": false },
         "ne":   { "t": "आफैं ननिकाल्नुहोस्", "checked": false },
         "my":   { "t": "ကိုယ်တိုင် မဖြုတ်ပါနှင့်", "checked": false },
-        "es":   { "t": "No se lo quite usted mismo", "checked": false },
+        "es":   { "t": "No se lo quite usted mismo/a", "checked": false },
         "easy": { "t": "じぶんで はずさないで ください", "checked": false }
       }
     },
@@ -8365,7 +8365,7 @@ const PHRASES = {
         "id":   { "t": "Saya akan memeriksa apakah Anda boleh memakai obat gatal", "checked": false },
         "ne":   { "t": "चिलाउने रोक्ने औषधि दिन मिल्छ कि मिल्दैन, जाँच्छु", "checked": false },
         "my":   { "t": "ယားယံခြင်း ပျောက်ဆေး သုံးလို့ရမရ စစ်ဆေးပါမည်", "checked": false },
-        "es":   { "t": "Voy a ver si puede usar algo para el comezón", "checked": false },
+        "es":   { "t": "Voy a ver si puede usar algo para la comezón", "checked": false },
         "easy": { "t": "かゆみどめの くすりを つかえるか、たしかめます", "checked": false }
       }
     },
