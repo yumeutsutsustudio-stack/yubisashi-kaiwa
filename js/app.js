@@ -1144,7 +1144,7 @@
     c.appendChild(el('div', { class: 'histlist' }, hist.slice().reverse().map(h =>
       el('button', { class: 'hist' + (h.kind ? ' ' + h.kind : ''), onclick: () => showLines(h.lines, h.icon, h.kind, true, h.replies, h.answers) },
         el('span', { class: 'tm' }, pad(h.at.getHours()) + ':' + pad(h.at.getMinutes())),
-        h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩‍⚕️➜') : null,
+        h.kind === 'reply' ? el('span', { class: 'who', title: '看護師の返事' }, '👩🏻‍⚕️➜') : null,
         el('span', { class: 'ic', 'aria-hidden': 'true' }, icon(h.icon)),
         el('div', { class: 'stack' }, h.lines.map(l => biEl(l, 'sm')))))));
     c.appendChild(el('div', { class: 'btnrow nurse-only' },
@@ -1187,7 +1187,7 @@
     else if (!(kind && kind.startsWith('yn-'))) syncBar();
     ov.innerHTML = '';
     ov.appendChild(el('div', { class: 'ovbox' },
-      kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩‍⚕️ ➜') : null,
+      kind === 'reply' ? el('div', { class: 'ovwho', 'aria-hidden': 'true' }, '👩🏻‍⚕️ ➜') : null,
       ic ? el('div', { class: 'ovic', 'aria-hidden': 'true' }, icon(ic)) : null,
       lines.map(l => biEl(l, 'huge')),
       multi && lines.some(l => !l.ok) ? el('span', { class: 'unv' }, lines.some(l => l.missing) ? '訳なしを含む' : '未確認') : null,
