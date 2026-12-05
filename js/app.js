@@ -959,6 +959,9 @@
     // 午後12時台（12:00〜12:59）は、訳に "noon" があればそちらを使う（中国語の「中午」など）
     const apx = clk.pm && h12 === 12 && get('t_pm').text[S.lang];
     if (apx && apx.noon) ap.p = apx.noon;
+    // 午前12時台（夜中の0:00〜0:59）は、訳に "midnight" があればそちらを使う（中国語の「凌晨」など）
+    const amx = !clk.pm && h12 === 12 && get('t_am').text[S.lang];
+    if (amx && amx.midnight) ap.p = amx.midnight;
     const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
     const base = { h12, h24, m: clk.m, mm: pad(clk.m) };
     let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));

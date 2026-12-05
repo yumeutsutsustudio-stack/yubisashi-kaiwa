@@ -4153,7 +4153,7 @@ const PHRASES = {
       "ja": "午前",
       "text": {
         "en":   { "t": "AM", "checked": false },
-        "zh":   { "t": "上午", "checked": false },
+        "zh":   { "t": "上午", "midnight": "凌晨", "checked": false },
         "ko":   { "t": "오전", "checked": false },
         "vi":   { "t": "Sáng", "checked": false },
         "pt":   { "t": "Manhã", "checked": false },
