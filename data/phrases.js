@@ -7691,6 +7691,40 @@ const PHRASES = {
         "easy": { "t": "1かいに 1ふくろ（こなの くすり）", "checked": false }
       }
     },
+    { "id": "m_1d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "1日分",
+      "text": {
+        "en":   { "t": "For 1 day", "checked": false },
+        "zh":   { "t": "1天的量", "checked": false },
+        "ko":   { "t": "1일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 1 ngày", "checked": false },
+        "pt":   { "t": "Para 1 dia", "checked": false },
+        "tl":   { "t": "Para sa 1 araw", "checked": false },
+        "id":   { "t": "Untuk 1 hari", "checked": false },
+        "ne":   { "t": "१ दिनको लागि", "checked": false },
+        "my":   { "t": "၁ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 1 día", "checked": false },
+        "easy": { "t": "1にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_2d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "2日分",
+      "text": {
+        "en":   { "t": "For 2 days", "checked": false },
+        "zh":   { "t": "2天的量", "checked": false },
+        "ko":   { "t": "2일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 2 ngày", "checked": false },
+        "pt":   { "t": "Para 2 dias", "checked": false },
+        "tl":   { "t": "Para sa 2 araw", "checked": false },
+        "id":   { "t": "Untuk 2 hari", "checked": false },
+        "ne":   { "t": "२ दिनको लागि", "checked": false },
+        "my":   { "t": "၂ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 2 días", "checked": false },
+        "easy": { "t": "2にちぶん", "checked": false }
+      }
+    },
     { "id": "m_3d", "category": "med", "icon": "📅",
       "group": "days",
       "ja": "3日分",
@@ -7706,6 +7740,23 @@ const PHRASES = {
         "my":   { "t": "၃ ရက်စာ", "checked": false },
         "es":   { "t": "Para 3 días", "checked": false },
         "easy": { "t": "3にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_4d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "4日分",
+      "text": {
+        "en":   { "t": "For 4 days", "checked": false },
+        "zh":   { "t": "4天的量", "checked": false },
+        "ko":   { "t": "4일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 4 ngày", "checked": false },
+        "pt":   { "t": "Para 4 dias", "checked": false },
+        "tl":   { "t": "Para sa 4 na araw", "checked": false },
+        "id":   { "t": "Untuk 4 hari", "checked": false },
+        "ne":   { "t": "४ दिनको लागि", "checked": false },
+        "my":   { "t": "၄ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 4 días", "checked": false },
+        "easy": { "t": "4にちぶん", "checked": false }
       }
     },
     { "id": "m_5d", "category": "med", "icon": "📅",
@@ -7742,6 +7793,23 @@ const PHRASES = {
         "easy": { "t": "7にちぶん", "checked": false }
       }
     },
+    { "id": "m_10d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "10日分",
+      "text": {
+        "en":   { "t": "For 10 days", "checked": false },
+        "zh":   { "t": "10天的量", "checked": false },
+        "ko":   { "t": "10일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 10 ngày", "checked": false },
+        "pt":   { "t": "Para 10 dias", "checked": false },
+        "tl":   { "t": "Para sa 10 araw", "checked": false },
+        "id":   { "t": "Untuk 10 hari", "checked": false },
+        "ne":   { "t": "१० दिनको लागि", "checked": false },
+        "my":   { "t": "၁၀ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 10 días", "checked": false },
+        "easy": { "t": "10にちぶん", "checked": false }
+      }
+    },
     { "id": "m_14d", "category": "med", "icon": "📅",
       "group": "days",
       "ja": "14日分",
@@ -7757,6 +7825,91 @@ const PHRASES = {
         "my":   { "t": "၁၄ ရက်စာ", "checked": false },
         "es":   { "t": "Para 14 días", "checked": false },
         "easy": { "t": "14にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_21d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "21日分",
+      "text": {
+        "en":   { "t": "For 21 days", "checked": false },
+        "zh":   { "t": "21天的量", "checked": false },
+        "ko":   { "t": "21일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 21 ngày", "checked": false },
+        "pt":   { "t": "Para 21 dias", "checked": false },
+        "tl":   { "t": "Para sa 21 araw", "checked": false },
+        "id":   { "t": "Untuk 21 hari", "checked": false },
+        "ne":   { "t": "२१ दिनको लागि", "checked": false },
+        "my":   { "t": "၂၁ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 21 días", "checked": false },
+        "easy": { "t": "21にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_28d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "28日分",
+      "text": {
+        "en":   { "t": "For 28 days", "checked": false },
+        "zh":   { "t": "28天的量", "checked": false },
+        "ko":   { "t": "28일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 28 ngày", "checked": false },
+        "pt":   { "t": "Para 28 dias", "checked": false },
+        "tl":   { "t": "Para sa 28 araw", "checked": false },
+        "id":   { "t": "Untuk 28 hari", "checked": false },
+        "ne":   { "t": "२८ दिनको लागि", "checked": false },
+        "my":   { "t": "၂၈ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 28 días", "checked": false },
+        "easy": { "t": "28にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_30d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "30日分",
+      "text": {
+        "en":   { "t": "For 30 days", "checked": false },
+        "zh":   { "t": "30天的量", "checked": false },
+        "ko":   { "t": "30일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 30 ngày", "checked": false },
+        "pt":   { "t": "Para 30 dias", "checked": false },
+        "tl":   { "t": "Para sa 30 araw", "checked": false },
+        "id":   { "t": "Untuk 30 hari", "checked": false },
+        "ne":   { "t": "३० दिनको लागि", "checked": false },
+        "my":   { "t": "၃၀ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 30 días", "checked": false },
+        "easy": { "t": "30にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_60d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "60日分",
+      "text": {
+        "en":   { "t": "For 60 days", "checked": false },
+        "zh":   { "t": "60天的量", "checked": false },
+        "ko":   { "t": "60일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 60 ngày", "checked": false },
+        "pt":   { "t": "Para 60 dias", "checked": false },
+        "tl":   { "t": "Para sa 60 araw", "checked": false },
+        "id":   { "t": "Untuk 60 hari", "checked": false },
+        "ne":   { "t": "६० दिनको लागि", "checked": false },
+        "my":   { "t": "၆၀ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 60 días", "checked": false },
+        "easy": { "t": "60にちぶん", "checked": false }
+      }
+    },
+    { "id": "m_90d", "category": "med", "icon": "📅",
+      "group": "days",
+      "ja": "90日分",
+      "text": {
+        "en":   { "t": "For 90 days", "checked": false },
+        "zh":   { "t": "90天的量", "checked": false },
+        "ko":   { "t": "90일분", "checked": false },
+        "vi":   { "t": "Thuốc cho 90 ngày", "checked": false },
+        "pt":   { "t": "Para 90 dias", "checked": false },
+        "tl":   { "t": "Para sa 90 araw", "checked": false },
+        "id":   { "t": "Untuk 90 hari", "checked": false },
+        "ne":   { "t": "९० दिनको लागि", "checked": false },
+        "my":   { "t": "၉၀ ရက်စာ", "checked": false },
+        "es":   { "t": "Para 90 días", "checked": false },
+        "easy": { "t": "90にちぶん", "checked": false }
       }
     },
     { "id": "m_water", "category": "med", "icon": "🥛",

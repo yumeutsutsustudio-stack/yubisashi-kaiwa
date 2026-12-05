@@ -894,6 +894,14 @@ body.patient .picker .note { display: none; }
 .numview .dialsvg { max-width: calc(380px * var(--f, 1)); }
 .numview .subh { margin-top: calc(8px * var(--f, 1)); text-align: center; }
 .numview .min-chip { min-width: calc(80px * var(--ff)); }
+/* 分を1分単位で選ぶ（上の段：10の位、下の段：1の位） */
+.minpick { display: grid; gap: calc(6px * var(--f, 1)); margin-top: calc(8px * var(--f, 1)); }
+.minpick .mrow { display: grid; gap: calc(6px * var(--f, 1)); }
+.minpick .tens { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.minpick .ones { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.numview .minpick .min-chip { min-width: 0; margin: 0; padding: 2px 0; justify-content: center; min-height: calc(50px * var(--k) * var(--ff)); font-size: calc(22px * var(--k) * var(--ff)); }
+.numview .minpick .ones .min-chip { border-style: dashed; }
+.numview .minpick .ones .min-chip.on { border-style: solid; }
 @media (max-width: 640px) { .npcols { grid-template-columns: minmax(0, 1fr); } }
 /* 数字・時間の画面では、小さな場所の「未確認」の印を省く（一覧は ⚙設定 で確認できる。大きく見せたときには出る） */
 .numview .unv { display: none; }
@@ -1036,3 +1044,69 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
 .urgentsheet .card.urgent .bi .j { font-size: calc(15px * var(--k) * max(var(--f, 1), .7)); }
 .urgentsheet .card.urgent .ic { font-size: calc(40px * var(--k) * max(var(--f, 1), .6)); }
 .urgentsheet .card.urgent { padding-left: calc(12px * max(var(--f, 1), .6)); padding-right: calc(12px * max(var(--f, 1), .6)); gap: calc(10px * var(--f, 1)); hyphens: auto; }
+
+/* ---------- スマートフォン（幅600px以下）：1画面で使えるように、上のボタン・カテゴリ・はい／いいえを小さくまとめる ---------- */
+#app { grid-template-columns: minmax(0, 1fr); }
+#top { min-width: 0; }
+@media (max-width: 600px) {
+  /* 上のボタン：文字を隠して絵だけにする（言語の名前は残す） */
+  #top { gap: 6px; padding: 6px 8px; min-height: 54px; }
+  #top .ttl { display: none; }
+  #top .hl { display: none; }
+  .hbtn { min-height: 44px; padding: 4px 9px; font-size: 20px; border-radius: 10px; }
+  .hbtn.langbtn { flex: 1; min-width: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .langname { flex: 1; min-width: 0; font-size: calc(19px * var(--k)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lock { width: 52px; }
+  .lock .lockic { font-size: 22px; }
+
+  /* カテゴリ：横1列にして、指で左右に動かす */
+  #nav {
+    display: flex; flex-direction: row; gap: 6px; padding: 6px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
+    border-right: 0; border-bottom: 2px solid var(--line);
+  }
+  #nav .tab {
+    flex: 0 0 auto; width: calc(84px * var(--k)); min-height: calc(64px * var(--k));
+    flex-direction: column; justify-content: center; gap: 1px; padding: 4px 3px; text-align: center;
+    border-width: 2px; border-radius: 12px; scroll-snap-align: start;
+  }
+  #nav .tab .ic { font-size: calc(22px * var(--k)); width: auto; }
+  #nav .tab .bi .p { font-size: calc(13px * var(--k)); line-height: 1.15; }
+  #nav .tab .bi .j { font-size: calc(10px * var(--k)); margin-top: 1px; }
+  #nav .tab .unv { display: none; }
+  #nav { align-items: stretch; }
+  #nav .tab { width: calc(92px * var(--k)); height: calc(70px * var(--k)); min-height: 0; overflow: hidden; }
+  #nav .tab .bi .p, #nav .tab .bi .j { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  #nav .tab .bi .p { -webkit-line-clamp: 2; }
+  #nav .tab .bi .j { -webkit-line-clamp: 1; }
+  .yn .bi .p { overflow-wrap: normal; word-break: normal; line-height: 1.1; }
+
+  #content { padding: 10px; }
+  #ov { padding: 10px; }
+  .grid, .grid.sm { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rpgrid { grid-template-columns: minmax(0, 1fr); }
+  .npcols { gap: 10px; }
+
+  /* はい／いいえ／わからない：低くして、画面を広く使う */
+  #bar { gap: 6px; padding: 6px; }
+  .yn, #bar.slim .yn { flex-direction: column; gap: 0; min-height: calc(66px * var(--k)); padding: 4px; border-radius: 14px; text-align: center; }
+  .yn .ic, #bar.slim .yn .ic { font-size: calc(24px * var(--k)); }
+  .yn .bi .p, #bar.slim .yn .bi .p { font-size: calc(19px * var(--k)); }
+  .yn .bi .j, #bar.slim .yn .bi .j { font-size: calc(11px * var(--k)); margin-top: 0; }
+  #bar .unv { display: none; }
+  #bar.slim .yn { min-height: calc(48px * var(--k)); flex-direction: row; gap: 6px; }
+  #bar.slim .yn .bi .j { display: none; }
+
+  /* 言語を選ぶ画面 */
+  .langgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 600px) {
+  /* 薬の飲み方：左右2列をやめて上下に並べる。①〜⑤は横に動かして選ぶ */
+  .medview .medpanel, .npcols { grid-template-columns: minmax(0, 1fr); }
+  .medtabs { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+  .medtabs button { flex: 0 0 auto; width: calc(104px * var(--k)); }
+  .medview .medpanel .npl > .chips, .medpanel .npl > .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numseg .bi .p { font-size: calc(18px * var(--k)); overflow-wrap: normal; }
+  .numseg button { gap: 6px; padding-left: 6px; padding-right: 6px; }
+  .numseg .ic { font-size: calc(22px * var(--k)); }
+}

@@ -306,14 +306,15 @@
   function header() {
     const L = curLang();
     return el('header', { id: 'top' },
-      el('button', { class: 'hbtn nurse-only', onclick: () => { S.picking = true; render(); } }, '🌐 ', el('span', { lang: L.voice }, L.name)),
+      el('button', { class: 'hbtn nurse-only langbtn', onclick: () => { S.picking = true; render(); } }, '🌐 ', el('span', { lang: L.voice }, L.name)),
       el('div', { class: 'langname patient-only', lang: L.voice }, '🌐 ' + L.name),
       el('div', { class: 'ttl' }, '指差し会話シート'),
-      el('button', { class: 'hbtn urgentbtn nurse-only', onclick: openUrgent }, '🚨 急ぎ'),
-      el('button', { class: 'hbtn nurse-only', onclick: () => openTranslate() }, '✍ 入力して訳す'),
-      el('button', { class: 'hbtn nurse-only', onclick: () => setMode('patient') }, '🔒 患者モードへ'),
+      // スマートフォンでは、ボタンの文字（.hl）を隠して絵だけにする（aria-label で名前は残す）
+      el('button', { class: 'hbtn urgentbtn nurse-only', 'aria-label': '急ぎ', onclick: openUrgent }, '🚨', el('span', { class: 'hl' }, ' 急ぎ')),
+      el('button', { class: 'hbtn nurse-only mtbtn', 'aria-label': '入力して訳す', onclick: () => openTranslate() }, '✍', el('span', { class: 'hl' }, ' 入力して訳す')),
+      el('button', { class: 'hbtn nurse-only', 'aria-label': '患者モードへ', onclick: () => setMode('patient') }, '🔒', el('span', { class: 'hl' }, ' 患者モードへ')),
       lockBtn(),
-      el('button', { class: 'hbtn nurse-only', onclick: openSettings }, '⚙ 設定'));
+      el('button', { class: 'hbtn nurse-only', 'aria-label': '設定', onclick: openSettings }, '⚙', el('span', { class: 'hl' }, ' 設定')));
   }
 
   // 患者モード → 看護師モード：🔒を3秒長押し
@@ -615,8 +616,12 @@
       el('div', { class: 'npl' },
         el('div', { class: 'dial', id: 'dial' }),
         el('div', { class: 'subh' }, biEl(line(get('ui_minutes')), 'xs')),
-        el('div', { class: 'chips center' }, [0, 15, 30, 45].map(m =>
-          el('button', { class: 'chip min-chip', 'data-min': m, onclick: () => { clk.m = m; refreshClock(); } }, ':' + pad(m))))),
+        // 分は1分単位：上の段で10の位（:00〜:50）、下の段で1の位（0〜9）を選ぶ（例：:30 → 7 で 37分）
+        el('div', { class: 'minpick' },
+          el('div', { class: 'mrow tens' }, [0, 10, 20, 30, 40, 50].map(t =>
+            el('button', { class: 'chip min-chip', 'data-mt': t, onclick: () => { clk.m = t + (clk.m % 10); refreshClock(); } }, ':' + pad(t)))),
+          el('div', { class: 'mrow ones' }, range(10).map(o =>
+            el('button', { class: 'chip min-chip', 'data-mo': o, onclick: () => { clk.m = clk.m - (clk.m % 10) + o; refreshClock(); } }, String(o)))))),
       el('div', { class: 'npr' },
         el('div', { class: 'disp', id: 'clkdisp' }),
         el('div', { class: 'chips center' }, ['t_yesterday', 't_today', 't_tomorrow'].map(id =>
@@ -759,7 +764,8 @@
     dial.appendChild(dialSvg());
     document.querySelectorAll('#content .day-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === clk.day));
     document.querySelectorAll('#content .ampm-chip').forEach(n => n.classList.toggle('on', n.getAttribute('data-id') === (clk.pm ? 't_pm' : 't_am')));
-    document.querySelectorAll('#content .min-chip').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-min')) === clk.m));
+    document.querySelectorAll('#content .min-chip[data-mt]').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-mt')) === clk.m - (clk.m % 10)));
+    document.querySelectorAll('#content .min-chip[data-mo]').forEach(n => n.classList.toggle('on', Number(n.getAttribute('data-mo')) === clk.m % 10));
   }
 
   /* ---------- 🍚食事（食べられないもの・食事の決まり） ---------- */
