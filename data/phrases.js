@@ -110,6 +110,7 @@ const PHRASES = {
       }
     },
     { "id": "nurse", "icon": "👩‍⚕️", "tab": true, "view": "list", "yesno": true,
+      "groups": [{ "id": "care", "label": "ui_ng_care" }, { "id": "prep", "label": "ui_ng_prep" }, { "id": "mc", "label": "ui_ng_mc" }],
       "ja": "看護師から",
       "text": {
         "en":   { "t": "From the nurse", "checked": false },
@@ -1480,6 +1481,7 @@ const PHRASES = {
     },
 
     { "id": "n_temp", "category": "nurse", "icon": "🌡️",
+      "group": "care",
       "explain": "x_vitals",
       "explainSteps": ["s_vt_temp"],
       "ja": "熱を測ります",
@@ -1498,6 +1500,7 @@ const PHRASES = {
       }
     },
     { "id": "n_bp", "category": "nurse", "icon": "🩺",
+      "group": "care",
       "explain": "x_vitals",
       "explainSteps": ["s_vt_bp"],
       "ja": "血圧を測ります",
@@ -1516,6 +1519,7 @@ const PHRASES = {
       }
     },
     { "id": "n_spo2", "category": "nurse", "icon": "☝️",
+      "group": "care",
       "explain": "x_vitals",
       "explainSteps": ["s_vt_spo2"],
       "ja": "指で酸素を測ります",
@@ -1534,6 +1538,7 @@ const PHRASES = {
       }
     },
     { "id": "n_spo2_ear", "category": "nurse", "icon": "👂",
+      "group": "care",
       "explain": "x_vitals",
       "explainSteps": ["s_vt_spo2"],
       "explainPick": { "s_vt_spo2": "s_vt_spo2ear" },
@@ -1553,6 +1558,7 @@ const PHRASES = {
       }
     },
     { "id": "n_suction", "category": "nurse", "icon": "💨",
+      "group": "care",
       "explain": "x_suction",
       "ja": "たんを吸引します",
       "text": {
@@ -1570,6 +1576,7 @@ const PHRASES = {
       }
     },
     { "id": "n_suction_mouth", "category": "nurse", "icon": "👄",
+      "group": "care",
       "explain": "x_suction",
       "explainSteps": ["s_sc_mouth"],
       "ja": "口からたんを吸引します",
@@ -1588,6 +1595,7 @@ const PHRASES = {
       }
     },
     { "id": "n_suction_nose", "category": "nurse", "icon": "👃",
+      "group": "care",
       "explain": "x_suction",
       "explainSteps": ["s_sc_nose"],
       "ja": "鼻からたんを吸引します",
@@ -1606,6 +1614,7 @@ const PHRASES = {
       }
     },
     { "id": "n_iv", "category": "nurse", "icon": "💉",
+      "group": "care",
       "explain": "x_iv",
       "ja": "点滴をします",
       "text": {
@@ -1623,6 +1632,7 @@ const PHRASES = {
       }
     },
     { "id": "n_blood", "category": "nurse", "icon": "🩸",
+      "group": "care",
       "explain": "x_blood",
       "ja": "採血をします",
       "text": {
@@ -1640,6 +1650,7 @@ const PHRASES = {
       }
     },
     { "id": "n_medicine", "category": "nurse", "icon": "💊",
+      "group": "care",
       "ja": "お薬です",
       "text": {
         "en":   { "t": "This is your medicine", "checked": false },
@@ -1656,6 +1667,7 @@ const PHRASES = {
       }
     },
     { "id": "n_meal", "category": "nurse", "icon": "🍱",
+      "group": "care",
       "ja": "食事です",
       "text": {
         "en":   { "t": "Here is your meal", "checked": false },
@@ -1672,6 +1684,7 @@ const PHRASES = {
       }
     },
     { "id": "n_test", "category": "nurse", "icon": "🏥",
+      "group": "care",
       "ja": "検査に行きます",
       "text": {
         "en":   { "t": "We are going for a test", "checked": false },
@@ -1688,6 +1701,7 @@ const PHRASES = {
       }
     },
     { "id": "n_wait", "category": "nurse", "icon": "✋",
+      "group": "care",
       "ja": "少し待ってください",
       "text": {
         "en":   { "t": "Please wait a moment", "checked": false },
@@ -1740,6 +1754,7 @@ const PHRASES = {
       }
     },
     { "id": "n_liedown", "category": "nurse", "icon": "🛌",
+      "group": "care",
       "ja": "横になってください",
       "text": {
         "en":   { "t": "Please lie down", "checked": false },
@@ -1756,6 +1771,7 @@ const PHRASES = {
       }
     },
     { "id": "n_breathe", "category": "nurse", "icon": "🌬️",
+      "group": "care",
       "ja": "大きく息を吸ってください",
       "text": {
         "en":   { "t": "Please take a deep breath", "checked": false },
@@ -1772,6 +1788,7 @@ const PHRASES = {
       }
     },
     { "id": "n_wipe", "category": "nurse", "icon": "🧽",
+      "group": "care",
       "ja": "体をふきます",
       "text": {
         "en":   { "t": "I will wipe your body clean", "checked": false },
@@ -1788,6 +1805,7 @@ const PHRASES = {
       }
     },
     { "id": "n_nofood", "category": "nurse", "icon": "🚫",
+      "group": "care",
       "ja": "何も食べたり飲んだりしないでください",
       "text": {
         "en":   { "t": "Please do not eat or drink anything", "checked": false },
@@ -1804,6 +1822,7 @@ const PHRASES = {
       }
     },
     { "id": "n_nowalk", "category": "nurse", "icon": "🚶",
+      "group": "care",
       "ja": "一人で歩かないでください。呼んでください",
       "text": {
         "en":   { "t": "Please do not walk alone. Call us", "checked": false },
@@ -1820,6 +1839,7 @@ const PHRASES = {
       }
     },
     { "id": "n_callbutton", "category": "nurse", "icon": "🔔",
+      "group": "care",
       "ja": "用があるときは、このボタンを押してください",
       "short": "ナースコール",
       "text": {
@@ -1837,6 +1857,7 @@ const PHRASES = {
       }
     },
     { "id": "n_callinterp", "category": "nurse", "icon": "🗣️",
+      "group": "care",
       "ja": "通訳を呼びます",
       "text": {
         "en":   { "t": "I will call an interpreter", "checked": false },
@@ -1853,6 +1874,7 @@ const PHRASES = {
       }
     },
     { "id": "n_wristband", "category": "nurse", "icon": "🏷️",
+      "group": "care",
       "ja": "腕のバンドを確認します",
       "text": {
         "en":   { "t": "I will check your wristband", "checked": false },
@@ -1866,6 +1888,437 @@ const PHRASES = {
         "my":   { "t": "လက်ပတ်ကို စစ်ဆေးပါမည်", "checked": false },
         "es":   { "t": "Voy a revisar su pulsera de identificación", "checked": false },
         "easy": { "t": "うでの バンドを みます", "checked": false }
+      }
+    },
+    { "id": "m_docexpl", "category": "nurse", "icon": "🩺",
+      "group": "prep",
+      "yesno": false,
+      "ja": "医師から、病気の状態について説明があります",
+      "text": {
+        "en":   { "t": "The doctor will explain your medical condition", "checked": false },
+        "zh":   { "t": "医生会向您说明病情", "checked": false },
+        "ko":   { "t": "의사가 병의 상태에 대해 설명할 거예요", "checked": false },
+        "vi":   { "t": "Bác sĩ sẽ giải thích về tình trạng bệnh của bạn", "checked": false },
+        "pt":   { "t": "O médico vai explicar o seu estado de saúde", "checked": false },
+        "tl":   { "t": "Ipapaliwanag ng doktor ang kalagayan ng sakit mo", "checked": false },
+        "id":   { "t": "Dokter akan menjelaskan kondisi penyakit Anda", "checked": false },
+        "ne":   { "t": "डाक्टरले तपाईंको रोगको अवस्थाबारे बताउनुहुनेछ", "checked": false },
+        "my":   { "t": "ဆရာဝန်က ရောဂါအခြေအနေကို ရှင်းပြပါမယ်", "checked": false },
+        "es":   { "t": "El médico le va a explicar su estado de salud", "checked": false },
+        "easy": { "t": "いしゃから、びょうきの ようすに ついて せつめいが あります", "checked": false }
+      }
+    },
+    { "id": "m_timelater", "category": "nurse", "icon": "🕒",
+      "group": "prep",
+      "yesno": false,
+      "ja": "説明の日と時間が決まったら、お知らせします",
+      "text": {
+        "en":   { "t": "We will let you know when the date and time are decided", "checked": false },
+        "zh":   { "t": "说明的日期和时间定下来后，我们会通知您", "checked": false },
+        "ko":   { "t": "설명 날짜와 시간이 정해지면 알려 드릴게요", "checked": false },
+        "vi":   { "t": "Khi đã quyết định ngày giờ giải thích, chúng tôi sẽ báo cho bạn", "checked": false },
+        "pt":   { "t": "Avisaremos quando a data e o horário forem definidos", "checked": false },
+        "tl":   { "t": "Ipapaalam namin kapag napagpasyahan na ang araw at oras", "checked": false },
+        "id":   { "t": "Kami akan memberi tahu jika tanggal dan jamnya sudah ditentukan", "checked": false },
+        "ne":   { "t": "मिति र समय तय भएपछि हामी तपाईंलाई जानकारी दिनेछौं", "checked": false },
+        "my":   { "t": "ရှင်းပြမယ့် နေ့နဲ့ အချိန် သတ်မှတ်ပြီးရင် အသိပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le avisaremos cuando se decidan el día y la hora", "checked": false },
+        "easy": { "t": "せつめいの ひと じかんが きまったら、おしらせ します", "checked": false }
+      }
+    },
+    { "id": "m_interp", "category": "nurse", "icon": "🌐",
+      "group": "prep",
+      "yesno": false,
+      "ja": "説明のときは、通訳を用意します",
+      "text": {
+        "en":   { "t": "We will arrange an interpreter for the explanation", "checked": false },
+        "zh":   { "t": "说明的时候，我们会安排翻译", "checked": false },
+        "ko":   { "t": "설명할 때는 통역을 준비할게요", "checked": false },
+        "vi":   { "t": "Khi giải thích, chúng tôi sẽ chuẩn bị phiên dịch", "checked": false },
+        "pt":   { "t": "Vamos providenciar um intérprete para a explicação", "checked": false },
+        "tl":   { "t": "Maghahanda kami ng interpreter para sa paliwanag", "checked": false },
+        "id":   { "t": "Kami akan menyiapkan penerjemah saat penjelasan", "checked": false },
+        "ne":   { "t": "व्याख्याको बेला हामी दोभाषेको व्यवस्था गर्नेछौं", "checked": false },
+        "my":   { "t": "ရှင်းပြတဲ့အခါ စကားပြန် စီစဉ်ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Para la explicación, tendremos un intérprete", "checked": false },
+        "easy": { "t": "せつめいの ときは、つうやくを ようい します", "checked": false }
+      }
+    },
+    { "id": "m_family", "category": "nurse", "icon": "👪",
+      "group": "prep",
+      "ja": "ご家族も一緒に、説明を聞きますか？",
+      "text": {
+        "en":   { "t": "Would your family like to hear the explanation with you?", "checked": false },
+        "zh":   { "t": "您的家人也一起听说明吗？", "checked": false },
+        "ko":   { "t": "가족분도 함께 설명을 들으시겠어요?", "checked": false },
+        "vi":   { "t": "Gia đình bạn có cùng nghe giải thích không?", "checked": false },
+        "pt":   { "t": "Sua família também vai ouvir a explicação?", "checked": false },
+        "tl":   { "t": "Makikinig din ba ang pamilya mo sa paliwanag?", "checked": false },
+        "id":   { "t": "Apakah keluarga Anda juga ikut mendengarkan penjelasan?", "checked": false },
+        "ne":   { "t": "के तपाईंको परिवार पनि सँगै व्याख्या सुन्नुहुन्छ?", "checked": false },
+        "my":   { "t": "မိသားစုကပါ အတူ ရှင်းပြချက်ကို နားထောင်မလား။", "checked": false },
+        "es":   { "t": "¿Su familia también va a escuchar la explicación?", "checked": false },
+        "easy": { "t": "かぞくも いっしょに、せつめいを ききますか？", "checked": false }
+      }
+    },
+    { "id": "m_room", "category": "nurse", "icon": "🚪",
+      "group": "prep",
+      "yesno": false,
+      "ja": "説明は、別の部屋（面談室）で行います",
+      "text": {
+        "en":   { "t": "The explanation will take place in a separate room (meeting room)", "checked": false },
+        "zh":   { "t": "说明会在另外的房间（谈话室）进行", "checked": false },
+        "ko":   { "t": "설명은 다른 방(면담실)에서 해요", "checked": false },
+        "vi":   { "t": "Buổi giải thích sẽ diễn ra ở phòng riêng (phòng tư vấn)", "checked": false },
+        "pt":   { "t": "A explicação será feita em outra sala (sala de reunião)", "checked": false },
+        "tl":   { "t": "Gagawin ang paliwanag sa ibang kuwarto (meeting room)", "checked": false },
+        "id":   { "t": "Penjelasan akan dilakukan di ruangan lain (ruang konsultasi)", "checked": false },
+        "ne":   { "t": "व्याख्या अर्को कोठामा (भेटघाट कक्ष) हुनेछ", "checked": false },
+        "my":   { "t": "ရှင်းပြချက်ကို တခြားအခန်း (တွေ့ဆုံခန်း) မှာ လုပ်ပါမယ်", "checked": false },
+        "es":   { "t": "La explicación será en otra sala (sala de entrevistas)", "checked": false },
+        "easy": { "t": "せつめいは、べつの へや（めんだんしつ）で します", "checked": false }
+      }
+    },
+    { "id": "m_askany", "category": "nurse", "icon": "❓",
+      "group": "prep",
+      "yesno": false,
+      "ja": "わからないことは、何でも質問してください",
+      "text": {
+        "en":   { "t": "Please ask about anything you do not understand", "checked": false },
+        "zh":   { "t": "有不明白的地方，请随时提问", "checked": false },
+        "ko":   { "t": "모르는 것은 무엇이든 질문해 주세요", "checked": false },
+        "vi":   { "t": "Có gì không hiểu, bạn cứ hỏi nhé", "checked": false },
+        "pt":   { "t": "Pergunte sobre qualquer coisa que não entender", "checked": false },
+        "tl":   { "t": "Magtanong ka tungkol sa kahit anong hindi mo naiintindihan", "checked": false },
+        "id":   { "t": "Silakan tanyakan apa saja yang tidak Anda pahami", "checked": false },
+        "ne":   { "t": "नबुझेको कुरा जे पनि सोध्नुहोस्", "checked": false },
+        "my":   { "t": "နားမလည်တာရှိရင် ဘာမဆို မေးပါ", "checked": false },
+        "es":   { "t": "Pregunte cualquier cosa que no entienda", "checked": false },
+        "easy": { "t": "わからない ことは、なんでも しつもん して ください", "checked": false }
+      }
+    },
+    { "id": "m_again", "category": "nurse", "icon": "🔁",
+      "group": "prep",
+      "ja": "もう一度、説明しましょうか？",
+      "text": {
+        "en":   { "t": "Shall we explain it again?", "checked": false },
+        "zh":   { "t": "要不要再说明一次？", "checked": false },
+        "ko":   { "t": "한 번 더 설명해 드릴까요?", "checked": false },
+        "vi":   { "t": "Bạn có muốn chúng tôi giải thích lại không?", "checked": false },
+        "pt":   { "t": "Quer que expliquemos de novo?", "checked": false },
+        "tl":   { "t": "Gusto mo bang ipaliwanag namin ulit?", "checked": false },
+        "id":   { "t": "Perlu kami jelaskan sekali lagi?", "checked": false },
+        "ne":   { "t": "फेरि एक पटक बुझाऊँ?", "checked": false },
+        "my":   { "t": "နောက်တစ်ခါ ရှင်းပြပေးရမလား။", "checked": false },
+        "es":   { "t": "¿Quiere que se lo expliquemos otra vez?", "checked": false },
+        "easy": { "t": "もう いちど、せつめい しましょうか？", "checked": false }
+      }
+    },
+    { "id": "m_paper", "category": "nurse", "icon": "📝",
+      "group": "prep",
+      "yesno": false,
+      "ja": "説明の内容は、紙に書いてお渡しします",
+      "text": {
+        "en":   { "t": "We will give you the explanation in writing", "checked": false },
+        "zh":   { "t": "说明的内容，我们会写在纸上给您", "checked": false },
+        "ko":   { "t": "설명 내용은 종이에 써서 드릴게요", "checked": false },
+        "vi":   { "t": "Nội dung giải thích sẽ được viết ra giấy và đưa cho bạn", "checked": false },
+        "pt":   { "t": "Vamos entregar a explicação por escrito", "checked": false },
+        "tl":   { "t": "Ibibigay namin sa iyo ang paliwanag nang nakasulat", "checked": false },
+        "id":   { "t": "Isi penjelasan akan kami berikan secara tertulis", "checked": false },
+        "ne":   { "t": "व्याख्याको कुरा कागजमा लेखेर दिनेछौं", "checked": false },
+        "my":   { "t": "ရှင်းပြချက်ကို စာရွက်ပေါ် ရေးပြီး ပေးပါမယ်", "checked": false },
+        "es":   { "t": "Le daremos la explicación por escrito", "checked": false },
+        "easy": { "t": "せつめいの ないようは、かみに かいて わたします", "checked": false }
+      }
+    },
+    { "id": "m_think", "category": "nurse", "icon": "⏳",
+      "group": "prep",
+      "yesno": false,
+      "ja": "すぐに決めなくて大丈夫です。考えてから教えてください",
+      "text": {
+        "en":   { "t": "You do not have to decide right away. Please tell us after you think about it", "checked": false },
+        "zh":   { "t": "不用马上决定，考虑好了再告诉我们", "checked": false },
+        "ko":   { "t": "바로 정하지 않아도 괜찮아요. 생각해 보고 알려 주세요", "checked": false },
+        "vi":   { "t": "Bạn không cần quyết định ngay. Hãy suy nghĩ rồi cho chúng tôi biết", "checked": false },
+        "pt":   { "t": "Não precisa decidir agora. Pense e depois nos diga", "checked": false },
+        "tl":   { "t": "Hindi mo kailangang magpasya agad. Pag-isipan mo muna at sabihin sa amin", "checked": false },
+        "id":   { "t": "Tidak perlu memutuskan sekarang. Silakan pikirkan dulu lalu beri tahu kami", "checked": false },
+        "ne":   { "t": "तुरुन्तै निर्णय गर्नुपर्दैन। सोचेर भन्नुहोस्", "checked": false },
+        "my":   { "t": "ချက်ချင်း ဆုံးဖြတ်စရာ မလိုပါဘူး။ စဉ်းစားပြီးမှ ပြောပါ", "checked": false },
+        "es":   { "t": "No tiene que decidir ahora. Piénselo y díganos después", "checked": false },
+        "easy": { "t": "すぐに きめなくて だいじょうぶです。かんがえてから おしえて ください", "checked": false }
+      }
+    },
+    { "id": "m_consent", "category": "nurse", "icon": "✍️",
+      "group": "prep",
+      "yesno": false,
+      "ja": "説明のあとで、同意書へのサインをお願いすることがあります",
+      "text": {
+        "en":   { "t": "After the explanation, we may ask you to sign a consent form", "checked": false },
+        "zh":   { "t": "说明之后，可能会请您在同意书上签字", "checked": false },
+        "ko":   { "t": "설명 후에 동의서에 서명을 부탁드릴 수 있어요", "checked": false },
+        "vi":   { "t": "Sau khi giải thích, có thể chúng tôi sẽ nhờ bạn ký giấy đồng ý", "checked": false },
+        "pt":   { "t": "Depois da explicação, podemos pedir que assine um termo de consentimento", "checked": false },
+        "tl":   { "t": "Pagkatapos ng paliwanag, maaaring hilingin namin na pumirma ka sa consent form", "checked": false },
+        "id":   { "t": "Setelah penjelasan, kami mungkin meminta Anda menandatangani surat persetujuan", "checked": false },
+        "ne":   { "t": "व्याख्यापछि, सहमति पत्रमा हस्ताक्षर गर्न अनुरोध गर्न सक्छौं", "checked": false },
+        "my":   { "t": "ရှင်းပြပြီးနောက် သဘောတူညီချက်စာမှာ လက်မှတ်ထိုးဖို့ တောင်းဆိုနိုင်ပါတယ်", "checked": false },
+        "es":   { "t": "Después de la explicación, quizá le pidamos que firme un consentimiento", "checked": false },
+        "easy": { "t": "せつめいの あとで、どういしょに サインを おねがい する ことが あります", "checked": false }
+      }
+    },
+    { "id": "m_worry", "category": "nurse", "icon": "💭",
+      "group": "prep",
+      "yesno": false,
+      "answers": ["a_nothing", "a_write"],
+      "ja": "心配なことや、不安なことはありますか？",
+      "text": {
+        "en":   { "t": "Is there anything you are worried or anxious about?", "checked": false },
+        "zh":   { "t": "有什么担心或不安的事情吗？", "checked": false },
+        "ko":   { "t": "걱정되거나 불안한 것이 있으세요?", "checked": false },
+        "vi":   { "t": "Bạn có điều gì lo lắng hay bất an không?", "checked": false },
+        "pt":   { "t": "Há algo que o(a) preocupe ou deixe ansioso(a)?", "checked": false },
+        "tl":   { "t": "May ikinababahala o ikinatatakot ka ba?", "checked": false },
+        "id":   { "t": "Apakah ada yang Anda khawatirkan atau cemaskan?", "checked": false },
+        "ne":   { "t": "तपाईंलाई केही चिन्ता वा डर छ?", "checked": false },
+        "my":   { "t": "စိုးရိမ်စရာ ဒါမှမဟုတ် စိတ်ပူစရာ ရှိလား။", "checked": false },
+        "es":   { "t": "¿Hay algo que le preocupe o le dé miedo?", "checked": false },
+        "easy": { "t": "しんぱいな ことや、ふあんな ことは ありますか？", "checked": false }
+      }
+    },
+    { "id": "m_result", "category": "nurse", "icon": "📊",
+      "group": "mc",
+      "yesno": false,
+      "ja": "検査の結果が出ました",
+      "text": {
+        "en":   { "t": "Your test results are ready", "checked": false },
+        "zh":   { "t": "检查结果出来了", "checked": false },
+        "ko":   { "t": "검사 결과가 나왔어요", "checked": false },
+        "vi":   { "t": "Đã có kết quả xét nghiệm", "checked": false },
+        "pt":   { "t": "Os resultados dos exames saíram", "checked": false },
+        "tl":   { "t": "Lumabas na ang resulta ng test", "checked": false },
+        "id":   { "t": "Hasil pemeriksaan sudah keluar", "checked": false },
+        "ne":   { "t": "जाँचको नतिजा आयो", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု ရလဒ် ထွက်လာပါပြီ", "checked": false },
+        "es":   { "t": "Ya están los resultados de las pruebas", "checked": false },
+        "easy": { "t": "けんさの けっかが でました", "checked": false }
+      }
+    },
+    { "id": "m_resultok", "category": "nurse", "icon": "✅",
+      "group": "mc",
+      "yesno": false,
+      "ja": "検査の結果、大きな問題はありませんでした",
+      "text": {
+        "en":   { "t": "The test results showed no major problems", "checked": false },
+        "zh":   { "t": "检查结果没有大问题", "checked": false },
+        "ko":   { "t": "검사 결과 큰 문제는 없었어요", "checked": false },
+        "vi":   { "t": "Kết quả xét nghiệm không có vấn đề lớn", "checked": false },
+        "pt":   { "t": "Os exames não mostraram nenhum problema grave", "checked": false },
+        "tl":   { "t": "Walang malaking problema sa resulta ng test", "checked": false },
+        "id":   { "t": "Hasil pemeriksaan tidak menunjukkan masalah besar", "checked": false },
+        "ne":   { "t": "जाँचको नतिजामा ठूलो समस्या देखिएन", "checked": false },
+        "my":   { "t": "စစ်ဆေးမှု ရလဒ်မှာ ပြဿနာကြီး မတွေ့ပါဘူး", "checked": false },
+        "es":   { "t": "Las pruebas no mostraron ningún problema importante", "checked": false },
+        "easy": { "t": "けんさの けっか、おおきな もんだいは ありませんでした", "checked": false }
+      }
+    },
+    { "id": "m_moretest", "category": "nurse", "icon": "🔬",
+      "group": "mc",
+      "yesno": false,
+      "ja": "もう少し、くわしい検査が必要です",
+      "text": {
+        "en":   { "t": "You need some more detailed tests", "checked": false },
+        "zh":   { "t": "还需要做更详细的检查", "checked": false },
+        "ko":   { "t": "조금 더 자세한 검사가 필요해요", "checked": false },
+        "vi":   { "t": "Bạn cần làm thêm xét nghiệm chi tiết hơn", "checked": false },
+        "pt":   { "t": "É preciso fazer exames mais detalhados", "checked": false },
+        "tl":   { "t": "Kailangan pa ng mas detalyadong test", "checked": false },
+        "id":   { "t": "Perlu pemeriksaan yang lebih rinci", "checked": false },
+        "ne":   { "t": "अझ विस्तृत जाँच आवश्यक छ", "checked": false },
+        "my":   { "t": "နောက်ထပ် အသေးစိတ် စစ်ဆေးဖို့ လိုပါတယ်", "checked": false },
+        "es":   { "t": "Hacen falta pruebas más detalladas", "checked": false },
+        "easy": { "t": "もう すこし、くわしい けんさが ひつようです", "checked": false }
+      }
+    },
+    { "id": "m_better", "category": "nurse", "icon": "📈",
+      "group": "mc",
+      "yesno": false,
+      "ja": "病気は、よくなってきています",
+      "text": {
+        "en":   { "t": "Your illness is getting better", "checked": false },
+        "zh":   { "t": "病情正在好转", "checked": false },
+        "ko":   { "t": "병이 좋아지고 있어요", "checked": false },
+        "vi":   { "t": "Bệnh của bạn đang tiến triển tốt", "checked": false },
+        "pt":   { "t": "A sua doença está melhorando", "checked": false },
+        "tl":   { "t": "Gumagaling na ang sakit mo", "checked": false },
+        "id":   { "t": "Penyakit Anda mulai membaik", "checked": false },
+        "ne":   { "t": "तपाईंको रोग निको हुँदैछ", "checked": false },
+        "my":   { "t": "ရောဂါ သက်သာလာနေပါပြီ", "checked": false },
+        "es":   { "t": "Su enfermedad está mejorando", "checked": false },
+        "easy": { "t": "びょうきは、よく なって きて います", "checked": false }
+      }
+    },
+    { "id": "m_same", "category": "nurse", "icon": "➖",
+      "group": "mc",
+      "yesno": false,
+      "ja": "病気は、まだあまり変わっていません",
+      "text": {
+        "en":   { "t": "Your illness has not changed much yet", "checked": false },
+        "zh":   { "t": "病情还没有太大变化", "checked": false },
+        "ko":   { "t": "병은 아직 크게 변하지 않았어요", "checked": false },
+        "vi":   { "t": "Bệnh của bạn vẫn chưa thay đổi nhiều", "checked": false },
+        "pt":   { "t": "A sua doença ainda não mudou muito", "checked": false },
+        "tl":   { "t": "Hindi pa gaanong nagbabago ang sakit mo", "checked": false },
+        "id":   { "t": "Penyakit Anda belum banyak berubah", "checked": false },
+        "ne":   { "t": "तपाईंको रोगमा अझै धेरै परिवर्तन भएको छैन", "checked": false },
+        "my":   { "t": "ရောဂါက သိပ်မပြောင်းလဲသေးပါဘူး", "checked": false },
+        "es":   { "t": "Su enfermedad todavía no ha cambiado mucho", "checked": false },
+        "easy": { "t": "びょうきは、まだ あまり かわって いません", "checked": false }
+      }
+    },
+    { "id": "m_worse", "category": "nurse", "icon": "📉",
+      "group": "mc",
+      "yesno": false,
+      "ja": "病気が、少し悪くなっています",
+      "text": {
+        "en":   { "t": "Your illness has become a little worse", "checked": false },
+        "zh":   { "t": "病情有些加重", "checked": false },
+        "ko":   { "t": "병이 조금 나빠졌어요", "checked": false },
+        "vi":   { "t": "Bệnh của bạn đã nặng hơn một chút", "checked": false },
+        "pt":   { "t": "A sua doença piorou um pouco", "checked": false },
+        "tl":   { "t": "Medyo lumala ang sakit mo", "checked": false },
+        "id":   { "t": "Penyakit Anda sedikit memburuk", "checked": false },
+        "ne":   { "t": "तपाईंको रोग अलिकति बढेको छ", "checked": false },
+        "my":   { "t": "ရောဂါ နည်းနည်း ဆိုးလာပါတယ်", "checked": false },
+        "es":   { "t": "Su enfermedad ha empeorado un poco", "checked": false },
+        "easy": { "t": "びょうきが、すこし わるく なって います", "checked": false }
+      }
+    },
+    { "id": "m_admit", "category": "nurse", "icon": "🏥",
+      "group": "mc",
+      "yesno": false,
+      "ja": "しばらく、入院が必要です",
+      "text": {
+        "en":   { "t": "You need to stay in the hospital for a while", "checked": false },
+        "zh":   { "t": "需要住院一段时间", "checked": false },
+        "ko":   { "t": "한동안 입원이 필요해요", "checked": false },
+        "vi":   { "t": "Bạn cần nằm viện một thời gian", "checked": false },
+        "pt":   { "t": "Você precisa ficar internado(a) por um tempo", "checked": false },
+        "tl":   { "t": "Kailangan mong ma-confine nang ilang panahon", "checked": false },
+        "id":   { "t": "Anda perlu dirawat inap untuk sementara", "checked": false },
+        "ne":   { "t": "केही समय अस्पतालमा भर्ना हुनु आवश्यक छ", "checked": false },
+        "my":   { "t": "ခဏလောက် ဆေးရုံတက်ဖို့ လိုပါတယ်", "checked": false },
+        "es":   { "t": "Necesita quedarse ingresado(a) un tiempo", "checked": false },
+        "easy": { "t": "しばらく、にゅういんが ひつようです", "checked": false }
+      }
+    },
+    { "id": "m_longer", "category": "nurse", "icon": "📅",
+      "group": "mc",
+      "yesno": false,
+      "ja": "入院が、予定より長くなります",
+      "text": {
+        "en":   { "t": "Your hospital stay will be longer than planned", "checked": false },
+        "zh":   { "t": "住院时间会比预定的长", "checked": false },
+        "ko":   { "t": "입원 기간이 예정보다 길어져요", "checked": false },
+        "vi":   { "t": "Thời gian nằm viện sẽ lâu hơn dự kiến", "checked": false },
+        "pt":   { "t": "A internação vai ser mais longa do que o previsto", "checked": false },
+        "tl":   { "t": "Mas tatagal ang pagka-confine kaysa sa plano", "checked": false },
+        "id":   { "t": "Rawat inap akan lebih lama dari rencana", "checked": false },
+        "ne":   { "t": "अस्पताल बसाइ योजनाभन्दा लामो हुनेछ", "checked": false },
+        "my":   { "t": "ဆေးရုံတက်ရမယ့်ကာလ စီစဉ်ထားတာထက် ကြာပါမယ်", "checked": false },
+        "es":   { "t": "El ingreso va a ser más largo de lo previsto", "checked": false },
+        "easy": { "t": "にゅういんが、よていより ながく なります", "checked": false }
+      }
+    },
+    { "id": "m_surgmay", "category": "nurse", "icon": "⚕️",
+      "group": "mc",
+      "yesno": false,
+      "ja": "手術が必要になるかもしれません",
+      "text": {
+        "en":   { "t": "You may need surgery", "checked": false },
+        "zh":   { "t": "可能需要做手术", "checked": false },
+        "ko":   { "t": "수술이 필요할 수도 있어요", "checked": false },
+        "vi":   { "t": "Có thể bạn sẽ cần phẫu thuật", "checked": false },
+        "pt":   { "t": "Talvez seja necessária uma cirurgia", "checked": false },
+        "tl":   { "t": "Maaaring kailanganin mo ng operasyon", "checked": false },
+        "id":   { "t": "Mungkin Anda perlu dioperasi", "checked": false },
+        "ne":   { "t": "तपाईंलाई शल्यक्रिया आवश्यक पर्न सक्छ", "checked": false },
+        "my":   { "t": "ခွဲစိတ်ကုသဖို့ လိုကောင်း လိုနိုင်ပါတယ်", "checked": false },
+        "es":   { "t": "Puede que necesite una operación", "checked": false },
+        "easy": { "t": "しゅじゅつが ひつように なるかも しれません", "checked": false }
+      }
+    },
+    { "id": "m_medchange", "category": "nurse", "icon": "💊",
+      "group": "mc",
+      "yesno": false,
+      "ja": "薬を変えます",
+      "text": {
+        "en":   { "t": "We will change your medicine", "checked": false },
+        "zh":   { "t": "我们要换药了", "checked": false },
+        "ko":   { "t": "약을 바꿀 거예요", "checked": false },
+        "vi":   { "t": "Chúng tôi sẽ đổi thuốc cho bạn", "checked": false },
+        "pt":   { "t": "Vamos trocar o seu remédio", "checked": false },
+        "tl":   { "t": "Papalitan namin ang gamot mo", "checked": false },
+        "id":   { "t": "Kami akan mengganti obat Anda", "checked": false },
+        "ne":   { "t": "हामी तपाईंको औषधि परिवर्तन गर्नेछौं", "checked": false },
+        "my":   { "t": "ဆေးကို ပြောင်းပါမယ်", "checked": false },
+        "es":   { "t": "Vamos a cambiarle el medicamento", "checked": false },
+        "easy": { "t": "くすりを かえます", "checked": false }
+      }
+    },
+    { "id": "m_rehab", "category": "nurse", "icon": "🦵",
+      "group": "mc",
+      "yesno": false,
+      "ja": "リハビリが必要です",
+      "text": {
+        "en":   { "t": "You need rehabilitation", "checked": false },
+        "zh":   { "t": "需要做康复训练", "checked": false },
+        "ko":   { "t": "재활 치료가 필요해요", "checked": false },
+        "vi":   { "t": "Bạn cần tập phục hồi chức năng", "checked": false },
+        "pt":   { "t": "Você precisa fazer reabilitação", "checked": false },
+        "tl":   { "t": "Kailangan mo ng rehabilitation (therapy)", "checked": false },
+        "id":   { "t": "Anda perlu menjalani rehabilitasi", "checked": false },
+        "ne":   { "t": "तपाईंलाई पुनर्स्थापना (रिह्याब) आवश्यक छ", "checked": false },
+        "my":   { "t": "ပြန်လည်သန်စွမ်းရေး လေ့ကျင့်ခန်း လိုပါတယ်", "checked": false },
+        "es":   { "t": "Necesita rehabilitación", "checked": false },
+        "easy": { "t": "リハビリが ひつようです", "checked": false }
+      }
+    },
+    { "id": "m_dcsoon", "category": "nurse", "icon": "🎉",
+      "group": "mc",
+      "yesno": false,
+      "ja": "もうすぐ退院できそうです",
+      "text": {
+        "en":   { "t": "You will probably be able to leave the hospital soon", "checked": false },
+        "zh":   { "t": "您可能很快就可以出院了", "checked": false },
+        "ko":   { "t": "곧 퇴원할 수 있을 것 같아요", "checked": false },
+        "vi":   { "t": "Có lẽ bạn sắp được xuất viện", "checked": false },
+        "pt":   { "t": "Você provavelmente vai ter alta em breve", "checked": false },
+        "tl":   { "t": "Malamang makakalabas ka na ng ospital sa lalong madaling panahon", "checked": false },
+        "id":   { "t": "Sepertinya Anda bisa segera pulang dari rumah sakit", "checked": false },
+        "ne":   { "t": "तपाईं चाँडै डिस्चार्ज हुन सक्नुहुन्छ जस्तो छ", "checked": false },
+        "my":   { "t": "မကြာခင် ဆေးရုံက ဆင်းလို့ရမယ် ထင်ပါတယ်", "checked": false },
+        "es":   { "t": "Probablemente podrá recibir el alta pronto", "checked": false },
+        "easy": { "t": "もうすぐ たいいん できそうです", "checked": false }
+      }
+    },
+    { "id": "m_transfer", "category": "nurse", "icon": "🚑",
+      "group": "mc",
+      "yesno": false,
+      "ja": "別の病院に移ることを考えています",
+      "text": {
+        "en":   { "t": "We are considering moving you to another hospital", "checked": false },
+        "zh":   { "t": "我们正在考虑让您转到别的医院", "checked": false },
+        "ko":   { "t": "다른 병원으로 옮기는 것을 생각하고 있어요", "checked": false },
+        "vi":   { "t": "Chúng tôi đang cân nhắc chuyển bạn sang bệnh viện khác", "checked": false },
+        "pt":   { "t": "Estamos pensando em transferir você para outro hospital", "checked": false },
+        "tl":   { "t": "Pinag-iisipan naming ilipat ka sa ibang ospital", "checked": false },
+        "id":   { "t": "Kami sedang mempertimbangkan memindahkan Anda ke rumah sakit lain", "checked": false },
+        "ne":   { "t": "हामी तपाईंलाई अर्को अस्पतालमा सार्ने विचार गर्दैछौं", "checked": false },
+        "my":   { "t": "တခြားဆေးရုံကို ပြောင်းဖို့ စဉ်းစားနေပါတယ်", "checked": false },
+        "es":   { "t": "Estamos pensando en trasladarle a otro hospital", "checked": false },
+        "easy": { "t": "べつの びょういんに うつる ことを かんがえて います", "checked": false }
       }
     },
     { "id": "n_drugallergy", "category": "ask", "icon": "💊",
@@ -11890,6 +12343,54 @@ const PHRASES = {
         "my":   { "t": "အပျင်းပြေ စကားစမြည်", "checked": false },
         "es":   { "t": "Charla", "checked": false },
         "easy": { "t": "せけんばなし", "checked": false }
+      }
+    },
+    { "id": "ui_ng_care", "category": "ui", "icon": "",
+      "ja": "毎日のケア",
+      "text": {
+        "en":   { "t": "Daily care", "checked": false },
+        "zh":   { "t": "日常护理", "checked": false },
+        "ko":   { "t": "매일의 간호", "checked": false },
+        "vi":   { "t": "Chăm sóc hằng ngày", "checked": false },
+        "pt":   { "t": "Cuidados diários", "checked": false },
+        "tl":   { "t": "Pang-araw-araw na pag-aalaga", "checked": false },
+        "id":   { "t": "Perawatan sehari-hari", "checked": false },
+        "ne":   { "t": "दैनिक हेरचाह", "checked": false },
+        "my":   { "t": "နေ့စဉ် ပြုစုစောင့်ရှောက်မှု", "checked": false },
+        "es":   { "t": "Cuidados diarios", "checked": false },
+        "easy": { "t": "まいにちの ケア", "checked": false }
+      }
+    },
+    { "id": "ui_ng_prep", "category": "ui", "icon": "",
+      "ja": "病状説明の準備",
+      "text": {
+        "en":   { "t": "Before the explanation of your condition", "checked": false },
+        "zh":   { "t": "病情说明的准备", "checked": false },
+        "ko":   { "t": "병 상태 설명 준비", "checked": false },
+        "vi":   { "t": "Chuẩn bị cho buổi giải thích bệnh", "checked": false },
+        "pt":   { "t": "Preparação para a explicação do seu estado", "checked": false },
+        "tl":   { "t": "Paghahanda para sa paliwanag ng kalagayan", "checked": false },
+        "id":   { "t": "Persiapan penjelasan kondisi penyakit", "checked": false },
+        "ne":   { "t": "रोगको अवस्था बुझाउने तयारी", "checked": false },
+        "my":   { "t": "ရောဂါအခြေအနေ ရှင်းပြရန် ပြင်ဆင်မှု", "checked": false },
+        "es":   { "t": "Preparación para la explicación de su estado", "checked": false },
+        "easy": { "t": "びょうきの せつめいの じゅんび", "checked": false }
+      }
+    },
+    { "id": "ui_ng_mc", "category": "ui", "icon": "",
+      "ja": "病状の説明（大まかに）",
+      "text": {
+        "en":   { "t": "About your condition (in general terms)", "checked": false },
+        "zh":   { "t": "病情说明（大致）", "checked": false },
+        "ko":   { "t": "병 상태 설명 (대략)", "checked": false },
+        "vi":   { "t": "Về tình trạng bệnh (nói chung)", "checked": false },
+        "pt":   { "t": "Sobre o seu estado (de forma geral)", "checked": false },
+        "tl":   { "t": "Tungkol sa kalagayan mo (sa pangkalahatan)", "checked": false },
+        "id":   { "t": "Tentang kondisi Anda (secara umum)", "checked": false },
+        "ne":   { "t": "तपाईंको अवस्थाबारे (सामान्य रूपमा)", "checked": false },
+        "my":   { "t": "ရောဂါအခြေအနေ (အကြမ်းအားဖြင့်)", "checked": false },
+        "es":   { "t": "Sobre su estado (en general)", "checked": false },
+        "easy": { "t": "びょうきの ようす（おおまかに）", "checked": false }
       }
     },
     { "id": "ui_chooseLang", "category": "ui", "icon": "",
