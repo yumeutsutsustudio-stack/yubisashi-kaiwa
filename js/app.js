@@ -186,10 +186,13 @@
   /* ---------- 音声読み上げ（ブラウザの機能。端末の中だけで動く） ---------- */
   const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   let voices = [];
-  const norm = s => String(s || '').replace('_', '-').toLowerCase();
+  const norm = s => String(s || '').replace(/_/g, '-').toLowerCase();
+  // スマートフォンでは、声の言語が「vie-VNM」「tl-PH」「in-ID」のように書かれていることがあるので、同じ言語として扱う
+  const LANG_ALIAS = { en: ['eng'], zh: ['cmn', 'zho', 'chi'], ko: ['kor'], vi: ['vie'], pt: ['por'], fil: ['tl', 'tgl', 'fil'], tl: ['fil', 'tgl'], id: ['ind', 'in'], ne: ['nep'], my: ['mya', 'bur'], es: ['spa'], ja: ['jpn'] };
   function findVoice(code) {
     const c = norm(code), base = c.split('-')[0];
-    return voices.find(v => norm(v.lang) === c) || voices.find(v => norm(v.lang).split('-')[0] === base) || null;
+    const bases = [base].concat(LANG_ALIAS[base] || []);
+    return voices.find(v => norm(v.lang) === c) || voices.find(v => bases.includes(norm(v.lang).split('-')[0])) || null;
   }
   function voiceOK(code) {
     if (!hasTTS) return false;
@@ -1483,9 +1486,10 @@
     const voiceList = hasTTS
       ? el('ul', { class: 'voices' }, LANGS.map(l => {
         const ok = voiceOK(l.voice);
+        // 音声が見つからなくても「試す」は押せる（スマートフォンでは一覧に出なくても読めることがある）
         return el('li', {}, (ok ? '✅ ' : '❌ ') + l.jaName,
-          ok ? el('button', { class: 'mini', onclick: () => speakAs(tx(get('ui_chooseLang'), l.code).t, l.voice) }, '🔊 試す')
-            : el('span', { class: 'note' }, '（この端末に音声がありません。文字の表示は使えます）'));
+          el('button', { class: 'mini', onclick: () => speakAs(tx(get('ui_chooseLang'), l.code).t, l.voice) }, '🔊 試す'),
+          ok ? null : el('span', { class: 'note' }, '（音声が見つかりません。「試す」で声が出なければ、文字の表示だけ使えます）'));
       }))
       : el('p', { class: 'note' }, 'このブラウザは読み上げに対応していません。文字の表示は使えます。');
 

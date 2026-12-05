@@ -191,7 +191,7 @@ body.nurse .patient-only { display: none !important; }
 .card.sm .bi .j { font-size: calc(15px * var(--k)); }
 .card .spk { position: absolute; top: 8px; right: 10px; font-size: 18px; opacity: .55; }
 .card .cnt { position: absolute; bottom: 6px; right: 10px; font-size: 13px; color: var(--sub); }
-body.novoice .spk, body.novoice .ovspk { filter: grayscale(1); opacity: .2; }
+/* 音声が見つからない端末でも 🔊 は押せるようにする（押すと端末にまかせて読む）。灰色にはしない */
 
 .empty { text-align: center; padding: 40px 20px; color: var(--sub); }
 .empty .ic { font-size: 64px; }
