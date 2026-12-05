@@ -107,6 +107,7 @@
     // 📌マイセット：看護師が自分で選んだ言葉のまとまり（言葉のIDだけを保存する。患者さんのことは保存しない）
     sets: store.get('sets', null),
     setIdx: store.get('setIdx', 0),
+    dept: store.get('dept', null),   // 🏥科ごと：最後に選んだ科（整形外科・内科 など）
     pinning: false,   // 「言葉を選ぶ」の途中（タップすると、表示ではなくマイセットに入れる／外す）
     cat: null,
     picking: false
@@ -117,7 +118,7 @@
   if (!(S.setIdx >= 0 && S.setIdx < S.sets.length)) S.setIdx = 0;
 
   const curLang = () => LANGS.find(l => l.code === S.lang) || LANGS[0];
-  const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food' || c.view === 'ask')).map(c => c.id).concat(['numq']);
+  const LIST_CATS = CATS.filter(c => c.tab && (c.view === 'list' || c.view === 'food' || c.view === 'ask' || c.view === 'dept')).map(c => c.id).concat(['numq']);
 
   /* ---------- 文章の取り出し ---------- */
   function tx(item, code) {
@@ -458,6 +459,7 @@
     else if (cat.view === 'food') foodView(c);
     else if (cat.view === 'explain') explainView(c);
     else if (cat.view === 'history') historyView(c);
+    else if (cat.view === 'dept') deptView(c, cat);
     else if (cat.view === 'ask' || (cat.view === 'list' && cat.groups)) askView(c, cat);   // "groups" があるときは見出しごとに並べる
     else c.appendChild(el('div', { class: 'grid' }, phrasesOf(cat.id).map(p => card(p))));
   }
@@ -1013,6 +1015,25 @@
     });
     const rest = all.filter(p => !(cat.groups || []).some(g => g.id === p.group));
     if (rest.length) c.append(el('div', { class: 'grid' }, rest.map(p => card(p))));
+  }
+
+  // 🏥科ごと：上のボタンで科を選び、その科の言葉を見出しごとに並べる（選んだ科は覚えておく）
+  function deptView(c, cat) {
+    const depts = cat.depts || [];
+    if (!depts.some(d => d.id === S.dept)) S.dept = depts.length ? depts[0].id : null;
+    const d = depts.find(x => x.id === S.dept);
+    c.append(el('div', { class: 'deptbar' },
+      el('div', { class: 'subh' }, biEl(line(get('ui_dept_pick')), 'xs')),
+      el('div', { class: 'chips' }, depts.map(x => el('button', { class: 'chip deptchip' + (x.id === S.dept ? ' on' : ''),
+        onclick: () => { S.dept = x.id; store.set('dept', x.id); renderContent(); } },
+        el('span', { class: 'ic', 'aria-hidden': 'true' }, x.icon || ''), biEl(line(get(x.label)), 'sm'))))));
+    if (!d) return;
+    const all = phrasesOf(cat.id);
+    d.groups.forEach(g => {
+      const ps = all.filter(p => p.group === g.id);
+      if (!ps.length) return;
+      c.append(el('div', { class: 'subh big' }, biEl(line(get(g.label)), 'sm')), el('div', { class: 'grid' }, ps.map(p => card(p))));
+    });
   }
 
   function foodView(c) {

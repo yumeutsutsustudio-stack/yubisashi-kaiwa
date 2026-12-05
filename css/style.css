@@ -809,7 +809,7 @@ body.patient .picker .note { display: none; }
   #main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   #nav {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));   /* タブが13個（2段に収める） */
+    grid-template-columns: repeat(7, minmax(0, 1fr));   /* タブが14個（2段に収める） */
     gap: 6px;
     padding: 8px;
     border-right: 0;
@@ -817,7 +817,7 @@ body.patient .picker .note { display: none; }
   }
   .tab { flex-direction: column; justify-content: center; gap: 2px; min-height: calc(84px * var(--k)); padding: 6px 4px; text-align: center; }
   .tab .ic { font-size: calc(28px * var(--k)); width: auto; }
-  .tab .bi .p { font-size: calc(17px * var(--k)); }
+  .tab .bi .p { font-size: calc(15px * var(--k)); overflow-wrap: break-word; word-break: normal; hyphens: auto; }   /* 14個を2段に。英語などの長い単語を途中で切らない */
   .tab .bi .j { font-size: calc(12px * var(--k)); }
   .pain, .numwrap { grid-template-columns: minmax(0, 1fr); }
   .bodysvg, .pain .bodysvg { max-height: calc(46vh * var(--f, 1)); }
@@ -1166,3 +1166,9 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
 .toolpin { display: flex; justify-content: flex-end; margin: 0 0 8px; }
 .toolpin .chip { font-size: 15px; }
 .toolpin .chip.on { background: #fff8e6; border-color: #f0a020; color: var(--ink); }
+/* 🏥科ごと：科を選ぶボタン */
+.deptbar { margin-bottom: 6px; }
+.deptchip { font-size: calc(18px * var(--k)); }
+.deptchip .ic { font-size: 1.4em; }
+.deptchip.on { background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: none; }
+.deptchip.on .bi .j { color: rgba(255, 255, 255, .85); }
