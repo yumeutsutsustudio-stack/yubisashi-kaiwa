@@ -176,7 +176,7 @@ const PHRASES = {
       }
     },
     { "id": "outpatient", "icon": "🏥", "tab": true, "view": "ask", "yesno": true,
-      "groups": [{ "id": "recep", "label": "ui_og_recep" }, { "id": "intake", "label": "ui_og_intake" }, { "id": "wait", "label": "ui_og_wait" }, { "id": "exam", "label": "ui_og_exam" }, { "id": "after", "label": "ui_og_after" }, { "id": "pt", "label": "ui_og_pt" }],
+      "groups": [{ "id": "recep", "label": "ui_og_recep" }, { "id": "intake", "label": "ui_og_intake" }, { "id": "wait", "label": "ui_og_wait" }, { "id": "exam", "label": "ui_og_exam" }, { "id": "pay", "label": "ui_og_pay" }, { "id": "after", "label": "ui_og_after" }, { "id": "pt", "label": "ui_og_pt" }],
       "ja": "外来",
       "text": {
         "en":   { "t": "Outpatient clinic", "checked": false },
@@ -3374,6 +3374,22 @@ const PHRASES = {
         "my":   { "t": "{n} °C", "checked": false },
         "es":   { "t": "{n} °C", "checked": false },
         "easy": { "t": "{n}ど", "checked": false }
+      }
+    },
+    { "id": "u_yen", "category": "unit", "icon": "💴",
+      "ja": "{n}円",
+      "text": {
+        "en":   { "t": "{n} yen", "checked": false },
+        "zh":   { "t": "{n}日元", "checked": false },
+        "ko":   { "t": "{n}엔", "checked": false },
+        "vi":   { "t": "{n} yên", "checked": false },
+        "pt":   { "t": "{n} ienes", "checked": false },
+        "tl":   { "t": "{n} yen", "checked": false },
+        "id":   { "t": "{n} yen", "checked": false },
+        "ne":   { "t": "{n} येन", "checked": false },
+        "my":   { "t": "{n} ယန်း", "checked": false },
+        "es":   { "t": "{n} yenes", "checked": false },
+        "easy": { "t": "{n}えん", "checked": false }
       }
     },
 
@@ -9324,7 +9340,7 @@ const PHRASES = {
       }
     },
     { "id": "o_pay", "category": "outpatient", "icon": "💴",
-      "group": "after",
+      "group": "pay",
       "ja": "会計で、お金を払ってください",
       "text": {
         "en":   { "t": "Please pay at the cashier.", "checked": false },
@@ -9341,8 +9357,8 @@ const PHRASES = {
       }
     },
     { "id": "o_paymethod", "category": "outpatient", "icon": "💳",
-      "group": "after",
-      "answers": ["a_cash", "a_card"],
+      "group": "pay",
+      "answers": ["a_cash", "a_card", "a_emoney", "a_travelins"],
       "ja": "現金とカード、どちらで払いますか？",
       "text": {
         "en":   { "t": "Will you pay by cash or card?", "checked": false },
@@ -9359,7 +9375,7 @@ const PHRASES = {
       }
     },
     { "id": "o_selfpay", "category": "outpatient", "icon": "🧾",
-      "group": "after",
+      "group": "pay",
       "ja": "保険がないときは、お金を全部自分で払うことになります",
       "text": {
         "en":   { "t": "Without insurance, you will have to pay the full cost yourself.", "checked": false },
@@ -9373,6 +9389,176 @@ const PHRASES = {
         "my":   { "t": "အာမခံမရှိရင် ကုန်ကျစရိတ် အားလုံးကို ကိုယ်တိုင် ပေးရပါမယ်။", "checked": false },
         "es":   { "t": "Sin seguro, tendrá que pagar el costo completo usted mismo.", "checked": false },
         "easy": { "t": "ほけんが ないと、おかねを ぜんぶ じぶんで はらいます", "checked": false }
+      }
+    },
+    { "id": "o_payok", "category": "outpatient", "icon": "💳",
+      "group": "pay",
+      "ja": "クレジットカードが使えます",
+      "text": {
+        "en":   { "t": "You can pay by credit card.", "checked": false },
+        "zh":   { "t": "可以用信用卡付款。", "checked": false },
+        "ko":   { "t": "신용카드로 계산할 수 있습니다.", "checked": false },
+        "vi":   { "t": "Bạn có thể trả bằng thẻ tín dụng.", "checked": false },
+        "pt":   { "t": "Pode pagar com cartão de crédito.", "checked": false },
+        "tl":   { "t": "Puwede kang magbayad gamit ang credit card.", "checked": false },
+        "id":   { "t": "Bisa bayar dengan kartu kredit.", "checked": false },
+        "ne":   { "t": "क्रेडिट कार्डबाट तिर्न सकिन्छ।", "checked": false },
+        "my":   { "t": "ခရက်ဒစ်ကတ်နဲ့ ပေးလို့ရပါတယ်။", "checked": false },
+        "es":   { "t": "Puede pagar con tarjeta de crédito.", "checked": false },
+        "easy": { "t": "クレジットカードで はらえます", "checked": false }
+      }
+    },
+    { "id": "o_payemoney", "category": "outpatient", "icon": "📱",
+      "group": "pay",
+      "ja": "電子マネー・QRコード決済が使えます",
+      "text": {
+        "en":   { "t": "You can pay with e-money or a QR code payment app.", "checked": false },
+        "zh":   { "t": "可以用电子钱包或扫码支付。", "checked": false },
+        "ko":   { "t": "전자 머니나 QR 코드 결제도 가능합니다.", "checked": false },
+        "vi":   { "t": "Bạn có thể trả bằng ví điện tử hoặc quét mã QR.", "checked": false },
+        "pt":   { "t": "Pode pagar com dinheiro eletrônico ou por QR code.", "checked": false },
+        "tl":   { "t": "Puwede kang magbayad gamit ang e-money o QR code.", "checked": false },
+        "id":   { "t": "Bisa bayar dengan uang elektronik atau QR code.", "checked": false },
+        "ne":   { "t": "इ-मनी वा QR कोडबाट पनि तिर्न सकिन्छ।", "checked": false },
+        "my":   { "t": "အီလက်ထရောနစ်ငွေ သို့မဟုတ် QR ကုဒ်နဲ့ ပေးလို့ရပါတယ်။", "checked": false },
+        "es":   { "t": "Puede pagar con dinero electrónico o con código QR.", "checked": false },
+        "easy": { "t": "でんしマネーや QRコードで はらえます", "checked": false }
+      }
+    },
+    { "id": "o_cashonly", "category": "outpatient", "icon": "💴",
+      "group": "pay",
+      "ja": "ごめんなさい、現金だけです",
+      "text": {
+        "en":   { "t": "Sorry, we only accept cash.", "checked": false },
+        "zh":   { "t": "对不起，只能用现金。", "checked": false },
+        "ko":   { "t": "죄송합니다. 현금만 가능합니다.", "checked": false },
+        "vi":   { "t": "Xin lỗi, ở đây chỉ nhận tiền mặt.", "checked": false },
+        "pt":   { "t": "Desculpe, só aceitamos dinheiro.", "checked": false },
+        "tl":   { "t": "Pasensya na, cash lang ang tinatanggap namin.", "checked": false },
+        "id":   { "t": "Maaf, hanya bisa bayar tunai.", "checked": false },
+        "ne":   { "t": "माफ गर्नुहोस्, नगद मात्र लिन्छौं।", "checked": false },
+        "my":   { "t": "တောင်းပန်ပါတယ်၊ ငွေသားနဲ့ပဲ ပေးလို့ရပါတယ်။", "checked": false },
+        "es":   { "t": "Lo siento, solo aceptamos efectivo.", "checked": false },
+        "easy": { "t": "ごめんなさい。げんきんだけです", "checked": false }
+      }
+    },
+    { "id": "o_atm", "category": "outpatient", "icon": "🏧",
+      "group": "pay",
+      "ja": "病院の中にATMがあります",
+      "text": {
+        "en":   { "t": "There is an ATM inside the hospital.", "checked": false },
+        "zh":   { "t": "医院里有ATM（自动取款机）。", "checked": false },
+        "ko":   { "t": "병원 안에 ATM이 있습니다.", "checked": false },
+        "vi":   { "t": "Trong bệnh viện có máy ATM.", "checked": false },
+        "pt":   { "t": "Há um caixa eletrônico (ATM) dentro do hospital.", "checked": false },
+        "tl":   { "t": "May ATM sa loob ng ospital.", "checked": false },
+        "id":   { "t": "Ada ATM di dalam rumah sakit.", "checked": false },
+        "ne":   { "t": "अस्पतालभित्र ATM छ।", "checked": false },
+        "my":   { "t": "ဆေးရုံထဲမှာ ATM ရှိပါတယ်။", "checked": false },
+        "es":   { "t": "Hay un cajero automático dentro del hospital.", "checked": false },
+        "easy": { "t": "びょういんの なかに ATM（おかねを だす きかい）が あります", "checked": false }
+      }
+    },
+    { "id": "o_amount", "category": "outpatient", "icon": "🧮",
+      "group": "pay",
+      "ja": "お支払いの金額は、これです",
+      "text": {
+        "en":   { "t": "This is the amount to pay.", "checked": false },
+        "zh":   { "t": "这是您需要支付的金额。", "checked": false },
+        "ko":   { "t": "내실 금액은 이것입니다.", "checked": false },
+        "vi":   { "t": "Đây là số tiền bạn cần trả.", "checked": false },
+        "pt":   { "t": "Este é o valor a pagar.", "checked": false },
+        "tl":   { "t": "Ito ang halagang babayaran mo.", "checked": false },
+        "id":   { "t": "Ini jumlah yang harus dibayar.", "checked": false },
+        "ne":   { "t": "तिर्नुपर्ने रकम यो हो।", "checked": false },
+        "my":   { "t": "ပေးရမယ့် ငွေပမာဏက ဒါပါ။", "checked": false },
+        "es":   { "t": "Esta es la cantidad a pagar.", "checked": false },
+        "easy": { "t": "はらう おかねは これです", "checked": false }
+      }
+    },
+    { "id": "o_paylater", "category": "outpatient", "icon": "🗓️",
+      "group": "pay",
+      "ja": "今日払えないときは、会計で相談してください",
+      "text": {
+        "en":   { "t": "If you cannot pay today, please talk to the cashier.", "checked": false },
+        "zh":   { "t": "如果今天无法付款，请到收费处商量。", "checked": false },
+        "ko":   { "t": "오늘 계산이 어려우시면 수납 창구에 상담해 주세요.", "checked": false },
+        "vi":   { "t": "Nếu hôm nay bạn không trả được, hãy trao đổi với quầy thu ngân.", "checked": false },
+        "pt":   { "t": "Se não puder pagar hoje, fale com o caixa.", "checked": false },
+        "tl":   { "t": "Kung hindi ka makakabayad ngayon, makipag-usap sa cashier.", "checked": false },
+        "id":   { "t": "Jika tidak bisa membayar hari ini, silakan bicarakan dengan kasir.", "checked": false },
+        "ne":   { "t": "आज तिर्न सक्नुहुन्न भने क्यासियरसँग कुरा गर्नुहोस्।", "checked": false },
+        "my":   { "t": "ဒီနေ့ မပေးနိုင်ရင် ငွေရှင်းကောင်တာမှာ တိုင်ပင်ပါ။", "checked": false },
+        "es":   { "t": "Si no puede pagar hoy, hable con caja.", "checked": false },
+        "easy": { "t": "きょう はらえない ときは、かいけいで そうだん して ください", "checked": false }
+      }
+    },
+    { "id": "o_receipt", "category": "outpatient", "icon": "🧾",
+      "group": "pay",
+      "ja": "領収書です。なくさないでください",
+      "text": {
+        "en":   { "t": "Here is your receipt. Please keep it.", "checked": false },
+        "zh":   { "t": "这是收据，请不要弄丢。", "checked": false },
+        "ko":   { "t": "영수증입니다. 잃어버리지 마세요.", "checked": false },
+        "vi":   { "t": "Đây là hóa đơn. Xin đừng làm mất.", "checked": false },
+        "pt":   { "t": "Aqui está o recibo. Não o perca.", "checked": false },
+        "tl":   { "t": "Ito ang resibo mo. Huwag itong iwala.", "checked": false },
+        "id":   { "t": "Ini kuitansinya. Tolong jangan sampai hilang.", "checked": false },
+        "ne":   { "t": "यो रसिद हो। कृपया नहराउनुहोस्।", "checked": false },
+        "my":   { "t": "ဒါက ငွေလက်ခံဖြတ်ပိုင်းပါ။ မပျောက်ပါစေနဲ့။", "checked": false },
+        "es":   { "t": "Aquí tiene el recibo. No lo pierda.", "checked": false },
+        "easy": { "t": "りょうしゅうしょ（おかねを はらった かみ）です。なくさないで ください", "checked": false }
+      }
+    },
+    { "id": "o_travelins", "category": "outpatient", "icon": "✈️",
+      "group": "pay",
+      "ja": "海外旅行保険に入っていますか？",
+      "text": {
+        "en":   { "t": "Do you have travel insurance?", "checked": false },
+        "zh":   { "t": "您有海外旅行保险吗？", "checked": false },
+        "ko":   { "t": "해외여행자 보험에 가입하셨어요?", "checked": false },
+        "vi":   { "t": "Bạn có bảo hiểm du lịch không?", "checked": false },
+        "pt":   { "t": "Tem seguro-viagem?", "checked": false },
+        "tl":   { "t": "May travel insurance ka ba?", "checked": false },
+        "id":   { "t": "Apakah Anda punya asuransi perjalanan?", "checked": false },
+        "ne":   { "t": "के तपाईंसँग यात्रा बीमा छ?", "checked": false },
+        "my":   { "t": "ခရီးသွားအာမခံ ရှိပါသလား။", "checked": false },
+        "es":   { "t": "¿Tiene seguro de viaje?", "checked": false },
+        "easy": { "t": "かいがい りょこう ほけんに はいって いますか？", "checked": false }
+      }
+    },
+    { "id": "o_insform", "category": "outpatient", "icon": "📄",
+      "group": "pay",
+      "ja": "保険会社に出す書類が必要なら、言ってください",
+      "text": {
+        "en":   { "t": "If you need documents for your insurance company, please tell us.", "checked": false },
+        "zh":   { "t": "如果需要提交给保险公司的文件，请告诉我们。", "checked": false },
+        "ko":   { "t": "보험회사에 낼 서류가 필요하면 말씀해 주세요.", "checked": false },
+        "vi":   { "t": "Nếu bạn cần giấy tờ để nộp cho công ty bảo hiểm, hãy cho chúng tôi biết.", "checked": false },
+        "pt":   { "t": "Se precisar de documentos para a seguradora, avise-nos.", "checked": false },
+        "tl":   { "t": "Kung kailangan mo ng dokumento para sa insurance company, sabihin mo sa amin.", "checked": false },
+        "id":   { "t": "Jika memerlukan dokumen untuk perusahaan asuransi, beri tahu kami.", "checked": false },
+        "ne":   { "t": "बीमा कम्पनीलाई बुझाउने कागजात चाहिन्छ भने भन्नुहोस्।", "checked": false },
+        "my":   { "t": "အာမခံကုမ္ပဏီကို တင်ရမယ့် စာရွက်စာတမ်း လိုရင် ပြောပါ။", "checked": false },
+        "es":   { "t": "Si necesita documentos para su aseguradora, díganoslo.", "checked": false },
+        "easy": { "t": "ほけんの かいしゃに だす かみが ひつようなら、いって ください", "checked": false }
+      }
+    },
+    { "id": "o_deposit", "category": "outpatient", "icon": "🏦",
+      "group": "pay",
+      "ja": "入院するときは、保証金（預り金）が必要です",
+      "text": {
+        "en":   { "t": "A deposit is required when you are admitted to the hospital.", "checked": false },
+        "zh":   { "t": "住院时需要交押金。", "checked": false },
+        "ko":   { "t": "입원할 때는 보증금(예치금)이 필요합니다.", "checked": false },
+        "vi":   { "t": "Khi nhập viện, bạn cần đóng tiền đặt cọc.", "checked": false },
+        "pt":   { "t": "Para a internação, é necessário um depósito (caução).", "checked": false },
+        "tl":   { "t": "Kailangan ng deposito kapag ma-a-admit sa ospital.", "checked": false },
+        "id":   { "t": "Saat rawat inap, perlu membayar uang jaminan (deposit).", "checked": false },
+        "ne":   { "t": "अस्पताल भर्ना हुँदा धरौटी रकम चाहिन्छ।", "checked": false },
+        "my":   { "t": "ဆေးရုံတက်တဲ့အခါ အာမခံငွေ (စပေါ်ငွေ) လိုပါတယ်။", "checked": false },
+        "es":   { "t": "Para el ingreso se necesita un depósito.", "checked": false },
+        "easy": { "t": "にゅういん する ときは、さきに あずける おかね（ほしょうきん）が ひつようです", "checked": false }
       }
     },
     { "id": "o_prescription", "category": "outpatient", "icon": "📃",
@@ -9606,7 +9792,7 @@ const PHRASES = {
     },
     { "id": "op_card", "category": "outpatient", "icon": "💳",
       "group": "pt",
-      "replies": ["rp_checkdesk"],
+      "replies": ["o_payok", "o_cashonly", "rp_checkdesk"],
       "ja": "クレジットカードで払えますか？",
       "text": {
         "en":   { "t": "Can I pay by credit card?", "checked": false },
@@ -9620,6 +9806,96 @@ const PHRASES = {
         "my":   { "t": "ခရက်ဒစ်ကတ်နဲ့ ပေးလို့ရလား။", "checked": false },
         "es":   { "t": "¿Puedo pagar con tarjeta de crédito?", "checked": false },
         "easy": { "t": "クレジットカードで はらえますか？", "checked": false }
+      }
+    },
+    { "id": "op_emoney", "category": "outpatient", "icon": "📱",
+      "group": "pt",
+      "replies": ["o_payemoney", "o_cashonly", "rp_checkdesk"],
+      "ja": "電子マネー（QRコード）で払えますか？",
+      "text": {
+        "en":   { "t": "Can I pay with e-money or a QR code?", "checked": false },
+        "zh":   { "t": "可以用电子钱包或扫码支付吗？", "checked": false },
+        "ko":   { "t": "전자 머니나 QR 코드로 계산할 수 있어요?", "checked": false },
+        "vi":   { "t": "Tôi có thể trả bằng ví điện tử hoặc mã QR không?", "checked": false },
+        "pt":   { "t": "Posso pagar com dinheiro eletrônico ou QR code?", "checked": false },
+        "tl":   { "t": "Puwede ba akong magbayad gamit ang e-money o QR code?", "checked": false },
+        "id":   { "t": "Bisa bayar pakai uang elektronik atau QR code?", "checked": false },
+        "ne":   { "t": "के इ-मनी वा QR कोडबाट तिर्न मिल्छ?", "checked": false },
+        "my":   { "t": "အီလက်ထရောနစ်ငွေ သို့မဟုတ် QR ကုဒ်နဲ့ ပေးလို့ရလား။", "checked": false },
+        "es":   { "t": "¿Puedo pagar con dinero electrónico o código QR?", "checked": false },
+        "easy": { "t": "でんしマネーや QRコードで はらえますか？", "checked": false }
+      }
+    },
+    { "id": "op_short", "category": "outpatient", "icon": "👛",
+      "group": "pt",
+      "replies": ["o_paylater", "o_payok", "o_atm", "rp_checkdesk"],
+      "ja": "今日はお金が足りません",
+      "text": {
+        "en":   { "t": "I don't have enough money today.", "checked": false },
+        "zh":   { "t": "我今天钱不够。", "checked": false },
+        "ko":   { "t": "오늘은 돈이 부족해요.", "checked": false },
+        "vi":   { "t": "Hôm nay tôi không đủ tiền.", "checked": false },
+        "pt":   { "t": "Hoje não tenho dinheiro suficiente.", "checked": false },
+        "tl":   { "t": "Kulang ang pera ko ngayon.", "checked": false },
+        "id":   { "t": "Hari ini uang saya tidak cukup.", "checked": false },
+        "ne":   { "t": "आज मसँग पर्याप्त पैसा छैन।", "checked": false },
+        "my":   { "t": "ဒီနေ့ ပိုက်ဆံ မလောက်ပါဘူး။", "checked": false },
+        "es":   { "t": "Hoy no tengo suficiente dinero.", "checked": false },
+        "easy": { "t": "きょうは おかねが たりません", "checked": false }
+      }
+    },
+    { "id": "op_receipt", "category": "outpatient", "icon": "🧾",
+      "group": "pt",
+      "replies": ["rp_ok", "o_receipt", "rp_checkdesk"],
+      "ja": "領収書がほしいです",
+      "text": {
+        "en":   { "t": "I would like a receipt.", "checked": false },
+        "zh":   { "t": "我想要收据。", "checked": false },
+        "ko":   { "t": "영수증을 받고 싶어요.", "checked": false },
+        "vi":   { "t": "Tôi muốn lấy hóa đơn.", "checked": false },
+        "pt":   { "t": "Quero um recibo, por favor.", "checked": false },
+        "tl":   { "t": "Gusto ko ng resibo.", "checked": false },
+        "id":   { "t": "Saya minta kuitansi.", "checked": false },
+        "ne":   { "t": "मलाई रसिद चाहिन्छ।", "checked": false },
+        "my":   { "t": "ငွေလက်ခံဖြတ်ပိုင်း လိုချင်ပါတယ်။", "checked": false },
+        "es":   { "t": "Quisiera un recibo.", "checked": false },
+        "easy": { "t": "りょうしゅうしょが ほしいです", "checked": false }
+      }
+    },
+    { "id": "op_travelins", "category": "outpatient", "icon": "✈️",
+      "group": "pt",
+      "replies": ["o_insform", "rp_checkdesk"],
+      "ja": "海外旅行保険を使いたいです",
+      "text": {
+        "en":   { "t": "I want to use my travel insurance.", "checked": false },
+        "zh":   { "t": "我想用海外旅行保险。", "checked": false },
+        "ko":   { "t": "해외여행자 보험을 쓰고 싶어요.", "checked": false },
+        "vi":   { "t": "Tôi muốn dùng bảo hiểm du lịch.", "checked": false },
+        "pt":   { "t": "Quero usar o meu seguro-viagem.", "checked": false },
+        "tl":   { "t": "Gusto kong gamitin ang travel insurance ko.", "checked": false },
+        "id":   { "t": "Saya ingin memakai asuransi perjalanan saya.", "checked": false },
+        "ne":   { "t": "म मेरो यात्रा बीमा प्रयोग गर्न चाहन्छु।", "checked": false },
+        "my":   { "t": "ခရီးသွားအာမခံကို သုံးချင်ပါတယ်။", "checked": false },
+        "es":   { "t": "Quiero usar mi seguro de viaje.", "checked": false },
+        "easy": { "t": "かいがい りょこう ほけんを つかいたいです", "checked": false }
+      }
+    },
+    { "id": "op_atm", "category": "outpatient", "icon": "🏧",
+      "group": "pt",
+      "replies": ["rp_guide", "o_atm"],
+      "ja": "ATMはどこですか？",
+      "text": {
+        "en":   { "t": "Where is the ATM?", "checked": false },
+        "zh":   { "t": "ATM在哪里？", "checked": false },
+        "ko":   { "t": "ATM이 어디에 있어요?", "checked": false },
+        "vi":   { "t": "Máy ATM ở đâu?", "checked": false },
+        "pt":   { "t": "Onde fica o caixa eletrônico?", "checked": false },
+        "tl":   { "t": "Saan ang ATM?", "checked": false },
+        "id":   { "t": "ATM-nya di mana?", "checked": false },
+        "ne":   { "t": "ATM कहाँ छ?", "checked": false },
+        "my":   { "t": "ATM ဘယ်မှာလဲ။", "checked": false },
+        "es":   { "t": "¿Dónde está el cajero automático?", "checked": false },
+        "easy": { "t": "ATMは どこですか？", "checked": false }
       }
     },
     { "id": "op_cert", "category": "outpatient", "icon": "📑",
@@ -9784,6 +10060,38 @@ const PHRASES = {
         "easy": { "t": "カード", "checked": false }
       }
     },
+    { "id": "a_emoney", "category": "answer", "icon": "📱",
+      "ja": "電子マネー・QRコード",
+      "text": {
+        "en":   { "t": "E-money / QR code.", "checked": false },
+        "zh":   { "t": "电子钱包・扫码支付。", "checked": false },
+        "ko":   { "t": "전자 머니・QR 코드요.", "checked": false },
+        "vi":   { "t": "Ví điện tử / mã QR.", "checked": false },
+        "pt":   { "t": "Dinheiro eletrônico / QR code.", "checked": false },
+        "tl":   { "t": "E-money / QR code.", "checked": false },
+        "id":   { "t": "Uang elektronik / QR code.", "checked": false },
+        "ne":   { "t": "इ-मनी / QR कोड।", "checked": false },
+        "my":   { "t": "အီလက်ထရောနစ်ငွေ / QR ကုဒ်။", "checked": false },
+        "es":   { "t": "Dinero electrónico / código QR.", "checked": false },
+        "easy": { "t": "でんしマネー・QRコード", "checked": false }
+      }
+    },
+    { "id": "a_travelins", "category": "answer", "icon": "✈️",
+      "ja": "海外旅行保険を使います",
+      "text": {
+        "en":   { "t": "I will use my travel insurance.", "checked": false },
+        "zh":   { "t": "我用海外旅行保险。", "checked": false },
+        "ko":   { "t": "해외여행자 보험을 쓸게요.", "checked": false },
+        "vi":   { "t": "Tôi dùng bảo hiểm du lịch.", "checked": false },
+        "pt":   { "t": "Vou usar o seguro-viagem.", "checked": false },
+        "tl":   { "t": "Gagamitin ko ang travel insurance ko.", "checked": false },
+        "id":   { "t": "Saya pakai asuransi perjalanan.", "checked": false },
+        "ne":   { "t": "म यात्रा बीमा प्रयोग गर्छु।", "checked": false },
+        "my":   { "t": "ခရီးသွားအာမခံ သုံးပါမယ်။", "checked": false },
+        "es":   { "t": "Usaré mi seguro de viaje.", "checked": false },
+        "easy": { "t": "かいがい りょこう ほけんを つかいます", "checked": false }
+      }
+    },
     { "id": "rp_checkdesk", "category": "reply", "icon": "🛎️",
       "ja": "受付（会計）に確認します",
       "text": {
@@ -9881,19 +10189,35 @@ const PHRASES = {
       }
     },
     { "id": "ui_og_after", "category": "ui", "icon": "",
-      "ja": "会計・薬・次の予約",
+      "ja": "薬・次の予約",
       "text": {
-        "en":   { "t": "Payment, medicine & next visit", "checked": false },
-        "zh":   { "t": "缴费・取药・下次预约", "checked": false },
-        "ko":   { "t": "수납・약・다음 예약", "checked": false },
-        "vi":   { "t": "Thanh toán, thuốc, hẹn lần sau", "checked": false },
-        "pt":   { "t": "Pagamento, remédios e próxima consulta", "checked": false },
-        "tl":   { "t": "Bayad, gamot at susunod na pagbisita", "checked": false },
-        "id":   { "t": "Pembayaran, obat & kunjungan berikutnya", "checked": false },
-        "ne":   { "t": "भुक्तानी, औषधि र अर्को भेट", "checked": false },
-        "my":   { "t": "ငွေပေးချေခြင်း၊ ဆေး နှင့် နောက်ချိန်းဆိုမှု", "checked": false },
-        "es":   { "t": "Pago, medicinas y próxima cita", "checked": false },
-        "easy": { "t": "おかね・くすり・つぎの よやく", "checked": false }
+        "en":   { "t": "Medicine & next visit", "checked": false },
+        "zh":   { "t": "取药・下次预约", "checked": false },
+        "ko":   { "t": "약・다음 예약", "checked": false },
+        "vi":   { "t": "Thuốc, hẹn lần sau", "checked": false },
+        "pt":   { "t": "Remédios e próxima consulta", "checked": false },
+        "tl":   { "t": "Gamot at susunod na pagbisita", "checked": false },
+        "id":   { "t": "Obat & kunjungan berikutnya", "checked": false },
+        "ne":   { "t": "औषधि र अर्को भेट", "checked": false },
+        "my":   { "t": "ဆေး နှင့် နောက်ချိန်းဆိုမှု", "checked": false },
+        "es":   { "t": "Medicinas y próxima cita", "checked": false },
+        "easy": { "t": "くすり・つぎの よやく", "checked": false }
+      }
+    },
+    { "id": "ui_og_pay", "category": "ui", "icon": "",
+      "ja": "会計・支払い",
+      "text": {
+        "en":   { "t": "Payment", "checked": false },
+        "zh":   { "t": "缴费", "checked": false },
+        "ko":   { "t": "수납・결제", "checked": false },
+        "vi":   { "t": "Thanh toán", "checked": false },
+        "pt":   { "t": "Pagamento", "checked": false },
+        "tl":   { "t": "Pagbabayad", "checked": false },
+        "id":   { "t": "Pembayaran", "checked": false },
+        "ne":   { "t": "भुक्तानी", "checked": false },
+        "my":   { "t": "ငွေပေးချေခြင်း", "checked": false },
+        "es":   { "t": "Pago", "checked": false },
+        "easy": { "t": "おかねを はらう", "checked": false }
       }
     },
     { "id": "ui_og_pt", "category": "ui", "icon": "",
