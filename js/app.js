@@ -590,9 +590,15 @@
   const LEG_R = ['path', { d: 'M109 226 L81 232 L83 356 L104 356 Z' }, 'b_leg'];
   const FOOT_L = ['ellipse', { cx: 63, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
   const FOOT_R = ['ellipse', { cx: 97, cy: 372, rx: 17, ry: 12 }, 'b_foot'];
+  // 顔：頭の上に、目・口・耳を押せる場所を重ねる（顔を押しても「頭」にならないように）
+  const EAR_L = ['ellipse', { cx: 54, cy: 38, rx: 6, ry: 10 }, 'b_ears'];
+  const EAR_R = ['ellipse', { cx: 106, cy: 38, rx: 6, ry: 10 }, 'b_ears'];
+  const EYES = ['ellipse', { cx: 80, cy: 33, rx: 18, ry: 8, class: 'part face' }, 'b_eyes'];
+  const MOUTH = ['ellipse', { cx: 80, cy: 49, rx: 12, ry: 7, class: 'part face' }, 'b_mouth'];
   const BODY = {
     front: [
       ['ellipse', { cx: 80, cy: 36, rx: 25, ry: 29 }, 'b_head'],
+      EAR_L, EAR_R, EYES, MOUTH,
       ['rect', { x: 69, y: 64, width: 22, height: 18 }, 'b_neck'],
       ['path', { d: 'M46 84 Q80 74 114 84 L112 140 L48 140 Z' }, 'b_chest'],
       ['rect', { x: 48, y: 140, width: 64, height: 40 }, 'b_stomach'],
@@ -601,6 +607,7 @@
     ],
     back: [
       ['ellipse', { cx: 80, cy: 36, rx: 25, ry: 29 }, 'b_head'],
+      EAR_L, EAR_R,
       ['rect', { x: 69, y: 64, width: 22, height: 18 }, 'b_neck'],
       ['path', { d: 'M46 84 Q80 74 114 84 L112 162 L48 162 Z' }, 'b_back'],
       ['rect', { x: 48, y: 162, width: 64, height: 30 }, 'b_lowerback'],
@@ -624,7 +631,7 @@
   function bodyFig(side) {
     const svg = sv('svg', { viewBox: '0 0 160 390', class: 'bodysvg', role: 'img', 'aria-label': side === 'front' ? '体の前' : '体の後ろ' });
     BODY[side].forEach(([tag, attrs, part]) => {
-      const n = sv(tag, Object.assign({ class: 'part', 'data-part': part }, attrs), sv('title', {}, get(part).ja));
+      const n = sv(tag, Object.assign({ class: 'part', 'data-part': part }, attrs), sv('title', {}, get(part).ja));   // attrs の class（'part face'）が先の 'part' に上書きされる
       n.addEventListener('click', () => { toggleIn(pain.parts, part); refreshPain(); });
       svg.appendChild(n);
     });
