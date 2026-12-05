@@ -2226,7 +2226,7 @@ const PHRASES = {
         "id":   { "t": "Anda perlu dirawat inap untuk sementara", "checked": false },
         "ne":   { "t": "केही समय अस्पतालमा भर्ना हुनु आवश्यक छ", "checked": false },
         "my":   { "t": "ခဏလောက် ဆေးရုံတက်ဖို့ လိုပါတယ်", "checked": false },
-        "es":   { "t": "Necesita quedarse ingresado(a) un tiempo", "checked": false },
+        "es":   { "t": "Necesita quedarse internado(a) un tiempo", "checked": false },
         "easy": { "t": "しばらく、にゅういんが ひつようです", "checked": false }
       }
     },
@@ -2244,7 +2244,7 @@ const PHRASES = {
         "id":   { "t": "Rawat inap akan lebih lama dari rencana", "checked": false },
         "ne":   { "t": "अस्पताल बसाइ योजनाभन्दा लामो हुनेछ", "checked": false },
         "my":   { "t": "ဆေးရုံတက်ရမယ့်ကာလ စီစဉ်ထားတာထက် ကြာပါမယ်", "checked": false },
-        "es":   { "t": "El ingreso va a ser más largo de lo previsto", "checked": false },
+        "es":   { "t": "La internación va a ser más largo de lo previsto", "checked": false },
         "easy": { "t": "にゅういんが、よていより ながく なります", "checked": false }
       }
     },
@@ -3969,7 +3969,7 @@ const PHRASES = {
         "ne":   { "t": "{n} मिनेट", "checked": false },
         "my":   { "t": "{n} မိနစ်", "checked": false },
         "es":   { "t": "{n} minuto(s)", "checked": false },
-        "easy": { "t": "{n}ふん", "checked": false }
+        "easy": { "t": "{n}{fun}", "checked": false }
       }
     },
     { "id": "u_hours", "category": "unit", "icon": "",
@@ -10127,7 +10127,7 @@ const PHRASES = {
         "id":   { "t": "Tolong isi kertas ini (kuesioner kesehatan) sebisanya.", "checked": false },
         "ne":   { "t": "कृपया यो कागज (प्रश्नावली) मा थाहा भएको जति मात्र लेख्नुहोस्।", "checked": false },
         "my":   { "t": "ဒီစာရွက် (ရောဂါမေးခွန်းလွှာ) မှာ သိသလောက်ပဲ ရေးပေးပါ။", "checked": false },
-        "es":   { "t": "Por favor, rellene este papel (cuestionario médico) con lo que sepa.", "checked": false },
+        "es":   { "t": "Por favor, llene este papel (cuestionario médico) con lo que sepa.", "checked": false },
         "easy": { "t": "この かみ（もんしんひょう）に、わかる ところだけ かいて ください", "checked": false }
       }
     },
@@ -10349,7 +10349,7 @@ const PHRASES = {
         "zh":   { "t": "我们会按这个号码叫您，请不要弄丢。", "checked": false },
         "ko":   { "t": "이 번호로 부릅니다. 잃어버리지 마세요.", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ gọi theo số này. Xin đừng làm mất.", "checked": false },
-        "pt":   { "t": "Vamos chamá-lo por este número. Não o perca.", "checked": false },
+        "pt":   { "t": "Vamos chamá-lo(a) por este número. Não o perca.", "checked": false },
         "tl":   { "t": "Tatawagin ka namin gamit ang numerong ito. Huwag itong iwala.", "checked": false },
         "id":   { "t": "Kami akan memanggil dengan nomor ini. Tolong jangan sampai hilang.", "checked": false },
         "ne":   { "t": "हामी यही नम्बरले बोलाउँछौं। कृपया नहराउनुहोस्।", "checked": false },
@@ -10417,12 +10417,12 @@ const PHRASES = {
         "zh":   { "t": "请在这边等候，与其他患者保持距离。", "checked": false },
         "ko":   { "t": "다른 환자분들과 떨어져서 이쪽에서 기다려 주세요.", "checked": false },
         "vi":   { "t": "Vui lòng chờ ở đây, cách xa các bệnh nhân khác.", "checked": false },
-        "pt":   { "t": "Aguarde aqui, afastado dos outros pacientes.", "checked": false },
+        "pt":   { "t": "Aguarde aqui, afastado(a) dos outros pacientes.", "checked": false },
         "tl":   { "t": "Paki-hintay dito, malayo sa ibang pasyente.", "checked": false },
         "id":   { "t": "Silakan tunggu di sini, terpisah dari pasien lain.", "checked": false },
         "ne":   { "t": "कृपया अरू बिरामीहरूबाट टाढा, यता पर्खनुहोस्।", "checked": false },
         "my":   { "t": "တခြားလူနာတွေနဲ့ ခွာပြီး ဒီဘက်မှာ စောင့်ပေးပါ။", "checked": false },
-        "es":   { "t": "Espere aquí, apartado de los demás pacientes.", "checked": false },
+        "es":   { "t": "Espere aquí, apartado/a de los demás pacientes.", "checked": false },
         "easy": { "t": "ほかの かんじゃさんから はなれて、こちらで まって ください", "checked": false }
       }
     },
@@ -10451,7 +10451,7 @@ const PHRASES = {
         "zh":   { "t": "现在医生要给您看病了。", "checked": false },
         "ko":   { "t": "이제 의사가 진찰하겠습니다.", "checked": false },
         "vi":   { "t": "Bây giờ bác sĩ sẽ khám cho bạn.", "checked": false },
-        "pt":   { "t": "O médico vai examiná-lo agora.", "checked": false },
+        "pt":   { "t": "O médico vai examiná-lo(a) agora.", "checked": false },
         "tl":   { "t": "Susuriin ka na ngayon ng doktor.", "checked": false },
         "id":   { "t": "Sekarang dokter akan memeriksa Anda.", "checked": false },
         "ne":   { "t": "अब डाक्टरले तपाईंलाई जाँच गर्नुहुन्छ।", "checked": false },
@@ -10473,7 +10473,7 @@ const PHRASES = {
         "id":   { "t": "Perut dan dada akan diperiksa. Tolong angkat baju Anda sedikit.", "checked": false },
         "ne":   { "t": "पेट र छाती जाँच गर्छौं। कृपया लुगा अलिकति माथि उठाउनुहोस्।", "checked": false },
         "my":   { "t": "ဗိုက်နဲ့ ရင်ဘတ်ကို ကြည့်ပါမယ်။ အင်္ကျီကို နည်းနည်း လှန်ပေးပါ။", "checked": false },
-        "es":   { "t": "Vamos revisar el abdomen y el pecho. Súbase un poco la ropa, por favor.", "checked": false },
+        "es":   { "t": "Vamos a revisar el abdomen y el pecho. Súbase un poco la ropa, por favor.", "checked": false },
         "easy": { "t": "おなかと むねを みます。ふくを すこし あげて ください", "checked": false }
       }
     },
@@ -10881,12 +10881,12 @@ const PHRASES = {
         "zh":   { "t": "您需要住院。", "checked": false },
         "ko":   { "t": "입원이 필요합니다.", "checked": false },
         "vi":   { "t": "Bạn cần phải nhập viện.", "checked": false },
-        "pt":   { "t": "Será necessário ficar internado.", "checked": false },
+        "pt":   { "t": "Será necessário ficar internado(a).", "checked": false },
         "tl":   { "t": "Kailangan mong ma-admit sa ospital.", "checked": false },
         "id":   { "t": "Anda perlu dirawat inap.", "checked": false },
         "ne":   { "t": "तपाईंलाई अस्पतालमा भर्ना हुन आवश्यक छ।", "checked": false },
         "my":   { "t": "ဆေးရုံတက်ဖို့ လိုပါတယ်။", "checked": false },
-        "es":   { "t": "Necesita quedar ingresado en el hospital.", "checked": false },
+        "es":   { "t": "Necesita quedar internado/a en el hospital.", "checked": false },
         "easy": { "t": "にゅういん（びょういんに とまる こと）が ひつようです", "checked": false }
       }
     },
@@ -11371,7 +11371,7 @@ const PHRASES = {
         "id":   { "t": "Selamat datang kembali. Pasti lelah ya", "checked": false },
         "ne":   { "t": "फर्किनुभयो? धेरै थाक्नुभयो होला", "checked": false },
         "my":   { "t": "ပြန်ရောက်ပြီလား။ ပင်ပန်းသွားပြီနော်", "checked": false },
-        "es":   { "t": "Bienvenido(a) de vuelta. Buen trabajo", "checked": false },
+        "es":   { "t": "Bienvenido(a) de vuelta. Ya terminó, puede descansar", "checked": false },
         "easy": { "t": "おかえりなさい。おつかれさまでした", "checked": false }
       }
     },
@@ -11532,7 +11532,7 @@ const PHRASES = {
         "id":   { "t": "Jika butuh sesuatu, tekan tombol panggil perawat kapan saja", "checked": false },
         "ne":   { "t": "केही चाहिएमा, जुनसुकै बेला नर्स बोलाउने बटन थिच्नुहोस्", "checked": false },
         "my":   { "t": "လိုအပ်တာရှိရင် ဘယ်အချိန်ဖြစ်ဖြစ် သူနာပြုခေါ်ခလုတ်ကို နှိပ်ပါ", "checked": false },
-        "es":   { "t": "Si necesita algo, pulse el timbre de llamada en cualquier momento", "checked": false },
+        "es":   { "t": "Si necesita algo, presione el botón de llamada en cualquier momento", "checked": false },
         "easy": { "t": "こまったときは、いつでも ナースコールで よんで ください", "checked": false }
       }
     },
@@ -11981,7 +11981,7 @@ const PHRASES = {
         "id":   { "t": "Kalau boleh, bisa tunjukkan fotonya? (keluarga, kampung halaman)", "checked": false },
         "ne":   { "t": "मन लागे, फोटो देखाउन सक्नुहुन्छ? (परिवार, जन्मथलो)", "checked": false },
         "my":   { "t": "ရရင် ဓာတ်ပုံ ပြပေးလို့ရမလား။ (မိသားစု၊ ဇာတိ)", "checked": false },
-        "es":   { "t": "Si quiere, ¿me enseña algunas fotos? (familia, su tierra)", "checked": false },
+        "es":   { "t": "Si quiere, ¿me muestra algunas fotos? (familia, su tierra)", "checked": false },
         "easy": { "t": "よかったら、しゃしんを みせて もらえますか？（かぞく・ふるさと）", "checked": false }
       }
     },
@@ -13055,7 +13055,7 @@ const PHRASES = {
         "id":   { "t": "Kalori makanan sudah ditentukan. Hindari camilan", "checked": false },
         "ne":   { "t": "खानाको क्यालोरी तोकिएको छ। खाजा नखानुहोस्", "checked": false },
         "my":   { "t": "အစားအစာ ကယ်လိုရီ သတ်မှတ်ထားပါတယ်။ မုန့်စားတာ လျှော့ပါ", "checked": false },
-        "es":   { "t": "Las comidas tienen las calorías controladas. Evite picar entre horas", "checked": false },
+        "es":   { "t": "Las comidas tienen las calorías controladas. Evite comer entre comidas", "checked": false },
         "easy": { "t": "しょくじの カロリーが きまって います。おやつは ひかえて ください", "checked": false }
       }
     },
@@ -13975,7 +13975,7 @@ const PHRASES = {
         "id":   { "t": "Belakang", "checked": false },
         "ne":   { "t": "पछाडि", "checked": false },
         "my":   { "t": "နောက်", "checked": false },
-        "es":   { "t": "Espalda", "checked": false },
+        "es":   { "t": "Parte de atrás", "checked": false },
         "easy": { "t": "うしろ", "checked": false }
       }
     },

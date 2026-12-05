@@ -766,7 +766,9 @@
   /* ---------- 数字・時間 ---------- */
   const num = { n: '', unit: null, rel: null };
   const clk = { day: null, h: null, m: 0, pm: false };
-  const strip = { n: '', x: '' };
+  const strip = { n: '', x: '', fun: 'ふん' };
+  // 分の読み方（やさしい日本語の {fun} 用）。数字の最後の桁が 0・1・3・4・6・8 なら「ぷん」、2・5・7・9 なら「ふん」
+  const funOf = n => [0, 1, 3, 4, 6, 8].includes(Number(n) % 10) ? 'ぷん' : 'ふん';
 
   // 言語を変えたとき（＝別の患者さんのとき）に、画面で選んだ内容と履歴をすべて消す
   function resetInputs() {
@@ -933,7 +935,7 @@
   function numLine() {
     if (!num.n) return null;
     let p = num.n, j = num.n, ok = true, missing = false;
-    if (num.unit) { const l = line(get(num.unit), { n: num.n }); p = l.p; j = l.j; ok = l.ok; missing = l.missing; }
+    if (num.unit) { const l = line(get(num.unit), { n: num.n, fun: funOf(num.n) }); p = l.p; j = l.j; ok = l.ok; missing = l.missing; }
     if (num.rel) {
       const item = get(num.rel), r = tx(item, S.lang);
       p = fill(r.t, { x: p }); j = fill(item.ja, { x: j });
@@ -959,9 +961,7 @@
     const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
     // h0 … h12 と同じだが、夜中の0時台だけ 12 ではなく 0（「午前0時」用。お昼の12時台は 12 のまま）
     const h0 = !clk.pm && h12 === 12 ? 0 : h12;
-    // fun … 分の読み方（やさしい日本語用）。最後の桁が 0・1・3・4・6・8 なら「ぷん」、2・5・7・9 なら「ふん」
-    const fun = [0, 1, 3, 4, 6, 8].includes(clk.m % 10) ? 'ぷん' : 'ふん';
-    const base = { h12, h0, h24, m: clk.m, mm: pad(clk.m), fun };
+    const base = { h12, h0, h24, m: clk.m, mm: pad(clk.m), fun: funOf(clk.m) };
     let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));
     if (/\{ampm\}/.test(tx(tmpl, S.lang).t)) { l.ok = l.ok && ap.ok; l.missing = l.missing || ap.missing; }
     if (clk.day) {
