@@ -164,7 +164,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Numbers & time", "checked": false },
         "zh":   { "t": "数字/时间", "checked": false },
-        "ko":   { "t": "숫자・시간", "checked": false },
+        "ko":   { "t": "숫자·시간", "checked": false },
         "vi":   { "t": "Số và giờ", "checked": false },
         "pt":   { "t": "Números e horas", "checked": false },
         "tl":   { "t": "Numero at oras", "checked": false },
@@ -181,7 +181,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Tests, procedures & hospital stay", "checked": false },
         "zh":   { "t": "检查/治疗/住院出院说明", "checked": false },
-        "ko":   { "t": "검사・처치・입퇴원 설명", "checked": false },
+        "ko":   { "t": "검사·처치·입퇴원 설명", "checked": false },
         "vi":   { "t": "Xét nghiệm, thủ thuật, nhập viện, xuất viện", "checked": false },
         "pt":   { "t": "Exames, procedimentos, internação e alta", "checked": false },
         "tl":   { "t": "Test, proseso, pagpasok at paglabas sa ospital", "checked": false },
@@ -2272,7 +2272,7 @@ const PHRASES = {
       "ja": "薬を変えます",
       "text": {
         "en":   { "t": "We will change your medicine", "checked": false },
-        "zh":   { "t": "我们要换药了", "checked": false },
+        "zh":   { "t": "我们要给您换一种药", "checked": false },
         "ko":   { "t": "약을 바꿀 거예요", "checked": false },
         "vi":   { "t": "Chúng tôi sẽ đổi thuốc cho bạn", "checked": false },
         "pt":   { "t": "Vamos trocar o seu remédio", "checked": false },
@@ -3333,7 +3333,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Mouth / teeth", "checked": false },
         "zh":   { "t": "嘴/牙齿", "checked": false },
-        "ko":   { "t": "입・이", "checked": false },
+        "ko":   { "t": "입·이", "checked": false },
         "vi":   { "t": "Miệng / răng", "checked": false },
         "pt":   { "t": "Boca / dentes", "checked": false },
         "tl":   { "t": "Bibig / ngipin", "checked": false },
@@ -7146,7 +7146,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Bath and shower times are set. Please ask the nurse", "checked": false },
         "zh":   { "t": "洗澡、淋浴的时间是固定的，请问护士", "checked": false },
-        "ko":   { "t": "목욕・샤워 시간이 정해져 있습니다. 간호사에게 물어봐 주세요", "checked": false },
+        "ko":   { "t": "목욕·샤워 시간이 정해져 있습니다. 간호사에게 물어봐 주세요", "checked": false },
         "vi":   { "t": "Giờ tắm đã được quy định. Hãy hỏi y tá", "checked": false },
         "pt":   { "t": "Os horários de banho são fixos. Pergunte à enfermeira", "checked": false },
         "tl":   { "t": "May takdang oras para maligo. Magtanong sa nars", "checked": false },
@@ -7457,7 +7457,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Thank you for telling me", "checked": false },
         "zh":   { "t": "谢谢您告诉我", "checked": false },
-        "ko":   { "t": "말해 줘서 고마워요", "checked": false },
+        "ko":   { "t": "말씀해 주셔서 감사해요", "checked": false },
         "vi":   { "t": "Cảm ơn bạn đã cho tôi biết", "checked": false },
         "pt":   { "t": "Obrigado(a) por me avisar", "checked": false },
         "tl":   { "t": "Salamat sa pagsasabi mo", "checked": false },
@@ -7973,7 +7973,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Let's gargle", "checked": false },
         "zh":   { "t": "我们漱漱口吧", "checked": false },
-        "ko":   { "t": "가글(양치질)을 합시다", "checked": false },
+        "ko":   { "t": "가글을 해 봅시다", "checked": false },
         "vi":   { "t": "Hãy súc miệng nhé", "checked": false },
         "pt":   { "t": "Vamos gargarejar", "checked": false },
         "tl":   { "t": "Magmumog tayo", "checked": false },
@@ -8056,7 +8056,7 @@ const PHRASES = {
         "ko":   { "t": "시트를 갈겠습니다", "checked": false },
         "vi":   { "t": "Tôi sẽ thay ga giường", "checked": false },
         "pt":   { "t": "Vou trocar o lençol", "checked": false },
-        "tl":   { "t": "Papalitan ko ang kumot sa kama", "checked": false },
+        "tl":   { "t": "Papalitan ko ang sapin ng kama mo", "checked": false },
         "id":   { "t": "Saya akan mengganti seprai", "checked": false },
         "ne":   { "t": "तन्ना फेरिदिन्छु", "checked": false },
         "my":   { "t": "အိပ်ရာခင်း လဲပေးပါမည်", "checked": false },
@@ -8250,7 +8250,7 @@ const PHRASES = {
         "vi":   { "t": "Tôi sẽ mang bình tiểu đến", "checked": false },
         "pt":   { "t": "Vou trazer um papagaio (recipiente para urina)", "checked": false },
         "tl":   { "t": "Dadalhan kita ng urinal (lalagyan ng ihi)", "checked": false },
-        "id":   { "t": "Saya akan membawakan pispot (wadah urine)", "checked": false },
+        "id":   { "t": "Saya akan membawakan botol kencing (urinal)", "checked": false },
         "ne":   { "t": "पिसाब गर्ने भाँडो ल्याइदिन्छु", "checked": false },
         "my":   { "t": "ဆီးခံအိုး ယူလာပေးပါမည်", "checked": false },
         "es":   { "t": "Le traigo un orinal", "checked": false },
@@ -8269,7 +8269,7 @@ const PHRASES = {
         "id":   { "t": "Jangan siram tinjanya. Tunjukkan kepada perawat", "checked": false },
         "ne":   { "t": "दिसा नबगाउनुहोस्, नर्सलाई देखाउनुहोस्", "checked": false },
         "my":   { "t": "ဝမ်းကို ရေ မဆွဲပါနှင့်၊ သူနာပြုကို ပြပါ", "checked": false },
-        "es":   { "t": "No tire la cadena. Muestre las heces a la enfermera", "checked": false },
+        "es":   { "t": "No descargue el inodoro. Muestre las heces a la enfermera", "checked": false },
         "easy": { "t": "うんちを ながさないで、かんごしに みせて ください", "checked": false }
       }
     },
@@ -8285,7 +8285,7 @@ const PHRASES = {
         "id":   { "t": "Jangan siram urinenya. Tunjukkan kepada perawat", "checked": false },
         "ne":   { "t": "पिसाब नबगाउनुहोस्, नर्सलाई देखाउनुहोस्", "checked": false },
         "my":   { "t": "ဆီးကို ရေ မဆွဲပါနှင့်၊ သူနာပြုကို ပြပါ", "checked": false },
-        "es":   { "t": "No tire la cadena. Muestre la orina a la enfermera", "checked": false },
+        "es":   { "t": "No descargue el inodoro. Muestre la orina a la enfermera", "checked": false },
         "easy": { "t": "おしっこを ながさないで、かんごしに みせて ください", "checked": false }
       }
     },
@@ -9533,7 +9533,7 @@ const PHRASES = {
       "ja": "食べられませんでした",
       "text": {
         "en":   { "t": "I could not eat", "checked": false },
-        "zh":   { "t": "没能吃", "checked": false },
+        "zh":   { "t": "吃不下", "checked": false },
         "ko":   { "t": "못 먹었어요", "checked": false },
         "vi":   { "t": "Tôi không ăn được", "checked": false },
         "pt":   { "t": "Não consegui comer", "checked": false },
@@ -13280,7 +13280,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "E-money / QR code.", "checked": false },
         "zh":   { "t": "电子钱包/扫码支付。", "checked": false },
-        "ko":   { "t": "전자 머니・QR 코드요.", "checked": false },
+        "ko":   { "t": "전자 머니·QR 코드요.", "checked": false },
         "vi":   { "t": "Ví điện tử / mã QR.", "checked": false },
         "pt":   { "t": "Dinheiro eletrônico / QR code.", "checked": false },
         "tl":   { "t": "E-money / QR code.", "checked": false },
@@ -13458,7 +13458,7 @@ const PHRASES = {
         "zh":   { "t": "我带您过去。", "checked": false },
         "ko":   { "t": "그곳까지 안내해 드릴게요.", "checked": false },
         "vi":   { "t": "Tôi sẽ dẫn bạn đến đó.", "checked": false },
-        "pt":   { "t": "Vou levá-lo até lá.", "checked": false },
+        "pt":   { "t": "Vou levá-lo(a) até lá.", "checked": false },
         "tl":   { "t": "Sasamahan kita papunta roon.", "checked": false },
         "id":   { "t": "Saya akan mengantar Anda ke sana.", "checked": false },
         "ne":   { "t": "म तपाईंलाई त्यहाँसम्म पुर्‍याउँछु।", "checked": false },
@@ -13543,7 +13543,7 @@ const PHRASES = {
         "id":   { "t": "Tolong pakai earphone agar tidak mengganggu orang lain", "checked": false },
         "ne":   { "t": "अरूलाई बाधा नपुगोस् भनेर इयरफोन प्रयोग गर्नुहोस्", "checked": false },
         "my":   { "t": "တခြားသူတွေ မနှောင့်ယှက်ရအောင် နားကြပ် သုံးပါ", "checked": false },
-        "es":   { "t": "Por favor, use auriculares para no molestar a los demás", "checked": false },
+        "es":   { "t": "Por favor, use audífonos para no molestar a los demás", "checked": false },
         "easy": { "t": "まわりの ひとの ために、イヤホンを つかって ください", "checked": false }
       }
     },
@@ -13600,7 +13600,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Examination & tests", "checked": false },
         "zh":   { "t": "诊察/检查", "checked": false },
-        "ko":   { "t": "진찰・검사", "checked": false },
+        "ko":   { "t": "진찰·검사", "checked": false },
         "vi":   { "t": "Khám và xét nghiệm", "checked": false },
         "pt":   { "t": "Consulta e exames", "checked": false },
         "tl":   { "t": "Pagsusuri at mga test", "checked": false },
@@ -13616,7 +13616,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Medicine & next visit", "checked": false },
         "zh":   { "t": "取药/下次预约", "checked": false },
-        "ko":   { "t": "약・다음 예약", "checked": false },
+        "ko":   { "t": "약·다음 예약", "checked": false },
         "vi":   { "t": "Thuốc, hẹn lần sau", "checked": false },
         "pt":   { "t": "Remédios e próxima consulta", "checked": false },
         "tl":   { "t": "Gamot at susunod na pagbisita", "checked": false },
@@ -13632,7 +13632,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Payment", "checked": false },
         "zh":   { "t": "缴费", "checked": false },
-        "ko":   { "t": "수납・결제", "checked": false },
+        "ko":   { "t": "수납·결제", "checked": false },
         "vi":   { "t": "Thanh toán", "checked": false },
         "pt":   { "t": "Pagamento", "checked": false },
         "tl":   { "t": "Pagbabayad", "checked": false },
@@ -13824,7 +13824,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Cast, brace and moving", "checked": false },
         "zh":   { "t": "石膏/护具/活动方法", "checked": false },
-        "ko":   { "t": "깁스・보조기・움직이는 방법", "checked": false },
+        "ko":   { "t": "깁스·보조기·움직이는 방법", "checked": false },
         "vi":   { "t": "Bó bột, nẹp và cách vận động", "checked": false },
         "pt":   { "t": "Gesso, órtese e movimentação", "checked": false },
         "tl":   { "t": "Cast, brace at paggalaw", "checked": false },
@@ -14176,7 +14176,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Fever & whole body", "checked": false },
         "zh":   { "t": "发烧/全身", "checked": false },
-        "ko":   { "t": "열・몸 전체", "checked": false },
+        "ko":   { "t": "열·몸 전체", "checked": false },
         "vi":   { "t": "Sốt, toàn thân", "checked": false },
         "pt":   { "t": "Febre e corpo todo", "checked": false },
         "tl":   { "t": "Lagnat at buong katawan", "checked": false },
@@ -14192,7 +14192,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Breathing, chest & nose", "checked": false },
         "zh":   { "t": "呼吸/胸/鼻", "checked": false },
-        "ko":   { "t": "숨・가슴・코", "checked": false },
+        "ko":   { "t": "숨·가슴·코", "checked": false },
         "vi":   { "t": "Hô hấp, ngực, mũi", "checked": false },
         "pt":   { "t": "Respiração, peito e nariz", "checked": false },
         "tl":   { "t": "Paghinga, dibdib at ilong", "checked": false },
@@ -14208,7 +14208,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Stomach & eating", "checked": false },
         "zh":   { "t": "肚子/饮食", "checked": false },
-        "ko":   { "t": "배・식사", "checked": false },
+        "ko":   { "t": "배·식사", "checked": false },
         "vi":   { "t": "Bụng, ăn uống", "checked": false },
         "pt":   { "t": "Barriga e alimentação", "checked": false },
         "tl":   { "t": "Tiyan at pagkain", "checked": false },
@@ -14240,7 +14240,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Skin, eyes & other", "checked": false },
         "zh":   { "t": "皮肤/眼睛/其他", "checked": false },
-        "ko":   { "t": "피부・눈・기타", "checked": false },
+        "ko":   { "t": "피부·눈·기타", "checked": false },
         "vi":   { "t": "Da, mắt, khác", "checked": false },
         "pt":   { "t": "Pele, olhos e outros", "checked": false },
         "tl":   { "t": "Balat, mata at iba pa", "checked": false },
@@ -14304,7 +14304,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Treatments", "checked": false },
         "zh":   { "t": "处置/治疗", "checked": false },
-        "ko":   { "t": "처치・치료", "checked": false },
+        "ko":   { "t": "처치·치료", "checked": false },
         "vi":   { "t": "Thủ thuật, điều trị", "checked": false },
         "pt":   { "t": "Tratamentos", "checked": false },
         "tl":   { "t": "Mga gamutan", "checked": false },
@@ -14336,7 +14336,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Hospital stay & discharge", "checked": false },
         "zh":   { "t": "住院/出院", "checked": false },
-        "ko":   { "t": "입원・퇴원", "checked": false },
+        "ko":   { "t": "입원·퇴원", "checked": false },
         "vi":   { "t": "Nhập viện, xuất viện", "checked": false },
         "pt":   { "t": "Internação e alta", "checked": false },
         "tl":   { "t": "Pagpasok at paglabas sa ospital", "checked": false },
@@ -14368,7 +14368,7 @@ const PHRASES = {
       "text": {
         "en":   { "t": "Foods you cannot eat / food rules (choose all that apply)", "checked": false },
         "zh":   { "t": "不能吃的东西/饮食禁忌（请选择所有符合的选项）", "checked": false },
-        "ko":   { "t": "못 먹는 음식・식사 규칙 (해당하는 것을 모두 골라 주세요)", "checked": false },
+        "ko":   { "t": "못 먹는 음식·식사 규칙 (해당하는 것을 모두 골라 주세요)", "checked": false },
         "vi":   { "t": "Món không ăn được / quy định ăn uống (chọn tất cả mục đúng với bạn)", "checked": false },
         "pt":   { "t": "Alimentos que não pode comer / regras alimentares (escolha todos que se aplicam)", "checked": false },
         "tl":   { "t": "Mga pagkaing bawal / patakaran sa pagkain (piliin lahat ng tugma)", "checked": false },
