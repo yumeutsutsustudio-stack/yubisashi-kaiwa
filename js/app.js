@@ -196,25 +196,50 @@
     if (!voices.length) return true; // 音声の一覧がまだ読み込まれていない端末では、とりあえず試す
     return !!findVoice(code || curLang().voice);
   }
+  // スマートフォン向けの注意：
+  //  ・cancel() のすぐ後に speak() すると、iPhone・Android で声が出ないことがある → 読み上げ中のときだけ止めて、少し待ってから読む
+  //  ・iPhone は最初の読み上げを「指で押したとき」にしないと声が出ない → 最初に画面にふれたとき、音なしの読み上げで準備しておく
+  //  ・読み上げの途中で消されないように、いま読んでいるものを持っておく
+  let curU = null, speakTimer = null, lastCancel = 0;
   function speakAs(text, code) {
     if (!hasTTS || !text) return;
     const v = findVoice(code);
-    if (voices.length && !v) return;
     try {
-      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = code;
-      if (v) u.voice = v;
+      if (v) u.voice = v;   // 合う声が一覧に無くても、言語だけ指定して端末にまかせる
       u.rate = S.rate;
-      speechSynthesis.speak(u);
+      u.onend = u.onerror = () => { if (curU === u) curU = null; };
+      curU = u;
+      clearTimeout(speakTimer);
+      const go = () => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { /* なにもしない */ } };
+      if (speechSynthesis.speaking || speechSynthesis.pending || Date.now() - lastCancel < 150) {
+        speechSynthesis.cancel();
+        lastCancel = Date.now();
+        speakTimer = setTimeout(go, 120);
+      } else go();
     } catch (e) { /* 読み上げできなくても表示は使える */ }
+  }
+  if (hasTTS) {
+    const unlock = () => {
+      document.removeEventListener('pointerdown', unlock, true);
+      document.removeEventListener('touchend', unlock, true);
+      try {
+        if (speechSynthesis.speaking || speechSynthesis.pending) return;
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      } catch (e) { /* なにもしない */ }
+    };
+    document.addEventListener('pointerdown', unlock, true);
+    document.addEventListener('touchend', unlock, true);
   }
   function speakLines(lines) {
     const L = curLang();
     const sep = /^(zh|ja)/.test(L.voice) ? '。 ' : '. ';
     speakAs(lines.map(l => l.p).join(sep), L.voice);
   }
-  function stopSpeak() { if (hasTTS) try { speechSynthesis.cancel(); } catch (e) { /* なにもしない */ } }
+  function stopSpeak() { clearTimeout(speakTimer); if (hasTTS) try { speechSynthesis.cancel(); lastCancel = Date.now(); } catch (e) { /* なにもしない */ } }
   function loadVoices() {
     if (!hasTTS) return;
     voices = speechSynthesis.getVoices() || [];
