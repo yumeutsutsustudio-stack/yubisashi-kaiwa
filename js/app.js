@@ -958,7 +958,9 @@
     const ap = line(get(clk.pm ? 't_pm' : 't_am'));
     const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
     const base = { h12, h24, m: clk.m, mm: pad(clk.m) };
-    let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));
+    // 日本語の行だけ、夜中の0時台を「午前12時」ではなく「午前0時」と出す（お昼の12時台は「午後12時」のまま）
+    const baseJ = Object.assign({}, base, { h12: !clk.pm && h12 === 12 ? 0 : h12 });
+    let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, baseJ));
     if (/\{ampm\}/.test(tx(tmpl, S.lang).t)) { l.ok = l.ok && ap.ok; l.missing = l.missing || ap.missing; }
     if (clk.day) {
       const d = line(get(clk.day));
