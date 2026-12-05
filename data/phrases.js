@@ -4194,7 +4194,7 @@ const PHRASES = {
         "ne":   { "t": "{h24}:{mm} बजे", "checked": false },
         "my":   { "t": "{h24}:{mm} နာရီ", "checked": false },
         "es":   { "t": "{h12}:{mm} {ampm}", "checked": false },
-        "easy": { "t": "{ampm} {h0}じ {m}ふん", "checked": false }
+        "easy": { "t": "{ampm} {h0}じ {m}{fun}", "checked": false }
       }
     },
     { "id": "t_clockhour", "category": "time", "icon": "",

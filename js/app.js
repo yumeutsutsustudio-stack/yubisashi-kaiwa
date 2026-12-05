@@ -959,7 +959,9 @@
     const tmpl = get(clk.m === 0 ? 't_clockhour' : 't_clock');
     // h0 … h12 と同じだが、夜中の0時台だけ 12 ではなく 0（「午前0時」用。お昼の12時台は 12 のまま）
     const h0 = !clk.pm && h12 === 12 ? 0 : h12;
-    const base = { h12, h0, h24, m: clk.m, mm: pad(clk.m) };
+    // fun … 分の読み方（やさしい日本語用）。最後の桁が 0・1・3・4・6・8 なら「ぷん」、2・5・7・9 なら「ふん」
+    const fun = [0, 1, 3, 4, 6, 8].includes(clk.m % 10) ? 'ぷん' : 'ふん';
+    const base = { h12, h0, h24, m: clk.m, mm: pad(clk.m), fun };
     let l = line(tmpl, Object.assign({ ampm: ap.p }, base), Object.assign({ ampm: ap.j }, base));
     if (/\{ampm\}/.test(tx(tmpl, S.lang).t)) { l.ok = l.ok && ap.ok; l.missing = l.missing || ap.missing; }
     if (clk.day) {

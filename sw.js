@@ -6,7 +6,7 @@
      VERSION を変えると、タブレットに「新しい版があります。更新してください」と表示されます。
      変えないと、タブレットは古い版を使いつづけます。
 */
-const VERSION = '2026-12-06-06';
+const VERSION = '2026-12-06-07';
 
 const CACHE = 'yubisashi-' + VERSION;
 const FILES = [
