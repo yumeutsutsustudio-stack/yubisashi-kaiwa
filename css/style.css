@@ -1087,7 +1087,7 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
   #nav .tab .bi .j { -webkit-line-clamp: 1; }
   .yn .bi .p { overflow-wrap: normal; word-break: normal; line-height: 1.1; }
 
-  #content { padding: 10px; }
+  #content { padding: 10px 10px calc(28px + env(safe-area-inset-bottom)); }   /* いちばん下の「消す」などが、ブラウザの下のバーに隠れないように */
   #ov { padding: 10px; }
   .grid, .grid.sm { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .rpgrid { grid-template-columns: minmax(0, 1fr); }
@@ -1114,8 +1114,8 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
 @media (max-width: 600px) {
   /* 薬の飲み方：左右2列をやめて上下に並べる。①〜⑤は横に動かして選ぶ */
   .medview .medpanel, .npcols { grid-template-columns: minmax(0, 1fr); }
-  .medtabs { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
-  .medtabs button { flex: 0 0 auto; width: calc(104px * var(--k)); }
+  .medtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }   /* 1〜5を2段に（横にはみ出さないように） */
+  .medtabs button { width: auto; min-width: 0; }
   .medview .medpanel .npl > .chips, .medpanel .npl > .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .numseg .bi .p { font-size: calc(18px * var(--k)); overflow-wrap: normal; }
   .numseg button { gap: 6px; padding-left: 6px; padding-right: 6px; }
