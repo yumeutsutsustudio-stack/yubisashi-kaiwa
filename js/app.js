@@ -212,10 +212,27 @@
       u.lang = code;
       if (v) u.voice = v;   // 合う声が一覧に無くても、言語だけ指定して端末にまかせる
       u.rate = S.rate;
-      u.onend = u.onerror = () => { if (curU === u) curU = null; };
+      // 声が出たかどうかを確かめて、出ないときは理由を短く知らせる（スマートフォンで原因をさがすため）
+      let started = false, checkT = null;
+      u.onstart = () => { started = true; clearTimeout(checkT); };
+      u.onend = () => { clearTimeout(checkT); if (curU === u) curU = null; };
+      u.onerror = e => {
+        clearTimeout(checkT);
+        if (curU === u) curU = null;
+        const why = e && e.error;
+        if (why && why !== 'interrupted' && why !== 'canceled') toast('読み上げできませんでした（' + why + '）');
+      };
       curU = u;
       clearTimeout(speakTimer);
-      const go = () => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { /* なにもしない */ } };
+      const go = () => {
+        try {
+          speechSynthesis.resume();
+          speechSynthesis.speak(u);
+          checkT = setTimeout(() => {
+            if (!started && curU === u) toast('声が出ませんでした。音量と、iPhone は横の消音スイッチを確かめてください');
+          }, 3000);
+        } catch (e) { toast('読み上げできませんでした（' + (e && e.name || 'error') + '）'); }
+      };
       if (speechSynthesis.speaking || speechSynthesis.pending || Date.now() - lastCancel < 150) {
         speechSynthesis.cancel();
         lastCancel = Date.now();
@@ -224,9 +241,10 @@
     } catch (e) { /* 読み上げできなくても表示は使える */ }
   }
   if (hasTTS) {
+    // pointerdown は Android の Chrome では「指で押した」と扱われないので、touchend と click で準備する
     const unlock = () => {
-      document.removeEventListener('pointerdown', unlock, true);
       document.removeEventListener('touchend', unlock, true);
+      document.removeEventListener('click', unlock, true);
       try {
         if (speechSynthesis.speaking || speechSynthesis.pending) return;
         const u = new SpeechSynthesisUtterance(' ');
@@ -234,8 +252,8 @@
         speechSynthesis.speak(u);
       } catch (e) { /* なにもしない */ }
     };
-    document.addEventListener('pointerdown', unlock, true);
     document.addEventListener('touchend', unlock, true);
+    document.addEventListener('click', unlock, true);
   }
   function speakLines(lines) {
     const L = curLang();
@@ -1487,10 +1505,11 @@
       ? el('ul', { class: 'voices' }, LANGS.map(l => {
         const ok = voiceOK(l.voice);
         // 音声が見つからなくても「試す」は押せる（スマートフォンでは一覧に出なくても読めることがある）
-        return el('li', {}, (ok ? '✅ ' : '❌ ') + l.jaName,
+        const v = findVoice(l.voice);
+        return el('li', {}, (ok ? '✅ ' : '❌ ') + l.jaName + (v ? '（' + v.name + '）' : ''),
           el('button', { class: 'mini', onclick: () => speakAs(tx(get('ui_chooseLang'), l.code).t, l.voice) }, '🔊 試す'),
           ok ? null : el('span', { class: 'note' }, '（音声が見つかりません。「試す」で声が出なければ、文字の表示だけ使えます）'));
-      }))
+      }).concat([el('li', { class: 'note' }, 'この端末で見つかった声の数：' + voices.length)]))
       : el('p', { class: 'note' }, 'このブラウザは読み上げに対応していません。文字の表示は使えます。');
 
     openModal(el('div', { class: 'sheet' },
