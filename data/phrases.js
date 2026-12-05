@@ -4153,7 +4153,7 @@ const PHRASES = {
       "ja": "午前",
       "text": {
         "en":   { "t": "AM", "checked": false },
-        "zh":   { "t": "上午", "midnight": "凌晨", "checked": false },
+        "zh":   { "t": "上午", "checked": false },
         "ko":   { "t": "오전", "checked": false },
         "vi":   { "t": "Sáng", "checked": false },
         "pt":   { "t": "Manhã", "checked": false },
@@ -4169,7 +4169,7 @@ const PHRASES = {
       "ja": "午後",
       "text": {
         "en":   { "t": "PM", "checked": false },
-        "zh":   { "t": "下午", "noon": "中午", "checked": false },
+        "zh":   { "t": "下午", "checked": false },
         "ko":   { "t": "오후", "checked": false },
         "vi":   { "t": "Chiều", "checked": false },
         "pt":   { "t": "Tarde", "checked": false },
@@ -4185,7 +4185,7 @@ const PHRASES = {
       "ja": "{ampm}{h12}時{m}分",
       "text": {
         "en":   { "t": "{h12}:{mm} {ampm}", "checked": false },
-        "zh":   { "t": "{ampm}{h12}点{m}分", "checked": false },
+        "zh":   { "t": "{h24}点{mm}分", "checked": false },
         "ko":   { "t": "{ampm} {h12}시 {m}분", "checked": false },
         "vi":   { "t": "{h24} giờ {mm}", "checked": false },
         "pt":   { "t": "{h24}h{mm}", "checked": false },
@@ -4201,7 +4201,7 @@ const PHRASES = {
       "ja": "{ampm}{h12}時",
       "text": {
         "en":   { "t": "{h12} {ampm}", "checked": false },
-        "zh":   { "t": "{ampm}{h12}点", "checked": false },
+        "zh":   { "t": "{h24}点", "checked": false },
         "ko":   { "t": "{ampm} {h12}시", "checked": false },
         "vi":   { "t": "{h24} giờ", "checked": false },
         "pt":   { "t": "{h24}h", "checked": false },
