@@ -1156,3 +1156,7 @@ svg.pic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: 
 .numseg button.pinned, .numseg button.pinned * { color: var(--ink); }
 .numseg button.pinned { border: 4px solid #f0a020; background: #fff8e6; }
 .numseg .pinmark { position: absolute; top: 4px; right: 6px; font-size: 22px; line-height: 1; color: #b07000; font-weight: 900; }
+/* 数字・時間の「この画面をマイセットに入れる」 */
+.toolpin { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.toolpin .chip { font-size: 15px; }
+.toolpin .chip.on { background: #fff8e6; border-color: #f0a020; color: var(--ink); }

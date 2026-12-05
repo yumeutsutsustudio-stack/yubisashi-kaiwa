@@ -770,6 +770,18 @@
   };
   const inSetOK = id => !!(P[id] || TOOLS[id]);
   function openTool(id) { numUI.view = TOOLS[id].view; setTab('number'); renderContent(); }
+  // 看護師モードでは、いま開いている画面（数／時刻／薬）を、ボタン1つでマイセットに入れる・外す
+  function toolPinBtn() {
+    if (S.pinning) return null;
+    const tid = '@tool:' + numUI.view, on = isPinned(tid);
+    return el('div', { class: 'toolpin nurse-only' },
+      el('button', { class: 'chip' + (on ? ' on' : ''), onclick: () => {
+        const set = curSet(), i = set.ids.indexOf(tid);
+        if (i >= 0) set.ids.splice(i, 1); else set.ids.push(tid);
+        saveSets(); renderContent();
+        toast(i >= 0 ? '「' + set.name + '」から外しました' : '📌「' + set.name + '」に入れました');
+      } }, on ? '📌「' + curSet().name + '」に入っています（押すと外す）' : '📌 この画面を「' + curSet().name + '」に入れる'));
+  }
   function toolCard(id) {
     const t = TOOLS[id];
     return el('button', { class: 'card' + pinCls(id), onclick: e => { if (S.pinning) { pinTap(id, e.currentTarget); return; } openTool(id); } },
@@ -825,7 +837,7 @@
           showBtn(() => { const l = clockLine(); if (l) showLines([l], '🕒'); }),
           clearBtn(() => { clk.day = null; clk.h = null; clk.m = 0; clk.pm = false; refreshClock(); }))));
 
-    c.appendChild(el('div', { class: 'numview' + (numUI.view === 'med' ? ' medview' : '') }, numUI.view === 'med' ? null : qs, seg, numUI.view === 'num' ? numSec : numUI.view === 'clk' ? clkSec : medPanel()));
+    c.appendChild(el('div', { class: 'numview' + (numUI.view === 'med' ? ' medview' : '') }, numUI.view === 'med' ? null : qs, seg, toolPinBtn(), numUI.view === 'num' ? numSec : numUI.view === 'clk' ? clkSec : medPanel()));
     refreshNum();
     refreshClock();
     refreshMed();
