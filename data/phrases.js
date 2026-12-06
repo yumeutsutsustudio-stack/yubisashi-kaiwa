@@ -2244,7 +2244,7 @@ const PHRASES = {
         "id":   { "t": "Rawat inap akan lebih lama dari rencana", "checked": false },
         "ne":   { "t": "अस्पताल बसाइ योजनाभन्दा लामो हुनेछ", "checked": false },
         "my":   { "t": "ဆေးရုံတက်ရမယ့်ကာလ စီစဉ်ထားတာထက် ကြာပါမယ်", "checked": false },
-        "es":   { "t": "La internación va a ser más largo de lo previsto", "checked": false },
+        "es":   { "t": "La internación va a ser más larga de lo previsto", "checked": false },
         "easy": { "t": "にゅういんが、よていより ながく なります", "checked": false }
       }
     },
